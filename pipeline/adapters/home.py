@@ -18,7 +18,7 @@ RATE_STEPS = Table("home_rate_steps", ("iso3", "date", "loan_share", "rate_pct",
 # The size columns describe the home behind each city's newest price (pipeline/sources/home_sizes.py).
 PRICES = Table("home_prices", ("iso3", "city", "state", "date", "value", "unit", *home_sizes.COLUMNS, "sales",
                                "source_id", "estimate", "provisional"), ("iso3", "city", "date"),
-               ranges={"value": (500, 20_000_000), "avg_size_sqm": (10, 1000), "typical_rooms": (1, 20),
+               ranges={"value": (500, 20_000_000), "avg_size_sqm": (10, 1000), "flat_size_sqm": (10, 1000), "typical_rooms": (1, 20),
                        "typical_bedrooms": (0, 10), "sales": (0, 1_000_000)})
 RENTS = Table("home_rents", ("iso3", "city", "date", "value", "unit", "source_id", "estimate", "provisional"),
               ("iso3", "city", "date"),

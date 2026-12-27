@@ -470,6 +470,7 @@
             "owner_homes",
             "certified_homes",
             "sold_mean",
+            "sold_homes_mean",
             "sold_median",
             "owner_homes_england",
             "all_homes",
@@ -491,6 +492,20 @@
           "default": null,
           "description": "Mean or median floor area, m\u00b2",
           "title": "Sqm"
+        },
+        "flat_sqm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mean floor area of the flats (apartments) among the same homes, m\u00b2",
+          "title": "Flat Sqm"
         },
         "rooms": {
           "anyOf": [

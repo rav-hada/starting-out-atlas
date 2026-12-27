@@ -195,6 +195,8 @@ def _size(p: dict) -> dict:
            "period_label": _period_label(p["size_date"]), "clean_table": "data/clean/home_prices.csv"}
     if p.get("avg_size_sqm") not in ("", None):
         out["sqm"] = float(p["avg_size_sqm"])
+    if p.get("flat_size_sqm") not in ("", None):
+        out["flat_sqm"] = float(p["flat_size_sqm"])
     if p.get("typical_rooms") not in ("", None):
         out["rooms"] = float(p["typical_rooms"])
     if p.get("typical_bedrooms") not in ("", None):

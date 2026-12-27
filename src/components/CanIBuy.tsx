@@ -4,7 +4,7 @@
  */
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 
-import { AlertIcon, CELL, ChartSection, Controls, FIELD, Footer, Heading, LINED, LINK, Piece, Plot, Segmented, Select, Scale, Subtitle, marksTo, fitted } from "@/components/Chart";
+import { AlertIcon, CELL, ChartSection, Controls, FIELD, Footer, Heading, LINED, LINK, Marks, Piece, Plot, Segmented, Select, Scale, Subtitle, marksTo, fitted } from "@/components/Chart";
 import { FILL, TEXT, WRONG } from "@/lib/tones";
 import { useMetallicTilt } from "@/components/CountryCard";
 import { Range } from "@/components/Range";
@@ -59,8 +59,8 @@ function homeSizeLine(L: Lang, c: Country, city: City, place: string): string {
   const rooms = z.rooms ? L.f.num(z.rooms) : null;
   switch (z.kind) {
     case "owner_homes": return w.ownerHomes(rooms, L.f.num(z.bedrooms ?? 0), year);
-    case "certified_homes": return w.certifiedHomes(m2(z.sqm!), place, year);
-    case "sold_mean": return w.soldMean(m2(z.sqm!), year);
+    case "certified_homes": return w.certifiedHomes(m2(z.sqm!), place, year, z.flat_sqm ? m2(z.flat_sqm) : null);
+    case "sold_mean": case "sold_homes_mean": return w.soldMean(m2(z.sqm!), year);
     case "sold_median": return w.soldMedian(m2(z.sqm!), rooms, year);
     case "owner_homes_england": return w.ownerHomesEngland(m2(z.sqm!), year);
     case "all_homes": return w.allHomes(L.t.units.squareMetres(z.band_sqm!.map((n) => L.f.num(n)).join("–")).replace(" ", "\u00a0"), place, year);
@@ -68,9 +68,10 @@ function homeSizeLine(L: Lang, c: Country, city: City, place: string): string {
   }
 }
 
-/** "75 m² flat", with the size the price box starts from where the source gives the size of the flats sold. */
-const homeNameOf = (L: Lang, city: City) => {
-  const name = L.t.buy.home[city.unit as keyof Lang["t"]["buy"]["home"]];
+/** "75 m² flat", with the size the price box starts from where the source gives the size of the flats sold; "home" where
+ * the source counts every dwelling sold (Italy). */
+const homeNameOf = (L: Lang, c: Country, city: City) => {
+  const name = homeSize(c, city)?.kind === "sold_homes_mean" ? L.t.buy.soldHome : L.t.buy.home[city.unit as keyof Lang["t"]["buy"]["home"]];
   return name && startSize(city) !== exampleSize(city) ? name.replace(new RegExp(`\\b${exampleSize(city)}\\b`), L.f.num(Math.round(startSize(city)))) : name;
 };
 
@@ -88,7 +89,9 @@ function Amount({ iso, id, label, text, start, bad, put, className, grouped, sli
   const profile = profileOf(iso);
   const { prefix, wide: widePrefix } = currencyPrefix(iso);
   // The hint shows a real amount: the grey figure, or where that is nothing, one a person might type.
-  const like = start && start !== "0" ? start : written(L, iso, id !== "price" && id !== "savings" ? profile.hintFallback.small : profile.hintFallback.large);
+  // A figure the page worked out is shown "≈ 2,753"; the hint gives the number alone.
+  const shown = start.replace(/^≈\s*/, "");
+  const like = shown && shown !== "0" ? shown : written(L, iso, id !== "price" && id !== "savings" ? profile.hintFallback.small : profile.hintFallback.large);
   return (
     <div className={cn(grouped ? "sheet-cell" : "text-note text-ink-muted", className)}>
       <label htmlFor={`buy-${id}`} className={grouped ? "sheet-label" : "block"}>{label}</label>
@@ -109,10 +112,13 @@ function Amount({ iso, id, label, text, start, bad, put, className, grouped, sli
           className={cn(grouped ? "sheet-input" : FIELD, widePrefix ? "pl-[52px]" : "pl-[28px]", "placeholder:text-ink-subtle placeholder:opacity-100")}
         />
       </span>
-      {/* Under the box and as wide, and above a message, so two sliders side by side stay level. */}
-      {slider}
-      {bad && <p id={`${id}-help`} role="alert" className={cn("mt-1 self-start text-note", WRONG)}><AlertIcon /><span>{L.t.buy.writeLike(like)}</span></p>}
-      {!bad && nudge && <p id={`${id}-help`} role="status" className="mt-1 self-start text-note text-ink-muted">{nudge}</p>}
+      {/* A message right under the box, then the slider, in one cell of the grid: a fourth child would land on the
+          slider's own row and cover its track. */}
+      <div className="flex flex-col">
+        {bad && <p id={`${id}-help`} role="alert" className={cn("mt-1 self-start text-note", WRONG)}><AlertIcon /><span>{L.t.buy.writeLike(like)}</span></p>}
+        {!bad && nudge && <p id={`${id}-help`} role="status" className="mt-1 self-start text-note text-ink-muted">{nudge}</p>}
+        {slider}
+      </div>
     </div>
   );
 }
@@ -170,7 +176,7 @@ function whosePay(L: Lang, c: Country, city: City, choice: PayChoice): string {
 /** A scale number without its currency, short enough for a phone; the subtitle names the unit. */
 function compact(L: Lang, iso: HomeIso, v: number): string {
   const word = L.t.units.short;
-  const units: [number, string][] = profileOf(iso).indianGrouping || L.f.lakhs ? [[1e12, word.lakhCrore], [1e7, word.crore], [1e5, word.lakh], [1e3, word.thousand]] : [[1e12, word.trillion], [1e9, word.billion], [1e6, word.million], [1e3, word.thousand]];
+  const units: [number, string][] = profileOf(iso).indianGrouping ? [[1e12, word.lakhCrore], [1e7, word.crore], [1e5, word.lakh], [1e3, word.thousand]] : [[1e12, word.trillion], [1e9, word.billion], [1e6, word.million], [1e3, word.thousand]];
   const [size, unit] = units.find(([size]) => v >= size) ?? [1, ""];
   // Spanish says "mil", never "1 mil".
   if (L.code === "es" && v === 1e3) return word.thousand.trim();
@@ -389,8 +395,16 @@ function Sources({ c, city, iso, sources, plan }: { c: Country; city: City; iso:
   });
   const loan = plan && planBand(c, plan);
   const priceRowLabel = profile.priceSourceKind === "owners" ? text.ownersValue : profile.priceSourceKind === "lenders" ? text.lendersValue : profile.priceSourceKind === "appraised" ? text.appraisedValue : text.price;
+  // The size line's figures, in the same words as the box: "116 m², flats 76 m²", "3 bedrooms", "50–75 m²".
+  const z = homeSize(c, city);
+  const m2 = (n: number) => L.t.units.squareMetres(L.f.num(Math.round(n)));
+  const sized = z && [
+    z.sqm && m2(z.sqm), z.flat_sqm && text.flats(m2(z.flat_sqm)), z.band_sqm && L.t.units.squareMetres(z.band_sqm.map((n) => L.f.num(n)).join("–")),
+    z.rooms && text.rooms(L.f.num(z.rooms)), z.bedrooms && text.bedrooms(L.f.num(z.bedrooms)),
+  ].filter(Boolean).join(", ");
   const rows = [
     ...(hasPrice(city) ? [row(priceRowLabel(place), each ? text[each](cash(L, iso, city.value!)) : cash(L, iso, city.value!), city.source_id!, city.period_label!, city.estimate ? "estimate" : undefined)] : []),
+    ...(z && sized && hasPrice(city) ? [row(text.size(place), sized, z.source_id, z.period_label)] : []),
     // The period already says "provisional" (sayPaid); a rent we averaged over districts says "estimate".
     ...(city.rent ? [row(text.rent(place), rent(city.rent.value, city.rent.unit), city.rent.source_id, city.rent.period_label, city.rent.estimate ? "estimate" : undefined)] : []),
     ...(c.rate ? [row(text.rate, c.rate.steps.length ? c.rate.steps.map((s) => pct(L, s.value)).join(", ") : pct(L, c.rate.value), c.rate.source_id, c.rate.period_label)] : []),
@@ -478,7 +492,7 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   const listed = c.cities.some(hasPrice);
   const plain = (n: number) => written(L, iso, n);
   const money = (n: number) => cash(L, iso, n);
-  const homeName = homeNameOf(L, city);
+  const homeName = homeNameOf(L, c, city);
   if (!homeName) throw new Error(`No words for the kind of home ${city.unit}`);
   const place = placeOf(L, iso, city);
   const whole = wholeCountry(c);
@@ -506,7 +520,8 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   const rent = mine.rent === undefined ? cityRent : L.f.read(mine.rent);
   const start: Record<Field, string> = { ...example, net: plain(Math.round(takeHome(c, L.f.read(example.pay, true) ?? 0, taxAt))), price: priced ? plain(typical.price) : "", rent: cityRent === null ? "" : plain(cityRent), second: "0", debts: "0", running: plain(estimate) };
   const value: Record<Field, number | null> = { price, pay, net: netTyped, savings, monthly, rent, second, debts, running };
-  const wrong = (id: Field) => value[id] === null && !((id === "rent" || id === "price") && mine[id] === undefined);
+  // Only what the reader typed can be wrong: a figure the page put in a box never is.
+  const wrong = (id: Field) => mine[id] !== undefined && value[id] === null;
   const exPayNum = L.f.read(example.pay, true) ?? 1e3;
   // A pay far above a month's example is most likely a year's pay typed in the monthly box: offer a twelfth of it.
   const exNetNum = L.f.read(start.net, true) ?? exPayNum;
@@ -521,14 +536,16 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
       </button>
     ),
   } : {};
-  // The pay typed in the other box, worked out for this one; typing in one box lets the other go.
-  const textOf = (id: Field) => id === "pay" && mine.pay === undefined && mine.net !== undefined && pay !== null ? plain(pay)
-    : id === "net" && mine.net === undefined && mine.pay !== undefined && payNet !== null ? plain(payNet) : mine[id];
+  // The box holds only what the reader typed. Pay worked out from the other box, or take-home pay worked out from the
+  // example, is the grey hint, "≈ 2,753", so it is never read as typed nor marked wrong. Typing in one box lets the other go.
+  const textOf = (id: Field) => mine[id];
+  const hintOf = (id: Field) => id === "pay" && mine.pay === undefined && mine.net !== undefined && pay !== null ? `≈ ${plain(pay)}`
+    : id === "net" && mine.net === undefined ? `≈ ${mine.pay !== undefined && payNet !== null ? plain(payNet) : start.net}` : start[id];
   const other: Partial<Record<Field, Field>> = { pay: "net", net: "pay" };
   const amount = (id: Field, label: string, className?: string, grouped?: boolean, slider?: ReactNode) => (
-    <Amount iso={iso} id={id} label={label} text={textOf(id)} start={start[id]} bad={wrong(id)} put={(v) => {
-      // Leaving a box that only shows the other box's pay, worked out, keeps what was typed.
-      if (mine[id] === undefined && v === textOf(id)) return;
+    <Amount iso={iso} id={id} label={label} text={textOf(id)} start={hintOf(id)} bad={wrong(id)} put={(v) => {
+      // Leaving an empty box keeps what was typed in the other one.
+      if (mine[id] === undefined && v === undefined) return;
       put({ [id]: v, ...(other[id] ? { [other[id]]: undefined } : {}) });
     }} className={className} grouped={grouped} slider={slider} nudge={nudges[id]} />
   );
@@ -627,7 +644,7 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
         {
           label: words.loanLabel[a.loan === 0 ? "none" : profile.loanLabelKey],
           value: a.loan === 0 ? words.noLoan : money(profile.countedCostMode === "swiss_stress_test" || profile.countedCostMode === "can_stress_test" ? a.payment : a.counted),
-          note: a.loan === 0 ? words.savingsCover : profile.countedCostMode === "swiss_stress_test" ? words.swissTest(money(a.counted), money(a.limit)) : profile.countedCostMode === "can_stress_test" ? words.canTest(money(a.counted), money(a.limit)) : words.stopAt(money(a.limit)),
+          note: a.loan === 0 ? words.savingsCover : profile.countedCostMode === "swiss_stress_test" ? words.swissTest(money(a.counted), money(a.limit)) : profile.countedCostMode === "can_stress_test" ? words.canTest(money(a.counted), money(a.limit)) : (profile.loanLimitKind === "income_multiple" ? words.stopAtLoan : words.stopAt)(money(a.limit)),
         },
         {
           label: a.cashOk ? words.cashNeeded : words.cashStill,
@@ -741,6 +758,8 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
                 {unpriced ? words.customHome(place) : mine.price === undefined
                   ? `${words.targetHome(homeName, place)} · ${city.period_label}`
                   : `${words.customHome(place)}${size ? ` · ${size}` : ""}`}
+                {/* The publisher may still revise its newest quarter (Japan): the site's own pill says so. */}
+                {mine.price === undefined && city.provisional && <Marks metric={{ is_estimate: false, is_provisional: true }} />}
               </span>
             </p>
             <div className="sheet-price-box">
@@ -930,7 +949,7 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
               label={words.loanLabel[a.loan === 0 ? "none" : profile.loanLabelKey]}
               big={a.loan === 0 ? words.noLoan : money(profile.countedCostMode === "swiss_stress_test" || profile.countedCostMode === "can_stress_test" ? a.payment : a.counted)}
             >
-              {a.loan === 0 ? words.savingsCover : profile.countedCostMode === "swiss_stress_test" ? words.swissTest(money(a.counted), money(a.limit)) : profile.countedCostMode === "can_stress_test" ? words.canTest(money(a.counted), money(a.limit)) : words.stopAt(money(a.limit))}
+              {a.loan === 0 ? words.savingsCover : profile.countedCostMode === "swiss_stress_test" ? words.swissTest(money(a.counted), money(a.limit)) : profile.countedCostMode === "can_stress_test" ? words.canTest(money(a.counted), money(a.limit)) : (profile.loanLimitKind === "income_multiple" ? words.stopAtLoan : words.stopAt)(money(a.limit))}
             </Figure>
             <Figure id="cash" label={a.cashOk ? words.cashNeeded : words.cashStill} big={money(a.cashOk ? (a.loan === 0 ? price + a.costs : a.need) : a.short)}>
               {words.youHave({ savings: money(savings!), need: a.cashOk ? null : money(a.need), wait: mine.monthly !== undefined && a.months ? waiting(L, a.months) : null })}
@@ -1109,7 +1128,7 @@ function NearView({ c, iso, city, price, priced, near, already, loanFits, untouc
   const place = placeOf(L, iso, city);
   // Each city's typical home: where their sizes differ (the flats sold in each French city), no one size is named.
   const sizes = new Set(c.cities.filter(hasPrice).map(startSize));
-  const what = sizes.size > 1 ? words.home.sek_typical_home : homeNameOf(L, city);
+  const what = sizes.size > 1 ? words.home.sek_typical_home : homeNameOf(L, c, city);
   const row = "choice items-stretch text-left max-sm:py-1 text-row text-ink sm:min-h-[60px]";
   return (
     <>

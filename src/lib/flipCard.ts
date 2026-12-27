@@ -121,6 +121,8 @@ export interface FlipCardMetricModel {
   baselineYear: number;
   baselineValue: number | null;
   baselineFormatted: string | null;
+  /** The 2019 baseline is our example person's (30% of pay, five years' pay), not a measured figure. */
+  baselineExample?: boolean;
   spanLabel: string;
   chartUnitCaption: string;
   formatAxisTick: (v: number) => string;
@@ -423,9 +425,11 @@ export function periodFieldsWithBaseline(
   L: Lang,
   periodLabel: string,
   baselineVal: string | null,
+  /** The 2019 figure is our example person's, not a measured one: the line says so. */
+  example?: "rent" | "buyLoan" | "buyPrice",
 ): { periodLine: string; periodLatest: string; periodWas?: string } {
   const periodLatest = capitalizeFirst(periodLabel);
-  const periodWas = baselineVal ? L.t.flip.baselineShort(PERSON.year, baselineVal) : undefined;
+  const periodWas = !baselineVal ? undefined : example ? L.t.flip.exampleWas[example](PERSON.year, baselineVal) : L.t.flip.baselineShort(PERSON.year, baselineVal);
   return {
     periodLine: periodWas ? `${periodLatest}\u00a0·\u00a0${periodWas}` : periodLatest,
     periodLatest,

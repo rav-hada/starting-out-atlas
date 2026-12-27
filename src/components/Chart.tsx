@@ -353,7 +353,7 @@ export const MARK_INFO_ICON = (
   </svg>
 );
 /** "estimate" and "provisional", as tappable pills that expand inline to explain themselves. "estimate" is said once in the footer where every figure of the chart is one. */
-function Marks({ metric }: { metric: Shown }) {
+export function Marks({ metric }: { metric: Pick<Shown, "is_estimate" | "is_provisional"> }) {
   const { t } = useLang();
   const said = useContext(EveryEstimate);
   const [open, setOpen] = useState<"estimate" | "provisional" | null>(null);

@@ -14,7 +14,8 @@ Routes tried (27 December 2026), AGENTS.md rule 6:
   households by number of bedrooms (dimension 5), all five CMAs: works. No floor area in the census.
 - Ireland, CSO PxStat table EBQ03 (Domestic Building Energy Ratings), "Mean floor area" by county or city, all
   dwellings, newest quarter: works (Co. Dublin 116 m², Cork City 94 m², Galway City, Limerick City). It covers every
-  home given an energy rating since 2009, not only homes first-time buyers bought. No sold-size table exists (HPM07
+  home given an energy rating since 2009, not only homes first-time buyers bought. The same table's apartments
+  (Co. Dublin 76 m²) go in `flat_size_sqm`, since many first homes in the cities are flats. No sold-size table exists (HPM07
   and the price register carry no floor area).
 - Germany, Berlin valuation board, yearly property market report (the PDF of the price): "Die mittlere Wohnfläche
   ... beträgt 70,92 m²", the mean living area of flats sold in 2025: works. The other German boards publish no size
@@ -66,13 +67,15 @@ SOURCES = [
     {"id": "scb_dwelling_rooms", "name": "Statistics Sweden, dwellings by rooms (BO0104T09)",
      "url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BO__BO0104__BO0104D/BO0104T09/"},
 ]
-# Which homes each source describes; the site words the line by it. "sold_*" sizes are those of the homes sold behind
+# Which homes each source describes; the site words the line by it. Berlin's "sold_mean" are flats sold, Italy's
+# "sold_homes_mean" every dwelling sold (the observatory's "abitazioni compravendute"), so the price says "home". "sold_*" sizes are those of the homes sold behind
 # a price per m², so the price box starts from them.
 KIND = {"census_acs_rooms": "owner_homes", "statcan_census_bedrooms": "owner_homes", "cso_ber_floor_area": "certified_homes",
         "berlin_gaa": "sold_mean", "geo_dvf": "sold_median", "ehs_stock_profile": "owner_homes_england",
-        "cbs_stock_size": "all_homes", "scb_dwelling_rooms": "flats", "omi_report": "sold_mean",
+        "cbs_stock_size": "all_homes", "scb_dwelling_rooms": "flats", "omi_report": "sold_homes_mean",
         "mlit_reinfolib": "sold_median"}
-COLUMNS = ("avg_size_sqm", "typical_rooms", "typical_bedrooms", "size_band_sqm", "size_source_id", "size_date")
+COLUMNS = ("avg_size_sqm", "flat_size_sqm", "typical_rooms", "typical_bedrooms", "size_band_sqm", "size_source_id",
+           "size_date")
 BLANK = dict.fromkeys(COLUMNS, "")
 
 
@@ -126,8 +129,8 @@ def from_rows(rows: list[dict]) -> list[dict]:
                             for city, r in newest.items() if r.get("avg_size_sqm") not in ("", None)})
 
 
-def _size(source_id: str, when: str, sqm="", rooms="", bedrooms="", band="") -> dict:
-    return {"avg_size_sqm": sqm, "typical_rooms": rooms, "typical_bedrooms": bedrooms, "size_band_sqm": band,
+def _size(source_id: str, when: str, sqm="", rooms="", bedrooms="", band="", flats="") -> dict:
+    return {"avg_size_sqm": sqm, "flat_size_sqm": flats, "typical_rooms": rooms, "typical_bedrooms": bedrooms, "size_band_sqm": band,
             "size_source_id": source_id, "size_date": when}
 
 
@@ -200,11 +203,13 @@ def parse_irl(text: str) -> dict[str, dict]:
     newest = max(labels[quarter], key=lambda q: (q[:4], q[-1]))
     out = {}
     for city, area in IRL_AREA.items():
-        v = at({stat: "Mean floor area", quarter: newest, rating: "All BER ratings", kind: "All dwellings",
-                fuel: "All main space heating fuel types", county: area, renewable: "All BER assessed dwellings"})
-        if not v:
+        v, flats = (at({stat: "Mean floor area", quarter: newest, rating: "All BER ratings", kind: k,
+                        fuel: "All main space heating fuel types", county: area,
+                        renewable: "All BER assessed dwellings"}) for k in ("All dwellings", "Apartment (not stated)"))
+        if not v or not flats:
             raise ValueError(f"CSO EBQ03: no mean floor area for {area} in {newest}")
-        out[city] = _size("cso_ber_floor_area", f"{newest[:4]}-Q{newest[-1]}", sqm=round(float(v)))
+        out[city] = _size("cso_ber_floor_area", f"{newest[:4]}-Q{newest[-1]}", sqm=round(float(v)),
+                          flats=round(float(flats)))
     return out
 
 

@@ -98,6 +98,16 @@ const imageAlt = L.pages.meta.imageAlt;
       addEventListener("pointerdown", () => { document.documentElement.dataset.input = "pointer"; }, true);
       // iPhone Safari shows a pressed state only where something listens for touches.
       document.addEventListener("touchstart", () => {}, { passive: true });
+      // On a phone the chapter bar floats over the foot of the screen. At the very top of a long page it waits below
+      // (global.css), so a button of the first card is never under it; the first scroll brings it up.
+      (() => {
+        const page = document.documentElement;
+        const top = () => page.toggleAttribute("data-at-top", scrollY < 24 && page.scrollHeight - innerHeight > 160);
+        top();
+        addEventListener("scroll", top, { passive: true });
+        addEventListener("resize", top);
+        addEventListener("DOMContentLoaded", top);
+      })();
     </script>
     {/* A press can land before the scripts that answer it, on a slow line. The last one on a button of a chart is kept
         and made once the page is ready (Chart.tsx says when); a choice from a list is told to the scripts again. Links,

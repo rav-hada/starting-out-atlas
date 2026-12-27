@@ -518,9 +518,11 @@ class HomeSavingsReturn(Strict):
 
 class HomeCitySize(Strict):
     """What the home behind a city's price is like. `kind` names which homes its source describes."""
-    kind: Literal["owner_homes", "certified_homes", "sold_mean", "sold_median", "owner_homes_england", "all_homes",
-                  "flats"]
+    kind: Literal["owner_homes", "certified_homes", "sold_mean", "sold_homes_mean", "sold_median",
+                  "owner_homes_england", "all_homes", "flats"]
     sqm: float | None = Field(default=None, gt=0, description="Mean or median floor area, m²")
+    flat_sqm: float | None = Field(default=None, gt=0, description="Mean floor area of the flats (apartments) "
+                                   "among the same homes, m²")
     rooms: float | None = Field(default=None, gt=0, description="Typical rooms: US with the kitchen, France without, "
                                 "Sweden rooms beside the kitchen")
     bedrooms: int | None = Field(default=None, ge=0, description="Bedrooms of the middle owner home")

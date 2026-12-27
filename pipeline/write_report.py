@@ -298,9 +298,13 @@ def home_section():
             f'to {sign}{hi["value"]:,.0f} ({html.escape(hi["name"] + when(hi))}). Period: {html.escape(periods(c["cities"]))}. '
             f'{"; ".join(link(src[i]["url"], src[i]["name"]) for i in ids)}</td></tr>')
     unpriced = ", ".join(c["name"] for c in doc["countries"] if c not in priced)
+    # A country without an average loan rate (Japan) is named, never counted as having one.
+    unrated = [c["name"] for c in priced if not c.get("rate")]
+    rated = f"{len(priced) - len(unrated)} of them have a sourced loan rate" + (
+        f"; {' and '.join(unrated)} {'has' if len(unrated) == 1 else 'have'} none, so the reader types it" if unrated else "")
     return f"""
   <h2>5. Home prices and loan rates, for the "Can I buy this home?" tool</h2>
-  <p><strong>{len(priced)} countries have a sourced loan rate, city prices and a lending limit, so the tool offers them.</strong>
+  <p><strong>{len(priced)} countries have city prices and a lending limit, so the tool offers them; {rated}.</strong>
   Prices are measured differently in each country, so compare a city only with others in the same country. {unpriced}: loan
   rates, rules and taxes are in the data, but no city price may be republished.</p>
   <table>

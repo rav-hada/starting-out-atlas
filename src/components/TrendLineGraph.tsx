@@ -159,9 +159,10 @@ export function TrendLineGraph({ model, activeIndex, onActiveChange }: TrendLine
   }, [model.id, axisFontSize]);
 
   // Collision-aware top legend (stacks cleanly on narrow screens, fixed per model+width so scrubbing never jumps).
-  let baselineText = baselineFormatted !== null ? t.flip.baselineLegend(baselineYear, model.heroUnit ? `${baselineFormatted} ${model.heroUnit}` : baselineFormatted) : null;
+  const legend = model.baselineExample ? t.flip.exampleLegend : t.flip.baselineLegend;
+  let baselineText = baselineFormatted !== null ? legend(baselineYear, model.heroUnit ? `${baselineFormatted} ${model.heroUnit}` : baselineFormatted) : null;
   if (baselineText && viewW < 340 && formatCompactValue && baselineValue !== null && 22 + estTextW(baselineText, axisFontSize) > viewW - 6) {
-    baselineText = t.flip.baselineLegend(baselineYear, formatCompactValue(baselineValue));
+    baselineText = legend(baselineYear, formatCompactValue(baselineValue));
   }
   const leftLegendW = baselineText ? 22 + estTextW(baselineText, axisFontSize) : 0;
   const rightLegendW = estTextW(chartUnitCaption, axisFontSize);

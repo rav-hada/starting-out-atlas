@@ -522,6 +522,7 @@ export function buildRentFlipModel(
         baselineYear: PERSON.year,
         baselineValue: PERSON.rentShare,
         baselineFormatted: baseFormatted,
+        baselineExample: true,
         spanLabel: String(PERSON.year),
         chartUnitCaption: L.t.flip.chartUnits.rent(who),
         formatAxisTick: (v) => L.f.percentOf(L.f.num(round(v))),
@@ -612,12 +613,13 @@ export function buildRentFlipModel(
     heroValue,
     deltaPill,
     subtitle,
-    ...periodFieldsWithBaseline(L, metric.period_label, baseFormatted),
+    ...periodFieldsWithBaseline(L, metric.period_label, baseFormatted, "rent"),
     secondaryLine: L.t.paid.rentNote,
     badges,
     baselineYear: PERSON.year,
     baselineValue: PERSON.rentShare,
     baselineFormatted: baseFormatted,
+    baselineExample: true,
     spanLabel,
     chartUnitCaption: L.t.flip.chartUnits.rent(firstWho),
     formatAxisTick: (v) => L.f.percentOf(L.f.num(round(v))),
@@ -718,7 +720,8 @@ export function buildInflationFlipModel(
   const byYear = new Map(steps.map((step) => [step.year, { value: step.cost, period: step.through, tone: step.tone, provisional: step.metric.is_provisional }]));
   const baselineFormatted = sum(L, iso, PERSON.pay);
   const heroValue = sum(L, iso, end.cost);
-  const pct = round((100 * (end.cost - PERSON.pay)) / PERSON.pay);
+  // Rounded once from the unrounded figure, as the Pay card rounds the same rise: never 24% there and 25% here.
+  const pct = Math.round((100 * (end.exact - PERSON.pay)) / PERSON.pay);
   const deltaPill =
     end.tone === "same"
       ? end.cost === PERSON.pay
@@ -771,7 +774,7 @@ export function buildInflationFlipModel(
     baselineValue: PERSON.pay,
     baselineFormatted,
     spanLabel,
-    chartUnitCaption: L.t.flip.chartUnits.inflation(currencyCode),
+    chartUnitCaption: L.t.flip.chartUnits.inflation(sum(L, iso, PERSON.pay)),
     formatAxisTick: (v) => L.f.num(round(v)),
     points,
     details: {
@@ -798,7 +801,7 @@ export function buildInflationFlipModel(
         value: heroValue,
         delta: deltaPill ?? "",
         line: buildTicketLine(L, [`${heroValue} ${subtitle}`, L.t.flip.baselineShort(PERSON.year, baselineFormatted), ...caveats]),
-        caption: L.t.flip.chartUnits.inflation(currencyCode),
+        caption: L.t.flip.chartUnits.inflation(sum(L, iso, PERSON.pay)),
         tone: end.tone,
         scaleMode: "anchored",
         startYear: PERSON.year,
@@ -1080,6 +1083,7 @@ export function buildBuyFlipModel(
           baselineYear: PERSON.year,
           baselineValue: PERSON.homeYears,
           baselineFormatted: baseFormatted,
+          baselineExample: true,
           spanLabel: String(PERSON.year),
           chartUnitCaption: L.t.flip.chartUnits.buyPrice(who),
           formatAxisTick: (v) => L.f.num(v),
@@ -1186,11 +1190,12 @@ export function buildBuyFlipModel(
       heroValue,
       deltaPill,
       subtitle,
-      ...periodFieldsWithBaseline(L, metric.period_label, baseFormatted),
+      ...periodFieldsWithBaseline(L, metric.period_label, baseFormatted, "buyPrice"),
       badges,
       baselineYear: PERSON.year,
       baselineValue: PERSON.homeYears,
       baselineFormatted: baseFormatted,
+      baselineExample: true,
       spanLabel,
       chartUnitCaption: L.t.flip.chartUnits.buyPrice(who),
       formatAxisTick: (v) => (Number.isInteger(v) ? L.f.num(v) : L.f.fixed(v, 1)),
@@ -1289,6 +1294,7 @@ export function buildBuyFlipModel(
         baselineYear: PERSON.year,
         baselineValue: PERSON.payShare,
         baselineFormatted: baseFormatted,
+        baselineExample: true,
         spanLabel: String(PERSON.year),
         chartUnitCaption: L.t.flip.chartUnits.buyLoan(who),
         formatAxisTick: (v) => L.f.percentOf(L.f.num(round(v))),
@@ -1393,12 +1399,13 @@ export function buildBuyFlipModel(
     heroValue,
     deltaPill,
     subtitle,
-    ...periodFieldsWithBaseline(L, metric.period_label, baseFormatted),
+    ...periodFieldsWithBaseline(L, metric.period_label, baseFormatted, priceOnly ? "buyPrice" : "buyLoan"),
     secondaryLine,
     badges,
     baselineYear: PERSON.year,
     baselineValue: baseVal,
     baselineFormatted: baseFormatted,
+    baselineExample: true,
     spanLabel,
     chartUnitCaption,
     formatAxisTick: (v) => (priceOnly ? (Number.isInteger(v) ? L.f.num(v) : L.f.fixed(v, 1)) : L.f.percentOf(L.f.num(round(v)))),

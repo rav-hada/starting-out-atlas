@@ -12,6 +12,11 @@ Rents: the observatory's open-data catalogue (CC BY 4.0), table 013 "Locazioni d
 lease of a whole home registered with the Revenue Agency in the year, by city and kind of lease. We use the ordinary
 long-term lease (ORD_L, the free-market "4+4" contract): total yearly rent divided by total floor area and 12 is the
 rent per m2 a month. Yearly, 2019 and the newest year.
+Genoa 2019 (3.77 euros per m2 a month) is low but read correctly, checked 27 December 2026: the catalogue's own
+ORD_L row is 13,510,908 euros a year over 298,754 m2 from 3,614 leases. It is an outlier in the source, not in this
+reader: Genoa's other lease kinds in 2019 run 5.21 to 6.28 euros, and in Genoa most new leases that year were
+agreed-rent ones (AGE_L, 7,338 leases at 5.83). So Genoa's rise in rent since 2019 is likely overstated; the figure
+is kept as published (one source, one definition for every city) rather than swapped for another kind of lease.
 
 Routes tested (27 December 2026), AGENTS.md rule 6:
 - OMI open-data catalogue, https://catalogodatiomi.agenziaentrate.gov.it/catalogo-omi-be-rest/ (the address its own

@@ -32,7 +32,7 @@ export const changeSize = (L: Lang, rise: number, exact = rise) => (rise === -10
 export const plain = (L: Lang, v: number) => L.f.int(v);
 
 /** An amount with its country's money sign where this language puts it: "€12", "12 €", "CHF 41", "₹1,349". A figure never stands bare. */
-export const sum = (L: Lang, iso: string, v: number) => L.f.withSign(COUNTRY_CURRENCY[iso].prefix, plain(L, v));
+export const sum = (L: Lang, iso: string, v: number) => L.f.withSign(COUNTRY_CURRENCY[iso].prefix, iso === "IND" ? plain(L, v) : L.f.west(round(v)));
 
 /** "1,221 euros": an example amount in a sentence about one country. */
 export const inWords = (L: Lang, iso: string, v: number) => L.t.money[COUNTRY_CURRENCY[iso].code](round(v), plain(L, v));
@@ -278,10 +278,12 @@ export const priceThrough = (data: StepFile, iso: string, year: number) => perio
 /** What the example person's living costs of `from` became, year by year, with the rise of each single year beside it. */
 export function priceSteps(L: Lang, data: StepFile, iso: string, from: number, to: number) {
   const s = seriesFor(data, MEASURE.cpi, iso);
-  const cost = (y: number) => round((PERSON.pay * valueAt(s, y)!) / valueAt(s, from)!);
+  const exact = (y: number) => (PERSON.pay * valueAt(s, y)!) / valueAt(s, from)!;
+  const cost = (y: number) => round(exact(y));
   return priceYears(data, iso).filter((y) => y >= from && y <= to).map((year) => {
     const more = cost(year) - PERSON.pay;
-    return { year, through: priceThrough(data, iso, year), cost: cost(year), more, rise: year === from ? null : inflation(data, iso, year), metric: metricAt(L, s!, priceThrough(data, iso, year)), tone: costTone(cost(year), PERSON.pay) };
+    // `exact` is unrounded, so a rise in percent is rounded once, as the Pay card rounds it.
+    return { year, through: priceThrough(data, iso, year), cost: cost(year), exact: exact(year), more, rise: year === from ? null : inflation(data, iso, year), metric: metricAt(L, s!, priceThrough(data, iso, year)), tone: costTone(cost(year), PERSON.pay) };
   });
 }
 

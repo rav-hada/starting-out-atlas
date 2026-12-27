@@ -122,7 +122,13 @@ export const en = {
     scrubHintPinned: "Tap outside to return to latest",
     baselineLegend: (year: number, value: string) => `${year} baseline (${value})`,
     baselineTag: (year: number) => `${year} baseline`,
-    baselineShort: (year: number, value: string) => `Was ${value} in ${year}`,
+    baselineShort: (year: number, value: string) => `In ${year}: ${value}`,
+    exampleWas: {
+      rent: (year: number, value: string) => `In our example, rent took ${value} of pay in ${year}`,
+      buyLoan: (year: number, value: string) => `In our example, the loan took ${value} of pay in ${year}`,
+      buyPrice: (year: number, value: string) => `In our example, a home cost ${value} in ${year}`,
+    },
+    exampleLegend: (year: number, value: string) => `Our example, ${year} (${value})`,
     /** Under a row's figure: where it started. */
     fromShort: (year: number, value: string) => `From ${value} in ${year}`,
     /** In a comparison header, so no row repeats "All ages". */
@@ -132,7 +138,7 @@ export const en = {
     /** A change and its baseline in this language's order: "↑ 11 per 1,000 since 2019", Hindi "2019 से ↑ 11 प्रति 1,000". */
     withSince: (delta: string, since: string) => `${delta} ${since}`,
     /** The unit written right beside a figure, so it never stands bare: "41 per 1,000". */
-    units: { per1000: (n: string) => `per ${n}`, perJobs: (n: string) => `per ${n} jobs`, people: "people", jobs: "jobs" },
+    units: { per1000: (n: string) => `per ${n}`, perJobs: (n: string) => `people per ${n} open jobs`, people: "people", jobs: "jobs" },
     /** The card's line under a figure that already carries its unit. */
     heroWho: {
       jobless_per_1000: (ages: string) => `aged ${ages}, looking for work`,
@@ -218,21 +224,21 @@ export const en = {
       inflation: (base: string) => `a month now for what cost ${base} in 2019`,
     },
     chartUnits: {
-      per1000: (ages: string) => `Per 1,000 · Ages ${ages}`,
-      openings: (ten: string) => `Per ${ten} open jobs · All ages`,
+      per1000: (ages: string) => `Looking for work, per 1,000 · Ages ${ages}`,
+      openings: (ten: string) => `People looking for work per ${ten} open jobs · All ages`,
       people: (ages: string) => `People · Ages ${ages}`,
       pay: (currency: string, who: string) => `${currency} at 2019 prices · ${who}`,
       rent: (who: string) => `% of pay · ${who}`,
       buyLoan: (who: string) => `% of pay · ${who}`,
       buyPrice: (who: string) => `Years of pay · ${who}`,
-      inflation: (currency: string) => `${currency}/month · 2019 = 1,000`,
+      inflation: (base: string) => `What cost ${base} in 2019, a month`,
     },
     compareScope: {
       hunting: (ages: string, students: boolean) => `Per 1,000 aged ${ages}${students ? " · Students included" : ""}`,
       openings: (ten: string) => `People per ${ten} open jobs · All ages`,
-      pay: () => `1,000/month in 2019 · Own currency`,
-      rent: () => `Rent share of pay · 30% in 2019 · Own currency`,
-      buyLoan: () => `New loan share of pay · 30% in 2019 · Own currency`,
+      pay: () => `Our example: starting from 1,000 a month in 2019 · Own currency`,
+      rent: () => `Our example: starting from 1,000 a month in 2019, 30% of it on rent · Own currency`,
+      buyLoan: () => `Our example: starting from 1,000 a month in 2019, 30% of it on a new loan · Own currency`,
       buyPrice: () => `Home price in years of pay · 5 in 2019`,
       jobCountry: (latest: string) => `${latest} · People looking for work`,
       jobCountryOpenings: (latest: string, ten: string, baseline: string) => `${latest} · Per ${ten} open jobs · ${baseline}`,
@@ -690,7 +696,7 @@ export const en = {
   myPay: {
     heading: "Did your pay keep up with the cost of living?",
     compareTitle: "Your pay and living costs",
-    compareScope: (pay: string, from: number) => `Type your pay · Grey = example (${pay}/month in ${from})`,
+    compareScope: (pay: string, from: number) => `Type your pay · Grey: our example, starting from ${pay} a month in ${from}`,
     splitNote: "Grey: the two official pay counts differ",
     field: (period: string, currency: string) => `Monthly pay ${period}, before tax\u00a0(${currency})`,
     fieldNow: (currency: string) => `Monthly pay now, before tax\u00a0(${currency})`,
@@ -785,6 +791,8 @@ export const en = {
     heading: "Can you buy this home?",
     /** The home a city's price stands for. `whole` says it is a whole home, not a size we picked. */
     home: { eur_per_sqm: "75 m² flat", jpy_per_sqm: "60 m² flat", chf_per_sqm: "75 m² flat", pln_per_sqm: "75 m² flat", inr_per_sqft_carpet: "600 sq ft flat", usd_typical_home: "typical home", gbp_first_home: "typical first home", eur_first_home: "typical first home", eur_average_home: "average home", own_typed: "home", cad_median_home: "typical home", sek_typical_home: "typical flat" },
+    /** A size of home where the source counts every dwelling sold, not only flats (Italy). */
+    soldHome: "75 m² home",
     costsAbout: (home: string, city: string, price: string, period: string) => `${capital(an(home))} in ${city} costs about ${price} (${period}).`,
     aroundAbout: (home: string, city: string, price: string, period: string) => `${capital(an(home))} in and around ${city} costs about ${price} (${period}).`,
     /** US and Canadian prices are what owners say, city with suburbs: never "costs". */
@@ -838,7 +846,7 @@ export const en = {
     beforeTaxIs: (money: string) => `≈ ${money} a month before tax`,
     homeSize: {
       ownerHomes: (rooms: string | null, bedrooms: string, year: string) => `Owners’ homes here typically have ${rooms ? `${rooms} rooms (kitchen counted), ` : ""}${bedrooms} bedrooms · ${year}`,
-      certifiedHomes: (size: string, place: string, year: string) => `All energy-rated homes in ${place} average ${size}, not only those first-time buyers bought · ${year}`,
+      certifiedHomes: (size: string, place: string, year: string, flats: string | null) => `All energy-rated homes in ${place} average ${size}${flats ? ` (flats: ${flats})` : ""}, not only those first-time buyers bought · ${year}`,
       soldMean: (size: string, year: string) => `Homes sold here in ${year} averaged ${size}; the price is for a home that size`,
       soldMedian: (size: string, rooms: string | null, year: string) => `Half the flats sold here in ${year} were under ${size}${rooms ? `, typically with ${rooms} rooms besides the kitchen` : ""}; the price is for ${size}`,
       ownerHomesEngland: (size: string, year: string) => `Owners’ homes in England average ${size}, all owners; no official figure for first-time buyers · ${year}`,
@@ -884,7 +892,8 @@ export const en = {
     savingsCover: "your savings cover it",
     swissTest: (counted: string, limit: string) => `the bank tests a higher rate, ${counted} a month; it usually stops at ${limit}`,
     canTest: (counted: string, limit: string) => `the bank tests a higher rate, ${counted} a month; it usually stops at ${limit}`,
-    stopAt: (limit: string) => `banks usually stop at ${limit}`,
+    stopAt: (limit: string) => `banks usually allow repayments up to ${limit} a month`,
+    stopAtLoan: (limit: string) => `banks usually lend up to ${limit}`,
     cashNeeded: "Cash needed",
     cashStill: "Cash you still need",
     youHave: (p: { savings: string; need: string | null; wait: string | null }) =>
@@ -1027,7 +1036,7 @@ export const en = {
     nearYours: (p: { currency: string; dated: boolean; city: string }) =>
       `Your price, and what a home like it would cost elsewhere: scaled by each city’s typical price${p.dated ? " in the year shown" : ""}, in ${p.currency}. Straight-line distance from ${p.city}.`,
     nearTypical: (p: { by: "owners" | "lenders" | "appraised" | null; home: string; whole: boolean; currency: string; dated: boolean; city: string }) =>
-      `${p.by === "owners" ? "What owners say a typical home is worth, city with suburbs" : p.by === "lenders" ? `Lenders’ valuation of ${an(p.home)}` : p.by === "appraised" ? `Appraised value of ${an(p.home)}` : `${p.whole ? "Price" : "Typical price"} of ${an(p.home)}`}, in ${p.currency}${p.dated ? ", in the year shown" : ""}. Straight-line distance from ${p.city}.`,
+      `${p.by === "owners" ? "What owners say a typical home is worth, city with suburbs" : p.by === "lenders" ? `Lenders’ valuation of ${an(p.home)}` : p.by === "appraised" ? `Appraised value of ${an(p.home)}` : `${p.whole || /^(typical|average)\b/i.test(p.home) ? "Price" : "Typical price"} of ${an(p.home)}`}, in ${p.currency}${p.dated ? ", in the year shown" : ""}. Straight-line distance from ${p.city}.`,
     footNote: "Bank limit, take-home pay and upkeep are estimates, not an offer",
     footTitle: "How this is worked out",
 
@@ -1148,6 +1157,10 @@ export const en = {
     row: {
       price: (city: string) => `Home price in ${city}`,
       rent: (city: string) => `Rent in ${city}`,
+      size: (city: string) => `Size of the home behind the price in ${city}`,
+      rooms: (n: string) => `${n} rooms`,
+      bedrooms: (n: string) => `${n} bedrooms`,
+      flats: (size: string) => `flats ${size}`,
       rate: "Loan rate",
       lendersValue: (city: string) => `Lenders’ valuation in ${city}, inside the walls`,
       ownersValue: (city: string) => `Home value in and around ${city}, as owners estimate it`,
@@ -1684,7 +1697,7 @@ export const enPages = {
     "Bank of Canada rate shown is for residential mortgages fixed for 5 years and over",
     "Bizkaia (Basque Country) property transfer tax on residential homes: 4% (2.5% reduced rate exists for qualifying main homes/families)",
     "Buyer's purchase-deed notary fee (Real Decreto 1426/1989), land registry fee (Real Decreto 1427/1989), paperwork agency and appraisal under Law 5/2019 (the bank pays the loan deed, its registry, paperwork agency and stamp duty); typically about 1.0-1.5% of the price",
-    "Canada Mortgage and Housing Corporation insured-mortgage limit: gross debt service (principal, interest at the qualifying rate, property tax, heating and 50% of condo fees) at most 39% of gross household income. We count only the loan payment at the test rate, so with property tax and heating the real limit is lower",
+    "Canada Mortgage and Housing Corporation insured-mortgage limit: housing costs at most 39% of gross household income. We hold only the loan payment at the test rate against it; property tax and heating, which the official test adds, have no official figure for each city and are left out, so the real limit is lower",
     "Canada Mortgage and Housing Corporation insured-mortgage limit: total debt service (housing costs plus all other debts) at most 44% of gross household income",
     "Casa Pronta one-stop deed service (Institute of Registries and Notary) statutory fee: EUR 700 for purchase plus mortgage registration (EUR 375 for purchase only), single property; does not include bank appraisal or mortgage arrangement fees",
     "Catalonia property transfer tax on resale homes, by slices of the price: 10% up to EUR 600,000 (11% EUR 600,000-900,000, 12% EUR 900,000-1,500,000, 13% over EUR 1,500,000; reduced 5% exists for qualifying under-35 buyers)",

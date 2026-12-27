@@ -81,6 +81,8 @@ The cheaper-cities view is hidden. Without a typed rent, buy or rent asks for on
 | United Kingdom | Quoted rate, fixed for 5 years, by the share of the price borrowed (60, 75, 90, 95%), monthly. The tool picks the step for the reader's deposit | [Bank of England database](https://www.bankofengland.co.uk/boeapps/database/) | November 2026: 5.17% at 75% (2019 average 1.90%), 5.73% at 95% |
 | Canada | New loans, fixed 5 years and over, uninsured and insured, monthly | [Bank of Canada](https://www.bankofcanada.ca/rates/banking-and-financial-statistics/) | October 2026: 4.73% uninsured, 4.29% insured |
 | Spain, Portugal, Austria, Poland, Sweden | Average rate on new housing loans to households, all fixation periods, monthly | ECB MIR `M.{ES,PT,AT,PL,SE}.B.A2C.A.R.A.2250.{EUR,PLN,SEK}.N` | October 2026: ESP 3.00%, PRT 3.12%, AUT 3.71%, POL 6.01%, SWE 2.86% |
+| France, Ireland, Italy, Netherlands | Average rate on new housing loans to households, all fixation periods, monthly | ECB MIR `M.{FR,IE,IT,NL}.B.A2C.A.R.A.2250.EUR.N` | October 2026: FRA 3.23%, IRL 3.43%, ITA 3.70%, NLD 3.99% |
+| Japan | None: no official average rate on new home loans is published, so the reader types their bank's rate and the tool gives no answer until then | — | — |
 | India | Weighted average rate on new rupee housing loans, scheduled commercial banks (domestic banks only from April 2020 to April 2021), monthly, provisional; housing finance companies are not in it. The table starts in April 2020, so there is no 2019 rate | [RBI "Lending and Deposit Rates of Scheduled Commercial Banks"](https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64080), Table 9, Housing | October 2026: 7.72% |
 
 ## City prices (`home_prices.csv`)
@@ -100,6 +102,11 @@ The cheaper-cities view is hidden. Without a typed rent, buy or rent asks for on
 | Austria | Median sale price per m² of flat living space, land register, yearly, 3 cities (Vienna, Graz, Linz) | Statistik Austria `SonderauswertungImmobilienDurchschnittspreise.ods` + press PDF Tabelle 2 (CC BY 4.0) | 2025: Vienna €5,212/m² (2019 €4,217) |
 | Poland | Mean transaction price per m² on the **secondary (existing-stock) market**, quarterly, 3 cities (Warsaw, Kraków, Wrocław) | National Bank of Poland BaRN `ceny_mieszkan.xlsx` (quoted with credit) | July–September 2026: Warsaw PLN 17,089/m² (2019-Q4 PLN 9,732) |
 | Sweden | Median sale price of tenant-owned flats (*bostadsrätter*), whole flat, yearly, 4 metro/county areas (Greater Stockholm, Gothenburg, Malmö; Uppsala county). Excludes association debt and monthly fee | Statistics Sweden `BO0501C/FastprisBRFRegionAr` (CC0) | 2025: Stockholm SEK 3,500,000 (2019 SEK 2,950,000) |
+| Netherlands | Average sale price of existing homes, whole home, yearly, 5 cities (Amsterdam, Rotterdam, The Hague, Utrecht, Eindhoven) | Statistics Netherlands StatLine `83625NED` (CC BY 4.0) | 2025: Amsterdam €630,621 |
+| France | Median sale price per m² of flats, last 24 months with sales in every city, 6 cities; Marseille is the sales-weighted mean of its arrondissements (**estimate**). The register keeps 5 years, so there is no 2019 | DVF open sales register statistics `stats_dvf.csv` (Licence Ouverte 2.0) | To June 2026: Lyon €4,444/m² |
+| Ireland | Rolling 12-month median price paid by first-time buyers, whole home, monthly, 4 cities (Dublin, Cork City, Galway City, Limerick City) | Central Statistics Office Ireland `HPM07` (CC BY 4.0) | October 2026: Dublin €484,821 |
+| Italy | Value of all homes sold in the year ÷ their floor area, per m², 8 cities; an **estimate** (the observatory's quoted values times sales, not prices paid) | Revenue Agency property market observatory (OMI), yearly residential report | 2025: Milan €5,461/m² |
+| Japan | Median price per m² of pre-owned condominiums sold, quarterly, 9 cities; the newest quarter is provisional and the tool marks it | Ministry of Land, Infrastructure, Transport and Tourism, Real Estate Information Library | April–June 2026: Tokyo ¥1,200,000/m² |
 
 There is no 2019 price for India: the bank's earlier series (base 2017-18) is not linked to the current one.
 
@@ -115,6 +122,25 @@ Wiesbaden. North Rhine-Westphalia's state table `we.csv` was used until 25 Decem
 number of sales is a price in the wrong column, and Düsseldorf, Essen, Duisburg and Bochum leave out many sales. Their
 reports print no city-wide mean; Mönchengladbach's is only a drawing. Bonn's and Bielefeld's figures rest on too few sales. Switzerland has Zurich and Geneva only (Basel, Bern and
 Lucerne are left out; Lausanne and St. Gallen have no sourced price).
+
+## Home sizes (size columns of `home_prices.csv`, added 27 Dec 2026)
+
+One line under each city price says what that price buys, in its source's own words. Each source describes a different
+set of homes, so sizes are never compared across countries. Routes tried: `pipeline/sources/home_sizes.py`.
+
+| Country | What it is | Source | Example |
+|---|---|---|---|
+| United States | Rooms (kitchen counted) and bedrooms of the middle owner-occupied home, metro area | US Census Bureau, ACS 1-year `B25021`, `B25042` | Atlanta 7.2 rooms, 3 bedrooms, 2025 |
+| Canada | Bedrooms of the middle owner household's home, metro area | Statistics Canada, Census 2021 `98-10-0256-01` | 3 bedrooms, 2021 |
+| Ireland | Mean floor area of every energy-rated home, and of apartments alone, by county or city; not only first-time buyers' homes | Central Statistics Office Ireland `EBQ03` | Dublin 116 m², apartments 76 m², July–September 2026 |
+| Germany, Berlin | Mean living area of flats sold in the year | Berlin valuation board, property market report | 70.92 m², 2025 |
+| France | Median floor area of flats sold alone (not in a package of several) | Etalab geo-DVF register of property sales | Lyon 61 m², 2025 |
+| United Kingdom | Mean floor area of owner-occupied homes, England only; Wales and Scotland have none | English Housing Survey, Annex Table 1.6 | 108 m², 2025 |
+| Netherlands | Floor-area class holding the middle home, all homes, not only those sold | Statistics Netherlands `83704NED` | Amsterdam 50–75 m², 2026 |
+| Sweden | Rooms of flats in multi-dwelling buildings, city itself (the price covers the metro region) | Statistics Sweden `BO0104T09` | Stockholm 2 rooms and a kitchen, 2025 |
+| Italy | Floor area of all homes sold ÷ their number: every dwelling sold, so the tool says "home", not "flat" | Revenue Agency observatory, yearly residential report | Milan 80.5 m², 2025 |
+| Japan | Median floor area of pre-owned condominiums sold in the quarter | Ministry of Land, Infrastructure, Transport and Tourism, Real Estate Information Library | Tokyo 35 m², April–June 2026 |
+| Spain, Portugal, Austria, Poland, Switzerland | None found: the tool says so and uses its example size | — | — |
 
 ## Rules (`home_rules.csv`)
 
@@ -192,6 +218,11 @@ A starting figure the reader types over, not a statistic to compare across count
 | Austria | Statistik Austria Mikrozensus `Wohnkosten` ODS (`Tabelle_3`): average net rent per m² excl. operating costs (2019–2025, 2021 series break), **Vienna only** | Includes municipal (*Gemeindewohnung*) and co-op housing, so lower than private new leases. Separate official rents for Graz and Linz are not published |
 | Poland | No openly reachable machine-readable market rent was found: the reader types one | — |
 | Sweden | None: Statistics Sweden publishes rent only per m², and its flat prices give no flat size, so the reader types a rent | Routes kept for later: `BO0406E/BO0406Tab01` (regulated rent per m², CC0) |
+| Netherlands | Statistics Netherlands `85950NED`: median net housing cost of renting households (2024) | All landlords; most are social tenants, so below market rents |
+| France | Rent map 2025 (ecology ministry, ANIL, Housing and Planning Directorate): modelled rent per m² of a flat | A model of listings, one year only, no 2019 |
+| Ireland | Central Statistics Office Ireland `RIQ02`: Residential Tenancies Board average rent of new tenancies, quarterly | Lags: newest quarter October–December 2025 |
+| Italy | Revenue Agency observatory open data, table 013: new ordinary long-term leases (ORD_L), yearly rent ÷ floor area ÷ 12 (2019 and 2025) | Genoa's 2019 figure is an outlier in the source (see `pipeline/sources/housing_ita.py`), so its rise since 2019 is likely overstated |
+| Japan | Statistics Bureau of Japan, Retail Price Survey, item 3001: average private rent per 3.3 m² ÷ 3.3, monthly | A city average of all private rentals, not new leases; no 2019 baseline read |
 
 The page starts from the mean size of flats sold where the source gives it (Berlin, 71 m² in 2025) or the middle flat
 sold in each French city (geo-DVF, 42 to 61 m² in 2025), the average flat sold in each Italian city (Revenue Agency

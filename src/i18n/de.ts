@@ -93,12 +93,18 @@ export const de: Dictionary = {
     scrubHintPinned: "Außen tippen für neuesten Stand",
     baselineLegend: (y, v) => `Basis ${y} (${v})`,
     baselineTag: (y) => `Basis ${y}`,
-    baselineShort: (y, v) => `War ${v} im Jahr ${y}`,
+    baselineShort: (y, v) => `${y}: ${v}`,
+    exampleWas: {
+      rent: (y, v) => `${y} kostete die Miete in unserem Beispiel ${v} des Gehalts`,
+      buyLoan: (y, v) => `${y} kostete der Kredit in unserem Beispiel ${v} des Gehalts`,
+      buyPrice: (y, v) => `${y} kostete ein Zuhause in unserem Beispiel ${v}`,
+    },
+    exampleLegend: (y, v) => `Unser Beispiel, ${y} (${v})`,
     fromShort: (y, v) => `Von ${v} im Jahr ${y}`,
-    allAgesUnlessNoted: "Alle Alter, wenn nicht anders vermerkt",
+    allAgesUnlessNoted: "Alle Altersgruppen, wenn nicht anders vermerkt",
     homeExample: (n, y) => `Beispielimmobilie überall: ${n} Jahresgehälter im Jahr ${y}`,
     withSince: (delta, since) => `${delta} ${since}`,
-    units: { per1000: (n) => `je ${n}`, perJobs: (n) => `je ${n} Stellen`, people: "Menschen", jobs: "Stellen" },
+    units: { per1000: (n) => `je ${n}`, perJobs: (n) => `Suchende je ${n} offene Stellen`, people: "Menschen", jobs: "Stellen" },
     heroWho: {
       jobless_per_1000: (a) => `im Alter von ${a} auf Jobsuche`,
       jobless_per_1000_25_34: (a) => `im Alter von ${a} auf Jobsuche`,
@@ -149,7 +155,7 @@ export const de: Dictionary = {
     },
     studentsIncluded: "Studierende eingeschlossen",
     studentsExcluded: "Weder in Arbeit noch Ausbildung",
-    allAgesCoverage: "Alle Alter (freie Stellen ohne Altersangabe)",
+    allAgesCoverage: "Alle Altersgruppen (freie Stellen ohne Altersangabe)",
     statusOfficial: "Amtliche Umfrage",
     statusJobCentres: "Öffentliche Arbeitsvermittlung",
     provisionalNote: "Diese Zahl ist vorläufig und kann sich noch ändern.",
@@ -174,7 +180,7 @@ export const de: Dictionary = {
       jobless_per_1000_25_34: (a) => `je 1.000 (${a} Jahre) auf Jobsuche`,
       long_jobless_per_1000: (a) => `je 1.000 (${a} Jahre) seit 1+ Jahr suchend`,
       neet_per_1000: (a) => `je 1.000 (${a} Jahre) ohne Arbeit oder Ausbildung`,
-      openings: (t) => `Suchende je ${t} offene Stellen (alle Alter)`,
+      openings: (t) => `Suchende je ${t} offene Stellen (alle Altersgruppen)`,
       heads: (a) => `Menschen (${a} Jahre) auf Jobsuche`,
       pay: (base, who) => `im Monat von ${base} Gehalt (2019), nach denselben Lebenskosten · ${who}`,
       rent: (who) => `des Gehalts gehen für Miete drauf · ${who}`,
@@ -183,21 +189,21 @@ export const de: Dictionary = {
       inflation: (base) => `im Monat heute für das, was 2019 ${base} kostete`,
     },
     chartUnits: {
-      per1000: (a) => `Je 1.000 · ${a} Jahre`,
-      openings: (t) => `Je ${t} offene Stellen · Alle`,
+      per1000: (a) => `Auf Arbeitssuche, je 1.000 · ${a} Jahre`,
+      openings: (t) => `Arbeitssuchende je ${t} offene Stellen · Alle Altersgruppen`,
       people: (a) => `Personen · ${a} Jahre`,
       pay: (currency, who) => `${currency} in Preisen von 2019 · ${who}`,
       rent: (who) => `% vom Gehalt · ${who}`,
       buyLoan: (who) => `% vom Gehalt · ${who}`,
       buyPrice: (who) => `Jahresgehälter · ${who}`,
-      inflation: (currency) => `${currency}/Monat · 2019 = 1.000`,
+      inflation: (base) => `Was 2019 ${base} kostete, im Monat`,
     },
     compareScope: {
       hunting: (ages, students) => `Je 1.000 (${ages} Jahre)${students ? " · Studierende mitgezählt" : ""}`,
-      openings: (ten) => `Menschen je ${ten} offene Stellen · Alle Alter`,
-      pay: () => `1.000/Monat (2019) · Landeswährung`,
-      rent: () => `Mietanteil am Gehalt · 30\u00a0% (2019) · Landeswährung`,
-      buyLoan: () => `Kreditanteil am Gehalt · 30\u00a0% (2019) · Landeswährung`,
+      openings: (ten) => `Menschen je ${ten} offene Stellen · Alle Altersgruppen`,
+      pay: () => `Unser Beispiel: 2019 ab 1.000 im Monat · Landeswährung`,
+      rent: () => `Unser Beispiel: 2019 ab 1.000 im Monat, davon 30\u00a0% Miete · Landeswährung`,
+      buyLoan: () => `Unser Beispiel: 2019 ab 1.000 im Monat, davon 30\u00a0% für einen neuen Kredit · Landeswährung`,
       buyPrice: () => `Kaufpreis in Jahresgehältern · 5 (2019)`,
       jobCountry: (latest) => `${latest} · Jobsuchende`,
       jobCountryOpenings: (latest, ten, baseline) => `${latest} · Je ${ten} offene Stellen · ${baseline}`,
@@ -483,7 +489,7 @@ export const de: Dictionary = {
     shownTo: (year) => `gezeigt bis ${year}`,
     tabs: { pay: "Gehalt", inflation: "Inflation", renting: "Miete", buying: "Kaufen", canIBuy: "Kauf-Check", myPay: "Mein Gehalt" },
     ours: { china: "Staats-, Auslands- und Aktienfirmen", young: "Beschäftigte, 25–34 Jahre", younger: "Beschäftigte, 22–29 Jahre", all: "Alle Altersgruppen, Vollzeitjob" },
-    short: { china: "Staats-, Auslands- und Aktienfirmen", young: "25–34 Jahre", younger: "22–29 Jahre", all: "Alle Alter" },
+    short: { china: "Staats-, Auslands- und Aktienfirmen", young: "25–34 Jahre", younger: "22–29 Jahre", all: "Alle Altersgruppen" },
     afterColon: (who) => `${who}`,
     otherYears: "Andere Jahre",
     amountsIn: (currency) => `Beträge in ${currency}`,
@@ -595,7 +601,7 @@ export const de: Dictionary = {
   myPay: {
     heading: "Hat dein Gehalt mit den Lebenskosten mitgehalten?",
     compareTitle: "Dein Gehalt und die Lebenskosten",
-    compareScope: (pay, from) => `Gib dein Gehalt ein · Grau = Beispiel (${pay}/Monat im Jahr ${from})`,
+    compareScope: (pay, from) => `Gib dein Gehalt ein · Grau: unser Beispiel, ${from} ab ${pay} im Monat`,
     splitNote: "Grau: Die zwei amtlichen Gehaltszahlen weichen ab",
     field: (period, currency) => `Monatsgehalt ${period}, brutto\u00a0(${currency})`,
     fieldNow: (currency) => `Monatsgehalt heute, brutto\u00a0(${currency})`,
@@ -647,7 +653,7 @@ export const de: Dictionary = {
     },
     bars: {
       /** The second count of this name is a raise before prices here, so it is named by whom it counts. */
-      afterPrices: "Lohn nach Preisen, alle Alter", allAges: "Gehalt: alle Altersgruppen",
+      afterPrices: "Lohn nach Preisen, alle Altersgruppen", allAges: "Gehalt: alle Altersgruppen",
       pay: (who) => `Gehalt: ${who}`,
       example: "Beispielgehalt", average: "Durchschnittsgehalt", yours: "Dein Gehalt",
       costs: "Lebenskosten", rent: "Nur Miete", rentUrban: "Miete, nur Städte", homes: "Kaufpreise", homesUrban: "Kaufpreise, nur Städte",
@@ -666,6 +672,7 @@ export const de: Dictionary = {
   buy: {
     heading: "Kannst du diese Immobilie kaufen?",
     home: { eur_per_sqm: "75-m²-Wohnung", jpy_per_sqm: "60-m²-Wohnung", chf_per_sqm: "75-m²-Wohnung", inr_per_sqft_carpet: "600-Quadratfuß-Wohnung", usd_typical_home: "typische Immobilie", gbp_first_home: "typische erste Immobilie", eur_first_home: "typische erste Immobilie", eur_average_home: "durchschnittliche Immobilie", own_typed: "Immobilie", pln_per_sqm: "75-m²-Wohnung", cad_median_home: "typische Immobilie", sek_typical_home: "typische Wohnung" },
+    soldHome: "75-m²-Wohnung",
     costsAbout: (home, city, price, period) => `Eine ${home} in ${city} kostet etwa ${price} (${period}).`,
     aroundAbout: (home, city, price, period) => `Eine ${home} in und um ${city} kostet etwa ${price} (${period}).`,
     appraisedSay: (home, city, price, period) => `Gutachter bewerteten eine ${home} in ${city} mit etwa ${price} (${period}).`,
@@ -683,7 +690,7 @@ export const de: Dictionary = {
     whoseIndia: (year) => `Angestelltengehalt in Großstädten, alle Altersgruppen, Stadtdurchschnitt (${year})`,
     whoseAll: (p) => `durchschnittliches Vollzeitgehalt ${p.where}, alle Altersgruppen (${p.year})`,
     payStart: "Beispielgehalt",
-    startCity: (city, year) => `${city}, alle Alter, ${year}`,
+    startCity: (city, year) => `${city}, alle Altersgruppen, ${year}`,
     startYoung: (p) => `${p.nation}, ${p.ages} Jahre, ${p.year}`,
     shortNation: { GBR: "UK", USA: "USA" },
     noPriceYet: (city) => `Für ${city} haben wir keinen amtlichen Kaufpreis. Gib deshalb einen ein.`,
@@ -711,7 +718,7 @@ export const de: Dictionary = {
     beforeTaxIs: (money) => `≈ ${money} brutto im Monat`,
     homeSize: {
       ownerHomes: (rooms, bedrooms, year) => `Selbst bewohnte Eigentumshäuser und -wohnungen haben hier meist ${rooms ? `${rooms} Räume (mit Küche) und ` : ""}${bedrooms} Schlafzimmer · ${year}`,
-      certifiedHomes: (size, place, year) => `Alle Wohnungen und Häuser mit Energieausweis in ${place} haben im Schnitt ${size}, nicht nur die von Erstkäufern · ${year}`,
+      certifiedHomes: (size, place, year, flats) => `Alle Wohnungen und Häuser mit Energieausweis in ${place} haben im Schnitt ${size}${flats ? ` (nur Wohnungen: ${flats})` : ""}, nicht nur die von Erstkäufern · ${year}`,
       soldMean: (size, year) => `Hier ${year} verkaufte Wohnungen hatten im Schnitt ${size}; der Preis gilt für eine Wohnung dieser Größe`,
       soldMedian: (size, rooms, year) => `Die Hälfte der hier ${year} verkauften Wohnungen hatte unter ${size}${rooms ? `, meist ${rooms} Zimmer ohne Küche` : ""}; der Preis gilt für ${size}`,
       ownerHomesEngland: (size, year) => `Selbst bewohntes Eigentum in England hat im Schnitt ${size}, alle Eigentümer; keine amtliche Zahl für Erstkäufer · ${year}`,
@@ -755,7 +762,8 @@ export const de: Dictionary = {
     savingsCover: "dein Erspartes reicht",
     swissTest: (counted, limit) => `die Bank prüft mit höherem Zins, ${counted} im Monat; meist ist bei ${limit} Schluss`,
     canTest: (counted, limit) => `die Bank prüft mit höherem Zins, ${counted} im Monat; meist ist bei ${limit} Schluss`,
-    stopAt: (limit) => `Banken gehen meist bis ${limit}`,
+    stopAt: (limit) => `Banken erlauben meist eine Rate bis ${limit} im Monat`,
+    stopAtLoan: (limit) => `Banken leihen meist bis ${limit}`,
     cashNeeded: "Nötige Eigenmittel",
     cashStill: "Dir fehlen noch Eigenmittel",
     youHave: (p) => `du hast ${p.savings}${p.need ? ` von ${p.need} für Eigenkapital, Steuern und Gebühren` : ""}${p.wait ? `; noch ${p.wait}` : ""}`,
@@ -879,7 +887,7 @@ export const de: Dictionary = {
     ticket: { pay: "Beispielgehalt", savings: "Beispiel-Erspartes", yearSaved: "ein Jahr Nettogehalt" },
     nearYours: (p) =>
       `Dein Preis, und was eine ähnliche Immobilie woanders kosten würde: umgerechnet mit dem typischen Preis jeder Stadt${p.dated ? " im genannten Jahr" : ""}, in ${p.currency}. Luftlinie ab ${p.city}.`,
-    nearTypical: (p) => `${p.by === "owners" ? "Wert einer typischen Immobilie laut Eigentümern, Stadt mit Umland" : p.by === "lenders" ? `Bewertung durch Kreditgeber (${p.home})` : p.by === "appraised" ? `Schätzwert (${p.home})` : `${p.whole ? "Preis" : "Typischer Preis"} (${p.home})`}, in ${p.currency}${p.dated ? ", im genannten Jahr" : ""}. Luftlinie ab ${p.city}.`,
+    nearTypical: (p) => `${p.by === "owners" ? "Wert einer typischen Immobilie laut Eigentümern, Stadt mit Umland" : p.by === "lenders" ? `Bewertung durch Kreditgeber (${p.home})` : p.by === "appraised" ? `Schätzwert (${p.home})` : `${p.whole || /^(typisch|durchschnittlich)/i.test(p.home) ? "Preis" : "Typischer Preis"} (${p.home})`}, in ${p.currency}${p.dated ? ", im genannten Jahr" : ""}. Luftlinie ab ${p.city}.`,
     footNote: "Banklimit, Netto und Instandhaltung sind Schätzungen, kein Angebot",
     footTitle: "So wird gerechnet",
 
@@ -997,6 +1005,10 @@ export const de: Dictionary = {
     row: {
       price: (city) => `Kaufpreis in ${city}`,
       rent: (city) => `Miete in ${city}`,
+      size: (city) => `Größe des Zuhauses hinter dem Preis in ${city}`,
+      rooms: (n) => `${n} Zimmer`,
+      bedrooms: (n) => `${n} Schlafzimmer`,
+      flats: (size) => `Wohnungen ${size}`,
       rate: "Kreditzins",
       lendersValue: (city) => `Bewertung durch Kreditgeber in ${city}, innerhalb der Wände`,
       ownersValue: (city) => `Wert einer Immobilie in und um ${city}, von Eigentümern geschätzt`,
@@ -1999,11 +2011,11 @@ export const dePages: PagesDictionary = {
     "Rebased so that 2019 = 100. October 2025 was never collected, so 2026 is January to the newest quarter against the same months of 2019. 2025 is the bureau's own annual average.":
       "Umgerechnet auf 2019 = 100. Der Oktober 2025 wurde nie erhoben, deshalb reicht 2026 von Januar bis zum neuesten Quartal, gegen dieselben Monate 2019. 2025 ist der Jahresschnitt des Amts selbst.",
     "Pay after prices, all ages":
-      "Lohn nach Preisen, alle Alter",
+      "Lohn nach Preisen, alle Altersgruppen",
     "Ages 22-29 from the national statistics. Rebased so that 2019 = 100. 2021: new occupation classification (SOC 2020) used in weighting; ONS published 2021 on both the old and the new one. 2020 and 2021 include furloughed staff. The 2026 figure is provisional.":
       "Alter 22–29 aus der nationalen Statistik. Umgerechnet auf 2019 = 100. 2021: neue Berufsklassifikation (SOC 2020) in der Gewichtung; das ONS hat 2021 nach der alten und der neuen veröffentlicht. 2020 und 2021 enthalten Beschäftigte in Zwangsbeurlaubung. Die Zahl für 2026 ist vorläufig.",
     "Eurostat labour cost index, wages and salaries per hour worked, gross, all ages, industry, construction and services (NACE B to S), public sector included in most of them.":
-      "Eurostat-Arbeitskostenindex, Löhne und Gehälter je geleisteter Stunde, brutto, alle Alter, Industrie, Bau und Dienstleistungen (NACE B bis S), in den meisten mit öffentlichem Dienst.",
+      "Eurostat-Arbeitskostenindex, Löhne und Gehälter je geleisteter Stunde, brutto, alle Altersgruppen, Industrie, Bau und Dienstleistungen (NACE B bis S), in den meisten mit öffentlichem Dienst.",
     "All-worker pay per hour, not 25-34: the survey changed in 2021, 2024. Rebased so that 2019 = 100.":
       "Stundenlohn aller Beschäftigten, nicht 25–34: Die Umfrage änderte sich 2021 und 2024. Umgerechnet auf 2019 = 100.",
     "All-worker pay per hour, not 25-34: the ILO series stops in 2020. Rebased so that 2019 = 100.":
@@ -2570,8 +2582,8 @@ export const dePages: PagesDictionary = {
       "Grunderwerbsteuer in Bizkaia (Baskenland) für Wohnimmobilien: 4\u00a0% (ermäßigt 2,5\u00a0% gibt es für berechtigte Hauptwohnsitze und Familien)",
     "Buyer's purchase-deed notary fee (Real Decreto 1426/1989), land registry fee (Real Decreto 1427/1989), paperwork agency and appraisal under Law 5/2019 (the bank pays the loan deed, its registry, paperwork agency and stamp duty); typically about 1.0-1.5% of the price":
       "Notargebühr des Käufers für den Kaufvertrag (Real Decreto 1426/1989), Grundbuchgebühr (Real Decreto 1427/1989), Büro für den Papierkram und Wertgutachten nach Gesetz 5/2019 (die Bank zahlt die Krediturkunde, deren Grundbucheintrag, das Büro für den Papierkram und die Stempelsteuer darauf); meist etwa 1,0–1,5\u00a0% des Preises",
-    "Canada Mortgage and Housing Corporation insured-mortgage limit: gross debt service (principal, interest at the qualifying rate, property tax, heating and 50% of condo fees) at most 39% of gross household income. We count only the loan payment at the test rate, so with property tax and heating the real limit is lower":
-      "Grenze für versicherte Wohnkredite der staatlichen Wohnungsbaugesellschaft Canada Mortgage and Housing Corporation: Die Wohnkostenquote (Tilgung, Zins zum Prüfzins, Grundsteuer, Heizung und 50\u00a0% der Gebühren für Eigentumswohnungen) darf höchstens 39\u00a0% des Bruttoeinkommens des Haushalts betragen. Wir rechnen nur die Kreditrate zum Prüfzins, mit Grundsteuer und Heizung liegt die echte Grenze also niedriger",
+    "Canada Mortgage and Housing Corporation insured-mortgage limit: housing costs at most 39% of gross household income. We hold only the loan payment at the test rate against it; property tax and heating, which the official test adds, have no official figure for each city and are left out, so the real limit is lower":
+      "Grenze für versicherte Wohnkredite der staatlichen Wohnungsbaugesellschaft Canada Mortgage and Housing Corporation: Wohnkosten höchstens 39\u00a0% des Bruttoeinkommens des Haushalts. Wir messen daran nur die Kreditrate zum Prüfzins; Grundsteuer und Heizung, die der offizielle Test dazurechnet, haben keine offizielle Zahl je Stadt und fehlen, die echte Grenze liegt also niedriger",
     "Canada Mortgage and Housing Corporation insured-mortgage limit: total debt service (housing costs plus all other debts) at most 44% of gross household income":
       "Grenze für versicherte Wohnkredite der staatlichen Wohnungsbaugesellschaft Canada Mortgage and Housing Corporation: Die gesamte Schuldenlast (Wohnkosten plus alle anderen Schulden) darf höchstens 44\u00a0% des Bruttoeinkommens des Haushalts betragen",
     "Casa Pronta one-stop deed service (Institute of Registries and Notary) statutory fee: EUR 700 for purchase plus mortgage registration (EUR 375 for purchase only), single property; does not include bank appraisal or mortgage arrangement fees":

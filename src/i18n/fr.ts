@@ -118,12 +118,18 @@ export const fr: Dictionary = {
     scrubHintPinned: "Touche ailleurs pour revenir au dernier chiffre",
     baselineLegend: (y, v) => `Repère ${y} (${v})`,
     baselineTag: (y) => `Repère ${y}`,
-    baselineShort: (y, v) => `Était ${v} en ${y}`,
+    baselineShort: (y, v) => `En ${y} : ${v}`,
+    exampleWas: {
+      rent: (y, v) => `Dans notre exemple, le loyer prenait ${v} du salaire en ${y}`,
+      buyLoan: (y, v) => `Dans notre exemple, le prêt prenait ${v} du salaire en ${y}`,
+      buyPrice: (y, v) => `Dans notre exemple, un logement coûtait ${v} en ${y}`,
+    },
+    exampleLegend: (y, v) => `Notre exemple, ${y} (${v})`,
     fromShort: (y, v) => `De ${v} en ${y}`,
     allAgesUnlessNoted: "Tous âges sauf mention",
     homeExample: (n, y) => `Logement d’exemple partout : ${n} années de salaire en ${y}`,
     withSince: (delta, since) => `${delta} ${since}`,
-    units: { per1000: (n) => `sur ${n}`, perJobs: (n) => `pour ${n} offres`, people: "personnes", jobs: "offres" },
+    units: { per1000: (n) => `sur ${n}`, perJobs: (n) => `personnes pour ${n} offres`, people: "personnes", jobs: "offres" },
     heroWho: {
       jobless_per_1000: (a) => `de ${a} ans cherchant un emploi`,
       jobless_per_1000_25_34: (a) => `de ${a} ans cherchant un emploi`,
@@ -208,21 +214,21 @@ export const fr: Dictionary = {
       inflation: (base) => `par mois aujourd’hui pour ce qui coûtait ${base} en 2019`,
     },
     chartUnits: {
-      per1000: (a) => `Sur 1\u202f000 · ${a} ans`,
-      openings: (t) => `Pour ${t} offres · Tous âges`,
+      per1000: (a) => `En recherche d’emploi, sur 1\u202f000 · ${a} ans`,
+      openings: (t) => `Personnes en recherche d’emploi pour ${t} offres · Tous âges`,
       people: (a) => `Personnes · ${a} ans`,
       pay: (currency, who) => `${currency} aux prix de 2019 · ${who}`,
       rent: (who) => `% du salaire · ${who}`,
       buyLoan: (who) => `% du salaire · ${who}`,
       buyPrice: (who) => `Années de salaire · ${who}`,
-      inflation: (currency) => `${currency}/mois · 2019 = 1\u202f000`,
+      inflation: (base) => `Ce qui coûtait ${base} en 2019, par mois`,
     },
     compareScope: {
       hunting: (ages, students) => `Sur 1\u202f000 de ${ages} ans${students ? " · Étudiants compris" : ""}`,
       openings: (ten) => `Personnes pour ${ten} offres · Tous âges`,
-      pay: () => `1\u202f000/mois en 2019 · Monnaie locale`,
-      rent: () => `Part du loyer · 30\u00a0% en 2019 · Monnaie locale`,
-      buyLoan: () => `Part du nouveau prêt · 30\u00a0% en 2019 · Monnaie locale`,
+      pay: () => `Notre exemple : à partir de 1\u202f000 par mois en 2019 · Monnaie locale`,
+      rent: () => `Notre exemple : à partir de 1\u202f000 par mois en 2019, dont 30\u00a0% pour le loyer · Monnaie locale`,
+      buyLoan: () => `Notre exemple : à partir de 1\u202f000 par mois en 2019, dont 30\u00a0% pour un nouveau prêt · Monnaie locale`,
       buyPrice: () => `Prix en années de salaire · 5 en 2019`,
       jobCountry: (latest) => `${latest} · Personnes cherchant un emploi`,
       jobCountryOpenings: (latest, ten, baseline) => `${latest} · Pour ${ten} offres · ${baseline}`,
@@ -627,7 +633,7 @@ Genoa: "Gênes",     Dresden: "Dresde", Duisburg: "Duisbourg", Frankfurt: "Franc
   myPay: {
     heading: "Ton salaire a-t-il suivi le coût de la vie ?",
     compareTitle: "Ton salaire face au coût de la vie",
-    compareScope: (pay, from) => `Entre ton salaire · Gris = exemple (${pay}/mois en ${from})`,
+    compareScope: (pay, from) => `Entre ton salaire · Gris : notre exemple, à partir de ${pay} par mois en ${from}`,
     splitNote: "Gris : les deux chiffres officiels du salaire divergent",
     field: (period, currency) => `Salaire mensuel brut ${period}\u00a0(${currency})`,
     fieldNow: (currency) => `Salaire mensuel brut actuel\u00a0(${currency})`,
@@ -699,6 +705,7 @@ Genoa: "Gênes",     Dresden: "Dresde", Duisburg: "Duisbourg", Frankfurt: "Franc
   buy: {
     heading: "Peux-tu acheter ce logement ?",
     home: { eur_per_sqm: "appartement de 75 m²", jpy_per_sqm: "appartement de 60 m²", chf_per_sqm: "appartement de 75 m²", inr_per_sqft_carpet: "appartement de 600 pieds carrés", usd_typical_home: "logement type", gbp_first_home: "premier logement type", eur_first_home: "premier logement typique", eur_average_home: "logement moyen", own_typed: "logement", pln_per_sqm: "appartement de 75 m²", cad_median_home: "logement type", sek_typical_home: "appartement type" },
+    soldHome: "logement de 75 m²",
     costsAbout: (home, city, price, period) => `Un ${home} ${inPlace(city)} coûte environ ${price} (${period}).`,
     aroundAbout: (home, city, price, period) => `Un ${home} ${inPlace(city)} et dans les environs coûte environ ${price} (${period}).`,
     appraisedSay: (home, city, price, period) => `Les évaluateurs ont estimé un ${home} ${inPlace(city)} à environ ${price} (${period}).`,
@@ -744,7 +751,7 @@ Genoa: "Gênes",     Dresden: "Dresde", Duisburg: "Duisbourg", Frankfurt: "Franc
     beforeTaxIs: (money) => `≈ ${money} brut par mois`,
     homeSize: {
       ownerHomes: (rooms, bedrooms, year) => `Les logements habités par leur propriétaire ont ici en général ${rooms ? `${rooms} pièces (cuisine comprise) et ` : ""}${bedrooms} chambres · ${year}`,
-      certifiedHomes: (size, place, year) => `Tous les logements avec un diagnostic énergétique à ${place} font en moyenne ${size}, pas seulement ceux des primo-accédants · ${year}`,
+      certifiedHomes: (size, place, year, flats) => `Tous les logements avec un diagnostic énergétique à ${place} font en moyenne ${size}${flats ? ` (appartements : ${flats})` : ""}, pas seulement ceux des primo-accédants · ${year}`,
       soldMean: (size, year) => `Les logements vendus ici en ${year} faisaient en moyenne ${size} ; le prix est celui d’un logement de cette taille`,
       soldMedian: (size, rooms, year) => `La moitié des appartements vendus ici en ${year} faisaient moins de ${size}${rooms ? `, le plus souvent ${rooms} pièces hors cuisine` : ""} ; le prix est celui de ${size}`,
       ownerHomesEngland: (size, year) => `Les logements habités par leur propriétaire en Angleterre font en moyenne ${size}, tous propriétaires confondus ; pas de chiffre officiel pour les primo-accédants · ${year}`,
@@ -791,7 +798,8 @@ Genoa: "Gênes",     Dresden: "Dresde", Duisburg: "Duisbourg", Frankfurt: "Franc
     savingsCover: "ton épargne suffit",
     swissTest: (counted, limit) => `la banque teste un taux plus haut, ${counted} par mois ; sa limite est en général ${limit}`,
     canTest: (counted, limit) => `la banque teste un taux plus haut, ${counted} par mois ; sa limite est en général ${limit}`,
-    stopAt: (limit) => `les banques s’arrêtent en général à ${limit}`,
+    stopAt: (limit) => `les banques acceptent en général une mensualité jusqu’à ${limit}`,
+    stopAtLoan: (limit) => `les banques prêtent en général jusqu’à ${limit}`,
     cashNeeded: "Argent nécessaire",
     cashStill: "Argent qui manque",
     youHave: (p) =>
@@ -918,7 +926,7 @@ Genoa: "Gênes",     Dresden: "Dresde", Duisburg: "Duisbourg", Frankfurt: "Franc
     nearYours: (p) =>
       `Ton prix, et ce que coûterait ailleurs un logement comme le tien : ajusté selon le prix type de chaque ville${p.dated ? " l’année indiquée" : ""}, en ${p.currency}. Distance à vol d’oiseau depuis ${p.city}.`,
     nearTypical: (p) =>
-      `${p.by === "owners" ? "Valeur d’un logement type selon les propriétaires, ville et environs" : p.by === "lenders" ? `Évaluation d’un ${p.home} par les prêteurs` : p.by === "appraised" ? `Valeur estimée d’un ${p.home}` : `${p.whole ? "Prix" : "Prix type"} d’un ${p.home}`}, en ${p.currency}${p.dated ? ", l’année indiquée" : ""}. Distance à vol d’oiseau depuis ${p.city}.`,
+      `${p.by === "owners" ? "Valeur d’un logement type selon les propriétaires, ville et environs" : p.by === "lenders" ? `Évaluation d’un ${p.home} par les prêteurs` : p.by === "appraised" ? `Valeur estimée d’un ${p.home}` : `${p.whole || /\b(type|typique|moyen)\b/i.test(p.home) ? "Prix" : "Prix type"} d’un ${p.home}`}, en ${p.currency}${p.dated ? ", l’année indiquée" : ""}. Distance à vol d’oiseau depuis ${p.city}.`,
     footNote: "Limite bancaire, salaire après impôt et entretien : estimations, pas une offre",
     footTitle: "Comment c’est calculé",
 
@@ -1037,6 +1045,10 @@ Genoa: "Gênes",     Dresden: "Dresde", Duisburg: "Duisbourg", Frankfurt: "Franc
     row: {
       price: (city) => `Prix d’un logement ${inPlace(city)}`,
       rent: (city) => `Loyer ${inPlace(city)}`,
+      size: (city) => `Taille du logement derrière le prix ${inPlace(city)}`,
+      rooms: (n) => `${n} pièces`,
+      bedrooms: (n) => `${n} chambres`,
+      flats: (size) => `appartements ${size}`,
       rate: "Taux du prêt",
       lendersValue: (city) => `Évaluation des prêteurs ${inPlace(city)}, à l’intérieur des murs`,
       ownersValue: (city) => `Valeur d’un logement ${inPlace(city)} et dans les environs, estimée par les propriétaires`,
@@ -2611,8 +2623,8 @@ Wrangler (MIT ou Apache 2.0).
       "Taxe de Biscaye (Pays basque) sur les mutations immobilières pour les logements : 4 % (un taux réduit de 2,5 % existe pour les résidences principales ou les familles éligibles)",
     "Buyer's purchase-deed notary fee (Real Decreto 1426/1989), land registry fee (Real Decreto 1427/1989), paperwork agency and appraisal under Law 5/2019 (the bank pays the loan deed, its registry, paperwork agency and stamp duty); typically about 1.0-1.5% of the price":
       "Frais de notaire de l’acheteur pour l’acte de vente (Real Decreto 1426/1989), frais de registre foncier (Real Decreto 1427/1989), agence de formalités et évaluation selon la loi 5/2019 (la banque paie l’acte de prêt, son enregistrement, l’agence de formalités et le droit de timbre) ; en général environ 1,0 à 1,5 % du prix",
-    "Canada Mortgage and Housing Corporation insured-mortgage limit: gross debt service (principal, interest at the qualifying rate, property tax, heating and 50% of condo fees) at most 39% of gross household income. We count only the loan payment at the test rate, so with property tax and heating the real limit is lower":
-      "Limite de la Société canadienne d’hypothèques et de logement pour les prêts assurés : amortissement brut de la dette (capital, intérêts au taux de qualification, impôt foncier, chauffage et 50 % des charges de copropriété) d’au plus 39 % du revenu brut du ménage. Nous ne comptons que la mensualité du prêt au taux du test, donc avec l’impôt foncier et le chauffage la vraie limite est plus basse",
+    "Canada Mortgage and Housing Corporation insured-mortgage limit: housing costs at most 39% of gross household income. We hold only the loan payment at the test rate against it; property tax and heating, which the official test adds, have no official figure for each city and are left out, so the real limit is lower":
+      "Limite de la Société canadienne d’hypothèques et de logement pour les prêts assurés : frais de logement d’au plus 39 % du revenu brut du ménage. Nous n’y comparons que la mensualité du prêt au taux du test ; l’impôt foncier et le chauffage, que le test officiel ajoute, n’ont pas de chiffre officiel par ville et sont laissés de côté, donc la vraie limite est plus basse",
     "Canada Mortgage and Housing Corporation insured-mortgage limit: total debt service (housing costs plus all other debts) at most 44% of gross household income":
       "Limite de la Société canadienne d’hypothèques et de logement pour les prêts assurés : amortissement total de la dette (frais de logement plus toutes les autres dettes) d’au plus 44 % du revenu brut du ménage",
     "Casa Pronta one-stop deed service (Institute of Registries and Notary) statutory fee: EUR 700 for purchase plus mortgage registration (EUR 375 for purchase only), single property; does not include bank appraisal or mortgage arrangement fees":

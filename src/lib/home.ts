@@ -510,7 +510,7 @@ export function exampleBuyer(L: Lang, c: Country, from: { typedPay?: number | nu
 }
 
 /** A number as it stands in a box or on a line: rupees are grouped the Indian way. */
-export const typed = (L: Lang, iso: string, v: number) => (profileOf(iso)?.indianGrouping ? L.f.indian(v) : L.f.num(v));
+export const typed = (L: Lang, iso: string, v: number) => (profileOf(iso)?.indianGrouping ? L.f.indian(v) : L.f.west(v));
 
 /** Tax on the part above each step, for steps sorted from low to high. */
 function banded(bands: { over: number; rate: number }[], amount: number): number {
@@ -679,7 +679,8 @@ export function sizeFor(L: Lang, city: City, price: number): string | null {
 
 /** A billion or more (in rupees, and in Hindi, 1,000 crore or more) in words, so a huge figure still fits its place. */
 function inWords(L: Lang, iso: string, v: number): string | null {
-  const indian = Boolean(profileOf(iso)?.indianGrouping || L.f.lakhs);
+  // Lakh and crore for rupees only; other currencies are told in millions, in Hindi too.
+  const indian = Boolean(profileOf(iso)?.indianGrouping);
   if (Math.abs(v) < (indian ? 1e10 : 1e9)) return null;
   const { units } = L.t;
   const sizes: [number, (text: string) => string][] = indian ? [[1e12, units.lakhCrore], [1e7, units.crore]] : [[1e12, units.trillion], [1e9, units.billion]];

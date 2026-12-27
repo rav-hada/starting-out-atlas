@@ -525,10 +525,9 @@ RULE_SOURCES = [
 RULES = [
     # iso3, rule, region, value, unit, estimate, source
     ("CAN", "max_payment_share_gross", "", 39, "percent", 0,
-     "Canada Mortgage and Housing Corporation insured-mortgage limit: gross debt service (principal, "
-     "interest at the qualifying rate, property tax, heating and 50% of condo fees) at most 39% of gross "
-     "household income. We count only the loan payment at the test rate, so with property tax and heating "
-     "the real limit is lower"),
+     "Canada Mortgage and Housing Corporation insured-mortgage limit: housing costs at most 39% of gross household "
+     "income. We hold only the loan payment at the test rate against it; property tax and heating, which the "
+     "official test adds, have no official figure for each city and are left out, so the real limit is lower"),
     ("CAN", "max_debt_share_gross", "", 44, "percent", 0,
      "Canada Mortgage and Housing Corporation insured-mortgage limit: total debt service (housing costs "
      "plus all other debts) at most 44% of gross household income"),

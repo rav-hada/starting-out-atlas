@@ -12427,7 +12427,7 @@
      "value": 39.0,
      "unit": "percent",
      "estimate": false,
-     "source": "Canada Mortgage and Housing Corporation insured-mortgage limit: gross debt service (principal, interest at the qualifying rate, property tax, heating and 50% of condo fees) at most 39% of gross household income. We count only the loan payment at the test rate, so with property tax and heating the real limit is lower"
+     "source": "Canada Mortgage and Housing Corporation insured-mortgage limit: housing costs at most 39% of gross household income. We hold only the loan payment at the test rate against it; property tax and heating, which the official test adds, have no official figure for each city and are left out, so the real limit is lower"
     },
     {
      "rule": "max_debt_share_gross",
@@ -14761,6 +14761,7 @@
      "size": {
       "kind": "certified_homes",
       "sqm": 94.0,
+      "flat_sqm": 65.0,
       "period_label": "July to September 2026",
       "source_id": "cso_ber_floor_area",
       "clean_table": "data/clean/home_prices.csv"
@@ -14806,6 +14807,7 @@
      "size": {
       "kind": "certified_homes",
       "sqm": 116.0,
+      "flat_sqm": 76.0,
       "period_label": "July to September 2026",
       "source_id": "cso_ber_floor_area",
       "clean_table": "data/clean/home_prices.csv"
@@ -14851,6 +14853,7 @@
      "size": {
       "kind": "certified_homes",
       "sqm": 108.0,
+      "flat_sqm": 73.0,
       "period_label": "July to September 2026",
       "source_id": "cso_ber_floor_area",
       "clean_table": "data/clean/home_prices.csv"
@@ -14896,6 +14899,7 @@
      "size": {
       "kind": "certified_homes",
       "sqm": 106.0,
+      "flat_sqm": 70.0,
       "period_label": "July to September 2026",
       "source_id": "cso_ber_floor_area",
       "clean_table": "data/clean/home_prices.csv"
@@ -15121,7 +15125,7 @@
      "value_2019": 2809.0,
      "typical_size_sqm": 87.4,
      "size": {
-      "kind": "sold_mean",
+      "kind": "sold_homes_mean",
       "sqm": 87.4,
       "period_label": "2025",
       "source_id": "omi_report",
@@ -15167,7 +15171,7 @@
      "value_2019": 2787.0,
      "typical_size_sqm": 98.8,
      "size": {
-      "kind": "sold_mean",
+      "kind": "sold_homes_mean",
       "sqm": 98.8,
       "period_label": "2025",
       "source_id": "omi_report",
@@ -15213,7 +15217,7 @@
      "value_2019": 2009.0,
      "typical_size_sqm": 93.8,
      "size": {
-      "kind": "sold_mean",
+      "kind": "sold_homes_mean",
       "sqm": 93.8,
       "period_label": "2025",
       "source_id": "omi_report",
@@ -15259,7 +15263,7 @@
      "value_2019": 3860.0,
      "typical_size_sqm": 80.5,
      "size": {
-      "kind": "sold_mean",
+      "kind": "sold_homes_mean",
       "sqm": 80.5,
       "period_label": "2025",
       "source_id": "omi_report",
@@ -15305,7 +15309,7 @@
      "value_2019": 2200.0,
      "typical_size_sqm": 95.1,
      "size": {
-      "kind": "sold_mean",
+      "kind": "sold_homes_mean",
       "sqm": 95.1,
       "period_label": "2025",
       "source_id": "omi_report",
@@ -15351,7 +15355,7 @@
      "value_2019": 1204.0,
      "typical_size_sqm": 107.8,
      "size": {
-      "kind": "sold_mean",
+      "kind": "sold_homes_mean",
       "sqm": 107.8,
       "period_label": "2025",
       "source_id": "omi_report",
@@ -15397,7 +15401,7 @@
      "value_2019": 2756.0,
      "typical_size_sqm": 93.6,
      "size": {
-      "kind": "sold_mean",
+      "kind": "sold_homes_mean",
       "sqm": 93.6,
       "period_label": "2025",
       "source_id": "omi_report",
@@ -15443,7 +15447,7 @@
      "value_2019": 2128.0,
      "typical_size_sqm": 82.9,
      "size": {
-      "kind": "sold_mean",
+      "kind": "sold_homes_mean",
       "sqm": 82.9,
       "period_label": "2025",
       "source_id": "omi_report",

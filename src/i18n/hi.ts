@@ -98,28 +98,34 @@ export const hi: Dictionary = {
     scrubHintPinned: "ताज़ा आँकड़े के लिए बाहर टैप करें",
     baselineLegend: (y, v) => `${y} आधार (${v})`,
     baselineTag: (y) => `${y} आधार`,
-    baselineShort: (y, v) => `${y} में ${v} था`,
+    baselineShort: (y, v) => `${y} में: ${v}`,
+    exampleWas: {
+      rent: (y, v) => `हमारे उदाहरण में ${y} में किराया वेतन का ${v} था`,
+      buyLoan: (y, v) => `हमारे उदाहरण में ${y} में लोन की किस्त वेतन का ${v} थी`,
+      buyPrice: (y, v) => `हमारे उदाहरण में ${y} में एक घर ${v} का था`,
+    },
+    exampleLegend: (y, v) => `हमारा उदाहरण, ${y} (${v})`,
     fromShort: (y, v) => `${y} में ${v} से`,
     allAgesUnlessNoted: "सभी उम्र, जब तक अलग न लिखा हो",
     homeExample: (n, y) => `हर देश में उदाहरण वाला घर: ${y} में ${n} साल का वेतन`,
     withSince: (delta, since) => `${since} ${delta}`,
-    units: { per1000: (n) => `प्रति ${n}`, perJobs: (n) => `प्रति ${n} नौकरियाँ`, people: "लोग", jobs: "नौकरियाँ" },
+    units: { per1000: (n) => `हर ${n} में`, perJobs: (n) => `लोग हर ${n} खाली नौकरियों पर`, people: "लोग", jobs: "नौकरियाँ" },
     heroWho: {
-      jobless_per_1000: (a) => `${a} साल वाले, काम की तलाश में`,
-      jobless_per_1000_25_34: (a) => `${a} साल वाले, काम की तलाश में`,
+      jobless_per_1000: (a) => `${a} साल के युवा जो काम की तलाश में हैं`,
+      jobless_per_1000_25_34: (a) => `${a} साल के युवा जो काम की तलाश में हैं`,
       long_jobless_per_1000: (a) => `${a} साल वाले, साल भर से तलाश में`,
       neet_per_1000: (a) => `${a} साल वाले, न काम न पढ़ाई`,
       openings: "काम ढूँढते लोग, सभी उम्र",
-      heads: (a) => `${a} साल वाले, काम की तलाश में`,
+      heads: (a) => `${a} साल के युवा जो काम की तलाश में हैं`,
     },
     pills: {
-      pendingSource: (source) => `बाकी: ${source}`,
+      pendingSource: (source) => `लंबित: ${source} की मंज़ूरी`,
       urbanOnly: "सिर्फ़ शहर",
       iloEstimate: "ILO अनुमान",
       differentRule: "अलग नियम",
       shownTo: (year) => `${year} तक`,
       priceOnly: "सिर्फ़ कीमत",
-      splitCounts: "दो वेतन अलग",
+      splitCounts: "दो वेतन आँकड़े अलग-अलग",
     },
     keptPaceHighInflation: (pct) => `${pct} दाम बढ़ने के बावजूद`,
     breakBadge: "सर्वे का तरीका बदला",
@@ -154,7 +160,7 @@ export const hi: Dictionary = {
     },
     studentsIncluded: "छात्र शामिल हैं",
     studentsExcluded: "न काम, न पढ़ाई, न प्रशिक्षण",
-    allAgesCoverage: "हर उम्र (खाली पद उम्र से नहीं बँटे)",
+    allAgesCoverage: "सभी उम्र (खाली पद उम्र से नहीं बँटे)",
     statusOfficial: "सरकारी सर्वे",
     statusJobCentres: "सरकारी रोज़गार केंद्र रिकॉर्ड",
     provisionalNote: "यह आँकड़ा शुरुआती है और बाद में बदल सकता है।",
@@ -181,28 +187,28 @@ export const hi: Dictionary = {
       neet_per_1000: (a) => `${a} साल के हर 1,000 में न काम न पढ़ाई`,
       openings: (t) => `हर ${t} खाली नौकरियों पर दावेदार`,
       heads: (a) => `${a} साल के काम ढूँढते लोग`,
-      pay: (base, who) => `हर महीने, 2019 के ${base} वेतन से वही खर्च निकालकर · ${who}`,
+      pay: (base, who) => `हर महीने, 2019 के ${base} वेतन से उन्हीं खर्चों के बाद · ${who}`,
       rent: (who) => `महीने के वेतन का हिस्सा किराये में · ${who}`,
-      buyLoan: (who) => `महीने के वेतन का हिस्सा नए होम लोन में · ${who}`,
+      buyLoan: (who) => `महीने के वेतन का हिस्सा जो नए होम लोन की किस्त में जाता है · ${who}`,
       buyPrice: (who) => `2019 में 5 साल के वेतन वाले घर की कीमत · ${who}`,
-      inflation: (base) => `हर महीने अब, जो 2019 में ${base} का था`,
+      inflation: (base) => `अब हर महीने, जिसकी कीमत 2019 में ${base} थी`,
     },
     chartUnits: {
-      per1000: (a) => `हर 1,000 · ${a} साल`,
-      openings: (t) => `हर ${t} पद · सब उम्र`,
+      per1000: (a) => `काम की तलाश में, हर 1,000 में · ${a} साल`,
+      openings: (t) => `काम ढूँढते लोग, हर ${t} खाली पदों पर · सभी उम्र`,
       people: (a) => `लोग · ${a} साल`,
       pay: (currency, who) => `2019 के दाम पर ${currency} · ${who}`,
       rent: (who) => `वेतन का % · ${who}`,
       buyLoan: (who) => `वेतन का % · ${who}`,
       buyPrice: (who) => `कितने साल का वेतन · ${who}`,
-      inflation: (currency) => `${currency}/महीना · 2019 = 1,000`,
+      inflation: (base) => `जो 2019 में ${base} का था, हर महीने`,
     },
     compareScope: {
       hunting: (ages, students) => `${ages} साल के हर 1,000 में${students ? " · छात्र शामिल" : ""}`,
-      openings: (ten) => `हर ${ten} खाली पदों पर लोग · हर उम्र`,
-      pay: () => `2019 में 1,000/महीना · अपनी मुद्रा`,
-      rent: () => `किराये में वेतन का हिस्सा · 2019 में 30% · अपनी मुद्रा`,
-      buyLoan: () => `नए लोन में वेतन का हिस्सा · 2019 में 30% · अपनी मुद्रा`,
+      openings: (ten) => `हर ${ten} खाली पदों पर लोग · सभी उम्र`,
+      pay: () => `हमारा उदाहरण: 2019 में 1,000 महीने से शुरू · अपनी मुद्रा`,
+      rent: () => `हमारा उदाहरण: 2019 में 1,000 महीने से शुरू, उसका 30% किराये में · अपनी मुद्रा`,
+      buyLoan: () => `हमारा उदाहरण: 2019 में 1,000 महीने से शुरू, उसका 30% नए लोन में · अपनी मुद्रा`,
       buyPrice: () => `घर की कीमत, कितने साल का वेतन · 2019 में 5`,
       jobCountry: (latest) => `${latest} · काम की तलाश में लोग`,
       jobCountryOpenings: (latest, ten, baseline) => `${latest} · हर ${ten} खाली पदों पर · ${baseline}`,
@@ -238,13 +244,13 @@ export const hi: Dictionary = {
         const prices = p.cpiPct && p.tone === "same" ? ` दाम **${p.cpiPct}** बढ़े और वेतन बस बराबर टिक पाया:` : p.cpiPct && p.tone === "worse" ? ` दाम **${p.cpiPct}** बढ़े और वेतन पीछे रह गया:` : "";
         const now = !p.gap
           ? `उदाहरण वाला वेतन: **${p.result}** हर महीने`
-          : `2019 में **${p.base}** महीने का वेतन, औसत वेतन जितना बढ़ने पर, ${p.gap.sign > 0 ? `आज उन्हीं खर्चों के बाद हर महीने **${p.gap.amount}** बचाता है` : p.gap.sign < 0 ? `आज उन्हीं खर्चों के लिए हर महीने **${p.gap.amount}** कम पड़ता है` : "आज उन्हीं खर्चों को बस पूरा करता है, कुछ नहीं बचता"}`;
+          : `2019 में **${p.base}** महीने का वेतन, औसत वेतन जितना बढ़ने पर, ${p.gap.sign > 0 ? `आज उन्हीं खर्चों के बाद हर महीने **${p.gap.amount}** बचते हैं` : p.gap.sign < 0 ? `आज उन्हीं खर्चों के लिए हर महीने **${p.gap.amount}** कम पड़ता है` : "आज उन्हीं खर्चों को बस पूरा करता है, कुछ नहीं बचता"}`;
         return `**2019** से **${p.total} में से ${p.up} तुलना लायक देशों** में वेतन रोज़मर्रा के खर्च से आगे निकला और **${p.down}** में पीछे रहा। ${p.inCountry}${prices} ${now}${p.caveat ? ` (_${p.caveat}_)` : ""}।`;
       },
       payScrubbed: (p) =>
         p.isBase
           ? `**${p.when}**, ${p.inCountry} उदाहरण वाला वेतन पूरा खर्च में जाता था (_2019 आधार_)।`
-          : `**${p.when}**, ${p.inCountry} उदाहरण वाला वेतन, वही खर्च निकालकर: **${p.value}** (_${p.dir}_)।`,
+          : `**${p.when}**, ${p.inCountry} उदाहरण वाला वेतन, उन्हीं खर्चों के बाद: **${p.value}** (_${p.dir}_)।`,
       rentHeadline: (p) =>
         `**${p.total} में से ${p.leadCount} तुलना लायक देशों** में किराया **2019** से वेतन का **${p.more ? "ज़्यादा" : "कम"}** हिस्सा ले रहा है — ${p.inCountry}, वेतन का **${p.value}** (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""})।`,
       rentMissing: (p) =>
@@ -306,7 +312,7 @@ export const hi: Dictionary = {
     badges: {
       from16: "सर्वे 16 साल से",
       secondPeriod: (period) => `दूसरी गिनती: ${period}`,
-      otherCount: "दूसरी गिनती: दूसरे साल",
+      otherCount: "दूसरा आँकड़ा: अन्य वर्ष",
     },
     meaning: {
       job: "15–24 साल के हर 1,000 लोगों में से वे, जिनके पास नौकरी नहीं थी और जो काम ढूँढ रहे थे।",
@@ -469,7 +475,7 @@ export const hi: Dictionary = {
     otherWay: (total) => ({ mine: `आपका देश: गिनने का तरीका अलग, ${total} देशों की गिनती में शामिल नहीं`, group: `अलग तरीके से गिने गए, ${total} देशों की गिनती में शामिल नहीं` }),
     aboutHunting: "इस चार्ट के बारे में: काम की तलाश",
     openingsHeading: (rose, total, all) => `तुलना वाले ${all ? `सभी ${total}` : `${total} में से ${rose}`} देशों में हर खाली नौकरी के लिए होड़ 2019 से ज़्यादा है`,
-    openingsLine: (ten) => `हर ${ten} खाली नौकरियों पर हर उम्र के कितने लोग काम ढूँढ रहे थे (खाली पद उम्र के हिसाब से जारी नहीं होते)। सबसे नए आँकड़े तारीख के साथ, 2019 से तुलना।`,
+    openingsLine: (ten) => `हर ${ten} खाली नौकरियों पर सभी उम्र के कितने लोग काम ढूँढ रहे थे (खाली पद उम्र के हिसाब से जारी नहीं होते)। सबसे नए आँकड़े तारीख के साथ, 2019 से तुलना।`,
     aboutOpenings: "इस चार्ट के बारे में: खाली नौकरियाँ",
 
     newSurvey: (p) => `${p.country}, नया सर्वे: ${p.when} ${p.ages} साल के हर ${p.per} में से ${p.value} काम की तलाश में थे। इसकी तुलना 2019 से नहीं हो सकती।`,
@@ -493,8 +499,8 @@ export const hi: Dictionary = {
     openMissing: (inCountry) => `तुलना लायक आँकड़ा नहीं: ${inCountry} खाली नौकरियाँ`,
     aboutYoung: "इस चार्ट के बारे में: काम ढूँढते युवा",
     perOpenings: (now, was, ten) => `हर ${ten} खाली नौकरियों पर ${now} लोग काम की तलाश में, 2019 में ${was}`,
-    openingsCountryLine: (when) => `हर उम्र के काम ढूँढ रहे लोग और खाली नौकरियाँ (उम्र के हिसाब से अलग नहीं), ${when}, 2019 से तुलना।`,
-    everyone: "काम ढूँढते लोग, हर उम्र",
+    openingsCountryLine: (when) => `सभी उम्र के काम ढूँढ रहे लोग और खाली नौकरियाँ (उम्र के हिसाब से अलग नहीं), ${when}, 2019 से तुलना।`,
+    everyone: "काम ढूँढते लोग, सभी उम्र",
     openJobs: "खाली नौकरियाँ",
     aboutPeopleJobs: "इस चार्ट के बारे में: लोग और खाली नौकरियाँ",
   },
@@ -521,7 +527,7 @@ export const hi: Dictionary = {
     bar: (name, who, result) => `पट्टी, ${name}${who ? `, ${who}` : ""}: ${result}`,
     nothingLeft: "कुछ नहीं बचा",
     left: (sum) => `${sum} बचे`,
-    short_: (sum) => `${sum} कम`,
+    short_: (sum) => `${sum} कम पड़े`,
     group: {
       broke: (next, last) => `${next} में सर्वे बदला: ${last} तक दिखाया, गिनती में नहीं`,
       yourCountryBroke: (next, last) => `आपका देश: ${next} में सर्वे बदला, ${last} तक दिखाया, गिनती में नहीं`,
@@ -621,7 +627,7 @@ export const hi: Dictionary = {
   myPay: {
     heading: "क्या आपका वेतन महँगाई के साथ बढ़ पाया?",
     compareTitle: "आपका वेतन और रोज़मर्रा का खर्च",
-    compareScope: (pay, from) => `अपना वेतन लिखें · स्लेटी = उदाहरण (${from} में ${pay}/महीना)`,
+    compareScope: (pay, from) => `अपना वेतन लिखें · स्लेटी: हमारा उदाहरण, ${from} में ${pay} महीने से शुरू`,
     splitNote: "स्लेटी: वेतन की दो सरकारी गिनतियाँ अलग हैं",
     // `period` is a bare year or already ends in में.
     field: (period, currency) => `${period.endsWith("में") ? period : `${period} में`} महीने का वेतन, टैक्स से पहले\u00a0(${currency})`,
@@ -691,6 +697,7 @@ export const hi: Dictionary = {
   buy: {
     heading: "क्या आप यह घर खरीद सकते हैं?",
     home: { eur_per_sqm: "75 m² का फ़्लैट", jpy_per_sqm: "60 m² का फ़्लैट", chf_per_sqm: "75 m² का फ़्लैट", inr_per_sqft_carpet: "600 वर्ग फ़ुट का फ़्लैट", usd_typical_home: "आम घर", gbp_first_home: "पहली खरीद का आम घर", eur_first_home: "आम पहला घर", eur_average_home: "औसत घर", own_typed: "घर", pln_per_sqm: "75 m² का फ़्लैट", cad_median_home: "आम घर", sek_typical_home: "आम फ़्लैट" },
+    soldHome: "75 m² का घर",
     costsAbout: (home, city, price, period) => `${city} में ${oblique(home)} की कीमत लगभग ${price} है (${period})।`,
     aroundAbout: (home, city, price, period) => `${city} और आसपास ${oblique(home)} की कीमत लगभग ${price} है (${period})।`,
     appraisedSay: (home, city, price, period) => `मूल्यांकनकर्ताओं ने ${city} में ${oblique(home)} की कीमत लगभग ${price} आँकी (${period})।`,
@@ -736,7 +743,7 @@ export const hi: Dictionary = {
     beforeTaxIs: (money) => `≈ ${money} महीना, टैक्स से पहले`,
     homeSize: {
       ownerHomes: (rooms, bedrooms, year) => `यहाँ जिन घरों में मालिक खुद रहते हैं, उनमें आम तौर पर ${rooms ? `${rooms} कमरे (रसोई समेत) और ` : ""}${bedrooms} बेडरूम होते हैं · ${year}`,
-      certifiedHomes: (size, place, year) => `${place} में ऊर्जा रेटिंग वाले सभी घर औसतन ${size} के हैं, सिर्फ़ पहली बार खरीदने वालों के नहीं · ${year}`,
+      certifiedHomes: (size, place, year, flats) => `${place} में ऊर्जा रेटिंग वाले सभी घर औसतन ${size} के हैं${flats ? ` (फ़्लैट: ${flats})` : ""}, सिर्फ़ पहली बार खरीदने वालों के नहीं · ${year}`,
       soldMean: (size, year) => `${year} में यहाँ बिके घर औसतन ${size} के थे; कीमत इसी आकार के घर की है`,
       soldMedian: (size, rooms, year) => `${year} में यहाँ बिके आधे फ़्लैट ${size} से छोटे थे${rooms ? `, आम तौर पर रसोई के अलावा ${rooms} कमरे` : ""}; कीमत ${size} की है`,
       ownerHomesEngland: (size, year) => `इंग्लैंड में जिन घरों में मालिक खुद रहते हैं, वे औसतन ${size} के हैं, सभी मालिक मिलाकर; पहली बार खरीदने वालों का अलग सरकारी आँकड़ा नहीं · ${year}`,
@@ -764,13 +771,13 @@ export const hi: Dictionary = {
     checkFigure: "चिह्नित रकम जाँचें।",
     targetHome: (home, city) => `${city} में ${home.includes("आम") ? home : home.replace("फ़्लैट", "आम फ़्लैट")}`,
     ticketVerdict: { better: "पहुँच में", worse: "पहुँच से बाहर", same: "मुश्किल से" },
-    customHome: (city) => `${city} में आपका चुना घर`,
+    customHome: (city) => `${city} में आपका चुना हुआ घर`,
     resetPrice: "आम कीमत",
     adjust: (label) => `${label} बदलें`,
     share: "टिकट शेयर करें",
     shared: "सेव हो गया",
     flipsBlue: (city, price) => `${city} में बात बनती है (${price})`,
-    loanFitsCity: (city, price) => `${city} में लोन निकल सकता है (${price})`,
+    loanFitsCity: (city, price) => `${city} में लोन मिल सकता है (${price})`,
     trendSplit: {
       easierNational: (city) => `पूरे देश में 2019 से घर लेना आसान हुआ है, पर ${city} में अब भी बैंक के नियम पूरे नहीं होते।`,
       harderNational: (city) => `पूरे देश में 2019 से घर की कीमतें वेतन से तेज़ बढ़ीं, पर ${city} में अब भी बात बनती है।`,
@@ -780,7 +787,8 @@ export const hi: Dictionary = {
     savingsCover: "आपकी बचत काफ़ी है",
     swissTest: (counted, limit) => `बैंक ऊँची ब्याज दर पर जाँचता है: ${counted} महीना; सीमा आम तौर पर ${limit} है`,
     canTest: (counted, limit) => `बैंक ऊँची ब्याज दर पर जाँचता है: ${counted} महीना; सीमा आम तौर पर ${limit} है`,
-    stopAt: (limit) => `बैंक आम तौर पर ${limit} पर रुक जाते हैं`,
+    stopAt: (limit) => `बैंक आम तौर पर ${limit} से ज़्यादा की मासिक किस्त मंज़ूर नहीं करते`,
+    stopAtLoan: (limit) => `बैंक आम तौर पर ${limit} तक का लोन देते हैं`,
     cashNeeded: "जेब से कितना चाहिए",
     cashStill: "अभी और कितना चाहिए",
     youHave: (p) =>
@@ -793,7 +801,7 @@ export const hi: Dictionary = {
     afterStudentLoan: (plan) => `; वेतन से पहले ${plan} स्टूडेंट लोन कटता है`,
     stampIn: (costs, estimate) => `; इसमें राज्य की स्टांप ड्यूटी और रजिस्ट्रेशन के ${costs} शामिल हैं${estimate ? " (अनुमान)" : ""}`,
     lookAt: "क्या देखना है",
-    views: { rent: "खरीदें या किराया?", time: "आगे के साल", near: "सस्ते शहर" },
+    views: { rent: "खरीदें या किराया?", time: "समय के साथ", near: "सस्ते शहर" },
     verdict: {
       tooBig: (p) => {
         const pay = p.example ? (p.salaried ? "नौकरीपेशा लोगों के औसत वेतन" : "औसत वेतन") : "इस वेतन";
@@ -899,7 +907,7 @@ export const hi: Dictionary = {
     averageCould: (city) => `औसत वेतन और साल भर की बचत से आज ${city} में घर लिया जा सकता है`,
     youCould: (city) => `आप आज ${city} में घर खरीद सकते हैं`,
     payCovers: (p) => `${p.here} में लोन ${p.example ? "औसत वेतन" : "आपके वेतन"} से निकल जाता है; ${p.there} और सस्ता है`,
-    nearest: (p) => `सबसे पास का शहर ${p.city} है, जहाँ डाउन पेमेंट जुड़ने पर ${p.example ? "औसत वेतन" : "आपके वेतन"} से लोन निकल सकता है`,
+    nearest: (p) => `सबसे पास का शहर ${p.city} है, जहाँ डाउन पेमेंट जुड़ने पर ${p.example ? "औसत वेतन" : "आपके वेतन"} से लोन मिल सकता है`,
     checkedYours: (cities, n) => `आपके जैसे घर की कीमत हमने ${n === 1 ? "एक और शहर" : `${cities} और शहरों`} में देखी।`,
     checked: (home, cities, n) => `हमने ${n === 1 ? "एक और शहर" : `${cities} और शहरों`} में ${oblique(home)} की कीमत देखी।`,
     ticket: { pay: "उदाहरण का वेतन", savings: "उदाहरण की बचत", yearSaved: "साल भर का हाथ में आने वाला वेतन" },
@@ -907,7 +915,7 @@ export const hi: Dictionary = {
       `आपकी कीमत, और वैसा ही घर दूसरी जगह कितने का होगा। यह हर शहर की आम कीमत के हिसाब से निकाला गया है${p.dated ? " (साल साथ में लिखा है)" : ""}, ${p.currency} में। दूरी ${p.city} से सीधी रेखा में है।`,
     nearTypical: (p) => {
       const home = oblique(p.home);
-      const what = p.by === "owners" ? "घर के मालिकों के हिसाब से आम घर की कीमत (शहर और उसके उपनगर)" : p.by === "lenders" ? `लोन देने वालों की आँकी हुई ${home} की कीमत` : p.by === "appraised" ? `${home} का मूल्यांकन किया गया मूल्य` : `${home} की ${p.whole ? "" : "आम "}कीमत`;
+      const what = p.by === "owners" ? "घर के मालिकों के हिसाब से आम घर की कीमत (शहर और उसके उपनगर)" : p.by === "lenders" ? `लोन देने वालों की आँकी हुई ${home} की कीमत` : p.by === "appraised" ? `${home} का मूल्यांकन किया गया मूल्य` : `${home} की ${p.whole || /^(आम|औसत)/.test(home) ? "" : "आम "}कीमत`;
       return `${what}, ${p.currency} में${p.dated ? ", साल साथ में लिखा है" : ""}। दूरी ${p.city} से सीधी रेखा में है।`;
     },
     footNote: "बैंक की सीमा, हाथ में आने वाला वेतन और रखरखाव अनुमान हैं, लोन का वादा नहीं",
@@ -934,7 +942,7 @@ export const hi: Dictionary = {
     beforeTax: "टैक्स से पहले के वेतन",
     takeHome: "हाथ में आने वाले वेतन",
     comfortable: (share, most, pay) => `${pay} का ${share} तक आराम से चल जाता है, ${most} तक मुश्किल से।`,
-    mostStop: (share, pay) => `ज़्यादातर बैंक ${pay} के ${share} पर रुक जाते हैं।`,
+    mostStop: (share, pay) => `ज़्यादातर बैंक ${pay} के ${share} से ज़्यादा की किस्त मंज़ूर नहीं करते।`,
     allDebtsMost: (share) => `बाकी सभी लोन मिलाकर, ज़्यादा से ज़्यादा ${share}।`,
     limitAll: (p) => `आपकी सीमा ${p.limit} महीना है: सभी लोन के लिए ${p.pay} का ${p.share}, उसमें से दूसरे लोन के ${p.debts} घटाकर।`,
     limitShare: (p) => `आपकी सीमा ${p.limit} महीना है: ${p.pay} का ${p.share}${p.lessDebts ? ", दूसरे लोन घटाकर" : ""}।`,
@@ -1028,6 +1036,10 @@ export const hi: Dictionary = {
     row: {
       price: (city) => `${city} में घर की कीमत`,
       rent: (city) => `${city} में किराया`,
+      size: (city) => `${city} में कीमत के पीछे के घर का आकार`,
+      rooms: (n) => `${n} कमरे`,
+      bedrooms: (n) => `${n} बेडरूम`,
+      flats: (size) => `फ़्लैट ${size}`,
       rate: "लोन की ब्याज दर",
       lendersValue: (city) => `${city} में लोन देने वालों की आँकी कीमत, दीवारों के अंदर के माप पर`,
       ownersValue: (city) => `${city} और आसपास घर की कीमत, मालिकों के अनुमान से`,
@@ -2727,8 +2739,8 @@ Wrangler (MIT या Apache 2.0)।
       "बिज़काया (बास्क देश), रिहायशी घरों पर संपत्ति हस्तांतरण टैक्स: 4% (पात्र मुख्य घरों और परिवारों के लिए 2.5% की घटी दर है)",
     "Buyer's purchase-deed notary fee (Real Decreto 1426/1989), land registry fee (Real Decreto 1427/1989), paperwork agency and appraisal under Law 5/2019 (the bank pays the loan deed, its registry, paperwork agency and stamp duty); typically about 1.0-1.5% of the price":
       "खरीदार की खरीद-डीड की नोटरी फ़ीस (Real Decreto 1426/1989), भूमि रजिस्ट्री फ़ीस (Real Decreto 1427/1989), कानून 5/2019 के तहत कागज़ी कार्रवाई एजेंसी और मूल्यांकन (लोन डीड, उसकी रजिस्ट्री, कागज़ी कार्रवाई एजेंसी और स्टांप ड्यूटी बैंक भरता है); आम तौर पर कीमत का लगभग 1.0–1.5%",
-    "Canada Mortgage and Housing Corporation insured-mortgage limit: gross debt service (principal, interest at the qualifying rate, property tax, heating and 50% of condo fees) at most 39% of gross household income. We count only the loan payment at the test rate, so with property tax and heating the real limit is lower":
-      "कनाडा बंधक और आवास निगम की बीमाशुदा होम लोन सीमा: सकल कर्ज़ सेवा (मूलधन, योग्यता जाँच दर पर ब्याज, प्रॉपर्टी टैक्स, हीटिंग और कॉन्डो शुल्क का 50%) परिवार की सकल आय का अधिकतम 39%। हम जाँच दर पर केवल लोन की किस्त गिनते हैं, इसलिए प्रॉपर्टी टैक्स और हीटिंग के साथ असली सीमा इससे कम है",
+    "Canada Mortgage and Housing Corporation insured-mortgage limit: housing costs at most 39% of gross household income. We hold only the loan payment at the test rate against it; property tax and heating, which the official test adds, have no official figure for each city and are left out, so the real limit is lower":
+      "कनाडा बंधक और आवास निगम की बीमाशुदा होम लोन सीमा: घर का खर्च परिवार की सकल आय का अधिकतम 39%। हम इस सीमा से केवल जाँच दर पर लोन की किस्त मिलाते हैं; प्रॉपर्टी टैक्स और हीटिंग, जिन्हें आधिकारिक जाँच जोड़ती है, का हर शहर के लिए कोई आधिकारिक आंकड़ा नहीं है और वे छोड़ दिए गए हैं, इसलिए असली सीमा इससे कम है",
     "Canada Mortgage and Housing Corporation insured-mortgage limit: total debt service (housing costs plus all other debts) at most 44% of gross household income":
       "कनाडा बंधक और आवास निगम की बीमाशुदा होम लोन सीमा: कुल कर्ज़ सेवा (आवास खर्च और बाकी सभी कर्ज़) परिवार की सकल आय का अधिकतम 44%",
     "Casa Pronta one-stop deed service (Institute of Registries and Notary) statutory fee: EUR 700 for purchase plus mortgage registration (EUR 375 for purchase only), single property; does not include bank appraisal or mortgage arrangement fees":

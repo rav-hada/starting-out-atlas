@@ -28,6 +28,8 @@ export function makeFormat(locale: string, t: Dictionary) {
   const decimal = parts.find((p) => p.type === "decimal")!.value;
   /** Indian grouping (3,00,000) in English, as India writes it. Hindi groups every figure so; in the other languages it would look like a slip. */
   const indian = (v: number) => (!locale.startsWith("en") || Math.abs(v) < 10_000 ? numbers.format(v) : v.toLocaleString("en-IN"));
+  /** Grouped in threes, 391,000, in every language: Hindi keeps lakh grouping for rupees only. */
+  const threes = locale.startsWith("hi") ? new Intl.NumberFormat("en-US", { useGrouping: "always" }) : numbers;
   const percent = new Intl.NumberFormat(locale, { style: "percent" }).formatToParts(0.01);
   const currency = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).formatToParts(1);
   const words = new Intl.NumberFormat(locale, { notation: "compact", compactDisplay: "long", maximumFractionDigits: 1 });
@@ -71,6 +73,8 @@ export function makeFormat(locale: string, t: Dictionary) {
     /** A whole number, half rounded up. */
     int: (v: number) => numbers.format(round(v)),
     indian,
+    /** Any currency but the rupee: grouped in threes, even in Hindi. */
+    west: (v: number) => threes.format(v),
     /** Exactly `places` decimals and no grouping. */
     fixed: (v: number, places: number) => v.toFixed(places).replace(".", decimal),
     /** "12%" around an already written number: "12 %" in German. */

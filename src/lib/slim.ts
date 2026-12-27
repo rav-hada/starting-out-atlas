@@ -141,10 +141,11 @@ export function slimHome(home: HomeFile): WireHomeFile {
         rules: c.rules.map((r) => only(r, "rule", "region", "value", "unit", "estimate")),
         cities: c.cities.map((x, i) => ({
           ...only(x, "name", "region", "unit", "whole_country", "value", "value_2019", "typical_size_sqm", "estimate", "period_label", "source_id", "lat", "lon"),
+          ...(x.metric?.is_provisional ? { provisional: true } : {}),
           // A size from the same source as an earlier city's sends only its figures.
           size: x.size && (c.cities.slice(0, i).some((y) => y.size?.source_id === x.size!.source_id)
-            ? only(x.size, "sqm", "rooms", "bedrooms", "band_sqm")
-            : only(x.size, "kind", "sqm", "rooms", "bedrooms", "band_sqm", "period_label", "source_id")),
+            ? only(x.size, "sqm", "flat_sqm", "rooms", "bedrooms", "band_sqm")
+            : only(x.size, "kind", "sqm", "flat_sqm", "rooms", "bedrooms", "band_sqm", "period_label", "source_id")),
           rent: x.rent && only(x.rent, "value", "unit", "period_label", "source_id", "metric", "estimate"),
           costs: x.costs && only(x.costs, "property_tax_share", "property_tax_at_least", "insurance_year", "period_label", "source_id"),
           pay: x.pay && only(x.pay, "value", "period_label", "source_id", "metric"),

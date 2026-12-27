@@ -91,12 +91,18 @@ export const es: Dictionary = {
     scrubHintPinned: "Toca fuera para volver al último dato",
     baselineLegend: (y, v) => `Base ${y} (${v})`,
     baselineTag: (y) => `Base ${y}`,
-    baselineShort: (y, v) => `Era ${v} en ${y}`,
+    baselineShort: (y, v) => `En ${y}: ${v}`,
+    exampleWas: {
+      rent: (y, v) => `En nuestro ejemplo, el alquiler se llevaba el ${v} del sueldo en ${y}`,
+      buyLoan: (y, v) => `En nuestro ejemplo, la cuota se llevaba el ${v} del sueldo en ${y}`,
+      buyPrice: (y, v) => `En nuestro ejemplo, una vivienda costaba ${v} en ${y}`,
+    },
+    exampleLegend: (y, v) => `Nuestro ejemplo, ${y} (${v})`,
     fromShort: (y, v) => `Desde ${v} en ${y}`,
     allAgesUnlessNoted: "Todas las edades salvo indicación",
     homeExample: (n, y) => `Vivienda de ejemplo en todos: ${n} años de sueldo en ${y}`,
     withSince: (delta, since) => `${delta} ${since}`,
-    units: { per1000: (n) => `por cada ${n}`, perJobs: (n) => `por cada ${n} empleos`, people: "personas", jobs: "empleos" },
+    units: { per1000: (n) => `por cada ${n}`, perJobs: (n) => `personas por cada ${n} vacantes`, people: "personas", jobs: "empleos" },
     heroWho: {
       jobless_per_1000: (a) => `de ${a} años buscando trabajo`,
       jobless_per_1000_25_34: (a) => `de ${a} años buscando trabajo`,
@@ -181,21 +187,21 @@ export const es: Dictionary = {
       inflation: (base) => `al mes hoy por lo que en 2019 costaba ${base}`,
     },
     chartUnits: {
-      per1000: (a) => `Por 1.000 · ${a} años`,
-      openings: (t) => `Por ${t} vacantes · Todas`,
+      per1000: (a) => `Buscan trabajo, por cada 1.000 · ${a} años`,
+      openings: (t) => `Personas que buscan trabajo por cada ${t} vacantes · Todas las edades`,
       people: (a) => `Personas · ${a} años`,
       pay: (currency, who) => `${currency} a precios de 2019 · ${who}`,
       rent: (who) => `% del sueldo · ${who}`,
       buyLoan: (who) => `% del sueldo · ${who}`,
       buyPrice: (who) => `Años de sueldo · ${who}`,
-      inflation: (currency) => `${currency}/mes · 2019 = 1.000`,
+      inflation: (base) => `Lo que costaba ${base} en 2019, al mes`,
     },
     compareScope: {
       hunting: (ages, students) => `Por 1.000 de ${ages} años${students ? " · Estudiantes incluidos" : ""}`,
       openings: (ten) => `Personas por ${ten} vacantes · Todas las edades`,
-      pay: () => `1.000/mes en 2019 · Moneda propia`,
-      rent: () => `Alquiler sobre sueldo · 30 % en 2019 · Moneda propia`,
-      buyLoan: () => `Cuota sobre sueldo · 30 % en 2019 · Moneda propia`,
+      pay: () => `Nuestro ejemplo: desde 1.000 al mes en 2019 · Moneda propia`,
+      rent: () => `Nuestro ejemplo: desde 1.000 al mes en 2019, el 30 % en alquiler · Moneda propia`,
+      buyLoan: () => `Nuestro ejemplo: desde 1.000 al mes en 2019, el 30 % en un préstamo nuevo · Moneda propia`,
       buyPrice: () => `Precio en años de sueldo · 5 en 2019`,
       jobCountry: (latest) => `${latest} · Personas buscando trabajo`,
       jobCountryOpenings: (latest, ten, baseline) => `${latest} · Por ${ten} vacantes · ${baseline}`,
@@ -599,7 +605,7 @@ export const es: Dictionary = {
   myPay: {
     heading: "¿Tu sueldo ha aguantado el coste de la vida?",
     compareTitle: "Tu sueldo y el coste de la vida",
-    compareScope: (pay, from) => `Escribe tu sueldo · Gris = ejemplo (${pay}/mes en ${from})`,
+    compareScope: (pay, from) => `Escribe tu sueldo · Gris: nuestro ejemplo, desde ${pay} al mes en ${from}`,
     splitNote: "Gris: las dos cifras oficiales de sueldo no coinciden",
     field: (period, currency) => `Sueldo al mes, ${period}, bruto\u00a0(${currency})`,
     fieldNow: (currency) => `Sueldo al mes ahora, bruto\u00a0(${currency})`,
@@ -670,6 +676,7 @@ export const es: Dictionary = {
   buy: {
     heading: "¿Puedes comprar esta casa?",
     home: { eur_per_sqm: "piso de 75 m²", jpy_per_sqm: "piso de 60 m²", chf_per_sqm: "piso de 75 m²", inr_per_sqft_carpet: "piso de 600 pies²", usd_typical_home: "casa típica", gbp_first_home: "casa típica de primera compra", eur_first_home: "primera vivienda típica", eur_average_home: "vivienda media", own_typed: "vivienda", pln_per_sqm: "piso de 75 m²", cad_median_home: "casa típica", sek_typical_home: "piso típico" },
+    soldHome: "vivienda de 75 m²",
     costsAbout: (home, city, price, period) => `${capital(un(home))} ${home} en ${city} cuesta ${/[£₹]/.test(price) ? "unas" : "unos"} ${price} (${period}).`,
     aroundAbout: (home, city, price, period) => `${capital(un(home))} ${home} en ${city} y alrededores cuesta ${/[£₹]/.test(price) ? "unas" : "unos"} ${price} (${period}).`,
     appraisedSay: (home, city, price, period) => `Los tasadores valoraron ${un(home)} ${home} en ${city} en unos ${price} (${period}).`,
@@ -715,7 +722,7 @@ export const es: Dictionary = {
     beforeTaxIs: (money) => `≈ ${money} brutos al mes`,
     homeSize: {
       ownerHomes: (rooms, bedrooms, year) => `Las viviendas en las que viven sus dueños aquí suelen tener ${rooms ? `${rooms} habitaciones (cocina incluida) y ` : ""}${bedrooms} dormitorios · ${year}`,
-      certifiedHomes: (size, place, year) => `Todas las viviendas con certificado energético en ${place} miden de media ${size}, no solo las de quienes compran por primera vez · ${year}`,
+      certifiedHomes: (size, place, year, flats) => `Todas las viviendas con certificado energético en ${place} miden de media ${size}${flats ? ` (pisos: ${flats})` : ""}, no solo las de quienes compran por primera vez · ${year}`,
       soldMean: (size, year) => `Las viviendas vendidas aquí en ${year} medían de media ${size}; el precio es el de una vivienda de ese tamaño`,
       soldMedian: (size, rooms, year) => `La mitad de los pisos vendidos aquí en ${year} medían menos de ${size}${rooms ? `, con ${rooms} habitaciones sin contar la cocina lo más habitual` : ""}; el precio es el de ${size}`,
       ownerHomesEngland: (size, year) => `Las viviendas en las que viven sus dueños en Inglaterra miden de media ${size}, todos los dueños; no hay cifra oficial para quien compra por primera vez · ${year}`,
@@ -759,7 +766,8 @@ export const es: Dictionary = {
     savingsCover: "te basta con tus ahorros",
     swissTest: (counted, limit) => `el banco prueba con un interés más alto, ${counted} al mes; suele poner el tope en ${limit}`,
     canTest: (counted, limit) => `el banco prueba con un interés más alto, ${counted} al mes; suele poner el tope en ${limit}`,
-    stopAt: (limit) => `el tope habitual es ${limit}`,
+    stopAt: (limit) => `el tope habitual de la cuota es ${limit} al mes`,
+    stopAtLoan: (limit) => `los bancos suelen prestar hasta ${limit}`,
     cashNeeded: "Dinero que necesitas",
     cashStill: "Dinero que te falta",
     youHave: (p) => `tienes ${p.savings}${p.need ? ` de ${/[£₹]/.test(p.need) ? "las" : "los"} ${p.need} para entrada, impuestos y gastos` : ""}${p.wait ? `; tardarías ${p.wait}` : ""}`,
@@ -884,7 +892,7 @@ export const es: Dictionary = {
     nearYours: (p) =>
       `Tu precio, y lo que costaría una casa parecida en otro sitio: ajustado según el precio típico de cada ciudad${p.dated ? " en el año indicado" : ""}, en ${p.currency}. Distancia en línea recta desde ${p.city}.`,
     nearTypical: (p) =>
-      `${p.by === "owners" ? "Valor de una casa típica según los propietarios, ciudad y alrededores" : p.by === "lenders" ? `Valoración de ${un(p.home)} ${p.home} por los prestamistas` : p.by === "appraised" ? `Valor tasado de ${un(p.home)} ${p.home}` : `${p.whole ? "Precio" : "Precio típico"} de ${un(p.home)} ${p.home}`}, en ${p.currency}${p.dated ? ", en el año indicado" : ""}. Distancia en línea recta desde ${p.city}.`,
+      `${p.by === "owners" ? "Valor de una casa típica según los propietarios, ciudad y alrededores" : p.by === "lenders" ? `Valoración de ${un(p.home)} ${p.home} por los prestamistas` : p.by === "appraised" ? `Valor tasado de ${un(p.home)} ${p.home}` : `${p.whole || /(típic|medi)[oa]\b/i.test(p.home) ? "Precio" : "Precio típico"} de ${un(p.home)} ${p.home}`}, en ${p.currency}${p.dated ? ", en el año indicado" : ""}. Distancia en línea recta desde ${p.city}.`,
     footNote: "Límite del banco, sueldo neto y mantenimiento: estimaciones, no una oferta",
     footTitle: "Cómo se calcula",
 
@@ -1003,6 +1011,10 @@ export const es: Dictionary = {
     row: {
       price: (city) => `Precio de la casa en ${city}`,
       rent: (city) => `Alquiler en ${city}`,
+      size: (city) => `Tamaño de la vivienda detrás del precio en ${city}`,
+      rooms: (n) => `${n} habitaciones`,
+      bedrooms: (n) => `${n} dormitorios`,
+      flats: (size) => `pisos ${size}`,
       rate: "Interés",
       lendersValue: (city) => `Valoración de los prestamistas en ${city}, por dentro de las paredes`,
       ownersValue: (city) => `Valor de la casa en ${city} y alrededores, estimado por sus propietarios`,
@@ -2519,8 +2531,8 @@ Wrangler (MIT o Apache 2.0).
       "Impuesto de transmisiones de Bizkaia (País Vasco) en viviendas: 4\u00a0% (existe un 2,5\u00a0% reducido para viviendas habituales y familias que cumplan los requisitos)",
     "Buyer's purchase-deed notary fee (Real Decreto 1426/1989), land registry fee (Real Decreto 1427/1989), paperwork agency and appraisal under Law 5/2019 (the bank pays the loan deed, its registry, paperwork agency and stamp duty); typically about 1.0-1.5% of the price":
       "Arancel del notario por la escritura de compraventa (Real Decreto 1426/1989), arancel del registro de la propiedad (Real Decreto 1427/1989), gestoría y tasación según la Ley 5/2019 (el banco paga la escritura del préstamo, su registro, su gestoría y el impuesto de actos jurídicos documentados); suele ser en torno al 1,0-1,5\u00a0% del precio",
-    "Canada Mortgage and Housing Corporation insured-mortgage limit: gross debt service (principal, interest at the qualifying rate, property tax, heating and 50% of condo fees) at most 39% of gross household income. We count only the loan payment at the test rate, so with property tax and heating the real limit is lower":
-      "Límite de la Corporación Hipotecaria y de Vivienda de Canadá para hipotecas aseguradas: los gastos de la vivienda (capital, intereses al tipo de prueba, impuesto sobre la propiedad, calefacción y el 50\u00a0% de los gastos de comunidad) no pueden pasar del 39\u00a0% de los ingresos brutos del hogar. Aquí solo contamos la cuota del préstamo al tipo de prueba, así que con el impuesto sobre la propiedad y la calefacción el límite real es más bajo",
+    "Canada Mortgage and Housing Corporation insured-mortgage limit: housing costs at most 39% of gross household income. We hold only the loan payment at the test rate against it; property tax and heating, which the official test adds, have no official figure for each city and are left out, so the real limit is lower":
+      "Límite de la Corporación Hipotecaria y de Vivienda de Canadá para hipotecas aseguradas: gastos de la vivienda de como mucho el 39\u00a0% de los ingresos brutos del hogar. Aquí solo comparamos con él la cuota del préstamo al tipo de prueba; el impuesto sobre la propiedad y la calefacción, que la prueba oficial suma, no tienen una cifra oficial por ciudad y quedan fuera, así que el límite real es más bajo",
     "Canada Mortgage and Housing Corporation insured-mortgage limit: total debt service (housing costs plus all other debts) at most 44% of gross household income":
       "Límite de la Corporación Hipotecaria y de Vivienda de Canadá para hipotecas aseguradas: el total de pagos de deudas (gastos de la vivienda más todas las demás deudas) no puede pasar del 44\u00a0% de los ingresos brutos del hogar",
     "Casa Pronta one-stop deed service (Institute of Registries and Notary) statutory fee: EUR 700 for purchase plus mortgage registration (EUR 375 for purchase only), single property; does not include bank appraisal or mortgage arrangement fees":

@@ -408,6 +408,13 @@
     body {
       padding-bottom: calc(116px + env(safe-area-inset-bottom));
     }
+    /* At the very top of a page the bar waits below the screen, so nothing of the first card sits under it (Base.astro). */
+    .chapters {
+      transition: translate var(--dur-move) var(--ease-ui);
+    }
+    :root[data-at-top] .chapters {
+      translate: 0 calc(100% + 12px);
+    }
   }
 
   /* The one switch: a quiet round strip, and a white thumb that slides to the chosen part. All parts are equally wide. */
