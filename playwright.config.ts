@@ -10,6 +10,9 @@ const tablet = { ...devices["iPad Mini"], viewport: { width: 768, height: 1024 }
 export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
+  // GitHub's shared runners are slower than a laptop: WebKit hydrates late and films fewer frames. There, wait longer
+  // and give a failed test one more try; Playwright still reports it as flaky. Locally nothing changes.
+  ...(process.env.CI ? { retries: 1, expect: { timeout: 15_000 } } : {}),
   webServer: { command: `npx astro preview --port ${port} --ignore-lock`, port, reuseExistingServer: false },
   // A click that cannot land fails in seconds instead of holding a worker for the whole test limit.
   // Less movement by default, so every check reads the settled page at once. Interactive specs opt back in.
