@@ -99,6 +99,19 @@ export const hi: Dictionary = {
     baselineLegend: (y, v) => `${y} आधार (${v})`,
     baselineTag: (y) => `${y} आधार`,
     baselineShort: (y, v) => `${y} में ${v} था`,
+    fromShort: (y, v) => `${y} में ${v} से`,
+    allAgesUnlessNoted: "सभी उम्र, जब तक अलग न लिखा हो",
+    homeExample: (n, y) => `हर देश में उदाहरण वाला घर: ${y} में ${n} साल का वेतन`,
+    withSince: (delta, since) => `${since} ${delta}`,
+    units: { per1000: (n) => `प्रति ${n}`, perJobs: (n) => `प्रति ${n} नौकरियाँ`, people: "लोग", jobs: "नौकरियाँ" },
+    heroWho: {
+      jobless_per_1000: (a) => `${a} साल वाले, काम की तलाश में`,
+      jobless_per_1000_25_34: (a) => `${a} साल वाले, काम की तलाश में`,
+      long_jobless_per_1000: (a) => `${a} साल वाले, साल भर से तलाश में`,
+      neet_per_1000: (a) => `${a} साल वाले, न काम न पढ़ाई`,
+      openings: "काम ढूँढते लोग, सभी उम्र",
+      heads: (a) => `${a} साल वाले, काम की तलाश में`,
+    },
     pills: {
       pendingSource: (source) => `बाकी: ${source}`,
       urbanOnly: "सिर्फ़ शहर",
@@ -168,11 +181,11 @@ export const hi: Dictionary = {
       neet_per_1000: (a) => `${a} साल के हर 1,000 में न काम न पढ़ाई`,
       openings: (t) => `हर ${t} खाली नौकरियों पर दावेदार`,
       heads: (a) => `${a} साल के काम ढूँढते लोग`,
-      pay: (currency, who) => `2019 में 1,000 वेतन पर खर्च के मुकाबले ${currency}/महीना · ${who}`,
-      rent: (who) => `महीने के वेतन का हिस्सा किराये में (2019 में 30%) · ${who}`,
-      buyLoan: (who) => `महीने के वेतन का हिस्सा नए होम लोन में (2019 में 30%) · ${who}`,
+      pay: (base, who) => `हर महीने, 2019 के ${base} वेतन से वही खर्च निकालकर · ${who}`,
+      rent: (who) => `महीने के वेतन का हिस्सा किराये में · ${who}`,
+      buyLoan: (who) => `महीने के वेतन का हिस्सा नए होम लोन में · ${who}`,
       buyPrice: (who) => `2019 में 5 साल के वेतन वाले घर की कीमत · ${who}`,
-      inflation: (currency) => `2019 में 1,000 की चीज़ के लिए अब ${currency}/महीना`,
+      inflation: (base) => `हर महीने अब, जो 2019 में ${base} का था`,
     },
     chartUnits: {
       per1000: (a) => `हर 1,000 · ${a} साल`,
@@ -200,17 +213,17 @@ export const hi: Dictionary = {
     dirFromBase: (d, w, y) => (d === "up" ? `${y} के ${w} से बढ़ा` : d === "down" ? `${y} के ${w} से घटा` : `${y} के ${w} जितना ही`),
     fact: {
       rateHeadline: (p) =>
-        `**${p.total} में से ${p.worse} देशों** में **2019** से ज़्यादा _${p.more}_ — ${p.inCountry} **${p.per} में से ${p.value}** (_${p.dir}_${p.caveat ? `, ${p.caveat}` : ""})।`,
+        `**${p.total} में से ${p.worse} तुलना लायक देशों** में **2019** से ज़्यादा _${p.more}_ — ${p.inCountry} **${p.per} में से ${p.value}** (_${p.dir}_${p.caveat ? `, ${p.caveat}` : ""})।`,
       rateMissing: (p) =>
-        `**${p.total} में से ${p.worse} देशों** में **2019** से ज़्यादा _${p.more}_ — **${p.country}** का _तुलना योग्य आँकड़ा नहीं_ है।`,
+        `**${p.total} में से ${p.worse} तुलना लायक देशों** में **2019** से ज़्यादा _${p.more}_ — **${p.country}** का _तुलना योग्य आँकड़ा नहीं_ है।`,
       rateScrubbed: (p) =>
         p.isBase
           ? `**${p.when}** ${p.inCountry}, _${p.subtitle}_: **${p.value}** (_2019 आधार_)।`
           : `**${p.when}** ${p.inCountry}, _${p.subtitle}_: **${p.value}** (_${p.dir}_)।`,
       openingsHeadline: (p) =>
-        `**${p.all ? `सभी ${p.total}` : `${p.total} में से ${p.rose}`} देशों** में _हर ${p.ten} खाली नौकरियों_ पर **2019** से ज़्यादा लोग हैं — ${p.inCountry} **${p.value} लोग** (_${p.dir}_${p.caveat ? `, ${p.caveat}` : ""})।`,
+        `**${p.all ? `सभी ${p.total}` : `${p.total} में से ${p.rose}`} तुलना लायक देशों** में _हर ${p.ten} खाली नौकरियों_ पर **2019** से ज़्यादा लोग हैं — ${p.inCountry} **${p.value} लोग** (_${p.dir}_${p.caveat ? `, ${p.caveat}` : ""})।`,
       openingsMissing: (p) =>
-        `**${p.all ? `सभी ${p.total}` : `${p.total} में से ${p.rose}`} देशों** में _हर ${p.ten} खाली नौकरियों_ पर **2019** से ज़्यादा लोग हैं — **${p.country}** का _तुलना योग्य आँकड़ा नहीं_ है।`,
+        `**${p.all ? `सभी ${p.total}` : `${p.total} में से ${p.rose}`} तुलना लायक देशों** में _हर ${p.ten} खाली नौकरियों_ पर **2019** से ज़्यादा लोग हैं — **${p.country}** का _तुलना योग्य आँकड़ा नहीं_ है।`,
       openingsScrubbed: (p) =>
         p.isBase
           ? `**${p.when}** ${p.inCountry} _हर ${p.ten} खाली नौकरियों_ पर **${p.value} लोग** थे (_2019 आधार_)।`
@@ -224,32 +237,32 @@ export const hi: Dictionary = {
       payHeadline: (p) => {
         const prices = p.cpiPct && p.tone === "same" ? ` दाम **${p.cpiPct}** बढ़े और वेतन बस बराबर टिक पाया:` : p.cpiPct && p.tone === "worse" ? ` दाम **${p.cpiPct}** बढ़े और वेतन पीछे रह गया:` : "";
         const now = !p.gap
-          ? `उदाहरण वाला वेतन: **${p.result}** (${p.currency}/महीना)`
+          ? `उदाहरण वाला वेतन: **${p.result}** हर महीने`
           : `2019 में **${p.base}** महीने का वेतन, औसत वेतन जितना बढ़ने पर, ${p.gap.sign > 0 ? `आज उन्हीं खर्चों के बाद हर महीने **${p.gap.amount}** बचाता है` : p.gap.sign < 0 ? `आज उन्हीं खर्चों के लिए हर महीने **${p.gap.amount}** कम पड़ता है` : "आज उन्हीं खर्चों को बस पूरा करता है, कुछ नहीं बचता"}`;
-        return `**2019** से **${p.total} में से ${p.up} देशों** में वेतन रोज़मर्रा के खर्च से आगे निकला और **${p.down}** में पीछे रहा। ${p.inCountry}${prices} ${now}${p.caveat ? ` (_${p.caveat}_)` : ""}।`;
+        return `**2019** से **${p.total} में से ${p.up} तुलना लायक देशों** में वेतन रोज़मर्रा के खर्च से आगे निकला और **${p.down}** में पीछे रहा। ${p.inCountry}${prices} ${now}${p.caveat ? ` (_${p.caveat}_)` : ""}।`;
       },
       payScrubbed: (p) =>
         p.isBase
-          ? `**${p.when}**, ${p.inCountry} वेतन से **${p.value} ${p.currency}** का खर्च चलता था (_2019 आधार_)।`
-          : `**${p.when}**, ${p.inCountry} वेतन से 2019 के दाम पर **${p.value} ${p.currency}** की खरीद होती थी (_${p.dir}_)।`,
+          ? `**${p.when}**, ${p.inCountry} उदाहरण वाला वेतन पूरा खर्च में जाता था (_2019 आधार_)।`
+          : `**${p.when}**, ${p.inCountry} उदाहरण वाला वेतन, वही खर्च निकालकर: **${p.value}** (_${p.dir}_)।`,
       rentHeadline: (p) =>
-        `**${p.total} में से ${p.leadCount} देशों** में किराया **2019** से वेतन का **${p.more ? "ज़्यादा" : "कम"}** हिस्सा ले रहा है — ${p.inCountry}, वेतन का **${p.value}** (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""})।`,
+        `**${p.total} में से ${p.leadCount} तुलना लायक देशों** में किराया **2019** से वेतन का **${p.more ? "ज़्यादा" : "कम"}** हिस्सा ले रहा है — ${p.inCountry}, वेतन का **${p.value}** (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""})।`,
       rentMissing: (p) =>
-        `**${p.total} में से ${p.leadCount} देशों** में किराया **2019** से वेतन का **${p.more ? "ज़्यादा" : "कम"}** हिस्सा ले रहा है — **${p.country}** के लिए _तुलना योग्य किराया आँकड़ा नहीं_ है।`,
+        `**${p.total} में से ${p.leadCount} तुलना लायक देशों** में किराया **2019** से वेतन का **${p.more ? "ज़्यादा" : "कम"}** हिस्सा ले रहा है — **${p.country}** के लिए _तुलना योग्य किराया आँकड़ा नहीं_ है।`,
       rentScrubbed: (p) =>
         p.isBase
           ? `**${p.when}**, ${p.inCountry} वेतन का **${p.value}** किराये में गया (_2019 आधार_)।`
           : `**${p.when}**, ${p.inCountry} वेतन का **${p.value}** किराये में गया (_${p.dir}_)।`,
       buyLoanHeadline: (p) =>
         p.priceOnly
-          ? `**${p.total} में से ${p.up} देशों** में नया होम लोन **2019** से वेतन का ज़्यादा हिस्सा लेता है — ${p.inCountry}, घर की कीमत **${p.value}** का वेतन है (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""})।`
-          : `**${p.total} में से ${p.up} देशों** में नया होम लोन **2019** से वेतन का ज़्यादा हिस्सा लेता है — ${p.inCountry}, वेतन का **${p.value}** (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""})।`,
+          ? `**${p.total} में से ${p.up} तुलना लायक देशों** में नया होम लोन **2019** से वेतन का ज़्यादा हिस्सा लेता है — ${p.inCountry}, घर की कीमत **${p.value}** का वेतन है (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""})।`
+          : `**${p.total} में से ${p.up} तुलना लायक देशों** में नया होम लोन **2019** से वेतन का ज़्यादा हिस्सा लेता है — ${p.inCountry}, वेतन का **${p.value}** (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""})।`,
       buyLoanScrubbed: (p) =>
         p.isBase
           ? `**${p.when}**, ${p.inCountry} ${p.priceOnly ? `घर की कीमत **${p.value}** का वेतन थी` : `नया होम लोन वेतन का **${p.value}** लेता था`} (_2019 आधार_)।`
           : `**${p.when}**, ${p.inCountry} ${p.priceOnly ? `घर की कीमत **${p.value}** का वेतन थी` : `नया होम लोन वेतन का **${p.value}** लेता था`} (_${p.dir}_)।`,
       buyPriceHeadline: (p) =>
-        `**${p.total} में से ${p.up} देशों** में **2019** से घर की कीमतें वेतन से तेज़ बढ़ीं — ${p.inCountry}, घर की कीमत **${p.value}** का वेतन है (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""})।`,
+        `**${p.total} में से ${p.up} तुलना लायक देशों** में **2019** से घर की कीमतें वेतन से तेज़ बढ़ीं — ${p.inCountry}, घर की कीमत **${p.value}** का वेतन है (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""})।`,
       buyPriceScrubbed: (p) =>
         p.isBase
           ? `**${p.when}**, ${p.inCountry} घर की कीमत **${p.value}** का वेतन थी (_2019 आधार_)।`

@@ -106,6 +106,10 @@ export interface FlipCardMetricModel {
   scaleMode: ScaleMode;
   tone: Tone;
   heroValue: string | null;
+  /** The unit written right beside the hero figure ("per 1,000"), so it never stands bare. Money carries its sign in heroValue. */
+  heroUnit?: string;
+  /** The card's own line under a hero that carries its unit; `subtitle` stays the full phrase for sentences and the ticket. */
+  cardSubtitle?: string;
   deltaPill: string | null;
   subtitle: string;
   periodLine: string;
@@ -120,6 +124,8 @@ export interface FlipCardMetricModel {
   spanLabel: string;
   chartUnitCaption: string;
   formatAxisTick: (v: number) => string;
+  /** The least height of an anchored scale, so a small move around a baseline of 0 is not drawn as a cliff. */
+  minSpread?: number;
   formatCompactValue?: (v: number) => string;
   points: FlipCardPoint[];
   details: FlipCardDetailsData;
@@ -263,11 +269,18 @@ export function shortAxisPeriod(L: Lang, period: string): string {
  * Clean front-card delta wording: replaces awkward "vs 2019" with localized "since 2019"
  * and pairs with plain verdict ("Easier" / "Harder").
  */
+/** "↑ 11" → "↑ 11 per 1,000": a plain signed count takes the figure's unit; words, money and sentinels pass unchanged. */
+export function deltaWithUnit(delta: string | null, unit: string): string | null {
+  if (!delta) return delta;
+  const bare = delta.replace(/\s?(million|millionen|millones|millions|milioni|लाख|करोड़).*$/i, "").trim();
+  return /^[↑↓]\u00a0?[\d.,\u202f\s]+$/.test(bare) ? `${delta} ${unit}` : delta;
+}
+
 export function formatDeltaPill(L: Lang, delta: string | null, tone: Tone): string | null {
   if (!delta) return null;
   if (delta === L.t.common.noChange) return L.t.common.sameAs2019;
   if (delta === L.t.common.aboutSame) return delta;
-  const base = `${delta} ${L.t.common.since2019}`;
+  const base = L.t.flip.withSince(delta, L.t.common.since2019);
   return tone === "same" ? base : `${base}\u00a0·\u00a0${L.t.passport.verdict[tone]}`;
 }
 
@@ -286,7 +299,7 @@ export function formatPointDelta(
   if (diff < (places ? 0.05 : 0.5)) return L.t.common.sameAs2019;
   if (tone === "same") return L.t.common.aboutSame;
   const size = formatAbsDiff ? formatAbsDiff(diff) : places ? L.f.fixed(diff, 1) : L.f.num(round(diff));
-  return `${nowVal > wasVal ? "↑" : "↓"}\u00a0${size} ${L.t.common.since2019}`;
+  return L.t.flip.withSince(`${nowVal > wasVal ? "↑" : "↓"}\u00a0${size}`, L.t.common.since2019);
 }
 
 /**
@@ -299,6 +312,7 @@ export function computeTrendScale(
   baselineValue: number | null,
   scaleMode: ScaleMode,
   isLevel: boolean,
+  minSpread = 0,
 ): { yMin: number; yMax: number; ticks: number[] } {
   const vals = points.map((p) => p.value).filter((v): v is number => v !== null && Number.isFinite(v));
   if (baselineValue !== null && Number.isFinite(baselineValue)) vals.push(baselineValue);
@@ -328,7 +342,7 @@ export function computeTrendScale(
   const hi = Math.max(...vals);
   const base = baselineValue ?? vals[0];
   const last = vals.at(-1) ?? base;
-  const spread = Math.max(hi - lo, 0.2 * Math.max(Math.abs(hi), 1), isLevel ? Math.abs(last - base) * 4.5 : 0);
+  const spread = Math.max(hi - lo, 0.2 * Math.max(Math.abs(hi), 1), minSpread, isLevel ? Math.abs(last - base) * 4.5 : 0);
   const pad = (spread - (hi - lo)) / 2;
   const rawMin = lo - pad;
   const rawMax = hi + pad;
@@ -559,7 +573,7 @@ export function buildJobRateFlipModel(
       readoutPeriod: capitalizeFirst(L.f.through(period)),
       value: p.value,
       formattedValue: fmt.text,
-      deltaLabel: formatPointDelta(L, fmt.printed, baseFmt.printed, places, ptTone, isBase),
+      deltaLabel: formatPointDelta(L, fmt.printed, baseFmt.printed, places, ptTone, isBase, (d) => `${places ? L.f.fixed(d, 1) : L.f.num(round(d))} ${L.t.flip.units.per1000(L.f.num(1000))}`),
       tone: isBase ? "same" : ptTone,
       isProvisional: !!p.provisional,
       hasBreak: breakYears.has(y),
@@ -582,7 +596,7 @@ export function buildJobRateFlipModel(
   if (restarted) caveats.push(restarted);
   if (newestMetric.is_provisional) caveats.push(L.t.flip.provisionalNote);
 
-  const deltaPill = formatDeltaPill(L, changeRaw, tone);
+  const deltaPill = formatDeltaPill(L, deltaWithUnit(changeRaw, L.t.flip.units.per1000(L.f.num(1000))), tone);
   const nowPrinted = useOneDecimal ? Number(latestPt.value.toFixed(1)) : formatRateValue(L, latestPt.value, false).printed;
   const spanLabel = spanText(PERSON.year, latestPt.year);
   const lastPeriodLabel = capitalizeFirst(newestMetric.period_label);
@@ -597,9 +611,11 @@ export function buildJobRateFlipModel(
     scaleMode: "zero",
     tone,
     heroValue: heroText,
+    heroUnit: L.t.flip.units.per1000(L.f.num(1000)),
+    cardSubtitle: L.t.flip.heroWho[measure](ages),
     deltaPill,
     subtitle,
-    ...periodFieldsWithBaseline(L, newestMetric.period_label, wasText),
+    ...periodFieldsWithBaseline(L, newestMetric.period_label, `${wasText} ${L.t.flip.units.per1000(L.f.num(1000))}`),
     badges,
     baselineYear: PERSON.year,
     baselineValue: wasRaw,
@@ -809,7 +825,7 @@ export function buildJobOpeningsFlipModel(
       readoutPeriod: capitalizeFirst(L.f.through(period)),
       value: val,
       formattedValue: L.f.num(rounded),
-      deltaLabel: formatPointDelta(L, rounded, wasRounded, 0, ptTone, isBase),
+      deltaLabel: formatPointDelta(L, rounded, wasRounded, 0, ptTone, isBase, (d) => `${L.f.num(round(d))} ${L.t.flip.units.perJobs(ten)}`),
       tone: isBase ? "same" : ptTone,
       isProvisional: !!p.provisional,
       hasBreak: breakYears.has(y),
@@ -828,7 +844,7 @@ export function buildJobOpeningsFlipModel(
   if (breakYears.size > 0) caveats.push(L.t.job.surveyChanged(name));
   if (stopped) caveats.push(L.t.paid.group.yourCountryBroke(s.survey_changed!, latestPt.year));
 
-  const deltaPill = formatDeltaPill(L, changeRaw, tone);
+  const deltaPill = formatDeltaPill(L, deltaWithUnit(changeRaw, L.t.flip.units.perJobs(ten)), tone);
   const spanLabel = spanText(PERSON.year, latestPt.year);
   const lastPeriodLabel = capitalizeFirst(newestMetric.period_label);
   const statusLabel = newestMetric.is_provisional
@@ -846,9 +862,11 @@ export function buildJobOpeningsFlipModel(
     scaleMode: "zero",
     tone,
     heroValue: heroText,
+    heroUnit: L.t.flip.units.perJobs(ten),
+    cardSubtitle: L.t.flip.heroWho.openings,
     deltaPill,
     subtitle,
-    ...periodFieldsWithBaseline(L, newestMetric.period_label, wasText),
+    ...periodFieldsWithBaseline(L, newestMetric.period_label, `${wasText} ${L.t.flip.units.perJobs(ten)}`),
     badges,
     baselineYear: PERSON.year,
     baselineValue: wasVal,
@@ -1016,7 +1034,7 @@ export function buildJobCountryFlipModel(
           readoutPeriod: capitalizeFirst(L.f.through(period)),
           value,
           formattedValue: heads(L, value),
-          deltaLabel: formatPointDelta(L, value, baseVal, 0, ptTone, isBase, (d) => heads(L, d)),
+          deltaLabel: formatPointDelta(L, value, baseVal, 0, ptTone, isBase, (d) => `${heads(L, d)} ${L.t.flip.units.people}`),
           tone: isBase ? "same" : ptTone,
           isProvisional: provisional,
           hasBreak: breaks.has(y),
@@ -1099,7 +1117,7 @@ export function buildJobCountryFlipModel(
   );
   const gap = Math.abs(lastValid.value - baseValid.value);
   const deltaText = !gap ? L.t.common.noChange : lastValid.tone === "same" ? L.t.common.aboutSame : `${lastValid.value > baseValid.value ? "↑" : "↓"}\u00a0${heads(L, gap)}`;
-  const deltaPill = formatDeltaPill(L, deltaText || changeRaw, lastValid.tone);
+  const deltaPill = formatDeltaPill(L, deltaWithUnit(deltaText || changeRaw, L.t.flip.units.people), lastValid.tone);
   const from16 = slice !== "25-34" && first === 16;
   const stopped = validSeries.some((s) => s.survey_changed);
   const badges: FlipCardBadge[] = [];
@@ -1128,9 +1146,11 @@ export function buildJobCountryFlipModel(
     scaleMode: "zero",
     tone: lastValid.tone,
     heroValue: heroText,
+    heroUnit: L.t.flip.units.people,
+    cardSubtitle: L.t.flip.heroWho.heads(ages),
     deltaPill,
     subtitle,
-    ...periodFieldsWithBaseline(L, newestMetric.period_label, wasText),
+    ...periodFieldsWithBaseline(L, newestMetric.period_label, `${wasText} ${L.t.flip.units.people}`),
     badges,
     baselineYear: PERSON.year,
     baselineValue: baseValid.value,

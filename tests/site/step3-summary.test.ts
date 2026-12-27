@@ -28,7 +28,9 @@ describe("Getting paid", () => {
         if (id === "buy") expect(r.price!.was, where).toBe("5");
         else expect(r.price, where).toBeUndefined();
         if (r.priceOnly) continue;
-        expect(r.result, where).not.toMatch(/[$€£¥₹]/);
+        // A sum of money never stands bare (Gaurav, 27 Dec): "€210 left", "CHF 41 left", "PLN 328 left".
+        if (id === "pay" && r.pay !== null) expect(r.result, where).toMatch(/[$€£¥₹]|CHF|PLN|SEK/);
+        else expect(r.result, where).not.toMatch(/[$€£¥₹]/);
         expect(r.code, where).toMatch(/^[A-Z]{3}$/);
         expect(c.bar(r).now, where).toBeLessThanOrEqual(c.max);
       }

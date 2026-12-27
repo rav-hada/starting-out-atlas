@@ -43,6 +43,7 @@ import {
   priceYears,
   priceYearsOfPay,
   sides,
+  sum,
   urbanPay,
   whoseShort,
   type ChangeRow,
@@ -290,7 +291,7 @@ export function buildPayFlipModel(
         tone: "same",
         heroValue: null,
         deltaPill: null,
-        subtitle: L.t.flip.subtitles.pay(currencyCode, who),
+        subtitle: L.t.flip.subtitles.pay(sum(L, iso, PERSON.pay), who),
         periodLine: "",
         missingReason,
         badges: [],
@@ -322,7 +323,9 @@ export function buildPayFlipModel(
   const { first, second, other, hasSecondRow, verdict, isUrban, isStopped, isSplit, same, secondThrough, metric, note, firstWho } = info;
   const heroRaw = !same && second ? L.t.passport.either(first.result, second.result) : first.result;
   const heroValue = capitalizeFirst(heroRaw);
-  const subtitle = L.t.flip.subtitles.pay(currencyCode, firstWho);
+  /** "€12 left", "€49 short", "nothing left": the same words as the front and the rows. */
+  const leftText = (v: number) => (round(v) === 0 ? L.t.paid.nothingLeft : (v > 0 ? L.t.paid.left : L.t.paid.short_)(sum(L, iso, Math.abs(round(v)))));
+  const subtitle = L.t.flip.subtitles.pay(sum(L, iso, PERSON.pay), firstWho);
   const latestSides = sides(data, MEASURE.cpi, iso, verdict.period);
   const cpiPct = latestSides ? Math.round(latestSides.cost - 100) : null;
   const cpiLabel = !isSplit && cpiPct !== null && cpiPct >= 10 ? L.f.percentOf(L.f.int(cpiPct)) : null;
@@ -338,11 +341,12 @@ export function buildPayFlipModel(
             : L.t.common.aboutSame
           : (() => {
               const realPct = latestSides ? round((100 * latestSides.pay) / latestSides.cost - 100) : round((100 * first.off) / PERSON.pay);
-              return formatDeltaPill(L, `${realPct > 0 ? "↑" : "↓"}\u00a0${L.f.percentOf(L.f.int(Math.abs(realPct)))}`, verdict.tone);
+              // Says what rose: "Pay up 21% after prices · Easier", never a bare percentage.
+              return formatDeltaPill(L, capitalizeFirst(L.t.paid.payAfterPrices(realPct > 0, L.f.percentOf(L.f.int(Math.abs(realPct))))), verdict.tone);
             })();
   const secondaryLine =
     same && first.pay !== null && first.cost !== null
-      ? `${L.t.paid.earns} ${plain(L, first.pay)} · ${L.t.paid.pay.costShort} ${plain(L, first.cost)} (${currencyCode})`
+      ? `${L.t.paid.earns} ${sum(L, iso, first.pay)} · ${L.t.paid.pay.costShort} ${sum(L, iso, first.cost)}`
       : undefined;
 
   const paySeries = seriesFor(data, MEASURE.pay, iso);
@@ -355,18 +359,20 @@ export function buildPayFlipModel(
     if (!period || !period.startsWith(String(y))) continue;
     const beside = sides(data, MEASURE.cpi, iso, period);
     if (!beside) continue;
-    const value = round((PERSON.pay * beside.pay) / beside.cost);
+    // Money left after the same living costs, as the front says it: rounded pay less rounded costs, 0 in 2019.
+    const value = round((PERSON.pay * beside.pay) / 100) - round((PERSON.pay * beside.cost) / 100);
     const provisional = !!(pointAt(ratioSeries, period)?.provisional || pointAt(paySeries, period)?.provisional || pointAt(cpiSeries, period)?.provisional);
     byYear.set(y, { value, period, tone: y === verdict.year ? verdict.tone : pairTone("costs", beside.cost, beside.pay), provisional });
   }
   const points = buildYearPoints({
     L,
-    baselineValue: PERSON.pay,
+    baselineValue: 0,
     latestYear: verdict.year,
     places: 0,
     byYear,
     breakYears,
-    formatValue: (v) => plain(L, v),
+    formatValue: leftText,
+    formatAbsDiff: (d) => sum(L, iso, d),
   });
 
   const badges = paidBadges(L, { metric, isSplit: deltaPill === L.t.flip.pills.splitCounts ? false : isSplit, isUrban, isStopped, year: first.year, secondThrough, hasOtherCount: !!other });
@@ -377,7 +383,7 @@ export function buildPayFlipModel(
 
   const spanLabel = spanText(PERSON.year, verdict.year);
   const lastPeriodLabel = capitalizeFirst(metric.period_label);
-  const baselineFormatted = plain(L, PERSON.pay);
+  const baselineFormatted = leftText(0);
   const shortPeriod = shortAxisPeriod(L, verdict.period);
 
   const model: FlipCardMetricModel = {
@@ -395,10 +401,11 @@ export function buildPayFlipModel(
     secondaryLine,
     badges,
     baselineYear: PERSON.year,
-    baselineValue: PERSON.pay,
+    baselineValue: 0,
     baselineFormatted,
     spanLabel,
-    chartUnitCaption: L.t.flip.chartUnits.pay(currencyCode, firstWho),
+    chartUnitCaption: `${L.t.paid.pay.right} · ${firstWho}`,
+    minSpread: 200,
     formatAxisTick: (v) => L.f.num(round(v)),
     points,
     details: {
@@ -432,7 +439,7 @@ export function buildPayFlipModel(
         endYear: L.f.through(verdict.period),
         years: points.map((p) => p.value),
         level: verdict.tone === "same",
-        printValue: (v) => plain(L, v),
+        printValue: leftText,
         tiles: [
           { name: L.t.flip.metaLabels.baseline, value: baselineFormatted, line: String(PERSON.year) },
           { name: L.t.flip.metaLabels.payGroup, value: firstWho, line: currencyCode },
@@ -452,7 +459,7 @@ export function buildPayFlipModel(
           value: pt.formattedValue,
           currency: currencyCode,
           inCountry: forms.in,
-          dir: dirFromBase(L, round(pt.value), PERSON.pay, baselineFormatted, pt.tone),
+          dir: dirFromBase(L, round(pt.value), 0, baselineFormatted, pt.tone),
           isBase: pt.year === PERSON.year,
         });
       }
@@ -709,8 +716,8 @@ export function buildInflationFlipModel(
   const cpiSeries = seriesFor(data, MEASURE.cpi, iso);
   const breakYears = new Set(breaksSince2019(cpiSeries, latestYear));
   const byYear = new Map(steps.map((step) => [step.year, { value: step.cost, period: step.through, tone: step.tone, provisional: step.metric.is_provisional }]));
-  const baselineFormatted = plain(L, PERSON.pay);
-  const heroValue = plain(L, end.cost);
+  const baselineFormatted = sum(L, iso, PERSON.pay);
+  const heroValue = sum(L, iso, end.cost);
   const pct = round((100 * (end.cost - PERSON.pay)) / PERSON.pay);
   const deltaPill =
     end.tone === "same"
@@ -725,7 +732,8 @@ export function buildInflationFlipModel(
     places: 0,
     byYear,
     breakYears,
-    formatValue: (v) => plain(L, v),
+    formatValue: (v) => sum(L, iso, v),
+    formatAbsDiff: (d) => sum(L, iso, d),
   });
 
   const badges: FlipCardBadge[] = [];
@@ -740,7 +748,7 @@ export function buildInflationFlipModel(
     officeIso: iso,
   });
 
-  const subtitle = L.t.flip.subtitles.inflation(currencyCode);
+  const subtitle = L.t.flip.subtitles.inflation(sum(L, iso, PERSON.pay));
   const spanLabel = spanText(PERSON.year, latestYear);
   const lastPeriodLabel = capitalizeFirst(end.metric.period_label);
   const baseWords = inWords(L, iso, PERSON.pay);
@@ -797,7 +805,7 @@ export function buildInflationFlipModel(
         endYear: L.f.through(end.through),
         years: points.map((p) => p.value),
         level: end.tone === "same",
-        printValue: (v) => plain(L, v),
+        printValue: (v) => sum(L, iso, v),
         tiles: [
           { name: L.t.flip.metaLabels.baseline, value: baselineFormatted, line: String(PERSON.year) },
           { name: L.t.flip.metaLabels.basket, value: office.office, line: currencyCode },
@@ -1327,7 +1335,7 @@ export function buildBuyFlipModel(
             ? L.t.common.aboutSame
             : formatDeltaPill(L, shortYearsDelta(L, moved), verdict.tone)
         : formatDeltaPill(L, first.changeLong ?? first.change, verdict.tone);
-  const secondaryLine = !priceOnly && priceRange ? `${L.t.paid.buy.price(priceRange)} · ${L.t.paid.buy.priceWas(L.f.num(PERSON.homeYears), PERSON.year)}` : undefined;
+  const secondaryLine = !priceOnly && priceRange ? `${L.t.paid.buy.price(priceRange)} · ${L.t.flip.homeExample(L.f.num(PERSON.homeYears), PERSON.year)}` : undefined;
 
   const paySeries = seriesFor(data, MEASURE.pay, iso);
   const houseSeries = seriesFor(data, MEASURE.house, iso);

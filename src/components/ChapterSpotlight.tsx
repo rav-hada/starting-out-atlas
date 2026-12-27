@@ -126,7 +126,7 @@ export function ChapterSpotlight<T extends string>({
           </div>
         )}
 
-        {FEEDBACK_ON && <ReportErrorCard report={model.report} />}
+        {FEEDBACK_ON && <ReportErrorCard report={model.report} figure={model.heroValue ? [model.heroValue, model.heroUnit].filter(Boolean).join(" ") : undefined} />}
       </div>
     </div>
   );

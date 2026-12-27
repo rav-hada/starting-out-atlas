@@ -31,7 +31,7 @@ interface SpotlightState {
 }
 
 /** Countries with a figure made in another way: kept apart and left out of the count in the heading. With no `max` they do not compare, so the reason stands where the bar would. */
-function Others({ rows, title, max, className }: { rows: OtherRow[]; title: string; max?: number; className?: string }) {
+function Others({ rows, title, max, unit, className }: { rows: OtherRow[]; title: string; max?: number; unit?: string; className?: string }) {
   const { t, f } = useLang();
   if (!rows.length) return null;
   return (
@@ -41,7 +41,7 @@ function Others({ rows, title, max, className }: { rows: OtherRow[]; title: stri
         {rows.map((r) => (
           <Row
             key={r.iso} data-other={r.iso} data-flip={r.iso}
-            name={r.name} metric={r.metric} lead={<Was text={r.was} />} value={r.now} delta={r.change} tone={r.tone}
+            name={r.name} metric={r.metric} lead={<Was text={r.was} unit={unit} />} value={r.now} unit={unit} delta={r.change} tone={r.tone}
             bar={max
               ? <ValueBar metric={r.metric} {...r.value} max={max} tone={r.tone} label={t.job.bar(r.name, r.was, r.now, f.when(r.through))} />
               : <span className="row-bar self-center text-note text-ink-muted">{r.why}</span>}
@@ -53,9 +53,9 @@ function Others({ rows, title, max, className }: { rows: OtherRow[]; title: stri
 }
 
 /** "2019: 54", under a name: what the black line stands for. */
-function Was({ text }: { text: string }) {
+function Was({ text, unit }: { text: string; unit?: string }) {
   const { t } = useLang();
-  return <span data-was>{t.flip.baselineShort(2019, text)}</span>;
+  return <span data-was>{t.flip.fromShort(2019, unit ? `${text} ${unit}` : text)}</span>;
 }
 
 /** Tappable pill for surveys that ask about work only from age 16, revealing the full note inline. */
@@ -86,8 +86,8 @@ function Marks({ tones }: { tones: Tone[] }) {
 }
 
 /** A chart's countries with the reader's own first: moved there, never repeated. `apart` says why theirs is not counted. */
-function Ranked<R extends { iso: string }>({ iso, name, rows, broke, others, row, apart, max }: {
-  iso: string; name: string; rows: R[]; broke: Broke<R>[]; others: OtherRow[]; row: (r: R, slot?: string) => ReactNode; apart: { mine: string; group: string }; max?: number;
+function Ranked<R extends { iso: string }>({ iso, name, rows, broke, others, row, apart, max, unit }: {
+  iso: string; name: string; rows: R[]; broke: Broke<R>[]; others: OtherRow[]; row: (r: R, slot?: string) => ReactNode; apart: { mine: string; group: string }; max?: number; unit?: string;
 }) {
   const mine = rows.find((r) => r.iso === iso);
   const mineApart = others.find((r) => r.iso === iso);
@@ -103,7 +103,7 @@ function Ranked<R extends { iso: string }>({ iso, name, rows, broke, others, row
           <div role="list">{row(mine, "mine")}</div>
         </div>
       )}
-      {mineApart && <div data-mine><Others className="mine" rows={[mineApart]} max={max} title={apart.mine} /></div>}
+      {mineApart && <div data-mine><Others className="mine" rows={[mineApart]} max={max} unit={unit} title={apart.mine} /></div>}
       {mineBroke && (
         <div className="group-of mine" data-mine data-broke>
           <GroupTitle>{mineBroke.mine}</GroupTitle>
@@ -120,7 +120,7 @@ function Ranked<R extends { iso: string }>({ iso, name, rows, broke, others, row
         <GroupTitle>{t.common.otherCountries}</GroupTitle>
         <div role="list">{rows.filter((r) => r !== mine).map((r) => row(r))}</div>
       </div>
-      <Others rows={others.filter((r) => r !== mineApart)} max={max} title={apart.group} />
+      <Others rows={others.filter((r) => r !== mineApart)} max={max} unit={unit} title={apart.group} />
       {broke.map((g) => {
         const left = g.rows.filter((r) => r.iso !== iso);
         return left.length > 0 && (
@@ -158,7 +158,7 @@ function Hunting({ data, about, measure, setMeasure, spot }: { data: StepFile; a
   const row = (r: RateRow, slot = r.iso) => (
     <Row
       key={slot} data-row={r.iso} data-flip={r.iso}
-      name={r.name} metric={r.metric} lead={<Was text={r.wasText} />} dated={r.stopped ? "year" : undefined} more={r.stopped && <ShownTo year={r.year} />} value={r.nowText} delta={r.change} tone={r.tone}
+      name={r.name} metric={r.metric} lead={<Was text={r.wasText} unit={L.t.flip.units.per1000(L.f.num(1000))} />} dated={r.stopped ? "year" : undefined} more={r.stopped && <ShownTo year={r.year} />} value={r.nowText} unit={L.t.flip.units.per1000(L.f.num(1000))} delta={r.change} tone={r.tone}
       bar={<ValueBar metric={r.metric} now={r.now} was={r.was} max={c.max} tone={r.tone} label={L.t.job.bar(r.name, r.wasText, r.nowText, L.f.when(r.through))} />}
     />
   );
@@ -199,7 +199,7 @@ function Hunting({ data, about, measure, setMeasure, spot }: { data: StepFile; a
         <Figures of={allMetrics} sharedPeriod={shared}>
           <Board legend={<Marks tones={all.map((r) => r.tone)} />}>
             <Scale max={c.max} />
-            <Ranked iso={iso} name={nameOf(L, iso)} rows={c.rows} broke={c.broke} others={c.others} row={row} apart={L.t.job.estimate(c.rows.length)} max={c.max} />
+            <Ranked iso={iso} name={nameOf(L, iso)} rows={c.rows} broke={c.broke} others={c.others} row={row} apart={L.t.job.estimate(c.rows.length)} max={c.max} unit={L.t.flip.units.per1000(L.f.num(1000))} />
           </Board>
           <CompareFootnote metrics={allMetrics} />
           <Footer sources={footSources(L, data, [measure], shown)} note={note || undefined} about={about} tab="job-hunting" title={L.t.job.aboutHunting} />
@@ -224,7 +224,7 @@ function Openings({ data, about, spot }: { data: StepFile; about: About; spot: S
   const row = (r: (typeof c.rows)[number], slot = r.iso) => (
     <Row
       key={slot} data-row={r.iso} data-flip={r.iso}
-      name={r.name} metric={r.metric} lead={<Was text={L.f.num(r.was)} />} dated={r.stopped ? "year" : undefined} more={r.stopped && <ShownTo year={r.year} />} value={L.f.num(r.now)} delta={r.change} tone={r.tone}
+      name={r.name} metric={r.metric} lead={<Was text={L.f.num(r.was)} unit={L.t.flip.units.perJobs(L.f.num(10))} />} dated={r.stopped ? "year" : undefined} more={r.stopped && <ShownTo year={r.year} />} value={L.f.num(r.now)} unit={L.t.flip.units.perJobs(L.f.num(10))} delta={r.change} tone={r.tone}
       bar={<ValueBar metric={r.metric} now={r.now} was={r.was} max={c.max} tone={r.tone} label={L.t.job.bar(r.name, L.f.num(r.was), L.f.num(r.now), L.f.when(r.through))} />}
     />
   );
@@ -263,7 +263,7 @@ function Openings({ data, about, spot }: { data: StepFile; about: About; spot: S
         <Figures of={allMetrics} sharedPeriod={shared}>
           <Board legend={<Marks tones={all.map((r) => r.tone)} />}>
             <Scale max={c.max} />
-            <Ranked iso={iso} name={nameOf(L, iso)} rows={c.rows} broke={c.broke} others={c.others} row={row} apart={L.t.job.otherWay(c.rows.length)} />
+            <Ranked iso={iso} name={nameOf(L, iso)} rows={c.rows} broke={c.broke} others={c.others} row={row} apart={L.t.job.otherWay(c.rows.length)} unit={L.t.flip.units.perJobs(L.f.num(10))} />
           </Board>
           <CompareFootnote metrics={allMetrics} />
           <Footer sources={footSources(L, data, [OPENINGS, "jobless_people_all_ages"], shown)} note={c.missing.length ? L.t.common.noFigureList(c.missingLine) : undefined} about={about} tab="open-jobs" title={L.t.job.aboutOpenings} />
@@ -277,14 +277,15 @@ function Openings({ data, about, spot }: { data: StepFile; about: About; spot: S
 const short = ({ t, f }: Lang, v: number) => (v >= 1e6 ? t.units.million(v / 1e6, f.num(v / 1e6)) : f.num(v));
 
 /** A labelled count of people or jobs; all bars of a block share one scale. */
-function CountRow({ id, label, count, max, strong, children }: { id: string; label: string; count: Count & { metric: Shown }; max: number; strong?: boolean; children?: ReactNode }) {
+function CountRow({ id, label, count, max, unit, strong, children }: { id: string; label: string; count: Count & { metric: Shown }; max: number; unit?: string; strong?: boolean; children?: ReactNode }) {
   const gap = Math.abs(count.now - count.was);
   const L = useLang();
   return (
     <Row
       data-measure-row={id} strong={strong} name={label} tone={count.tone} compactDelta
-      metric={count.metric} lead={<Was text={heads(L, count.was)} />} more={children && <span className="dot-line block">{children}</span>}
+      metric={count.metric} lead={<Was text={heads(L, count.was)} unit={unit} />} more={children && <span className="dot-line block">{children}</span>}
       value={heads(L, count.now)}
+      unit={unit}
       delta={!gap ? L.t.common.noChange : count.tone === "same" ? L.t.common.aboutSame : signedSize(heads(L, gap), count.now > count.was)}
       bar={<ValueBar metric={count.metric} now={count.now} was={count.was} max={max} tone={count.tone} label={L.t.job.bar(label, heads(L, count.was), heads(L, count.now), L.f.when(count.metric.period))} />}
     />
@@ -373,7 +374,7 @@ function Country({ data, about, ageSlice, setAgeSlice, spot }: { data: StepFile;
                 <div role="list">
                   {c.ages.map((a) =>
                     a.people && a.rate ? (
-                      <CountRow key={a.id} id={a.id} label={words.aged(a.ages)} count={a.people} max={c.max}>
+                      <CountRow key={a.id} id={a.id} label={words.aged(a.ages)} count={a.people} max={c.max} unit={L.t.flip.units.people}>
                         {words.ofAged(a.rate.nowText, a.rate.wasText, L.f.num(1000), a.rateAges)}<Estimate metric={a.rate.metric} />
                         {a.id === c.ages[0].id && c.first === 16 && <FifteenPill key={iso} label={L.t.passport.badges.from16} note={words.fifteen} />}
                       </CountRow>
@@ -381,7 +382,7 @@ function Country({ data, about, ageSlice, setAgeSlice, spot }: { data: StepFile;
                       <div role="listitem" key={a.id} className="row py-g2 text-row text-ink-muted" data-measure-row={a.id}>{words.agedNoFigure(a.ages)}</div>
                     ),
                   )}
-                  {t && <CountRow id="together" label={words.bothAges(`${c.first}–34`)} count={t} max={c.max} strong />}
+                  {t && <CountRow id="together" label={words.bothAges(`${c.first}–34`)} count={t} max={c.max} unit={L.t.flip.units.people} strong />}
                 </div>
               </Board>
               <CompareFootnote metrics={youngMetrics} notes={c.first === 16 ? [words.fifteen] : undefined} />
@@ -405,8 +406,8 @@ function Country({ data, about, ageSlice, setAgeSlice, spot }: { data: StepFile;
                   <Board legend={<Marks tones={[c.openings.everyone.tone, c.openings.jobs.tone]} />}>
                     <Scale max={c.maxAll} text={(v) => short(L, v)} />
                     <div role="list">
-                      <CountRow id="everyone" label={words.everyone} count={c.openings.everyone} max={c.maxAll} />
-                      <CountRow id="jobs" label={words.openJobs} count={c.openings.jobs} max={c.maxAll} />
+                      <CountRow id="everyone" label={words.everyone} count={c.openings.everyone} max={c.maxAll} unit={L.t.flip.units.people} />
+                      <CountRow id="jobs" label={words.openJobs} count={c.openings.jobs} max={c.maxAll} unit={L.t.flip.units.jobs} />
                     </div>
                   </Board>
                   <CompareFootnote metrics={[c.openings.everyone.metric, c.openings.jobs.metric]} />

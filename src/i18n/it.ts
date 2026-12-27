@@ -136,6 +136,19 @@ export const it: Dictionary = {
     baselineLegend: (y: number, v: string) => `Base ${y} (${v})`,
     baselineTag: (y: number) => `Base ${y}`,
     baselineShort: (y: number, v: string) => `Era ${v} nel ${y}`,
+    fromShort: (y, v) => `Da ${v} nel ${y}`,
+    allAgesUnlessNoted: "Tutte le età salvo indicazione",
+    homeExample: (n, y) => `Casa d’esempio ovunque: ${n} anni di stipendio nel ${y}`,
+    withSince: (delta: string, since: string) => `${delta} ${since}`,
+    units: { per1000: (n) => `su ${n}`, perJobs: (n) => `ogni ${n} posti`, people: "persone", jobs: "posti" },
+    heroWho: {
+      jobless_per_1000: (a) => `di ${a} anni in cerca di lavoro`,
+      jobless_per_1000_25_34: (a) => `di ${a} anni in cerca di lavoro`,
+      long_jobless_per_1000: (a) => `di ${a} anni in cerca da un anno o più`,
+      neet_per_1000: (a) => `di ${a} anni senza lavoro né studio`,
+      openings: "persone in cerca di lavoro, tutte le età",
+      heads: (a) => `di ${a} anni in cerca di lavoro`,
+    },
     pills: {
       pendingSource: (source: string) => `In attesa: ${source}`,
       urbanOnly: "Solo città",
@@ -205,11 +218,11 @@ export const it: Dictionary = {
       neet_per_1000: (a: string) => `ogni 1.000 tra ${a} anni fuori da lavoro e studio`,
       openings: (t: string) => `persone in cerca ogni ${t} posti liberi`,
       heads: (a: string) => `persone tra ${a} anni in cerca di lavoro`,
-      pay: (currency: string, who: string) => `${currency}/mese dopo il costo della vita dal 2019 (1.000 di stipendio) · ${who}`,
-      rent: (who: string) => `dello stipendio mensile va in affitto (30% nel 2019) · ${who}`,
-      buyLoan: (who: string) => `dello stipendio mensile per un nuovo mutuo (30% nel 2019) · ${who}`,
+      pay: (base: string, who: string) => `al mese da uno stipendio di ${base} nel 2019, dopo le stesse spese correnti · ${who}`,
+      rent: (who: string) => `dello stipendio mensile va in affitto · ${who}`,
+      buyLoan: (who: string) => `dello stipendio mensile per un nuovo mutuo · ${who}`,
       buyPrice: (who: string) => `di stipendio per una casa da 5 anni di stipendio nel 2019 · ${who}`,
-      inflation: (currency: string) => `${currency}/mese oggi per ciò che costava 1.000 nel 2019`,
+      inflation: (base: string) => `al mese oggi per ciò che nel 2019 costava ${base}`,
     },
     chartUnits: {
       per1000: (a: string) => `Ogni 1.000 · ${a} anni`,
@@ -237,17 +250,17 @@ export const it: Dictionary = {
     dirFromBase: (d: "up" | "down" | "same", w: string, y: number) => (d === "up" ? `su da ${w} nel ${y}` : d === "down" ? `giù da ${w} nel ${y}` : `stabile rispetto a ${w} nel ${y}`),
     fact: {
       rateHeadline: (p: { worse: string; total: string; more: string; inCountry: string; value: string; per: string; dir: string; caveat?: string }) =>
-        `In **${p.worse} Paesi su ${p.total}**, rispetto al **2019**, più _${p.more}_ — ${p.inCountry}, **${p.value} su ${p.per}** (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
+        `In **${p.worse} Paesi confrontabili su ${p.total}**, rispetto al **2019**, più _${p.more}_ — ${p.inCountry}, **${p.value} su ${p.per}** (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
       rateMissing: (p: { worse: string; total: string; more: string; country: string }) =>
-        `In **${p.worse} Paesi su ${p.total}**, rispetto al **2019**, più _${p.more}_ — **${withArticle(p.country)}** _${/^(gli|i) /.test(withArticle(p.country)) ? "non hanno" : "non ha"} un dato confrontabile_.`,
+        `In **${p.worse} Paesi confrontabili su ${p.total}**, rispetto al **2019**, più _${p.more}_ — **${withArticle(p.country)}** _${/^(gli|i) /.test(withArticle(p.country)) ? "non hanno" : "non ha"} un dato confrontabile_.`,
       rateScrubbed: (p: { when: string; value: string; subtitle: string; inCountry: string; dir: string; isBase: boolean }) =>
         p.isBase
           ? `**${capital(p.when)}**, ${p.inCountry}: **${p.value}** _${p.subtitle}_ (_base 2019_).`
           : `**${capital(p.when)}**, ${p.inCountry}: **${p.value}** _${p.subtitle}_ (_${p.dir}_).`,
       openingsHeadline: (p: { rose: string; total: string; all: boolean; ten: string; inCountry: string; value: string; dir: string; caveat?: string }) =>
-        `In **${p.all ? `tutti i ${p.total}` : `${p.rose} Paesi su ${p.total}`}**, più persone competono per _ogni ${p.ten} posti liberi_ rispetto al **2019** — ${p.inCountry}, **${p.value} per ${p.ten} posti** (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
+        `In **${p.all ? `tutti i ${p.total} Paesi confrontabili` : `${p.rose} Paesi confrontabili su ${p.total}`}**, più persone competono per _ogni ${p.ten} posti liberi_ rispetto al **2019** — ${p.inCountry}, **${p.value} per ${p.ten} posti** (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
       openingsMissing: (p: { rose: string; total: string; all: boolean; ten: string; country: string }) =>
-        `In **${p.all ? `tutti i ${p.total}` : `${p.rose} Paesi su ${p.total}`}**, più persone competono per _ogni ${p.ten} posti liberi_ rispetto al **2019** — **${withArticle(p.country)}** _${/^(gli|i) /.test(withArticle(p.country)) ? "non hanno" : "non ha"} un dato confrontabile_.`,
+        `In **${p.all ? `tutti i ${p.total} Paesi confrontabili` : `${p.rose} Paesi confrontabili su ${p.total}`}**, più persone competono per _ogni ${p.ten} posti liberi_ rispetto al **2019** — **${withArticle(p.country)}** _${/^(gli|i) /.test(withArticle(p.country)) ? "non hanno" : "non ha"} un dato confrontabile_.`,
       openingsScrubbed: (p: { when: string; value: string; ten: string; inCountry: string; dir: string; isBase: boolean }) =>
         p.isBase
           ? `**${capital(p.when)}**, **${p.value} persone** competevano per _ogni ${p.ten} posti liberi_ ${p.inCountry} (_base 2019_).`
@@ -261,32 +274,32 @@ export const it: Dictionary = {
       payHeadline: (p: { up: string; down: string; total: string; inCountry: string; base: string; gap: { sign: -1 | 0 | 1; amount: string } | null; result: string; currency: string; caveat?: string; cpiPct?: string | null; tone?: "better" | "worse" | "same" }) => {
         const prices = p.cpiPct && p.tone === "same" ? ` i prezzi sono saliti ${art("di", p.cpiPct).replace(p.cpiPct, `**${p.cpiPct}**`)} e lo stipendio ha retto a malapena:` : p.cpiPct && p.tone === "worse" ? ` i prezzi sono saliti ${art("di", p.cpiPct).replace(p.cpiPct, `**${p.cpiPct}**`)} e lo stipendio è rimasto indietro:` : "";
         const now = !p.gap
-          ? `lo stipendio d’esempio è **${p.result}** (${p.currency} al mese)`
+          ? `lo stipendio d’esempio: **${p.result}** al mese`
           : `uno stipendio di **${p.base}** al mese nel 2019, cresciuto come lo stipendio medio, ${p.gap.sign > 0 ? `oggi lascia **${p.gap.amount}** al mese dopo lo stesso costo della vita` : p.gap.sign < 0 ? `oggi resta **${p.gap.amount}** al mese sotto lo stesso costo della vita` : "oggi copre appena lo stesso costo della vita, senza avanzi"}`;
-        return `Dal **2019** lo stipendio ha battuto il costo della vita in **${p.up} Paesi su ${p.total}** ed è rimasto indietro in **${p.down}**. ${capital(p.inCountry)},${prices} ${now}${p.caveat ? ` (_${lowerFirst(p.caveat)}_)` : ""}.`;
+        return `Dal **2019** lo stipendio ha battuto il costo della vita in **${p.up} Paesi confrontabili su ${p.total}** ed è rimasto indietro in **${p.down}**. ${capital(p.inCountry)},${prices} ${now}${p.caveat ? ` (_${lowerFirst(p.caveat)}_)` : ""}.`;
       },
       payScrubbed: (p: { when: string; value: string; currency: string; inCountry: string; dir: string; isBase: boolean }) =>
         p.isBase
-          ? `**${capital(p.when)}**, lo stipendio ${p.inCountry} comprava **${p.value} ${p.currency}** di spese correnti (_base 2019_).`
-          : `**${capital(p.when)}**, lo stipendio ${p.inCountry} comprava **${p.value} ${p.currency}** a prezzi 2019 (_${p.dir}_).`,
+          ? `**${capital(p.when)}**, lo stipendio d’esempio ${p.inCountry} se ne andava tutto in spese correnti (_base 2019_).`
+          : `**${capital(p.when)}**, lo stipendio d’esempio ${p.inCountry}: **${p.value}** dopo le stesse spese correnti (_${p.dir}_).`,
       rentHeadline: (p: { leadCount: string; total: string; more: boolean; inCountry: string; value: string; dir: string; caveat?: string }) =>
-        `L’affitto pesa **${p.more ? "di più" : "di meno"}** sullo stipendio rispetto al **2019** in **${p.leadCount} Paesi su ${p.total}** — ${p.inCountry}, **${art("il", p.value)}** dello stipendio (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
+        `L’affitto pesa **${p.more ? "di più" : "di meno"}** sullo stipendio rispetto al **2019** in **${p.leadCount} Paesi confrontabili su ${p.total}** — ${p.inCountry}, **${art("il", p.value)}** dello stipendio (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
       rentMissing: (p: { leadCount: string; total: string; more: boolean; country: string }) =>
-        `L’affitto pesa **${p.more ? "di più" : "di meno"}** sullo stipendio rispetto al **2019** in **${p.leadCount} Paesi su ${p.total}** — **${withArticle(p.country)}** _${/^(gli|i) /.test(withArticle(p.country)) ? "non hanno" : "non ha"} una serie sugli affitti confrontabile_.`,
+        `L’affitto pesa **${p.more ? "di più" : "di meno"}** sullo stipendio rispetto al **2019** in **${p.leadCount} Paesi confrontabili su ${p.total}** — **${withArticle(p.country)}** _${/^(gli|i) /.test(withArticle(p.country)) ? "non hanno" : "non ha"} una serie sugli affitti confrontabile_.`,
       rentScrubbed: (p: { when: string; value: string; inCountry: string; dir: string; isBase: boolean }) =>
         p.isBase
           ? `**${capital(p.when)}**, l’affitto prendeva **${art("il", p.value)}** dello stipendio ${p.inCountry} (_base 2019_).`
           : `**${capital(p.when)}**, l’affitto prendeva **${art("il", p.value)}** dello stipendio ${p.inCountry} (_${p.dir}_).`,
       buyLoanHeadline: (p: { up: string; total: string; inCountry: string; value: string; dir: string; priceOnly: boolean; caveat?: string }) =>
         p.priceOnly
-          ? `Un nuovo mutuo pesa più sullo stipendio rispetto al **2019** in **${p.up} Paesi su ${p.total}** — ${p.inCountry}, una casa costa **${p.value}** di stipendio (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`
-          : `Un nuovo mutuo pesa più sullo stipendio rispetto al **2019** in **${p.up} Paesi su ${p.total}** — ${p.inCountry}, **${art("il", p.value)}** dello stipendio (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
+          ? `Un nuovo mutuo pesa più sullo stipendio rispetto al **2019** in **${p.up} Paesi confrontabili su ${p.total}** — ${p.inCountry}, una casa costa **${p.value}** di stipendio (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`
+          : `Un nuovo mutuo pesa più sullo stipendio rispetto al **2019** in **${p.up} Paesi confrontabili su ${p.total}** — ${p.inCountry}, **${art("il", p.value)}** dello stipendio (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
       buyLoanScrubbed: (p: { when: string; value: string; inCountry: string; dir: string; isBase: boolean; priceOnly: boolean }) =>
         p.isBase
           ? `**${capital(p.when)}**, ${p.priceOnly ? `una casa costava **${p.value}** di stipendio` : `un nuovo mutuo prendeva **${art("il", p.value)}** dello stipendio`} ${p.inCountry} (_base 2019_).`
           : `**${capital(p.when)}**, ${p.priceOnly ? `una casa costava **${p.value}** di stipendio` : `un nuovo mutuo prendeva **${art("il", p.value)}** dello stipendio`} ${p.inCountry} (_${p.dir}_).`,
       buyPriceHeadline: (p: { up: string; total: string; inCountry: string; value: string; dir: string; caveat?: string }) =>
-        `I prezzi delle case sono cresciuti più degli stipendi dal **2019** in **${p.up} Paesi su ${p.total}** — ${p.inCountry}, una casa costa **${p.value}** di stipendio (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
+        `I prezzi delle case sono cresciuti più degli stipendi dal **2019** in **${p.up} Paesi confrontabili su ${p.total}** — ${p.inCountry}, una casa costa **${p.value}** di stipendio (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
       buyPriceScrubbed: (p: { when: string; value: string; inCountry: string; dir: string; isBase: boolean }) =>
         p.isBase
           ? `**${capital(p.when)}**, una casa costava **${p.value}** di stipendio ${p.inCountry} (_base 2019_).`

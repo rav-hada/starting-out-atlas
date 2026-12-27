@@ -27,7 +27,7 @@ import { PERSON } from "@/lib/example";
 import { swap, toTop, useFlipList } from "@/lib/motion";
 import type { Passport } from "@/lib/passport";
 import { unpackPaid } from "@/lib/slim";
-import { MEASURE, changeChart, moneyName, plain, type ChartId } from "@/lib/step3";
+import { MEASURE, changeChart, moneyName, sum, type ChartId } from "@/lib/step3";
 import { nameOf, publishers, type About } from "@/lib/story";
 import { useKept } from "@/lib/kept";
 import { TEXT } from "@/lib/tones";
@@ -103,13 +103,19 @@ function Change({
   const all = c.groups.flatMap((g) => g.rows);
   const allMetrics = all.map((r) => r.metric);
   const shared = sharedPeriodOf(allMetrics);
-  const scopeLabel = id === "pay"
+  const scopeBase = id === "pay"
     ? t.flip.compareScope.pay()
     : id === "rent"
       ? t.flip.compareScope.rent()
       : isPrice
         ? t.flip.compareScope.buyPrice()
         : t.flip.compareScope.buyLoan();
+  // "All ages" is said once in the header; a row names its group only where it differs.
+  const allAges = t.paid.short.all;
+  const ownWho = (r: { who?: string; second: boolean }) => (r.second ? r.who : r.who?.split(" · ").filter((w) => w !== allAges).join(" · ") || undefined);
+  const scopeAges = all.some((r) => !r.second && r.who?.split(" · ").includes(allAges)) ? `${scopeBase} · ${t.flip.allAgesUnlessNoted}` : scopeBase;
+  // Rows show today's home price; where it started is the same for every country, so it is said once here.
+  const scopeLabel = id === "buy" && !isPrice && all.some((r) => r.price) ? `${scopeAges} · ${t.flip.homeExample(L.f.num(PERSON.homeYears), PERSON.year)}` : scopeAges;
   const sources = publishers(L, data, foot.measures, all.map((r) => r.iso), [...(all.some((r) => r.second) ? [t.officialStatistics] : [])]);
   const words = id === "pay" ? { better: t.paid.pay.right, worse: t.paid.pay.left, same: t.paid.group.even } : { better: t.legend.better(PERSON.year), worse: t.legend.worse(PERSON.year), same: t.legend.same };
   // Grey can also mean that the two pay counts disagree, and then the key says both.
@@ -169,10 +175,9 @@ function Change({
                         data-flip={`${r.iso}${r.second}`}
                         data-second={String(r.second)}
                         name={r.second && r.who ? dotted(r.who) : r.name}
-                        code={r.second ? undefined : r.code}
                         metric={r.metric}
-                        lead={!r.second && r.who ? dotted(r.who) : undefined}
-                        leadHooks={!r.second && r.who ? { "data-who": true } : undefined}
+                        lead={!r.second && ownWho(r) ? dotted(ownWho(r)!) : undefined}
+                        leadHooks={!r.second && ownWho(r) ? { "data-who": true } : undefined}
                         // A row a change of survey ends already names its year. A count of other years has no period of ours.
                         dated={r.otherYears ? "other years" : r.stopped ? "year" : undefined}
                         more={
@@ -180,7 +185,7 @@ function Change({
                             {r.note && <span className="block" data-row-note>{r.note}</span>}
                             {!isPrice && r.priceOnly ? null : r.pay === null || (!isPrice && r.cost === null) ? <span data-earns>{t.paid.otherYears}</span> : isPrice ? null : (
                               <span className="dot-line block" title={t.paid.amountsIn(moneyName(L, r.iso))}>
-                                <span className="whitespace-nowrap" data-earns>{t.paid.earns} {plain(L, r.pay)}</span><Dot><span className="inline-block whitespace-nowrap" data-costs>{t.paid[id].costShort}{"\u00a0"}{plain(L, r.cost!)}</span></Dot>
+                                <span className="whitespace-nowrap" data-earns>{t.paid.earns} {sum(L, r.iso, r.pay)}</span><Dot><span className="inline-block whitespace-nowrap" data-costs>{t.paid[id].costShort}{"\u00a0"}{sum(L, r.iso, r.cost!)}</span></Dot>
                               </span>
                             )}
                           </>
@@ -195,8 +200,6 @@ function Change({
                           !isPrice && r.price && (
                             <>
                               <span className={r.priceOnly ? TEXT[r.tone] : "text-ink"} data-price>{t.paid.buy.price(r.price.text)}</span>
-                              <span aria-hidden className="row-extra-dot"> · </span>
-                              <span data-price-was>{t.paid.buy.priceWas(r.price.was, PERSON.year)}</span>
                             </>
                           )
                         }

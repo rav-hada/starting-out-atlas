@@ -131,7 +131,7 @@ export function TrendLineGraph({ model, activeIndex, onActiveChange }: TrendLine
   const baseViewH = viewW < 380 ? 172 : viewW < 520 ? 204 : 228;
 
   const { yMin, yMax, ticks } = useMemo(
-    () => computeTrendScale(points, baselineValue, scaleMode, isLevel),
+    () => computeTrendScale(points, baselineValue, scaleMode, isLevel, model.minSpread),
     [points, baselineValue, scaleMode, isLevel],
   );
 

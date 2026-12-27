@@ -534,14 +534,17 @@ export const COLS = "cols";
  * One row of a chart: who, the bar, and a badge with today's figure and its change. `metric` is required: the row writes the
  * figure's period, "provisional" and "estimate" from it. Null only where there is no figure.
  */
-export function Row({ name, code, metric, lead, leadHooks, dated, after, more, bar, value, delta, baseYear = 2019, tone, strong, hooks, extra, className, compactDelta, ...rest }: {
+export function Row({ name, code, metric, lead, leadHooks, dated, after, more, bar, value, unit, delta, baseYear = 2019, tone, strong, hooks, extra, className, compactDelta, ...rest }: {
   name: ReactNode; code?: string; metric: Shown | null;
   /** What stands before the period on its line, and what follows it there. */
   lead?: ReactNode; after?: ReactNode; leadHooks?: Record<`data-${string}`, string | boolean>;
   /** The row already says its year ("shown to 2024"), or its figure is of other years. */
   dated?: "year" | "other years";
   /** Lines under that one. */
-  more?: ReactNode; bar?: ReactNode; value: ReactNode; delta?: string | null; baseYear?: number; tone: Tone; strong?: boolean; className?: string;
+  more?: ReactNode; bar?: ReactNode; value: ReactNode;
+  /** The unit written right after the figure, so it never stands bare: "41 per 1,000". Money carries its sign in `value`. */
+  unit?: string;
+  delta?: string | null; baseYear?: number; tone: Tone; strong?: boolean; className?: string;
   /** Hide "since 2019" in the delta pill when a comparison header already names the baseline. Defaults to whether a shared period is set. */
   compactDelta?: boolean;
   /** A second, separate figure: its own column on a wide screen, its own line elsewhere. */
@@ -558,6 +561,8 @@ export function Row({ name, code, metric, lead, leadHooks, dated, after, more, b
   const compact = compactDelta ?? !!shared;
   const sameAsBase = baseYear === 2019 ? t.common.sameAs2019 : t.common.sameAsYear(baseYear);
   const sinceBase = baseYear === 2019 ? t.common.since2019 : t.common.sinceYear(baseYear);
+  // A change carries the figure's unit too where it is a plain count ("↑ 11 per 1,000"); signed words or money pass as they are.
+  const withUnit = unit && delta && /^[↑↓]\u00a0?[\d.,\u202f\s]+$/.test(delta.replace(/\s?(million|millionen|millones|millions|milioni|लाख|करोड़).*$/i, "").trim()) ? `${delta} ${unit}` : delta;
   const showLeadLine = Boolean(lead || !said || after);
   const hasMarks = Boolean(metric && ((metric.is_estimate && !allEst) || metric.is_provisional));
   const showSub = showLeadLine || hasMarks || Boolean(more);
@@ -575,10 +580,14 @@ export function Row({ name, code, metric, lead, leadHooks, dated, after, more, b
       </span>
       {bar ?? <span className="row-bar" />}
       <span className="badge" data-badge>
-        <b {...(hooks ?? { "data-now": "" })}>{value}</b>
+        {unit ? (
+          <span className="badge-figure"><b {...(hooks ?? { "data-now": "" })}>{value}</b> <span className="badge-unit" data-unit>{unit}</span></span>
+        ) : (
+          <b {...(hooks ?? { "data-now": "" })}>{value}</b>
+        )}
         {delta && (
           <span className="badge-delta">
-            {delta === t.common.noChange ? <span data-change>{sameAsBase}</span> : delta === t.common.aboutSame || compact ? <span data-change>{delta}</span> : <><span data-change>{delta}</span> <span className="whitespace-nowrap">{sinceBase}</span></>}
+            {delta === t.common.noChange ? <span data-change>{sameAsBase}</span> : delta === t.common.aboutSame ? <span data-change>{delta}</span> : compact ? <span data-change>{withUnit}</span> : t.flip.withSince("|", "#").startsWith("#") ? <><span className="whitespace-nowrap">{sinceBase}</span> <span data-change>{withUnit}</span></> : <><span data-change>{withUnit}</span> <span className="whitespace-nowrap">{sinceBase}</span></>}
           </span>
         )}
       </span>

@@ -31,6 +31,9 @@ export const changeSize = (L: Lang, rise: number, exact = rise) => (rise === -10
 /** A plain number for the 1,000 example: its currency is named beside the country, never as a sign. */
 export const plain = (L: Lang, v: number) => L.f.int(v);
 
+/** An amount with its country's money sign where this language puts it: "€12", "12 €", "CHF 41", "₹1,349". A figure never stands bare. */
+export const sum = (L: Lang, iso: string, v: number) => L.f.withSign(COUNTRY_CURRENCY[iso].prefix, plain(L, v));
+
 /** "1,221 euros": an example amount in a sentence about one country. */
 export const inWords = (L: Lang, iso: string, v: number) => L.t.money[COUNTRY_CURRENCY[iso].code](round(v), plain(L, v));
 
@@ -169,7 +172,7 @@ export function changeChart(L: Lang, data: StepFile, id: ChartId, checks: PriceC
       const cost = round((c.base * a.against) / 100);
       if (id === "pay") {
         const off = earned - cost;
-        return { ...start, cost, off, change: null, result: off === 0 ? L.t.paid.nothingLeft : (off > 0 ? L.t.paid.left : L.t.paid.short_)(plain(L, Math.abs(off))) };
+        return { ...start, cost, off, change: null, result: off === 0 ? L.t.paid.nothingLeft : (off > 0 ? L.t.paid.left : L.t.paid.short_)(sum(L, iso, Math.abs(off))) };
       }
       const share = shareNow(id, a.against, a.payIndex);
       // Grey means no direction. Two counts that disagree: no change label at all. About the same: it says so, with no

@@ -274,8 +274,11 @@ export function CountryFlipCard({
               {model.heroValue !== null ? (
                 <>
                   <div className="flip-hero-stack">
-                    <div className={heroClass} data-flip-hero data-hero>
-                      <Roll text={model.heroValue} of={model.id.split(":").slice(0, 2).join(":")} />
+                    <div className="flip-hero-line">
+                      <div className={heroClass} data-flip-hero data-hero>
+                        <Roll text={model.heroValue} of={model.id.split(":").slice(0, 2).join(":")} />
+                      </div>
+                      {model.heroUnit && <span className="flip-hero-unit" data-flip-unit>{model.heroUnit}</span>}
                     </div>
                     {model.deltaPill && (
                       <div className="flip-delta-pill" data-tone={model.tone} data-flip-delta>
@@ -283,7 +286,7 @@ export function CountryFlipCard({
                       </div>
                     )}
                   </div>
-                  <p className="flip-subtitle" data-flip-subtitle>{model.subtitle}</p>
+                  <p className="flip-subtitle" data-flip-subtitle>{model.cardSubtitle ?? model.subtitle}</p>
                   {(model.periodLatest || model.periodLine) && (
                     <p className="flip-period" data-flip-period data-period={model.metric?.period}>
                       {model.periodLatest ? (

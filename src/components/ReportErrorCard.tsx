@@ -36,7 +36,7 @@ function ChevronRight() {
   );
 }
 
-export function ReportErrorCard({ report }: ReportErrorCardProps) {
+export function ReportErrorCard({ report, figure }: ReportErrorCardProps & { figure?: string }) {
   const { t } = useLang();
 
   return (
@@ -64,7 +64,11 @@ export function ReportErrorCard({ report }: ReportErrorCardProps) {
               <dd>{report.periodLabel}</dd>
             </div>
           )}
-          <div className="report-ledger-note dot-line">{dotted(report.contextLabel)}</div>
+          {/* What the reader is looking at, with its unit: never a label without a value. */}
+          <div className="report-ledger-row" data-report-figure>
+            <dt className="dot-line">{dotted(report.contextLabel)}</dt>
+            <dd>{figure ?? "—"}</dd>
+          </div>
         </dl>
 
         <button

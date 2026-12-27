@@ -8,7 +8,7 @@ import type { PriceChecks, StepFile } from "@/lib/data";
 import { useLang } from "@/i18n/react";
 import { PERSON } from "@/lib/example";
 import { useFlipList } from "@/lib/motion";
-import { MEASURE, basket, code, inWords, plain, priceSteps, priceThrough, priceYears, signed, type Counted } from "@/lib/step3";
+import { MEASURE, basket, inWords, plain, priceSteps, sum, priceThrough, priceYears, signed, type Counted } from "@/lib/step3";
 import { country, nameOf, publishers, type About } from "@/lib/story";
 import { useKept } from "@/lib/kept";
 import { roundEnd } from "@/lib/scale";
@@ -38,14 +38,14 @@ function Costs({ data, iso, from, to }: { data: StepFile; iso: string; from: num
                 ? L.t.common.noChange
                 : s.tone === "same"
                   ? L.t.common.aboutSame
-                  : `${s.more > 0 ? "↑" : "↓"}\u00a0${plain(L, Math.abs(s.more))} ${code(iso)}`;
+                  : `${s.more > 0 ? "↑" : "↓"}\u00a0${sum(L, iso, Math.abs(s.more))}`;
             return (
               <Row
                 key={s.year} data-row={String(s.year)} data-flip={String(s.year)}
                 name={s.year}
                 metric={s.metric}
                 lead={isStart ? <span data-rise>{words.start}</span> : s.rise === null ? undefined : <span data-rise>{signed(L, s.rise)}{words.thatYear}</span>}
-                value={<>{plain(L, s.cost)} <span className="font-normal">{code(iso)}</span></>}
+                value={sum(L, iso, s.cost)}
                 delta={delta}
                 baseYear={from}
                 compactDelta={isStart}

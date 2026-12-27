@@ -115,7 +115,7 @@ it("parts thousands the same way in figures and in sentences across every langua
     const mark = L.f.num(1000).replace(/\d/g, "");
     expect(mark, code).toHaveLength(1);
     expect(L.f.num(12570).replace(/\d/g, ""), code).toBe(mark);
-    const sentences = [L.t.flip.subtitles.jobless_per_1000("15–24"), L.t.passport.paths.job("15–24"), L.t.passport.meaning.pay, L.t.passport.was.pay(""), L.t.flip.subtitles.inflation("EUR")];
+    const sentences = [L.t.flip.subtitles.jobless_per_1000("15–24"), L.t.passport.paths.job("15–24"), L.t.passport.meaning.pay, L.t.passport.was.pay(""), L.t.flip.subtitles.inflation(L.f.withSign("€", L.f.num(1000)))];
     for (const s of sentences) expect(s, code).toContain(`1${mark}000`);
   }
 });
