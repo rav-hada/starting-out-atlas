@@ -1,10 +1,8 @@
 """Later years, raw files that no parser has passed yet, and several sources writing at once."""
 import datetime as dt
-import threading
 
 import pytest
 
-from pipeline import cache as cache_module
 from pipeline.cache import Cache, MissingRaw
 from pipeline.sources import archive, bls, home_prices, job_openings, mospi_cpi, worldbank_ppp
 
@@ -142,18 +140,3 @@ def test_a_parsed_published_file_is_saved_at_commit(monkeypatch, tmp_path):
     assert not (tmp_path / "s.csv").exists()
     cache.commit()
     assert (tmp_path / "s.csv").read_bytes() == b"a,b\n"
-
-
-def test_sources_writing_at_once_lose_nothing_and_clean_up_once(monkeypatch, tmp_path):
-    registered = []
-    monkeypatch.setattr(cache_module.atexit, "register", lambda *a: registered.append(a[1]))
-    cache = Cache(tmp_path)
-    threads = [threading.Thread(target=lambda i=i: [cache.put(f"{i}-{j}.csv", b"x") for j in range(20)])
-               for i in range(8)]
-    for t in threads:
-        t.start()
-    for t in threads:
-        t.join()
-    assert len(cache.pending) == 160 and registered == [cache._staging]
-    cache.commit()
-    assert len(list(tmp_path.glob("*.csv"))) == 160

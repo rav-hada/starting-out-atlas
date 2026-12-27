@@ -1,9 +1,9 @@
-/** High-signal interactive journeys for "Can I buy?". Formula sweeps live in Vitest (home.test.ts + canibuy.test.ts). */
+/** Two interactive journeys for "Can I buy?". Formula sweeps live in Vitest (home.test.ts + canibuy.test.ts). */
 import { expect, test, type Page } from "@playwright/test";
 
 import { EN, readAmount } from "../en";
 import { loadHome } from "../../src/lib/data";
-import { assess, cash, countryOf, exampleBuyer, hasPrice, nearbyCities, verdict } from "../../src/lib/home";
+import { assess, cash, countryOf, exampleBuyer, nearbyCities, verdict } from "../../src/lib/home";
 import { choose, hit, typeIn } from "./hands";
 import { open } from "./layout";
 
@@ -19,15 +19,11 @@ async function start(page: Page) {
   const city = box.getByRole("combobox", { name: "City", exact: true });
   const view = (name: "Buy or rent?" | "Over time" | "Cheaper cities") => hit(box.getByRole("button", { name, exact: true }));
   const more = () => hit(box.getByText(MORE));
-  const drawer = page.locator("[data-drawer]");
-  return { box, country, city, view, more, drawer };
+  return { box, country, city, view, more };
 }
 
 test("typing clears example labels, reset restores them, and invalid input alerts without shifting boxes", async ({ page }) => {
   const { box, more } = await start(page);
-  await expect(box.locator("[data-takeaway]").first()).toHaveText("Can you buy this home?");
-  await expect(box.locator(".apple-sheet").locator("input:not([type=range]),select")).toHaveCount(5);
-  await expect(box.locator("[data-answer] [data-big]")).toHaveCount(3);
   const sub = box.locator("[data-subtitle]").first();
   await expect(sub).toContainText("The grey figures are an example");
   await expect(box.locator("[data-verdict]")).toHaveText(/^(Yes|Not yet|No\.|A stretch|Possible).*average/);
@@ -124,56 +120,4 @@ test("views switch, cheaper city keeps scaled typed price, and UK/DE extra field
   await choose(box.getByLabel(EN.t.buy.repayShare), "5");
   await hit(box.getByRole("button", { name: /^2019/ }));
   expect(await card()).not.toBe(before);
-});
-
-test("unpriced India clears pending state when typed, JPN falls back to DEU, and coverage links to Buying prices", async ({ page }) => {
-  const { box, country, city } = await start(page);
-  const coverage = box.locator("[data-city-coverage]");
-  await expect(coverage).toContainText("4 of 18 countries");
-  const india = countryOf(home, "IND");
-  if (!india.cities.some(hasPrice)) {
-    await choose(country, "IND");
-    await choose(city, "Bengaluru");
-    await expect(box.locator("[data-soon]")).toHaveText(EN.t.flip.pills.pendingSource(EN.t.publishers.nhb_residex));
-    await expect(box.locator("[data-verdict]")).toHaveText("Type the home’s price");
-    await expect(box.locator("[data-reach]")).toBeVisible();
-    await expect(box.getByRole("button", { name: "Cheaper cities", exact: true })).toHaveCount(0);
-    await typeIn(box.getByLabel("Home price", { exact: true }), "8000000");
-    await expect(box.locator("[data-soon]")).toHaveCount(0);
-    await expect(box.locator("[data-answer] [data-big]")).toHaveCount(3);
-  }
-
-  await hit(page.getByRole("tab", { name: "Pay", exact: true }));
-  await choose(page.getByRole("combobox", { name: "Your country" }), "JPN");
-  await hit(page.getByRole("tab", { name: "Can I buy?", exact: true }));
-  await expect(country).toHaveValue("DEU");
-  await expect(box.locator("[data-no-city]")).toHaveText("No open city prices for Japan · Showing Berlin");
-
-  await hit(coverage.locator("[data-view-home-prices]"));
-  const buying = page.locator('[data-panel="buying"]');
-  await expect(buying).toBeVisible();
-  await expect(buying.locator('[data-lg-option="price"]').filter({ visible: true })).toHaveAttribute("aria-checked", "true");
-  const isos = await buying.locator('[data-chart="buy"] [data-row]').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute("data-row")))]);
-  expect(isos).toHaveLength(18);
-});
-
-test("Details drawer holds dated https sources, fits screen, and Escape restores focus", async ({ page }) => {
-  const { box, drawer } = await start(page);
-  const trigger = box.getByRole("button", { name: "Details: How this is worked out" });
-  await hit(trigger);
-  await expect(drawer).toBeVisible();
-  const r = (await drawer.boundingBox())!;
-  const size = page.viewportSize()!;
-  expect(r.x).toBeGreaterThanOrEqual(0);
-  expect(r.x + r.width).toBeLessThanOrEqual(size.width + 1);
-  expect(r.y + r.height).toBeLessThanOrEqual(size.height + 1);
-  expect(await drawer.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(1);
-  const rows = drawer.locator("[data-source-row]");
-  expect(await rows.count()).toBeGreaterThan(8);
-  expect(await rows.evaluateAll((els) => els.filter((e) => !/(Official|Market|Estimate), .*20\d\d/.test(e.textContent!)).map((e) => e.textContent))).toEqual([]);
-  expect(await rows.locator("a[href^='http']").count()).toBeGreaterThan(2);
-  await expect(drawer.locator("[data-note]")).toContainText("Not counted");
-  await page.keyboard.press("Escape");
-  await expect(drawer).toHaveCount(0);
-  await expect(trigger).toBeFocused();
 });

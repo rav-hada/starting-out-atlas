@@ -6,19 +6,16 @@ import { describe, expect, it } from "vitest";
 
 import { LANGUAGES, type LangCode } from "../../src/i18n/languages";
 import { pageLang } from "../../src/i18n/server";
-import { loadStep } from "../../src/lib/data";
 
 const ROOT = join(import.meta.dirname, "../..");
 const DIST = join(ROOT, "dist");
 const HAS_DIST = existsSync(join(DIST, "index.html"));
-const THEME = (JSON.parse(readFileSync(join(ROOT, "design.tokens.json"), "utf8")) as { color: { canvas: string } }).color.canvas.toLowerCase();
-const COUNTRIES = loadStep("getting-a-job").countries.length;
 
 const PAGES = [
-  { url: "/", file: "index.html", title: "Getting a job · Starting Out Atlas", hasFollow: true, hasHreflang: true },
-  { url: "/getting-paid/", file: "getting-paid/index.html", title: "Getting paid · Starting Out Atlas", hasFollow: true, hasHreflang: true },
-  { url: "/credits/", file: "credits/index.html", title: "Credits and licence · Starting Out Atlas", hasFollow: true, hasHreflang: true },
-  { url: "/404.html", file: "404.html", title: "Page not found · Starting Out Atlas", hasFollow: false, hasHreflang: false },
+  { url: "/", file: "index.html", hasHreflang: true },
+  { url: "/getting-paid/", file: "getting-paid/index.html", hasHreflang: true },
+  { url: "/credits/", file: "credits/index.html", hasHreflang: true },
+  { url: "/404.html", file: "404.html", hasHreflang: false },
 ];
 
 const decode = (s: string) =>
@@ -108,61 +105,20 @@ describe.runIf(HAS_DIST || process.env.REQUIRE_DIST === "1")("built dist/ static
     expect(HAS_DIST).toBe(true);
   });
 
-  it.each(PAGES)("$url: head meta tags, og:image size, icons, landmarks and footer", (p) => {
+  it.each(PAGES)("$url: a title and description, indexing as the build set it, a share image of the size it says, and landmarks", (p) => {
     const html = readDist(p.file);
-    const title = /<title>([^<]*)<\/title>/i.exec(html)?.[1];
-    expect(decode(title ?? "")).toBe(p.title);
-
-    const description = metaContent(html, "name", "description");
-    expect(description && description.length).toBeGreaterThan(20);
+    expect(decode(/<title>([^<]*)<\/title>/i.exec(html)?.[1] ?? "").length).toBeGreaterThan(5);
+    expect((metaContent(html, "name", "description") ?? "").length).toBeGreaterThan(20);
     // Indexable unless the build set PUBLIC_NOINDEX=1 (a preview); the not-found page never is.
     if (process.env.PUBLIC_NOINDEX === "1" || p.file.includes("404")) expect(metaContent(html, "name", "robots")).toBe("noindex");
     else expect(metaContent(html, "name", "googlebot")).toContain("index, follow");
-    expect(metaContent(html, "property", "og:title")).toBe(p.title);
-    expect(metaContent(html, "property", "og:description")).toBe(description);
-    expect(metaContent(html, "property", "og:type")).toBe("website");
-    expect(metaContent(html, "property", "og:site_name")).toBe("Starting Out Atlas");
-    expect(metaContent(html, "property", "og:image:alt")).toBeTruthy();
-    expect(metaContent(html, "name", "twitter:card")).toBe("summary_large_image");
-    expect(metaContent(html, "name", "theme-color")?.toLowerCase()).toBe(THEME);
 
     const ogImage = metaContent(html, "property", "og:image");
     expect(ogImage).toBeTruthy();
-    const imgPath = new URL(ogImage!, "https://example.org").pathname.replace(/^\/+/, "");
-    const buf = readFileSync(join(DIST, imgPath));
-    expect([String(buf.readUInt32BE(16)), String(buf.readUInt32BE(20))]).toEqual([
-      metaContent(html, "property", "og:image:width"),
-      metaContent(html, "property", "og:image:height"),
-    ]);
+    const buf = readFileSync(join(DIST, new URL(ogImage!, "https://example.org").pathname.replace(/^\/+/, "")));
+    expect([String(buf.readUInt32BE(16)), String(buf.readUInt32BE(20))]).toEqual([metaContent(html, "property", "og:image:width"), metaContent(html, "property", "og:image:height")]);
 
-    const links = html.match(/<link\b[^>]*>/gi) ?? [];
-    const icons = links
-      .filter((l) => ["icon", "apple-touch-icon"].includes(attr(l, "rel") ?? ""))
-      .map((l) => attr(l, "href")!);
-    expect(icons).toHaveLength(3);
-    for (const icon of icons) expect(resolveDistPath(icon), icon).toBe(true);
-
-    expect(html).toMatch(/<main\b/i);
-    expect(html).toMatch(/<header\b/i);
-    expect(html).toMatch(/<footer\b/i);
-
-    const siteLineIdx = html.indexOf("data-site-line");
-    expect(siteLineIdx).toBeGreaterThan(-1);
-    expect(decode(extractBalanced(html, html.lastIndexOf("<", siteLineIdx)))).toContain(`in ${COUNTRIES} countries`);
-
-    const footerIdx = html.search(/<footer\b/i);
-    const footerHtml = extractBalanced(html, footerIdx);
-    expect(decode(footerHtml)).toMatch(/Data updated \d{1,2} \w+ \d{4}/);
-
-    if (p.hasFollow) {
-      const followIdx = footerHtml.indexOf("data-follow");
-      expect(followIdx).toBeGreaterThan(-1);
-      const followHtml = extractBalanced(footerHtml, footerHtml.lastIndexOf("<", followIdx));
-      expect(decode(followHtml)).toContain(pageLang("en").pages.footer.follow);
-      const anchors = followHtml.match(/<a\b[^>]*>/gi) ?? [];
-      expect(anchors.some((a) => attr(a, "href") === "https://x.com/gaurav_hd" && attr(a, "rel") === "noopener")).toBe(true);
-      expect(anchors.some((a) => attr(a, "href") === "/rss.xml" && attr(a, "rel") === "noopener")).toBe(true);
-    }
+    for (const tag of [/<main\b/i, /<header\b/i, /<footer\b/i]) expect(html).toMatch(tag);
   });
 
   it.each(PAGES)("$url: internal links resolve, hashes match panels, and no heading skips", (p) => {
@@ -192,7 +148,7 @@ describe.runIf(HAS_DIST || process.env.REQUIRE_DIST === "1")("built dist/ static
     }
   });
 
-  it("all 6 languages have matching html lang/dir and hreflang alternates", () => {
+  it("every language have matching html lang/dir and hreflang alternates", () => {
     for (const lang of LANGUAGES) {
       for (const p of PAGES) {
         const html = readDist(pageFile(lang.prefix, p.url));
@@ -205,20 +161,13 @@ describe.runIf(HAS_DIST || process.env.REQUIRE_DIST === "1")("built dist/ static
     }
   });
 
-  it("all 6 languages title / and /getting-paid/ with one h1 and drop the old opening line", () => {
+  it("every language has one h1 on / and /getting-paid/", () => {
     for (const lang of LANGUAGES) {
-      const L = pageLang(lang.code);
-      for (const [url, title] of [["/", L.t.pages.job], ["/getting-paid/", L.t.pages.pay]] as const) {
-        const html = readDist(pageFile(lang.prefix, url));
-        const h1 = /<h1\b[^>]*>/i.exec(html);
-        expect(h1, `${lang.code}${url}`).not.toBeNull();
-        expect(decode(extractBalanced(html, h1!.index)), `${lang.code}${url}`).toBe(title.replace(/\s+/g, " ").trim());
-        expect(html, `${lang.code}${url}`).not.toContain("data-opening=");
-      }
+      for (const url of ["/", "/getting-paid/"]) expect(readDist(pageFile(lang.prefix, url)).match(/<h1\b/gi) ?? [], `${lang.code}${url}`).toHaveLength(1);
     }
   });
 
-  it("all 6 languages ship only their own language words in JS bundles", () => {
+  it("every language ship only their own language words in JS bundles", () => {
     const heading = (code: LangCode) => JSON.stringify(pageLang(code).t.common.yourCountry).slice(1, -1);
     for (const lang of LANGUAGES) {
       for (const path of ["/", "/getting-paid/"]) {

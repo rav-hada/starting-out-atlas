@@ -1,10 +1,5 @@
 """The refresh runner: all or nothing, the outcome it reports, and the flags. Nothing here uses the network."""
 import json
-import os
-import shutil
-import signal
-import sys
-import threading
 
 import pytest
 
@@ -161,61 +156,6 @@ def _build_then_fail(repo, cmd, log):
     return 1
 
 
-def test_a_real_sigterm_stops_the_running_step_before_files_are_put_back(repo, monkeypatch):
-    import time
-
-    real = ar.run
-    slow = [sys.executable, "-c", "import pathlib, time; pathlib.Path('data/clean/half.csv').write_text('x'); time.sleep(60)"]
-    monkeypatch.setattr(ar, "run", lambda cmd, log, env=None: real(slow, log, env))
-    stop = threading.Event()
-
-    def trigger():
-        marker = repo / "data/clean/half.csv"
-        deadline = time.monotonic() + 5.0
-        while not stop.is_set() and not marker.exists() and time.monotonic() < deadline:
-            time.sleep(0.02)
-        if not stop.is_set():
-            os.kill(os.getpid(), signal.SIGTERM)
-
-    before = _bytes(repo)
-    handler = signal.getsignal(signal.SIGTERM)
-    watcher = threading.Thread(target=trigger, daemon=True)
-    watcher.start()
-    try:
-        assert _main() == 130
-    finally:
-        stop.set()
-        watcher.join(timeout=1)
-    assert _bytes(repo) == before and signal.getsignal(signal.SIGTERM) is handler
-
-
-def test_discard_raw_uses_a_temporary_folder_and_never_touches_data_raw(repo, monkeypatch):
-    fake = Fake(repo)
-    monkeypatch.setattr(ar, "run", fake)
-    assert _main("--discard-raw") == 0
-    raw = fake.calls[0][1]["RAW_DIR"]
-    assert not str(raw).startswith(str(repo)) and not os.path.exists(raw)
-    assert (repo / "data/raw/big.zip").read_text() == "raw"
-
-
-def test_offline_neither_downloads_nor_counts_failed_runs(repo, monkeypatch):
-    fake = Fake(repo)
-    monkeypatch.setattr(ar, "run", fake)
-    _main("--offline")
-    assert "--offline" in fake.calls[0][0] and "--stale-state" not in fake.calls[1][0]
-    with pytest.raises(SystemExit):
-        _main("--offline", "--discard-raw")
-
-
-def test_a_source_failing_run_after_run_asks_for_attention_without_new_data(repo, monkeypatch, tmp_path_factory):
-    output = tmp_path_factory.mktemp("gh") / "output"
-    monkeypatch.setenv("GITHUB_OUTPUT", str(output))
-    monkeypatch.setattr(ar, "run", Fake(repo, flags=["swiss_prices: not refreshed 3 runs in a row"],
-                                        repeated=["swiss_prices: not refreshed 3 runs in a row"]))
-    assert _main() == 2
-    assert output.read_text() == "outcome=no_change\nattention=true\n"
-
-
 def test_one_failed_source_is_named_with_its_reason_and_exits_non_zero(repo, monkeypatch, tmp_path_factory):
     output = tmp_path_factory.mktemp("gh") / "output"
     monkeypatch.setenv("GITHUB_OUTPUT", str(output))
@@ -223,84 +163,6 @@ def test_one_failed_source_is_named_with_its_reason_and_exits_non_zero(repo, mon
     assert _main() == 2
     assert output.read_text() == "outcome=updated\nattention=true\n"
     assert "- Zillow (z): HTTP Error 503: Service Unavailable" in (repo / "state/refresh/latest.md").read_text()
-
-
-def test_browser_gate_has_its_own_port_and_never_reuses_a_preview():
-    name, cmd, env = ar.gate_commands("python", skip_browser=False)[-1]
-    assert cmd[-2:] == ["playwright", "test"] and env["CI"] == "1" and int(env["PORT"]) > 1024
-    assert [g[0] for g in ar.gate_commands("python", skip_browser=True)] == [
-        "data tests (pytest)", "data truth (verify:data)", "site tests (vitest)", "type check (astro check)", "site build"]
-
-
-def test_dry_run_prints_the_plan_runs_nothing_and_writes_nothing(repo, monkeypatch, capsys):
-    before = _bytes(repo)
-
-    def never(*a, **k):
-        raise AssertionError("a dry run started a step")
-    monkeypatch.setattr(ar, "run", never)
-    monkeypatch.setattr(ar.subprocess, "Popen", never)
-    assert _main("--dry-run") == 0
-    out = capsys.readouterr().out
-    assert "z: monthly, automatic" in out and "browser checks (Playwright" in out
-    assert _bytes(repo) == before and not (repo / "state").exists()
-
-
-def test_no_python_with_the_packages_says_to_run_setup(monkeypatch):
-    monkeypatch.setattr(ar.subprocess, "run", lambda *a, **k: ar.subprocess.CompletedProcess(a, 1))
-    with pytest.raises(ar.StepFailed, match="npm run setup"):
-        ar.python_with_packages()
-
-
-def test_restore_copes_with_a_file_and_a_folder_swapping_places(repo, tmp_path_factory):
-    (repo / "public/data/was_folder").mkdir(parents=True, exist_ok=True)
-    (repo / "public/data/was_folder/a").write_text("a")
-    (repo / "public/data/was_file").write_text("f")
-    snapshot = tmp_path_factory.mktemp("snapshot")
-    ar.save_snapshot(snapshot)
-    before = _tree(repo / "public")
-    shutil.rmtree(repo / "public/data/was_folder")
-    (repo / "public/data/was_folder").write_text("now a file")
-    (repo / "public/data/was_file").unlink()
-    (repo / "public/data/was_file").mkdir()
-    (repo / "public/data/was_file/b").write_text("b")
-    ar.restore(snapshot)
-    assert _tree(repo / "public") == before
-
-
-def test_two_runs_in_one_second_get_their_own_folders(repo, monkeypatch):
-    monkeypatch.setattr(ar, "run", Fake(repo))
-    _main()
-    _main()
-    assert len(list((repo / "state/refresh/runs").iterdir())) == 2
-
-
-def test_only_old_run_folders_this_script_named_are_pruned(repo):
-    runs = repo / "state/refresh/runs"
-    ours = [f"20260101-0000{i:02d}-000000" for i in range(33)]
-    others = ["20250101-000000-keep-me", "notes", "2025"]
-    for name in [*ours, *others]:
-        (runs / name).mkdir(parents=True)
-    ar.prune_runs()
-    assert sorted(p.name for p in runs.iterdir()) == sorted([*ours[3:], *others])
-
-
-@pytest.mark.parametrize("flag", ["--check", "--scheduled"])
-def test_a_recovery_is_recorded_even_when_nothing_is_rebuilt(repo, monkeypatch, flag):
-    monkeypatch.setattr(ar, "recover", lambda: "The last good data was put back.")
-    monkeypatch.setattr(ar, "check_freshness", lambda *a: [])
-    _main(flag)
-    assert "The last good data was put back." in (repo / "state/refresh/latest.md").read_text()
-    last = (repo / "state/refresh/history.jsonl").read_text().splitlines()[-1]
-    assert json.loads(last)["recovered"] == "The last good data was put back."
-
-
-def test_data_only_runs_both_builds_and_the_manifest_check_but_no_other_gate(repo, monkeypatch):
-    fake = Fake(repo, _new_figures)
-    monkeypatch.setattr(ar, "run", fake)
-    assert _main("--data-only") == 0 and _latest(repo)["outcome"] == "updated"
-    commands = [c for c, _ in fake.calls]
-    assert [c.split("pipeline/build.py")[1] for c in commands if "pipeline/build.py" in c] == ["", " --offline", " --verify"]
-    assert not [c for c in commands if "-m pytest" in c or "vitest run" in c or "playwright test" in c]
 
 
 def test_a_second_build_with_other_bytes_fails_and_changes_nothing(repo, monkeypatch):

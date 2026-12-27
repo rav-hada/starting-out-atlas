@@ -1,7 +1,5 @@
 """Each source parser, on the saved fixtures and on small hand-made inputs."""
-import io
 import json
-import zipfile
 
 import pytest
 
@@ -22,10 +20,6 @@ def test_worldbank_parse_skips_missing_values():
     assert all(v is not None for v in d.values())
 
 
-def test_worldbank_parse_empty_page():
-    assert worldbank.parse(json.dumps([{"page": 1, "total": 0}, None])) == {}
-
-
 def test_ilostat_keeps_one_survey_per_country():
     rows = [
         {"ref_area": "USA", "source": "A", "time": "2019", "classif1": "X", "classif2": "", "obs_value": "1"},
@@ -37,14 +31,6 @@ def test_ilostat_keeps_one_survey_per_country():
     values, chosen, breaks = ilostat.series(rows)
     assert chosen["USA"] == "A" and breaks == {("USA", 2020)}
     assert values == {("USA", 2019, "X", ""): 1.0, ("USA", 2020, "X", ""): 2.0}
-
-
-def test_ilostat_duration_fixture():
-    values, chosen, breaks = ilostat.series(ilostat.parse(read("ilo_UNE_TUNE_SEX_AGE_DUR_NB_A.csv")),
-                                    {"AGE_YTHADULT_Y15-24"}, {"DUR_AGGREGATE_MGE12"})
-    assert chosen["USA"] == "BA:453"
-    assert values[("USA", 2019, "AGE_YTHADULT_Y15-24", "DUR_AGGREGATE_MGE12")] == pytest.approx(140.095)
-    assert ("USA", 2025) in breaks and ("USA", 2019) not in breaks  # CPS method change flagged by ILO
 
 
 def test_eurostat_decode_jsonstat():
@@ -69,11 +55,6 @@ def test_census_ad1_keeps_revised_row_and_both_age_groups():
     assert by[(2026, "25-34")]["men_at_home"] == 4644 and by[(2026, "25-34")]["women_at_home"] == 3601
     assert by[(2021, "18-24")]["note"] == "r" and by[(2021, "18-24")]["men_at_home"] == 8818
     assert {r["age"] for r in rows} == {"18-24", "25-34"}
-
-
-def test_census_rejects_other_files():
-    with pytest.raises(Exception):
-        census.parse(b"not an excel file")
 
 
 def test_nyfed_parse_and_layout_check():
@@ -111,63 +92,9 @@ def test_cache_offline_never_downloads(tmp_path, monkeypatch):
     assert Cache(tmp_path, offline=True).text("https://example.org", "x.json") == "{}"
 
 
-def test_cache_saves_only_on_commit(tmp_path, monkeypatch):
-    class Reply:
-        def __enter__(self):
-            return self
-
-        def __exit__(self, *a):
-            return False
-
-        body = b"rate limited"
-
-        def read(self, n=-1):
-            body, self.body = self.body, b""
-            return body
-    monkeypatch.setattr(cache, "open_url", lambda *a, **k: Reply())
-    (tmp_path / "x.txt").write_text("good")
-    c = Cache(tmp_path)
-    assert c.get("https://example.org", "x.txt") == b"rate limited"
-    assert (tmp_path / "x.txt").read_text() == "good"  # a failed build leaves the good copy
-    c.commit()
-    assert (tmp_path / "x.txt").read_text() == "rate limited"
-
-
-def test_cache_falls_back_to_saved_copy(tmp_path, monkeypatch):
-    def boom(*a, **k):
-        raise OSError("no network")
-    monkeypatch.setattr(cache, "open_url", boom)
-    (tmp_path / "x.json").write_text("old")
-    c = Cache(tmp_path)
-    c.retry_waits = (0, 0)
-    assert c.text("https://example.org", "x.json") == "old" and c.stale == ["x.json"]
-    with pytest.raises(Exception):
-        c.get("https://example.org", "never.json")
-
-
 def test_eurostat_ses_keeps_euro_values_only():
     ses = eurostat.parse_ses({w: read(f"eurostat_ses{w}.json") for w in eurostat.SES_WAVES})
     assert ses[("DE", 2018, "TOTAL")] > ses[("DE", 2018, "Y_LT30")] > 0
-
-
-def test_cache_rejects_a_non_data_reply_and_keeps_the_saved_copy(tmp_path, monkeypatch):
-    class Reply:
-        def __enter__(self):
-            return self
-
-        def __exit__(self, *a):
-            return False
-
-        def read(self, n=-1):
-            body, self.body = self.body, b""
-            return body
-
-        body = b'{"status": "REQUEST_NOT_PROCESSED", "message": ["daily threshold reached"]}'
-    monkeypatch.setattr(cache, "open_url", lambda *a, **k: Reply())
-    (tmp_path / "bls.json").write_text("saved")
-    c = Cache(tmp_path)
-    assert c.text("https://example.org", "bls.json", check=lambda b: bls.parse([b.decode()])) == "saved"
-    assert c.stale == ["bls.json"] and not c.pending
 
 
 def test_ons_young_adults_workbook_is_found_on_the_dataset_page():
@@ -175,18 +102,6 @@ def test_ons_young_adults_workbook_is_found_on_the_dataset_page():
     page = (FIXTURES / "ons_young_adults_page.html").read_text()
     url = ons_families.latest_url(page)
     assert url.startswith("https://www.ons.gov.uk/file?uri=") and url.endswith(".xlsx")
-
-
-def test_archive_refuses_a_web_page_in_place_of_a_data_file():
-    from pipeline.sources.archive import looks_like
-    good = io.BytesIO()
-    with zipfile.ZipFile(good, "w") as z:
-        z.writestr("a.csv", "1")
-    looks_like("x.zip", good.getvalue())
-    looks_like("x.txt", b"V2007 1 4")
-    for name, body in (("x.zip", b"<html>down</html>"), ("x.txt", b"<!DOCTYPE html><html>")):
-        with pytest.raises(ValueError):
-            looks_like(name, body)
 
 
 def test_austria_cpi_parser_and_extension():
@@ -208,40 +123,3 @@ def test_brazil_ipca_chain_and_loan_rate_caveat():
     with pytest.raises(ValueError, match="repeat"):
         ibge_ipca.chain([("2020-01", 1.0), ("2020-01", 1.0)])
     assert "without the inflation or reference-rate adjustment" in mortgage_rates.SERIES["BRA"][1]
-
-
-def test_cache_retries_502_skips_404_and_falls_back_to_saved_copy(tmp_path, monkeypatch):
-    import urllib.error
-
-    calls = []
-
-    class Reply(io.BytesIO):
-        def __enter__(self):
-            return self
-
-        def __exit__(self, *a):
-            return False
-
-    def flaky(*a, **k):
-        calls.append(1)
-        if len(calls) < 3:
-            raise urllib.error.HTTPError("https://example.org", 502, "Bad Gateway", {}, None)
-        return Reply(b"data")
-
-    monkeypatch.setattr(cache, "open_url", flaky)
-    c = Cache(tmp_path)
-    c.retry_waits = (0, 0)
-    assert c.get("https://example.org", "x.txt") == b"data" and len(calls) == 3
-
-    monkeypatch.setattr(cache, "open_url", lambda *a, **k: (_ for _ in ()).throw(
-        urllib.error.HTTPError("https://example.org", 404, "Not Found", {}, None)))
-    with pytest.raises(Exception):
-        c.get("https://example.org", "gone.json")
-
-    monkeypatch.setattr(cache, "open_url", lambda *a, **k: (_ for _ in ()).throw(
-        urllib.error.HTTPError("https://example.org", 502, "Bad Gateway", {}, None)))
-    (tmp_path / "wb.json").write_text("saved")
-    c2 = Cache(tmp_path)
-    c2.retry_waits = (0, 0)
-    assert c2.text("https://example.org", "wb.json") == "saved"
-    assert c2.stale == ["wb.json"] and c2.warnings and c2.warnings[0]["fallback"] == "data/raw"

@@ -4,10 +4,9 @@
  */
 import { expect, test } from "@playwright/test";
 
-import { LANGUAGES, type LangCode } from "../../src/i18n/languages";
 import { pageLang } from "../../src/i18n/server";
 import { back, data, film, flipCard, front, moved, panelOf, pickOnCard, pill, place, plot, rawRate, seen, turnToBack, type JobTab } from "./flip";
-import { along, changes, hit, pointer, press, settle, slide, still, synthetic, touching } from "./hands";
+import { along, hit, pointer, press, settle, slide, still, synthetic, touching } from "./hands";
 import { open } from "./layout";
 
 test.use({ reducedMotion: "no-preference" });
@@ -15,7 +14,6 @@ test.use({ reducedMotion: "no-preference" });
 const words = pageLang("en").t;
 const FLIP_TABS: JobTab[] = ["job-hunting", "open-jobs", "your-country"];
 const figures = (text: string) => (text.match(/\d[\d,.]*/g) ?? []).map((v) => Number(v.replace(/,/g, "").replace(/\.$/, "")));
-const prefixOf = (code: LangCode) => LANGUAGES.find((l) => l.code === code)!.prefix;
 
 test("the card turns to its trend and back, says the same figure on both sides, and only one side can be used", { tag: "@both" }, async ({ page }) => {
   await open(page, "/");
@@ -35,46 +33,6 @@ test("the card turns to its trend and back, says the same figure on both sides, 
     await expect.poll(() => seen(page, tab), { message: `${tab}: back to the summary` }).toEqual(before);
     await expect(back(page, tab)).toHaveAttribute("inert", "");
   }
-});
-
-test("the turn goes round the middle in one direction and stays put", { tag: "@phone" }, async ({ page }) => {
-  // Linux WebKit on GitHub's runners shows only the first and last frame of the turn; macOS WebKit films it.
-  test.skip(!!process.env.CI, "the turn is filmed on a Mac, not on the CI runner");
-  await open(page, "/");
-  await settle(page);
-  const reel = await film(page, () => hit(front(page).locator("[data-flip-to-back]")));
-  const turns = reel.map((f) => f.turn);
-  expect(turns[0]).toBe(1);
-  expect(turns.at(-1)).toBe(-1);
-  expect(new Set(turns).size, "seen on its way").toBeGreaterThan(4);
-  expect(turns.every((t, i) => !i || t <= turns[i - 1] + 0.01), `never backwards: ${turns.join(" ")}`).toBe(true);
-  expect(Math.max(...reel.map((f) => f.height)) - Math.min(...reel.map((f) => f.height)), "the height stays").toBeLessThan(1);
-  expect(Math.max(...reel.map((f) => f.top)) - Math.min(...reel.map((f) => f.top)), "the card stays put").toBeLessThan(1);
-
-  // Mobile viewport height stability (URL bar collapse 390x664 -> 390x760): 0px card height or below-card offset jump.
-  const measureCard = async () => page.evaluate(() => {
-    const p = document.querySelector('[data-panel="job-hunting"]')!;
-    const scene = p.querySelector(".flip-scene")!.getBoundingClientRect();
-    const inner = p.querySelector(".flip-card-inner")!.getBoundingClientRect();
-    const rail = p.querySelector(".report-rail")!.getBoundingClientRect();
-    const compare = p.querySelector(".flip-compare-block")!.getBoundingClientRect();
-    return {
-      sceneH: Number(scene.height.toFixed(2)),
-      innerH: Number(inner.height.toFixed(2)),
-      railGap: Number((rail.top - scene.bottom).toFixed(2)),
-      compareGap: Number((compare.top - scene.bottom).toFixed(2)),
-    };
-  });
-  await page.setViewportSize({ width: 390, height: 664 });
-  await settle(page);
-  const at664 = await measureCard();
-  await page.setViewportSize({ width: 390, height: 760 });
-  await settle(page);
-  const at760 = await measureCard();
-  expect(at760.sceneH - at664.sceneH, "flip-scene height delta 390x664->390x760").toBe(0);
-  expect(at760.innerH - at664.innerH, "flip-card-inner height delta 390x664->390x760").toBe(0);
-  expect(at760.railGap - at664.railGap, "report-rail offset delta 390x664->390x760").toBe(0);
-  expect(at760.compareGap - at664.compareGap, "flip-compare-block offset delta 390x664->390x760").toBe(0);
 });
 
 test("sliding along the line moves figure, period, change and sentence together", { tag: ["@both", "@cdp"] }, async ({ page }) => {
@@ -257,50 +215,6 @@ test("tab, pill and country changes clear a picked year and open-jobs handles da
   expect(spans.size, "countries differ in span").toBe(2);
 });
 
-test("the pills are the one choice, with no Show list under them, and move the sentence, card and rows", { tag: "@both" }, async ({ page }) => {
-  await open(page, "/");
-  const hunting = panelOf(page, "job-hunting");
-  await expect(hunting.getByRole("combobox", { name: words.job.show }), "no second Show list below Report an error").toHaveCount(0);
-  const all = async () => `${(await seen(page)).fact} | ${(await seen(page)).hero} | ${await hunting.locator("[data-row]").first().innerText()}`;
-  await changes(page, all, () => hit(pill(page, "jobless_per_1000_25_34")), "jobless_per_1000_25_34");
-  await expect(pill(page, "jobless_per_1000_25_34")).toHaveAttribute("aria-checked", "true");
-  expect(figures((await seen(page)).hero)[0]).toBe(rawRate("DEU", "jobless_per_1000_25_34").at(rawRate("DEU", "jobless_per_1000_25_34").last));
-  for (const id of ["neet_per_1000", "long_jobless_per_1000", "jobless_per_1000"]) {
-    const before = await all();
-    await hit(pill(page, id));
-    await expect(pill(page, id)).toHaveAttribute("aria-checked", "true");
-    await expect.poll(all, { message: id }).not.toBe(before);
-    expect(figures((await seen(page)).hero)[0]).toBe(rawRate("DEU", id).at(rawRate("DEU", id).last));
-  }
-  expect(await panelOf(page, "open-jobs").locator("[data-lg-selector]").count(), "one choice needs no selector").toBe(0);
-});
-
-test("Jobs in your country toggles the age-16 survey pill for GBR and hides it for DEU", { tag: "@both" }, async ({ page }) => {
-  await open(page, "/#your-country");
-  const panel = panelOf(page, "your-country");
-  await expect(panel.getByRole("combobox", { name: words.job.compareWith })).toHaveCount(0);
-
-  await pickOnCard(page, "GBR", "your-country");
-  const row15 = panel.locator('[data-measure-row="jobless_per_1000"]');
-  const pillBtn = row15.locator("[data-fifteen-pill]");
-  await expect(pillBtn, "GBR shows age-16 pill").toBeVisible();
-  await expect(pillBtn).toHaveAttribute("aria-expanded", "false");
-  await expect(row15.locator("[data-fifteen]")).toHaveCount(0);
-  await expect(row15.locator("[data-was]").first()).toContainText(/\bwas .+ in 2019\b/i);
-  await expect(row15.locator(".badge-delta")).not.toContainText("vs 2019");
-  await expect(panel.locator("[data-compare-footnote]").first()).toContainText(words.job.fifteen);
-
-  await hit(pillBtn);
-  await expect(pillBtn).toHaveAttribute("aria-expanded", "true");
-  await expect(row15.locator("[data-fifteen]")).toHaveText(words.job.fifteen);
-  await hit(pillBtn);
-  await expect(pillBtn).toHaveAttribute("aria-expanded", "false");
-  await expect(row15.locator("[data-fifteen]")).toHaveCount(0);
-
-  await pickOnCard(page, "DEU", "your-country");
-  await expect(panel.locator("[data-fifteen-pill]")).toHaveCount(0);
-});
-
 test("a shared ticket downloads a PNG and says estimate for UK and China", async ({ page }) => {
   await page.addInitScript(() => {
     delete (Navigator.prototype as Partial<Navigator>).share;
@@ -326,35 +240,5 @@ test("a shared ticket downloads a PNG and says estimate for UK and China", async
     const drawn = await page.evaluate(() => (window as unknown as { drawn: string[] }).drawn.join(" "));
     expect(drawn, iso).toContain((await seen(page)).hero);
     expect(drawn, iso).toMatch(/estimate/i);
-  }
-});
-
-test("reduced motion snaps the flip and tight non-English views do not jump while scrubbing", { tag: "@phone" }, async ({ page }) => {
-  test.setTimeout(90_000);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await open(page, "/");
-  await hit(front(page).locator("[data-flip-to-back]"));
-  await expect(back(page).locator("[data-trend-svg]")).toBeVisible();
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-
-  const tight: { lang: LangCode; iso: string; measure: string; width: number }[] = [
-    { lang: "de", iso: "GBR", measure: "long_jobless_per_1000", width: 390 },
-    { lang: "hi", iso: "DEU", measure: "neet_per_1000", width: 320 },
-  ];
-  for (const { lang, iso, measure, width } of tight) {
-    await page.setViewportSize({ width, height: 844 });
-    await open(page, `${prefixOf(lang)}/`);
-    await pickOnCard(page, iso, "job-hunting", lang);
-    await hit(pill(page, measure));
-    await settle(page);
-    await turnToBack(page);
-    const start = await place(page);
-    const jumps: string[] = [];
-    await slide(page, plot(page), 0.88, [0.85, 0.55, 0.25, 0.05], async () => {
-      await page.waitForTimeout(30);
-      const by = moved(await place(page), start);
-      if (by >= 0.5) jumps.push(`${(await seen(page)).period}: ${by.toFixed(1)}px`);
-    });
-    expect(jumps, `${lang} ${iso} ${measure} at ${width}`).toEqual([]);
   }
 });

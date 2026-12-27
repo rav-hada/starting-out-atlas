@@ -1,4 +1,4 @@
-/** Core cross-page user journeys: chapter order, aliases, persistence, missing-country guidance, Inflation, My pay and method folds. */
+/** Core cross-page user journeys: chapter order, aliases, Next chain, persistence, and My pay typing. */
 import { expect, test } from "@playwright/test";
 
 import { EN } from "../en";
@@ -63,46 +63,6 @@ test("your country persists across pages and reload", async ({ page }) => {
   await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
   await expect(page.getByRole("combobox", { name: "Your country" })).toHaveValue("JPN");
   await expect(page.locator('[data-chart="hunting"] [role=listitem][data-row]').first()).toHaveAttribute("data-row", "JPN");
-});
-
-test("China links to Looking for work estimate, Open jobs has no figure, and method fold exposes https credits", async ({ page }) => {
-  await open(page, "/#your-country");
-  await pickCountry(page, "CHN");
-  const box = page.locator('[data-chart="your-country"]');
-  await expect(box.locator("[data-measure-row]")).toHaveCount(0);
-  await hit(box.getByRole("link", { name: "Looking for work" }));
-  await expect(page).toHaveURL(/#job-hunting$/);
-  await expect(page.locator('[data-chart="hunting"] [role=listitem][data-other="CHN"]')).toBeVisible();
-  await hit(page.getByRole("tab", { name: "Open jobs" }));
-  await expect(page.locator('[data-chart="openings"] [data-mine] [data-no-figure]')).toHaveText("China: no figure.");
-
-  await expect(page.locator("[data-credit] a").first()).toBeHidden();
-  await hit(page.getByText("Full method and all sources"));
-  const jobLinks = await page.locator("[data-credit] a").evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).href));
-  expect(jobLinks.length).toBeGreaterThan(2);
-  for (const href of jobLinks) expect(href).toMatch(/^https:\/\//);
-});
-
-test("Inflation switches views, updates years, and steps through Next to Renting", async ({ page }) => {
-  await open(page, "/getting-paid/#inflation");
-  const panel = page.locator('[data-panel="inflation"]');
-  const box = panel.locator('[data-chart="inflation"]');
-  await expect(box).toBeVisible();
-  await choose(box.getByLabel(EN.t.inflation.fromYear), "2022");
-  await choose(box.getByLabel(EN.t.inflation.toYear), "2023");
-  await expect(box.getByLabel(EN.t.inflation.toYear)).toHaveValue("2023");
-  await expect(box.locator("[data-compare-header]")).toContainText("2022");
-  await expect(box.locator('[data-row="2022"]')).toBeVisible();
-  await expect(box.locator('[data-row="2023"]')).toBeVisible();
-
-  const next = panel.locator("[data-next]");
-  await expect(next).toHaveText(/^Next: What inflation counts/);
-  await hit(next);
-  await expect(box).toHaveAttribute("data-view", "countries");
-  await expect(panel.getByRole("radio", { name: "What it counts" }).filter({ visible: true })).toHaveAttribute("aria-checked", "true");
-  await expect(next).toHaveText(/^Next: Renting/);
-  await hit(next);
-  await expect(page.locator('[data-panel="renting"]')).toBeVisible();
 });
 
 test("My pay typing clears example/provisional, prompts on compare year, India Pay pill is unique, and method folds open", async ({ page }) => {

@@ -23,8 +23,8 @@ export function unlinked(...inputs: string[]): Record<string, number> {
   for (const entry of Object.values<any>(RAW.manifest.inputs)) if (inputs.includes(entry.id ?? entry.name)) walk(entry);
   return out;
 }
-/** India's labour force survey was redesigned in 2025 (docs/DECISIONS.md, 25 Dec); the manifest must say the same. */
-export const PAY_BREAKS: Record<string, number> = { IND: 2025 };
+/** The first year of a pay survey that is not linked to the one before it, per country, as the manifest declares it. */
+export const PAY_BREAKS: Record<string, number> = unlinked("monthly_pay_age", "gb_youth_pay", "jp_youth_pay");
 
 const series = (data: any, measure: string, iso: string) => data.comparison.find((s: any) => s.measure === measure && s.country === iso);
 export const at = (data: any, measure: string, iso: string, year: number): number | null => series(data, measure, iso)?.points.find((p: any) => p.year === year)?.value ?? null;
@@ -32,10 +32,11 @@ export const at = (data: any, measure: string, iso: string, year: number): numbe
 export const RATED: string[] = (file("public/data/home-affordability.json") as { countries: { iso3: string }[] }).countries.map((c) => c.iso3);
 export const M = { real: "real_pay_index_2019", pay: "nominal_pay_index_2019", cpi: "cpi_index_2019", rent: "rent_index_2019", house: "house_price_index_2019", rate: "mortgage_rate", payment: "payment_index_2019", paymentSqueeze: "payment_squeeze_index_2019", rentSqueeze: "rent_squeeze_index_2019", homeSqueeze: "housing_squeeze_index_2019" };
 
-/** Figures from cities or towns only (docs/comparability/step3_paid.md). */
-export const CITY_HOMES = ["BRA", "CHN", "IND"];
-export const CITY_RENT = ["IND"];
-export const CITY_PAY = ["CHN"];
+/** Figures from cities or towns only: the series the file itself marks as covering less than the nation. */
+const townsOnly = (measure: string) => RAW.paid.comparison.filter((s: any) => s.measure === measure && s.geo_scope && s.geo_scope !== "national").map((s: any) => s.country as string);
+export const CITY_HOMES = townsOnly("house_price_index_2019");
+export const CITY_RENT = townsOnly("rent_index_2019");
+export const CITY_PAY = townsOnly("nominal_pay_index_2019");
 export const counted = (iso: string) => !CITY_PAY.includes(iso) && !PAY_BREAKS[iso];
 /** The period a point covers, in one spelling: four quarters that end in a fourth quarter are the calendar year. */
 export const nameOfPoint = (p: { year: number; through?: string; since?: string }) => (p.since ? `${p.since}/${p.through}` : String(p.through ?? p.year).replace(/-Q4$/, ""));

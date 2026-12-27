@@ -1,0 +1,287 @@
+{
+ "_about": "The only way to accept a fault the data checks (pipeline/data_checks.py) find. Add an entry only after reading the publisher's page, and say why.",
+ "jumps": [
+  {
+   "iso3": "CAN",
+   "measure": "jobless_people",
+   "year": 2020,
+   "why": "pandemic lockdowns: Labour Force Survey unemployment rose in every age group"
+  },
+  {
+   "iso3": "CAN",
+   "measure": "jobless_people_25_34",
+   "year": 2020,
+   "why": "pandemic lockdowns: Labour Force Survey unemployment rose in every age group"
+  },
+  {
+   "iso3": "CAN",
+   "measure": "jobless_per_1000",
+   "year": 2020,
+   "why": "pandemic lockdowns: Labour Force Survey unemployment rose in every age group"
+  },
+  {
+   "iso3": "CAN",
+   "measure": "jobless_per_1000_25_34",
+   "year": 2020,
+   "why": "pandemic lockdowns: Labour Force Survey unemployment rose in every age group"
+  },
+  {
+   "iso3": "USA",
+   "measure": "long_jobless_people",
+   "year": 2021,
+   "why": "people who lost work in spring 2020 passed one year without it in 2021"
+  },
+  {
+   "iso3": "AUT",
+   "measure": "mortgage_rate",
+   "year": 2023,
+   "why": "the 2022-23 rise in interest rates"
+  },
+  {
+   "iso3": "BRA",
+   "measure": "mortgage_rate",
+   "year": 2022,
+   "why": "the 2022-23 rise in interest rates"
+  },
+  {
+   "iso3": "CAN",
+   "measure": "mortgage_rate",
+   "year": 2023,
+   "why": "the 2022-23 rise in interest rates"
+  },
+  {
+   "iso3": "ITA",
+   "measure": "mortgage_rate",
+   "year": 2023,
+   "why": "the 2022-23 rise in interest rates"
+  },
+  {
+   "iso3": "POL",
+   "measure": "mortgage_rate",
+   "year": 2022,
+   "why": "the 2022-23 rise in interest rates"
+  },
+  {
+   "iso3": "PRT",
+   "measure": "mortgage_rate",
+   "year": 2023,
+   "why": "the 2022-23 rise in interest rates"
+  },
+  {
+   "iso3": "BRA",
+   "measure": "payment_index_2019",
+   "year": 2022,
+   "why": "the 2022-23 rise in interest rates, on top of the change in house prices"
+  },
+  {
+   "iso3": "ESP",
+   "measure": "payment_index_2019",
+   "year": 2023,
+   "why": "the 2022-23 rise in interest rates, on top of the change in house prices"
+  },
+  {
+   "iso3": "GBR",
+   "measure": "payment_index_2019",
+   "year": 2022,
+   "why": "the 2022-23 rise in interest rates, on top of the change in house prices"
+  },
+  {
+   "iso3": "GBR",
+   "measure": "payment_squeeze_index_2019",
+   "year": 2022,
+   "why": "the 2022-23 rise in interest rates, on top of the change in house prices"
+  },
+  {
+   "iso3": "ITA",
+   "measure": "payment_index_2019",
+   "year": 2023,
+   "why": "the 2022-23 rise in interest rates, on top of the change in house prices"
+  },
+  {
+   "iso3": "GBR",
+   "measure": "payment_squeeze_index_2019",
+   "year": 2023,
+   "why": "the 2022-23 rise in interest rates, on top of the change in house prices"
+  },
+  {
+   "iso3": "POL",
+   "measure": "payment_index_2019",
+   "year": 2022,
+   "why": "the 2022-23 rise in interest rates, on top of the change in house prices"
+  },
+  {
+   "iso3": "POL",
+   "measure": "payment_squeeze_index_2019",
+   "year": 2022,
+   "why": "the 2022-23 rise in interest rates, on top of the change in house prices"
+  },
+  {
+   "iso3": "PRT",
+   "measure": "payment_index_2019",
+   "year": 2023,
+   "why": "the 2022-23 rise in interest rates, on top of the change in house prices"
+  },
+  {
+   "iso3": "PRT",
+   "measure": "payment_squeeze_index_2019",
+   "year": 2023,
+   "why": "the 2022-23 rise in interest rates, on top of the change in house prices"
+  },
+  {
+   "iso3": "USA",
+   "measure": "payment_index_2019",
+   "year": 2022,
+   "why": "the 2022-23 rise in interest rates, on top of the change in house prices"
+  },
+  {
+   "iso3": "USA",
+   "measure": "payment_squeeze_index_2019",
+   "year": 2022,
+   "why": "the 2022-23 rise in interest rates, on top of the change in house prices"
+  }
+ ],
+ "gaps": [
+  {
+   "iso3": "FRA",
+   "measure": "young_housing_overburden_per_100",
+   "year": 2021,
+   "why": "Eurostat ilc_lvho07a has no value for France in 2021"
+  },
+  {
+   "iso3": "CHE",
+   "measure": "youth_fulltime_pay_cents_per_adult_dollar",
+   "year": 2021,
+   "why": "the Swiss earnings survey runs every two years"
+  },
+  {
+   "iso3": "CHE",
+   "measure": "youth_fulltime_pay_cents_per_adult_dollar",
+   "year": 2023,
+   "why": "the Swiss earnings survey runs every two years"
+  },
+  {
+   "iso3": "BRA",
+   "measure": "grads_in_nongrad_jobs_people",
+   "year": 2020,
+   "why": "only the 2019 and 2025 survey files are read (pipeline/sources/pnadc.py YEARS)"
+  },
+  {
+   "iso3": "BRA",
+   "measure": "grads_in_nongrad_jobs_people",
+   "year": 2021,
+   "why": "only the 2019 and 2025 survey files are read (pipeline/sources/pnadc.py YEARS)"
+  },
+  {
+   "iso3": "BRA",
+   "measure": "grads_in_nongrad_jobs_people",
+   "year": 2022,
+   "why": "only the 2019 and 2025 survey files are read (pipeline/sources/pnadc.py YEARS)"
+  },
+  {
+   "iso3": "BRA",
+   "measure": "grads_in_nongrad_jobs_people",
+   "year": 2023,
+   "why": "only the 2019 and 2025 survey files are read (pipeline/sources/pnadc.py YEARS)"
+  },
+  {
+   "iso3": "BRA",
+   "measure": "grads_in_nongrad_jobs_people",
+   "year": 2024,
+   "why": "only the 2019 and 2025 survey files are read (pipeline/sources/pnadc.py YEARS)"
+  },
+  {
+   "iso3": "BRA",
+   "measure": "grads_in_nongrad_jobs_per_100",
+   "year": 2020,
+   "why": "only the 2019 and 2025 survey files are read (pipeline/sources/pnadc.py YEARS)"
+  },
+  {
+   "iso3": "BRA",
+   "measure": "grads_in_nongrad_jobs_per_100",
+   "year": 2021,
+   "why": "only the 2019 and 2025 survey files are read (pipeline/sources/pnadc.py YEARS)"
+  },
+  {
+   "iso3": "BRA",
+   "measure": "grads_in_nongrad_jobs_per_100",
+   "year": 2022,
+   "why": "only the 2019 and 2025 survey files are read (pipeline/sources/pnadc.py YEARS)"
+  },
+  {
+   "iso3": "BRA",
+   "measure": "grads_in_nongrad_jobs_per_100",
+   "year": 2023,
+   "why": "only the 2019 and 2025 survey files are read (pipeline/sources/pnadc.py YEARS)"
+  },
+  {
+   "iso3": "BRA",
+   "measure": "grads_in_nongrad_jobs_per_100",
+   "year": 2024,
+   "why": "only the 2019 and 2025 survey files are read (pipeline/sources/pnadc.py YEARS)"
+  }
+ ],
+ "tax_cliffs": [
+  {
+   "iso3": "CHE",
+   "region": "",
+   "lower_gross": 22680.0,
+   "upper_gross": 22681.0,
+   "why": "second-pillar pension contributions start at the entry threshold"
+  },
+  {
+   "iso3": "CHE",
+   "region": "ZH",
+   "lower_gross": 22680.0,
+   "upper_gross": 22681.0,
+   "why": "second-pillar pension contributions start at the entry threshold"
+  },
+  {
+   "iso3": "DEU",
+   "region": "",
+   "lower_gross": 7236.0,
+   "upper_gross": 7237.0,
+   "why": "above the minijob limit the childless care surcharge starts on the reduced pay base"
+  },
+  {
+   "iso3": "USA",
+   "region": "CO/Denver",
+   "lower_gross": 5999.0,
+   "upper_gross": 6000.0,
+   "why": "Denver's monthly occupational privilege tax starts"
+  },
+  {
+   "iso3": "USA",
+   "region": "OR",
+   "lower_gross": 100000.0,
+   "upper_gross": 100001.0,
+   "why": "Oregon's exemption credit is lost above 100,000"
+  },
+  {
+   "iso3": "USA",
+   "region": "OR/Portland",
+   "lower_gross": 100000.0,
+   "upper_gross": 100001.0,
+   "why": "Oregon's exemption credit is lost above 100,000"
+  },
+  {
+   "iso3": "USA",
+   "region": "PA/Pittsburgh",
+   "lower_gross": 11999.0,
+   "upper_gross": 12000.0,
+   "why": "Pittsburgh's local services tax starts"
+  }
+ ],
+ "no_series": [
+  {
+   "iso3": "CHN",
+   "measure": "rent_index_2019",
+   "why": "no open 2019 rent index"
+  },
+  {
+   "iso3": "IND",
+   "measure": "real_pay_index_2019",
+   "ends": 2024,
+   "why": "India's survey was redesigned in 2025 with no link to the old figures, so its pay series ends the year before"
+  }
+ ]
+}

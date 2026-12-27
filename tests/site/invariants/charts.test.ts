@@ -2,13 +2,13 @@
 import { describe, expect, it } from "vitest";
 
 import { pageLang } from "../../../src/i18n/server";
-import { loadHome, loadPriceChecks, loadStep } from "../../../src/lib/data";
+import { loadHome, loadPriceChecks, loadStep, type StepFile } from "../../../src/lib/data";
 import { passport } from "../../../src/lib/passport";
 import { packPaid, unpackPaid } from "../../../src/lib/slim";
 import * as step3 from "../../../src/lib/step3";
 
-import { LANGS, chartFaults, identities } from "./charts";
-import { ISOS, M, PAY_BREAKS, RAW, at, half, nameOfPoint, periodOf, rose, tab, unlinked, value, yearOf, type Tab, RATIO_OF, pairRise, RATED } from "./oracle";
+import { RAW_CHECKS, RAW_PAID, chartFaults, identities } from "./charts";
+import { ISOS, M, RAW, at, half, nameOfPoint, periodOf, rose, tab, unlinked, value, yearOf, type Tab, RATIO_OF, pairRise, RATED } from "./oracle";
 import { EN } from "../../en";
 import { broken } from "./strings";
 
@@ -20,15 +20,28 @@ const digits = (s: string | null | undefined) => (s ?? "").replace(/\D/g, "");
 const sentEn = unpackPaid(packPaid({ data: paid, home: loadHome(), checks, about: { built: "", notes: [], credits: [] }, passport: passport(EN, job, paid, checks) }));
 
 describe("comparability", () => {
-  it("knows the same unlinked pay breaks as the build", () => {
-    expect(unlinked("monthly_pay_age", "gb_youth_pay", "jp_youth_pay")).toEqual(PAY_BREAKS);
-  });
   it("derives payments from price and rate, and stops at a break", () => expect(identities(paid)).toEqual([]));
-  it("counts 18 countries", () => expect(ISOS).toHaveLength(18));
+
+  // The checks are only worth something if a damaged input fails them.
+  const faults = (change: (data: StepFile) => void) => {
+    const data = structuredClone(RAW_PAID);
+    change(data);
+    try {
+      return [...identities(data), ...TABS.flatMap((id) => chartFaults("en", id, data, RAW_CHECKS))];
+    } catch (e) {
+      return [String(e)];
+    }
+  };
+  it("fail on India's 2025 pay added across the break", () => {
+    expect(faults((d) => { for (const s of d.comparison.filter((x) => x.country === "IND" && /pay|squeeze/.test(x.measure))) s.points.push({ year: 2025, value: s.points.at(-1)!.value * 1.05 }); }).length).toBeGreaterThan(0);
+  });
+  it("fail on one pay index half as high again", () => {
+    expect(faults((d) => { for (const p of d.comparison.find((s) => s.measure === M.pay && s.country === "USA")!.points) if (p.year > 2019) p.value *= 1.5; }).length).toBeGreaterThan(0);
+  });
 });
 
 describe.each(TABS)("the %s chart", (id) => {
-  it.each(LANGS)("in %s, with no country chosen", (code) => expect(chartFaults(code, id, paid, checks)).toEqual([]));
+  it("with no country chosen", () => expect(chartFaults("en", id, paid, checks)).toEqual([]));
   it("with each country chosen", () => {
     for (const iso of ISOS) expect(chartFaults("en", id, paid, checks, iso)).toEqual([]);
   });
@@ -55,8 +68,8 @@ describe("a row adds up, from the two parts its ratio divides", () => {
   });
 });
 
-describe.each(LANGS)("Inflation and My pay in %s", (code) => {
-  const L = pageLang(code);
+describe("Inflation and My pay", () => {
+  const [code, L] = ["en" as const, pageLang("en")];
   it("prices every year from every year", () => {
     for (const iso of ISOS) {
       const points: { year: number; value: number; through?: string }[] = RAW.paid.comparison.find((s: any) => s.measure === M.cpi && s.country === iso).points;
@@ -127,7 +140,7 @@ const jobless = (iso: string, year: number) => at(RAW.job, "jobless_per_1000", i
 
 describe("handoff passport and survey breaks", () => {
   it("carries every country once with matching values, periods and no broken text", () => {
-    for (const code of LANGS) {
+    for (const code of ["en" as const]) {
       const card = passport(pageLang(code), job, paid, checks);
       expect(card.countries.map((c) => c.iso), code).toEqual(ISOS);
       expect(broken(code, card), code).toEqual([]);

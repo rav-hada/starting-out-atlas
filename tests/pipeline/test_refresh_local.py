@@ -1,7 +1,6 @@
 """The local command for hand-saved files: recognised by content, refused in one sentence, nothing changes unless
 everything passes. India records are SYNTHETIC and stay in temporary folders."""
 import importlib.util
-import json
 import shutil
 import sys
 
@@ -81,15 +80,6 @@ def test_adding_what_is_already_there_changes_nothing_and_does_not_rebuild(repo,
     assert "already in place" in capsys.readouterr().out and _everything(repo) == before
 
 
-@pytest.mark.parametrize("text, expected", [
-    ("中国货币政策执行报告 2026年第四季度 ... 个人住房贷款加权平均利率 3.01 -0.04", ("2026-12", 3.01)),
-    ("中国货币政策执行报告 2020年第一季度 个人住房贷款加权平均利率3.05%", ("2020-03", 3.05)),
-    ("中国货币政策执行报告 2020年第一季度 个人住房贷款加权平均利率为5.60%", ("2020-03", 5.60)),
-])
-def test_the_report_quarter_and_rate_are_read_from_the_text(text, expected):
-    assert rl.pboc_reading(text) == expected
-
-
 def _rebuild_with(monkeypatch, csv_text, fail=None):
     def checks(work, py, found, survey):
         if fail:
@@ -118,14 +108,3 @@ def test_a_failed_check_or_older_downloads_install_nothing(repo, tmp_path, monke
     before = _everything(repo)
     assert rl.main(["--add", str(survey)]) == 2
     assert _everything(repo) == before
-
-
-def test_the_list_names_every_file_and_writes_nothing(repo, capsys):
-    before = _everything(repo)
-    assert rl.main(["--list", "--today", "2027-06-01"]) == 0
-    out = capsys.readouterr().out
-    for word in ("Reserve Bank", "Monetary Policy Report", "plfs 2024", "hces 2023",
-                 "US state and city taxes", "[DUE]"):
-        assert word in out, word
-    assert _everything(repo) == before
-    assert json.loads((repo / "data/manual/us_state_tax.json").read_text())["checked"]

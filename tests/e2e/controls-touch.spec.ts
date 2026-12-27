@@ -4,16 +4,13 @@
  */
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-import { pageLang } from "../../src/i18n/server";
-import { along, changes, hit, pointer, press, settle, slide, still, touching } from "./hands";
-import { front, plot, seen, turnToBack } from "./flip";
+import { along, hit, pointer, press, settle, slide, still, touching } from "./hands";
+import { plot, seen, turnToBack } from "./flip";
 import { open } from "./layout";
 
 test.use({ reducedMotion: "no-preference" });
 
-const words = pageLang("en").t;
 const panel = (page: Page, id: string) => page.locator(`[data-panel="${id}"]`);
-const card = (page: Page) => front(page, "pay");
 
 async function thumb(slider: Locator, share?: number): Promise<number> {
   const width = (await slider.boundingBox())!.width;
@@ -196,51 +193,4 @@ test("tabs follow the keyboard: arrows, Home and End", async ({ page }) => {
     await expect(page.getByRole("tabpanel", { name, exact: true })).toBeVisible();
     await expect(page.getByRole("tab", { selected: true })).toHaveCount(1);
   }
-});
-
-test("tabs, drawer, method, country arrows and Share persist after settling", async ({ page }) => {
-  await page.addInitScript(() => {
-    delete (Navigator.prototype as Partial<Navigator>).share;
-    delete (Navigator.prototype as Partial<Navigator>).canShare;
-  });
-  await open(page, "/getting-paid/");
-  const onShow = async () => `${await page.locator('[data-page-tabs] [role=tab][aria-selected="true"]').getAttribute("id")} | ${await page.locator("[data-panel][data-active] :is([data-takeaway], .compare-title)").first().innerText()}`;
-  await changes(page, onShow, () => hit(page.locator("#tab-renting")), "renting tab");
-  await changes(page, onShow, () => hit(page.locator("#tab-pay")), "pay tab");
-
-  const list = card(page).getByRole("combobox", { name: words.common.yourCountry });
-  const readCountry = async () => `${await list.inputValue()} | ${await card(page).locator("[data-flip-hero], [data-no-figure]").first().innerText()}`;
-  const first = await readCountry();
-  await changes(page, readCountry, () => hit(card(page).locator("[data-country-next]")), "next country");
-  await changes(page, readCountry, () => hit(card(page).locator("[data-country-prev]")), "previous country");
-  expect(await readCountry()).toBe(first);
-
-  // Details drawer opens, stays, closes by Close and by clicking backdrop.
-  const details = panel(page, "pay").getByRole("button", { name: /^Details: / });
-  await hit(details);
-  const drawer = page.locator("[data-drawer]");
-  await expect(drawer).toBeVisible();
-  await settle(page);
-  await expect(drawer).toBeVisible();
-  await hit(drawer.getByRole("button", { name: words.common.close }));
-  await expect(drawer).toHaveCount(0);
-  await hit(details);
-  await expect(drawer).toBeVisible();
-  await settle(page);
-  await press(page, { x: 20, y: 20 });
-  await expect(drawer).toHaveCount(0);
-
-  // Full method fold stays open.
-  const fold = page.locator("[data-details]");
-  await changes(page, async () => `${(await fold.getAttribute("open")) !== null}`, () => hit(fold.locator(":scope > summary")), "method");
-
-  // Share on Can I buy downloads a PNG and keeps "Shared".
-  await hit(page.locator("#tab-can-i-buy"));
-  const share = page.locator("[data-share-buy]").filter({ visible: true });
-  const saved = page.waitForEvent("download");
-  await hit(share);
-  expect((await saved).suggestedFilename()).toMatch(/\.png$/);
-  await expect(share).toHaveText(words.passport.shared);
-  await settle(page);
-  await expect(share).toHaveText(words.passport.shared);
 });

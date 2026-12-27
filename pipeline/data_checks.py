@@ -12,14 +12,14 @@ import csv
 import datetime as dt
 import json
 import os
+import re
 import statistics
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from pipeline import adapters
 from pipeline.adapters import catalogue
 from pipeline.adapters.steps import JOBS_INPUTS
-from pipeline.config import period_end
+from pipeline.config import MANUAL, period_end
 from pipeline.harmonise import payment
 from pipeline.windows import NOT_COLLECTED, quarter_after, span, window_mean
 
@@ -32,40 +32,11 @@ DATASET_OF = {"hourly_pay": "EAR_EHRA", "monthly_pay_age": "EAR_EMTA", "ilo_unem
 # Largest believable change from one year to the next, by unit, before it must be explained.
 JUMP_LIMIT = {"index_2019": 0.30, "cents_per_dollar": 0.30, "per_1000": 0.60, "per_100": 0.60, "people": 0.60,
               "ppp_usd_per_hour": 0.30, "percent_a_year": 2.0, "jobs": 0.80, "per_100_openings": 1.50}
-# (iso3, measure, year) -> why the jump is real.
-EXPLAINED_JUMPS: dict[tuple, str] = {
-    **{("CAN", m, 2020): "pandemic lockdowns: Labour Force Survey unemployment rose in every age group"
-       for m in ("jobless_people", "jobless_people_25_34", "jobless_per_1000", "jobless_per_1000_25_34")},
-    ("USA", "long_jobless_people", 2021): "people who lost work in spring 2020 passed one year without it in 2021",
-    # The 2022-23 rise in central bank rates, visible month by month in mortgage_rates.csv; prices add to the payment.
-    **{(iso, "mortgage_rate", year): "the 2022-23 rise in interest rates" for iso, year in
-       (("AUT", 2023), ("BRA", 2022), ("CAN", 2023), ("ITA", 2023), ("POL", 2022), ("PRT", 2023))},
-    **{(iso, m, year): "the 2022-23 rise in interest rates, on top of the change in house prices"
-       for iso, year, measures in (
-           ("BRA", 2022, ("payment_index_2019",)), ("ESP", 2023, ("payment_index_2019",)),
-           ("GBR", 2022, ("payment_index_2019", "payment_squeeze_index_2019")), ("ITA", 2023, ("payment_index_2019",)),
-           ("GBR", 2023, ("payment_squeeze_index_2019",)),  # April pay, the year to March of the rise
-           ("POL", 2022, ("payment_index_2019", "payment_squeeze_index_2019")),
-           ("PRT", 2023, ("payment_index_2019", "payment_squeeze_index_2019")),
-           ("USA", 2022, ("payment_index_2019", "payment_squeeze_index_2019")))
-       for m in measures},
-}
-# (iso3, measure, missing year) -> why the publisher has no figure.
-EXPLAINED_GAPS: dict[tuple, str] = {
-    ("FRA", "young_housing_overburden_per_100", 2021): "Eurostat ilc_lvho07a has no value for France in 2021",
-    **{("CHE", "youth_fulltime_pay_cents_per_adult_dollar", y): "the Swiss earnings survey runs every two years"
-       for y in (2021, 2023)},
-    **{("BRA", m, y): "only the 2019 and 2025 survey files are read (pipeline/sources/pnadc.py YEARS)"
-       for m in ("grads_in_nongrad_jobs_people", "grads_in_nongrad_jobs_per_100") for y in range(2020, 2025)},
-}
-# (iso3, region, lower gross, upper gross) -> why the marginal rate leaves 0 to 75%.
-TAX_CLIFFS: dict[tuple, str] = {
-    **{("CHE", r, 22680.0, 22681.0): "second-pillar pension contributions start at the entry threshold" for r in ("", "ZH")},
-    ("DEU", "", 7236.0, 7237.0): "above the minijob limit the childless care surcharge starts on the reduced pay base",
-    ("USA", "CO/Denver", 5999.0, 6000.0): "Denver's monthly occupational privilege tax starts",
-    **{("USA", r, 100000.0, 100001.0): "Oregon's exemption credit is lost above 100,000" for r in ("OR", "OR/Portland")},
-    ("USA", "PA/Pittsburgh", 11999.0, 12000.0): "Pittsburgh's local services tax starts",
-}
+# Faults a person has read the publisher's page about and accepted, each with its reason.
+_REVIEWED = json.loads((MANUAL / "reviewed_data_faults.json").read_text())
+EXPLAINED_JUMPS = {(e["iso3"], e["measure"], e["year"]): e["why"] for e in _REVIEWED["jumps"]}
+EXPLAINED_GAPS = {(e["iso3"], e["measure"], e["year"]): e["why"] for e in _REVIEWED["gaps"]}
+TAX_CLIFFS = {(e["iso3"], e["region"], e["lower_gross"], e["upper_gross"]): e["why"] for e in _REVIEWED["tax_cliffs"]}
 # Below this yearly pay (local money) a flat minimum charge can take everything, so only the sign of net is checked.
 TINY_PAY = 1000
 
@@ -483,7 +454,7 @@ def no_unexplained_jumps(data: Data) -> list[str]:
             small = small or (r["unit"] == "people" and abs(b - a) < 100_000)
             if change > limit and not small and r["break_in_series"] != "1":
                 out.append(f"{iso} {measure} {year}: {a:,.2f} -> {b:,.2f} in one year. Check the source; if it is "
-                           "real, add it to EXPLAINED_JUMPS with the reason.")
+                           "real, add it to data/manual/reviewed_data_faults.json with the reason.")
     return out
 
 
@@ -602,7 +573,7 @@ def take_home_is_below_gross(data: Data) -> list[str]:
             marginal = 1 - (n1 - n0) / (g1 - g0)
             if not -0.001 <= marginal <= 0.75 and (iso, region, g0, g1) not in TAX_CLIFFS:
                 out.append(f"{where}: marginal rate {marginal:.0%} between {g0:,.0f} and {g1:,.0f}. Check the tax "
-                           "rules; a real cliff goes into TAX_CLIFFS with the reason.")
+                           "rules; a real cliff goes into data/manual/reviewed_data_faults.json with the reason.")
     for c in data.public.get("home-affordability", {}).get("countries", []):
         out += [f"{c['iso3']} take-home {t.get('region') or 'national'} {t['period_label']}: net {t['net']:,} above "
                 f"gross {t['gross']:,}. Rebuild." for t in c.get("take_home", []) if t["net"] > t["gross"]]
@@ -739,31 +710,266 @@ def nothing_is_dated_after_the_build(data: Data) -> list[str]:
     return out
 
 
-def manifest_matches(data: Data) -> list[str]:
-    files = adapters.file_digests({"clean": (data.root / "data" / "clean", "*.csv"),
-                                   "public": (data.root / "public" / "data", "*.json"),
-                                   "schemas": (data.root / "schemas", "*.json")})
-    wrong, _ = adapters.verify(data.manifest, catalogue.ADAPTERS, data.tables, files, data.built())
-    return [f"{line}. Run the build again and commit its files." for line in wrong]
-
-
 CHECKS = (survey_changed_marks_only_declared_breaks, since_only_after_a_declared_gap, unspliced_breaks, unlinked_breaks_end_job_series, spliced_breaks_are_flagged, ratios_equal_their_parts, ratio_windows_match, payment_index_from_rates_and_prices,
           base_year_is_100, comparable_flags_follow_the_parts, units_and_ages_are_stated, no_silent_year_gaps,
           no_unexplained_jumps, stored_values_match_public, home_tool_matches_tables, cities_are_believable,
           take_home_is_below_gross, rates_are_in_range_and_monthly, index_inputs_are_current, no_row_appears_twice,
           countries_are_not_swapped, sources_are_credited_with_a_licence, no_residex_by_default,
           nothing_is_dated_after_the_build, through_is_stated_and_not_in_the_future, windows_hold_no_unlinked_break,
-          job_ratios_share_their_window, manifest_matches)
+          job_ratios_share_their_window)
 
 
-def present(data: Data) -> dict[str, bool]:
-    """Which of the shapes in docs/v2/plan.md the data has."""
-    measures = {r["measure"] for _, r in data.comparable()}
-    countries = data.public.get("home-affordability", {}).get("countries", [])
-    return {
-        "payment squeeze measures": {"mortgage_rate", "payment_index_2019", "payment_squeeze_index_2019"} <= measures,
-        "mortgage_rates table": "mortgage_rates" in data.tables,
-        "home_pay table": "home_pay" in data.tables,
-        "city pay in the home tool": any(c.get("pay") for x in countries for c in x["cities"]),
-        "take-home by region": any("region" in r for r in data.tables.get("home_take_home", [])),
-    }
+# ---- Rules over the committed files, read from the repository itself (not from a `Data`).
+
+def known_values(tables: dict[str, list[dict]], exact: bool = False) -> list[str]:
+    """Facts checked against the publishers' own pages on 21 Dec 2026. The offline fixture build must match them exactly;
+    the committed tables, which the weekly refresh rewrites, within a margin wide enough for routine revisions and
+    narrow enough to catch a broken source."""
+    out: list[str] = []
+
+    def rows(name, **match):
+        return [r for r in tables.get(name, []) if all(r[k] == v for k, v in match.items())]
+
+    def value(name, col, **match):
+        found = rows(name, **match)
+        if len(found) != 1:
+            out.append(f"{name} {match}: {len(found)} rows where one is known")
+            return None
+        return float(found[0][col])
+
+    def near(label, got, want, margin, fixture_slack=0.5):
+        if got is None:
+            return
+        if abs(got - want) > (fixture_slack if exact else margin * want):
+            out.append(f"{label}: {got:g} is not {want:g}" + ("" if exact else f" within {margin:.0%}"))
+
+    peak = [r for r in rows("jobless", iso3="USA") if r["youth_jobless_thousands"]]
+    if peak and not 2009 <= int(max(peak, key=lambda r: float(r["youth_jobless_thousands"]))["year"]) <= 2011:
+        out.append("USA youth joblessness no longer peaks around 2010")
+    for year, want in (("2026", 8245), ("2019", 7580)):
+        near(f"USA 25-34 living with parents {year}", value("living_with_parents", "at_home_thousands", iso3="USA", year=year), want, 0.05)
+    for year, want in (("2019", 140), ("2025", 231)):
+        near(f"USA jobless over a year {year}", value("long_jobless", "jobless_12m_plus_thousands", iso3="USA", year=year), want, 0.15)
+    if rows("long_jobless", iso3="CAN"):
+        out.append("long_jobless has Canada, which ILOSTAT leaves incomplete (the comparable table has it)")
+    for year, want in (("2019", 27), ("2025", 30)):  # rent over graduate pay, cents on the dollar
+        near(f"USA rent per graduate dollar {year}", value("rent_share_us", "rent_cents_per_grad_dollar", year=year), want, 0.05)
+    canada = {r["year"]: float(r["value"]) for r in rows("comparable_step1_job", iso3="CAN", measure="long_jobless_people")}
+    for year, want in (("2019", 10400), ("2025", 40300)):  # Statistics Canada 14-10-0342-01
+        near(f"CAN jobless over a year {year}", canada.get(year), want, 0.15, fixture_slack=100)
+    for r in rows("long_jobless"):
+        if r["jobless_thousands"] and float(r["jobless_12m_plus_thousands"]) > float(r["jobless_thousands"]):
+            out.append(f"{r['iso3']} {r['year']}: more people jobless over a year than jobless at all")
+    for r in rows("living_with_parents"):
+        if not 0 < float(r["per_100"]) < 100 or float(r["at_home_thousands"]) >= float(r["population_thousands"]):
+            out.append(f"{r['iso3']} {r['year']} {r['age']}: living with parents is not a share of the population")
+    for r in rows("grads_us_monthly"):
+        if not 20 < float(r["recent_grad_underemployed_pct"]) < 60:
+            out.append(f"USA {r['date']}: recent graduates underemployed {r['recent_grad_underemployed_pct']}%")
+    return out
+
+
+def known_values_hold(data: Data) -> list[str]:
+    return known_values(data.tables)
+
+
+def committed_files_are_what_the_tables_give(data: Data) -> list[str]:
+    """public/data/*.json is exactly what data/clean/*.csv gives: no hand-typed numbers."""
+    from pipeline import home, price_checks, schemas, steps
+    out = []
+    for name, make in steps.STEPS.items():
+        doc = data.public[name]
+        rebuilt = schemas.FILES[name].model_validate(make(data.tables, doc["meta"]["built"])).model_dump(mode="json", exclude_none=True)
+        if rebuilt != doc:
+            out.append(f"{name}.json differs from data/clean. Rebuild with pipeline/build.py.")
+    doc = data.public["home-affordability"]
+    rebuilt = schemas.HomeAffordability.model_validate(home.make(data.tables, doc["meta"]["built"], home.SOURCES)).model_dump(mode="json", exclude_none=True)
+    if rebuilt != doc:
+        out.append("home-affordability.json differs from data/clean. Rebuild with pipeline/build.py.")
+    checks = data.public["price-checks"]
+    rebuilt = schemas.PriceChecks.model_validate(price_checks.make(data.tables, checks["meta"]["built"])).model_dump(mode="json", exclude_none=True)
+    if rebuilt != checks:
+        out.append("price-checks.json differs from data/clean. Rebuild with pipeline/build.py.")
+    for name in (*schemas.FILES, *schemas.TOOLS):
+        if json.loads((data.root / "schemas" / f"{name}.schema.json").read_text()) != schemas.json_schema(name):
+            out.append(f"schemas/{name}.schema.json is out of date. Run pipeline/build.py --schemas.")
+    return out
+
+
+def pay_checks_hold_together(data: Data) -> list[str]:
+    out = []
+    for r in data.tables["pay_checks"]:
+        if not (r["from"] < r["to"] and r["through"].startswith(r["to"][:4]) and 50 < float(r["real_pay_index"]) < 200):
+            out.append(f"{r['iso3']} second pay count: dates or index out of range")
+        if r["after_inflation"] == "1" and abs(float(r["real_pay_index"]) - 100 * float(r["value_to"]) / float(r["value_from"])) > 0.02:
+            out.append(f"{r['iso3']} second pay count: already after prices, but the index is not the two values divided")
+    return out
+
+
+def every_economy_is_compared_with_an_honest_gap_label(data: Data) -> list[str]:
+    from pipeline import schemas
+    from pipeline.config import COUNTRIES
+    out = []
+    for name in schemas.FILES:
+        doc = data.public[name]
+        by = {c["country"]: c for c in doc["compared"]}
+        if set(by) != set(COUNTRIES):
+            out.append(f"{name}: compared lists {sorted(set(by) ^ set(COUNTRIES))} wrongly")
+        lead = next(m["id"] for m in doc["measures"] if m["lead"])
+        have = {s["country"] for s in doc["comparison"] if s["measure"] == lead}
+        for iso, row in by.items():
+            if (iso in have) == bool(row.get("no_comparable_data")) or (iso not in have and row.get("note") != "no comparable data"):
+                out.append(f"{name} {iso}: the gap label does not match whether {lead} is there")
+    return out
+
+
+def every_country_has_the_core_figures(data: Data) -> list[str]:
+    """Base year and newest year for each core measure, bar the gaps and early ends in data/manual/reviewed_data_faults.json."""
+    from pipeline.config import BASE_YEAR, COUNTRIES
+    out = []
+    gaps = {(e["measure"], e["iso3"]): e for e in _REVIEWED["no_series"]}
+    for table, measure in (("comparable_step1_job", "jobless_per_1000"), ("comparable_step3_paid", "real_pay_index_2019"),
+                           ("comparable_step3_paid", "rent_index_2019"), ("comparable_step3_paid", "house_price_index_2019")):
+        have = {(r["iso3"], int(r["year"])) for r in data.tables[table] if r["measure"] == measure}
+        latest = max(y for _, y in have)
+        for iso in COUNTRIES:
+            note = gaps.get((measure, iso))
+            years = [y for i, y in have if i == iso]
+            if note and "ends" not in note:
+                if years:
+                    out.append(f"{iso} {measure}: now has figures; take it off no_series")
+                continue
+            end = note["ends"] if note else max(years, default=0)
+            if not note and end < latest - 1:  # sources reach different quarters, China counts once a year: a year back is the floor
+                out.append(f"{iso} {measure}: stops in {end}, the others in {latest}")
+            if (iso, BASE_YEAR) not in have or (iso, end) not in have or (iso, end + 1) in have:
+                out.append(f"{iso} {measure}: no figure for {BASE_YEAR} or {end}")
+    return out
+
+
+def no_row_has_a_duplicate_key(data: Data) -> list[str]:
+    """One row per key in every clean table, including the ones no adapter owns."""
+    keys = {f"comparable_{s}": ("iso3", "year", "measure") for s in STEPS}
+    keys |= {t: ("iso3", "year") for t in ("cpi", "jobless", "neet", "pay", "long_jobless")}
+    keys |= {t: ("year",) for t in ("grad_wages_us", "rent_share_us", "us_cpi")}
+    keys |= {"grads_us_monthly": ("date",), "rent": ("iso3", "date", "measure"), "living_with_parents": ("iso3", "year", "age"),
+             "overqualification_ca": ("iso3", "census_year", "age"), "home_places": ("iso3", "city"),
+             "home_prices": ("iso3", "city", "date"), "home_rents": ("iso3", "city", "date"), "home_rates": ("iso3", "date"),
+             "home_rate_steps": ("iso3", "date", "loan_share"), "home_rules": ("iso3", "rule", "region"),
+             "home_take_home": ("iso3", "region", "year", "gross"), "home_tax_bands": ("iso3", "kind", "region", "over"),
+             "home_us_costs": ("iso3", "city"), "home_pay": ("iso3", "city", "date", "age"),
+             "youth_pay_annual": ("iso3", "year", "age"), "mortgage_rates": ("iso3", "date"), "savings_returns": ("iso3", "kind"),
+             "home_cities": ("iso3", "city"), "india_stamp_duty": ("iso3", "state", "kind", "over"),
+             "inflation_counts": ("iso3", "side", "label"), "inflation_methods": ("iso3",), "pay_checks": ("iso3",)}
+    out = []
+    for table, cols in keys.items():
+        seen: set = set()
+        for r in data.tables.get(table, []):
+            k = tuple(r[c] for c in cols)
+            if k in seen:
+                out.append(f"{table}: {dict(zip(cols, k))} appears twice")
+            seen.add(k)
+    return out
+
+
+# Publishers whose terms do not allow their figures here; see docs/sources.md.
+CLOSED_PUBLISHERS = re.compile(r"zillow|freddie|greix|immowelt|magicbricks|hompa|swissrei|interhyp|moneypark|experian|finanztip|"
+                               r"firstrungnow|jilpt|numbeo|pnb", re.I)
+
+
+def no_figure_comes_from_a_closed_publisher(data: Data) -> list[str]:
+    files = [*(data.root / "data" / "clean").glob("*.csv"), *(data.root / "public" / "data").glob("*.json")]
+    return [f"{f.name} names a publisher whose figures may not be republished" for f in files if CLOSED_PUBLISHERS.search(f.read_text())]
+
+
+def every_source_is_credited_by_its_link(data: Data) -> list[str]:
+    credits = (data.root / "CREDITS.md").read_text()
+    out = []
+    for name, doc in data.public.items():
+        for s in doc.get("meta", {}).get("sources", []):
+            # The brackets of a Markdown link, so a shorter address cannot pass inside a longer one.
+            if f"(<{s['url']}>)" not in credits and f"({s['url']})" not in credits:
+                out.append(f"{name}.json: {s['id']} {s['url']} is not in CREDITS.md")
+    return out
+
+
+def the_registry_traces_every_figure(data: Data) -> list[str]:
+    """Every source on the site has its terms, every measure and city is in the glossary, and a source lists only its own tables."""
+    from pipeline import registry
+    docs = {n: data.public[n] for n in (*registry.STEP_FILES, "home-affordability", "price-checks", "sources", "glossary")}
+    out = []
+    listed = {s["id"]: s for s in docs["sources"]["meta"]["sources"]}
+    for name in (*registry.STEP_FILES, "home-affordability", "price-checks"):
+        for s in docs[name]["meta"]["sources"]:
+            if f"{name}.json" not in listed.get(s["id"], {}).get("used_in", ()) or listed[s["id"]]["url"] != s["url"]:
+                out.append(f"sources.json does not list {s['id']} as used in {name}.json with its link")
+    out += [f"sources.json: {i} has no licence, licence link or datasets" for i, s in listed.items()
+            if not (s["licence"] and s["licence_url"] and s["datasets"])]
+    metrics = {m["id"]: m for m in docs["glossary"]["metrics"]}
+    for name in registry.STEP_FILES:
+        for row in docs[name]["comparison"]:
+            entry = next((c for c in metrics.get(row["measure"], {}).get("countries", []) if c["iso3"] == row["country"]), None)
+            if not entry or entry["latest"] != str(max(p["year"] for p in row["points"])):
+                out.append(f"glossary: {row['country']} {row['measure']} is missing or not at its newest year")
+    cities = {(c["iso3"], c["name"]) for c in docs["glossary"]["cities"]}
+    wanted = {(c["iso3"], x["name"]) for c in docs["home-affordability"]["countries"] for x in c["cities"]}
+    out += [f"glossary: city {k} is {'missing' if k in wanted else 'not in the home tool'}" for k in sorted(cities ^ wanted)]
+    owners = registry._owners({n: docs[n] for n in registry.STEP_FILES})
+    out += [f"sources.json: {sid} lists table {d}, which is not its own" for sid, s in listed.items() for d in s["datasets"]
+            if d not in registry._owned(sid, [d], owners)]
+    out += [f"{n}: the notice on commercial use is missing" for n in ("sources", "glossary")
+            if "Commercial use needs prior written approval" not in docs[n]["meta"]["use"]]
+    return out
+
+
+# Read only inside one step table, so not listed in data/refresh_schedule.json by their own id. Add none.
+UNSCHEDULED = {"census_cps", "dfe_glms", "destatis_earnings", "estat_bsws", "estat_census", "estat_jp", "eurostat_oq",
+               "ibge_census", "ibge_pnadc", "statcan_lfs"}
+
+
+def the_schedule_covers_every_source(data: Data) -> list[str]:
+    from pipeline import home
+    schedule = json.loads((data.root / "data" / "refresh_schedule.json").read_text())
+    covered = {i for s in schedule["sources"] for i in [s["id"], *s.get("covers", [])]}
+    wanted = {s["id"] for s in home.SOURCES} | {i.source for i in catalogue.INPUTS} | {a.id.split(":")[0] for a in catalogue.ADAPTERS}
+    out = [f"data/refresh_schedule.json does not cover source {i}" for i in sorted(wanted - covered - UNSCHEDULED)]
+    return out + [f"data/refresh_schedule.json: {s['id']} is fetched by hand but says nothing about what a person must do"
+                  for s in schedule["sources"] if s["fetch"].startswith("manual") and not s.get("hand")]
+
+
+def the_refresh_workflow_keeps_its_promises(data: Data) -> list[str]:
+    """Policy of .github/workflows/refresh-data.yml, read as text: no secret beyond two free keys, nothing reaches main,
+    writing rights only where a branch is pushed."""
+    path = data.root / ".github" / "workflows" / "refresh-data.yml"
+    if not path.exists():
+        return []
+    text = path.read_text()
+    out = []
+    if set(re.findall(r"secrets\.(\w+)", text)) - {"BLS_API_KEY", "FRED_API_KEY"}:
+        out.append("refresh-data.yml needs a secret beyond the two free API keys")
+    if "HEAD:main" in text or "REFRESH_PUBLISH" in text or [ln.strip() for ln in text.splitlines() if "git push" in ln] != ['git push origin "HEAD:refs/heads/$branch"']:
+        out.append("refresh-data.yml can push somewhere other than its own data-refresh branch")
+    jobs = text[text.index("\njobs:\n"):]
+    head = lambda job: (re.search(rf"^  {job}:\n(.*?)(?=^  [a-z]+:\n|\Z)", jobs, re.M | re.S) or [""] * 2)[1].split("steps:")[0]  # noqa: E731
+    if "\npermissions: {}\n" not in text or ": write" in head("data") or ": write" in head("gates"):
+        out.append("refresh-data.yml gives writing rights to a job that only reads, or lists no permissions")
+    return out
+
+
+FILE_RULES = (known_values_hold, committed_files_are_what_the_tables_give, pay_checks_hold_together,
+              every_economy_is_compared_with_an_honest_gap_label, every_country_has_the_core_figures, no_row_has_a_duplicate_key,
+              no_figure_comes_from_a_closed_publisher, every_source_is_credited_by_its_link, the_registry_traces_every_figure,
+              the_schedule_covers_every_source, the_refresh_workflow_keeps_its_promises)
+
+
+def main(root: Path | None = None) -> int:
+    """`python -m pipeline.data_checks`: every check over the committed files. One line per fault; exit 1 if any."""
+    data = Data.load(root or Path(__file__).resolve().parents[1])
+    faults = [f"{c.__name__}: {m}" for c in (*CHECKS, *FILE_RULES) for m in c(data)]
+    print("\n".join(faults[:40]) + (f"\n… and {len(faults) - 40} more" if len(faults) > 40 else ""))
+    print(f"data checks {'FAILED: ' + str(len(faults)) + ' faults' if faults else 'passed: ' + str(len(CHECKS) + len(FILE_RULES)) + ' rules'}")
+    return 1 if faults else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

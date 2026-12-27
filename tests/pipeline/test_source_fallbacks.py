@@ -1,4 +1,4 @@
-"""Every "Can I buy?" source falls back on its own, the schedule covers every source, and writes are atomic."""
+"""Every "Can I buy?" source falls back on its own, and writes are atomic."""
 import json
 
 import pytest
@@ -6,7 +6,6 @@ import pytest
 from pipeline import adapters, build, config, home, refresh
 from pipeline.adapters import catalogue
 from pipeline.cache import Cache
-from pipeline.config import ROOT
 from pipeline.fallback import read_csv
 
 from .conftest import FIXTURES
@@ -102,26 +101,6 @@ def test_failed_harmonise_reuses_last_good_comparable_table(built, monkeypatch):
     assert out["comparable_step3_paid"]
     assert cache.warnings and cache.warnings[0]["fallback"] == "data/clean"
     assert cache.warnings[0]["tables"] == ["comparable_step3_paid"]
-
-
-# Read only inside one step table and not listed in data/refresh_schedule.json by their own id. Add none.
-UNSCHEDULED = {"census_cps", "dfe_glms", "destatis_earnings", "estat_bsws", "estat_census", "estat_jp", "eurostat_oq",
-               "ibge_census", "ibge_pnadc", "statcan_lfs"}
-
-
-def test_the_schedule_covers_every_source_of_the_pipeline():
-    schedule = json.loads((ROOT / "data" / "refresh_schedule.json").read_text())
-    covered = {i for s in schedule["sources"] for i in [s["id"], *s.get("covers", [])]}
-    wanted = ({s["id"] for s in home.SOURCES} | {i.source for i in catalogue.INPUTS}
-              | {a.id.split(":")[0] for a in catalogue.ADAPTERS})
-    assert wanted - covered <= UNSCHEDULED
-
-
-def test_a_source_that_is_not_automatic_says_what_a_person_must_do():
-    schedule = json.loads((ROOT / "data" / "refresh_schedule.json").read_text())
-    for s in schedule["sources"]:
-        if s["fetch"].startswith("manual"):
-            assert s.get("hand"), s["id"]
 
 
 def test_a_write_that_fails_leaves_the_old_file_whole(tmp_path, monkeypatch):

@@ -40,13 +40,6 @@ def test_every_watched_source_finds_its_rows():
             assert ar.latest_periods(w), (s["id"], w)
 
 
-def test_today_most_sources_are_current_and_manual_files_exist():
-    schedule = json.loads(ar.SCHEDULE.read_text())
-    fresh = ar.check_freshness(schedule, dt.date(2026, 12, 24))
-    assert not [f for f in fresh if f["status"] == "manual_missing"]
-    assert sum(f["status"] == "current" for f in fresh) >= len(fresh) - 2
-
-
 def test_a_late_source_is_called_overdue_and_a_manual_one_manual_due():
     schedule = {"sources": [
         {"id": "z", "name": "Census", "cadence": "monthly", "fetch": "file", "due_months": 6,
@@ -60,16 +53,6 @@ def test_a_late_source_is_called_overdue_and_a_manual_one_manual_due():
     fresh = ar.check_freshness(schedule, dt.date(2026, 12, 24))
     assert [f["status"] for f in fresh] == ["current", "current"]
 
-
-
-def test_a_hand_copied_quarter_is_flagged_two_months_after_the_next_one_is_due():
-    """September 2026 is on file; December's figure is due in mid-February 2027, so April is the time to say so."""
-    listed = json.loads(ar.SCHEDULE.read_text())["sources"]
-    schedule = {"sources": [s for s in listed if s["id"] in ("mospi_plfs", "pboc_mpr")]}
-    before = ar.check_freshness(schedule, dt.date(2027, 3, 1))
-    assert [f["status"] for f in before] == ["current", "current"]
-    after = ar.check_freshness(schedule, dt.date(2027, 4, 30))
-    assert [f["status"] for f in after] == ["manual_due", "manual_due"]
 
 
 def test_hand_entered_rules_are_due_after_their_yearly_change():

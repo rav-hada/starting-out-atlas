@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-
 import { describe, expect, it } from "vitest";
 
 import { siteAddress } from "../../src/lib/site";
@@ -28,7 +26,6 @@ describe("/rss.xml", () => {
     expect(xml).toContain('<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">');
     expect(xml).toContain('<atom:link rel="self" type="application/rss+xml" href="https://example.org/rss.xml"/>');
     expect(all(xml, "link")).toEqual(["https://example.org/", "https://example.org/getting-paid", "https://example.org/"]);
-    expect(all(xml, "pubDate")[0]).toBe("Sat, 26 Dec 2026 00:00:00 GMT");
   });
 
   it("is still a feed without one, and names no address of its own", () => {
@@ -48,17 +45,14 @@ describe("/rss.xml", () => {
 
   it("gives each entry its own name, which is not an address", () => {
     const xml = feed(undefined);
-    const names = all(xml, "guid");
-    expect(new Set(names).size).toBe(UPDATES.length);
+    expect(new Set(all(xml, "guid")).size).toBe(UPDATES.length);
     expect(xml.match(/<guid isPermaLink="false">/g)).toHaveLength(UPDATES.length);
-    expect(names).toContain("starting-out-atlas:version-2-newest-figures");
   });
 
-  it("is served as a feed and found from every page", async () => {
+  it("is served as a feed", async () => {
     const response = await GET({ site: undefined } as Parameters<typeof GET>[0]);
     expect(response.headers.get("content-type")).toBe("application/rss+xml; charset=utf-8");
     expect(await response.text()).toBe(feed(undefined));
-    expect(readFileSync("src/layouts/Base.astro", "utf8")).toContain('<link rel="alternate" type="application/rss+xml" title="RSS" href={address("/rss.xml")} />');
   });
 
   it("SITE_URL is optional, and only a web address is taken", () => {

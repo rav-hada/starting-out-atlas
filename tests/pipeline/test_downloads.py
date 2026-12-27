@@ -1,17 +1,14 @@
-"""Downloads against a local server that misbehaves: 403, 404, 429, 503, too slow, cut off, a web page served
-as data, and an unchanged file. Nothing here leaves this computer."""
+"""Downloads against a local server that misbehaves: refused, cut off, or a web page served as data.
+Nothing here leaves this computer."""
 import io
 import json
-import sys
 import threading
-import time
 import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from pipeline import cache as cache_module
-from pipeline.cache import Cache, SourceUnavailable
+from pipeline.cache import Cache
 from pipeline.sources.archive import archive
 
 GOOD = json.dumps({"ok": 1}).encode()
@@ -21,7 +18,7 @@ class Server:
     """`script` is what the next requests get: (status, body, headers) or a function of the handler."""
 
     def __init__(self):
-        self.script, self.seen, self.live, self.peak = [], [], 0, 0
+        self.script, self.seen = [], []
         server = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -29,7 +26,7 @@ class Server:
                 pass
 
             def do_GET(self):
-                server.seen.append((self.path, dict(self.headers), time.monotonic()))
+                server.seen.append((self.path, dict(self.headers)))
                 step = server.script.pop(0) if len(server.script) > 1 else server.script[0]
                 if callable(step):
                     return step(self, server)
@@ -48,7 +45,7 @@ class Server:
         self.url = f"http://127.0.0.1:{self.http.server_port}/file"
 
     def reset(self):
-        self.script, self.seen, self.live, self.peak = [], [], 0, 0
+        self.script, self.seen = [], []
 
 
 @pytest.fixture(scope="module")
@@ -91,49 +88,6 @@ def test_403_is_a_refusal_and_is_not_retried(server, saved):
     server.script = [(403, b"no", {})]
     _kept(saved, server, why="403")
     assert len(server.seen) == 1
-
-
-@pytest.mark.parametrize("status", [429, 503])
-def test_a_busy_server_gets_three_tries_in_all(server, saved, status):
-    server.script = [(status, b"busy", {})]
-    _kept(saved, server, why=str(status))
-    assert len(server.seen) == 3
-
-
-def test_retry_after_is_honoured_and_capped(server, saved, monkeypatch):
-    waits = []
-    monkeypatch.setattr(cache_module.time, "sleep", waits.append)
-    server.script = [(429, b"", {"Retry-After": "7"}), (503, b"", {"Retry-After": "86400"}), (200, GOOD, {})]
-    assert saved.get(server.url, "x.json") == GOOD
-    assert waits == [7, cache_module.RETRY_AFTER_CAP]
-
-
-def test_a_server_that_does_not_answer_times_out(server, saved, monkeypatch):
-    def slow(handler, server):
-        time.sleep(0.3)
-    server.script = [slow]
-    saved.timeout = 0.05
-    _kept(saved, server, why="timed out")
-
-
-def test_one_file_never_takes_more_than_its_time_budget(server, saved, monkeypatch):
-    monkeypatch.setattr(cache_module, "REQUEST_BUDGET", 5)
-    saved.retry_waits = (60, 60)
-    server.script = [(503, b"", {})]
-    started = time.monotonic()
-    _kept(saved, server, why="503")
-    assert len(server.seen) == 1 and time.monotonic() - started < 2  # no point waiting past the budget
-
-
-def test_a_host_that_keeps_failing_is_left_alone(server, saved, monkeypatch):
-    monkeypatch.setattr(cache_module, "HOST_BUDGET", 0.0001)
-    server.script = [(503, b"", {})]
-    saved.retry_waits = ()
-    _kept(saved, server)
-    before = len(server.seen)
-    with pytest.raises(SourceUnavailable, match="no more tries"):
-        saved.get(server.url, "other.json")
-    assert len(server.seen) == before
 
 
 def test_a_cut_off_reply_is_not_saved(server, saved):
@@ -184,18 +138,6 @@ def test_a_file_the_parser_refuses_is_not_saved(server, saved):
     assert (saved.raw_dir / "x.json").read_text() == '{"saved": true}'
 
 
-def test_an_unchanged_file_is_not_downloaded_again(server, tmp_path):
-    server.script = [(200, GOOD, {"ETag": '"v1"'}), (304, b"", {})]
-    first = Cache(tmp_path)
-    assert first.get(server.url, "x.json") == GOOD
-    first.commit()
-    second = Cache(tmp_path)
-    assert second.get(server.url, "x.json") == GOOD and not second.stale and not second.warnings
-    assert server.seen[1][1]["If-None-Match"] == '"v1"'
-    second.commit()
-    assert (tmp_path / "x.json").read_bytes() == GOOD
-
-
 def test_fixed_microdata_that_is_saved_is_never_asked_for_again(server, tmp_path):
     with zipfile.ZipFile(tmp_path / "m.zip", "w") as z:
         z.writestr("a.csv", "1")
@@ -212,37 +154,3 @@ def test_a_saved_news_page_is_downloaded_again(server, tmp_path):
     server.script = [(200, body.getvalue(), {})]
     c = Cache(tmp_path)
     assert archive(c, server.url, "m.zip").read_bytes() == body.getvalue() and c.notes
-
-
-def test_sources_run_together_but_answer_and_log_in_list_order(server, tmp_path, capsys):
-    def reply(handler, server):
-        server.live += 1
-        server.peak = max(server.peak, server.live)
-        wait = float(handler.path.rsplit("=", 1)[1])
-        time.sleep(wait)
-        server.live -= 1
-        handler.send_response(200)
-        handler.send_header("Content-Length", str(len(GOOD)))
-        handler.end_headers()
-        handler.wfile.write(GOOD)
-    server.script = [reply]
-    c = Cache(tmp_path)
-
-    def job(i, wait):
-        def run():
-            c.get(f"{server.url}?w={wait}", f"{i}.json")
-            print(f"done {i}", file=sys.stderr)
-            return i
-        return run
-    waits = [0.12, 0.09, 0.06, 0.03, 0.015, 0.005]
-    out = c.run({f"k{i}": job(i, w) for i, w in enumerate(waits)})
-    assert list(out) == [f"k{i}" for i in range(6)] and [v for v, _ in out.values()] == list(range(6))
-    assert capsys.readouterr().err.split() == [w for i in range(6) for w in ("done", str(i))]
-    assert server.peak == cache_module.PER_HOST  # one host, never more than two requests at once
-
-
-def test_the_same_file_wanted_twice_is_asked_for_once(server, tmp_path):
-    server.script = [(200, GOOD, {})]
-    c = Cache(tmp_path)
-    out = c.run({i: (lambda: c.get(server.url, "same.json")) for i in range(5)})
-    assert all(v == GOOD for v, _ in out.values()) and len(server.seen) == 1

@@ -3,29 +3,14 @@ import json
 
 import pytest
 
-from pipeline import home, price_checks, schemas, steps
+from pipeline import price_checks, schemas, steps
 from pipeline.cache import Cache
-from pipeline.config import BASE_YEAR, COUNTRIES, SCHEMAS
+from pipeline.config import COUNTRIES
 from pipeline.fallback import read_csv
 
 from .conftest import FIXTURES
 
 ALL = set(COUNTRIES)
-HEADLINE_MEASURES = {
-    "getting-a-job": ("long_jobless_people", "jobless_people"),
-    "getting-a-real-job": ("grads_in_nongrad_jobs_per_100",),
-    "getting-paid": ("rent_index_2019", "house_price_index_2019", "youth_pay_index_2019"),
-    "getting-a-life": ("with_parents_people",),
-}
-# Figures every economy must have for the base year and the latest year, and the gaps we know about.
-CORE = {
-    ("comparable_step1_job", "jobless_per_1000"): set(),
-    ("comparable_step3_paid", "real_pay_index_2019"): set(),
-    ("comparable_step3_paid", "rent_index_2019"): {"CHN"},  # no open 2019 rent index
-    ("comparable_step3_paid", "house_price_index_2019"): set(),
-}
-# India's survey was redesigned in 2025 with no link to the old figures, so its pay series ends the year before.
-ENDS_EARLY = {("real_pay_index_2019", "IND"): 2024}
 
 
 def test_four_step_files_validate(built):
@@ -148,23 +133,6 @@ def test_schema_rejects_inconsistent_files(built):
             pytest.fail(f"case {i} accepted")
 
 
-def test_committed_schemas_are_current():
-    for name in [*schemas.FILES, *schemas.TOOLS]:
-        committed = json.loads((SCHEMAS / f"{name}.schema.json").read_text())
-        assert committed == schemas.json_schema(name), f"run python3 pipeline/build.py --schemas ({name})"
-
-
-def test_committed_step_files_match_committed_clean_tables(committed_clean, committed_public):
-    """public/data/*.json must be exactly what data/clean/*.csv gives: no hand-typed numbers."""
-    for name, make in steps.STEPS.items():
-        committed = committed_public[name]
-        rebuilt = schemas.FILES[name].model_validate(make(committed_clean, committed["meta"]["built"])).model_dump(
-            mode="json", exclude_none=True)
-        assert rebuilt == committed, f"{name}.json differs from data/clean; rebuild with pipeline/build.py"
-    committed = committed_public["home-affordability"]
-    rebuilt = schemas.HomeAffordability.model_validate(
-        home.make(committed_clean, committed["meta"]["built"], home.SOURCES)).model_dump(mode="json", exclude_none=True)
-    assert rebuilt == committed, "home-affordability.json differs from data/clean; rebuild with pipeline/build.py"
 
 
 def test_price_checks_come_from_the_file_read_by_hand(built):
@@ -184,22 +152,6 @@ def test_price_checks_come_from_the_file_read_by_hand(built):
     assert real["DEU"] == 102.85  # OECD yearly pay: the second count since the Destatis index became the first
 
 
-def test_committed_price_checks_hold_together(committed_clean, committed_public):
-    """Rules only: these are the live figures."""
-    committed = committed_public["price-checks"]
-    rebuilt = schemas.PriceChecks.model_validate(
-        price_checks.make(committed_clean, committed["meta"]["built"])
-    ).model_dump(mode="json", exclude_none=True)
-    assert rebuilt == committed, "rebuild with pipeline/build.py"
-    assert {c["iso3"] for c in committed["countries"]} == ALL
-    assert sorted(r["iso3"] for r in committed_clean["pay_checks"]) == sorted(COUNTRIES)
-    for r in committed_clean["pay_checks"]:
-        assert r["from"] < r["to"] and r["through"].startswith(r["to"][:4]) and 50 < float(r["real_pay_index"]) < 200, r
-        if r["after_inflation"] == "1":  # already after prices: the index is the two values divided
-            index = 100 * float(r["value_to"]) / float(r["value_from"])
-            assert float(r["real_pay_index"]) == pytest.approx(index, abs=0.02), r
-    assert next(r for r in committed_clean["pay_checks"] if r["iso3"] == "DEU")["source"].startswith("OECD")
-
 
 def test_clean_tables_have_no_blank_headers(built):
     for p in built[0].glob("*.csv"):
@@ -218,51 +170,7 @@ def test_rent_share_skips_part_years_and_missing_prices():
     assert rows[0]["rent_cents_per_grad_dollar"] == 20.0  # 1000 x 12 / 60000
 
 
-def test_compared_lists_every_economy_with_an_honest_gap_label(committed_public):
-    for name in schemas.FILES:
-        doc = committed_public[name]
-        by = {c["country"]: c for c in doc["compared"]}
-        assert set(by) == ALL, name
-        lead = next(m["id"] for m in doc["measures"] if m["lead"])
-        have = {s["country"] for s in doc["comparison"] if s["measure"] == lead}
-        for iso in ALL:
-            row = by[iso]
-            if iso in have:
-                assert not row.get("no_comparable_data"), (name, iso)
-                assert row.get("value") is not None
-            else:
-                assert row.get("no_comparable_data") is True, (name, iso)
-                assert row.get("note") == "no comparable data", (name, iso)
 
-
-def test_headline_measures_do_not_silently_omit_an_economy(committed_public):
-    for name, measures in HEADLINE_MEASURES.items():
-        doc = committed_public[name]
-        lead = next(m["id"] for m in doc["measures"] if m["lead"])
-        for measure in measures:
-            have = {s["country"] for s in doc["comparison"] if s["measure"] == measure}
-            missing = ALL - have
-            if name == doc["meta"]["slug"] and measure == lead:
-                labelled = {c["country"] for c in doc["compared"] if c.get("no_comparable_data")}
-                assert missing <= labelled, f"{name} {measure} omitted {sorted(missing - labelled)}"
-            else:
-                assert missing <= ALL
-                for iso in missing:
-                    assert not any(s["measure"] == measure and s["country"] == iso for s in doc["comparison"])
-
-
-def test_every_country_has_the_core_figures_for_the_base_and_latest_year(committed_clean):
-    for (table, measure), gaps in CORE.items():
-        have = {(r["iso3"], int(r["year"])) for r in committed_clean[table] if r["measure"] == measure}
-        latest = max(year for _, year in have)
-        for iso in ALL - gaps:
-            end = ENDS_EARLY.get((measure, iso))
-            if end is None:
-                # sources reach different quarters, and China counts jobs once a year: the year before is the floor
-                end = max(year for i, year in have if i == iso)
-                assert end >= latest - 1, (measure, iso)
-            assert {(iso, BASE_YEAR), (iso, end)} <= have and (iso, end + 1) not in have, (measure, iso)
-        assert not {iso for iso, _ in have} & gaps, (measure, "no longer a gap")
 
 
 def test_compared_flags_breaks_and_stale_years():

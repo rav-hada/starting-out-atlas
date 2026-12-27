@@ -8,7 +8,7 @@ import pytest
 
 from pipeline.adapters import ContractError, rates, run
 from pipeline.cache import Cache
-from pipeline.sources import fred, mortgage_rates
+from pipeline.sources import bls, fred, mortgage_rates
 
 from .conftest import FIXTURES
 
@@ -148,3 +148,34 @@ def test_fred_reply_repeating_the_key_is_not_saved(tmp_path, monkeypatch):
         fred.fetch(cache, "CUUR0000SEHA")
     cache.commit()
     assert not list(tmp_path.glob("fred_*"))
+
+
+def test_bls_refusing_falls_back_to_fred_only_with_a_key_and_never_leaks_it(tmp_path, monkeypatch, capsys):
+    refusal = json.dumps({"status": "REQUEST_NOT_PROCESSED", "message": ["daily threshold reached"]})
+    saved = json.dumps({"status": "REQUEST_SUCCEEDED", "Results": {"series": [
+        {"data": [{"year": "2025", "period": "M13", "value": "321.943"}]}]}})
+    months = lambda y, v, n=12: [{"date": f"{y}-{m:02d}-01", "value": str(v)} for m in range(1, n + 1)]  # noqa: E731
+    body = json.dumps({"observations": months(2024, 310) + months(2025, 320) + months(2026, 330, 11)}).encode()
+    asked = []
+
+    def download(self, req, dest, name):
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(refusal)
+        return {}
+
+    monkeypatch.setattr(Cache, "_download", download)
+    monkeypatch.setattr(fred, "open_url", lambda req, t: asked.append(req.full_url) or io.BytesIO(body))
+    monkeypatch.delenv("BLS_API_KEY", raising=False)
+    monkeypatch.delenv("FRED_API_KEY", raising=False)
+    (tmp_path / "bls_cpi_2017_2026.json").write_text(saved)
+
+    assert bls.fetch(Cache(tmp_path), first=2017, last=2026) == {2025: 321.943} and not asked  # no key: saved copy
+
+    monkeypatch.setenv("FRED_API_KEY", KEY)
+    cache = Cache(tmp_path)
+    got = bls.fetch(cache, first=2017, last=2026)
+    assert got == {2024: 310.0, 2025: 321.943}  # 2026 has 11 months; 2025 stays as BLS gave it
+    cache.commit()
+    assert bls.fetch(Cache(tmp_path, offline=True), first=2017, last=2026) == got
+    out = capsys.readouterr()
+    assert KEY.encode() not in on_disk(tmp_path) and KEY not in out.out + out.err + json.dumps([cache.notes, cache.warnings])

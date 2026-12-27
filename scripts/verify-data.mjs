@@ -2,7 +2,8 @@
  * `npm run verify:data`: the data-truth gate, in about two seconds. No browser, no network.
  *   1. the data files match their manifest (pipeline/build.py --verify),
  *   2. every figure has its six fields, and they agree with the clean tables,
- *   3. every tab, for 18 countries in 5 languages, prints the right period and marks on an honest scale (scripts/verify/gate.tsx).
+ *   3. every tab, for every country in every language, prints the right period and marks on an honest scale (scripts/verify/gate.tsx),
+ *   4. the data rules of pipeline/data_checks.py, and the colour, schema, city-name and size rules of scripts/verify/static.ts.
  * It prints one row per country and, when all is well, saves it as reports/country-audit-table.md.
  *
  *   --public DIR      read the public files from DIR (to see the gate fail on a broken copy); the manifest check and the report are left out
@@ -20,11 +21,11 @@ const started = performance.now();
 const { values: args } = parseArgs({ options: { public: { type: "string" }, "no-manifest": { type: "boolean" } } });
 const publicDir = args.public ? resolve(args.public) : join(ROOT, "public", "data");
 
-/** The Python check runs beside the rest. */
-function manifest() {
+/** The Python checks run beside the rest. */
+function python(...args) {
   const own = join(ROOT, ".venv", "bin", "python");
   return new Promise((done) => {
-    const run = spawn(existsSync(own) ? own : "python3", ["pipeline/build.py", "--verify"], { cwd: ROOT });
+    const run = spawn(existsSync(own) ? own : "python3", args, { cwd: ROOT });
     let out = "";
     run.stdout.on("data", (d) => (out += d));
     run.stderr.on("data", (d) => (out += d));
@@ -46,14 +47,14 @@ const markdown = (table) => [
   "",
 ].join("\n");
 
-const checkManifest = !args.public && !args["no-manifest"] ? manifest() : null;
+const [checkManifest, checkRules] = !args.public && !args["no-manifest"] ? [python("pipeline/build.py", "--verify"), python("-m", "pipeline.data_checks")] : [null, null];
 const errors = [];
 let table = [], drawn = 0, languages = 0;
 try {
   const input = readInput(publicDir);
-  const { verify } = await loadGate();
+  const { verify, verifyStatic } = await loadGate();
   const result = verify(input);
-  errors.push(...result.errors);
+  errors.push(...result.errors, ...verifyStatic(ROOT, input.home));
   ({ table, drawn, languages } = result);
 } catch (e) {
   errors.push(`the pages cannot be drawn: ${e instanceof Error ? e.message : e}`);
@@ -62,6 +63,11 @@ const files = await checkManifest;
 if (files) {
   console.log(files.out);
   if (files.code) errors.push("the data files do not match their manifest (above)");
+}
+const rules = await checkRules;
+if (rules) {
+  if (rules.code) console.log(rules.out);
+  if (rules.code) errors.push("the data rules in pipeline/data_checks.py found faults (above)");
 }
 
 if (table.length) console.log(`\n${markdown(table).replaceAll("<br>", "; ")}`);

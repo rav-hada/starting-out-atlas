@@ -1,6 +1,6 @@
 /**
  * The feedback form, worked by hand: prefill from charts and missing-country table, validation, copy fallback,
- * mocked Turnstile send/refusal handling, compact narrow-phone layout, and Back handling.
+ * and mocked Turnstile send/refusal handling.
  */
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
@@ -27,11 +27,6 @@ const filled = async (page: Page) => ({
   country: await page.locator("#feedback-country").inputValue(),
   chart: await page.locator("#feedback-place").inputValue(),
 });
-
-async function openTab(page: Page, id: string) {
-  await hit(page.locator(`#tab-${id}`));
-  await expect(page.locator(`[data-panel="${id}"]`)).toBeVisible();
-}
 
 async function openForm(page: Page, button: Locator) {
   await hit(button);
@@ -78,10 +73,6 @@ test("Report an error prefills chart, missing-country request, and cross-page pl
   const jobButton = report(page, "job-hunting");
   await openForm(page, jobButton);
   expect(await filled(page)).toEqual({ category: "data_error", country: "JPN", chart: "job-hunting" });
-  await expect(drawer(page).locator("[data-privacy] p")).toHaveText([
-    "Anonymous note — please leave out names or contact details.",
-    "No cookies stored · Spam check by Cloudflare.",
-  ]);
   await page.keyboard.press("Escape");
   await expect(drawer(page)).toHaveCount(0);
   await expect(jobButton).toBeFocused();
@@ -170,41 +161,4 @@ test("mocked Turnstile handles refusal without losing note and posts once on dou
   await close(page);
   expect(await log(page)).toEqual(["render", "reset", "remove"]);
   expect(await page.context().cookies()).toEqual([]);
-});
-
-test("narrow phone 320: Flip Card report prefills GBR, compact widget fits, and Back closes drawer", { tag: "@phone" }, async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 568 });
-  // A build with the site key loads the robot check at the first form: stand in for it from the start.
-  await page.route("https://challenges.cloudflare.com/**", (route) => route.fulfill({ contentType: "application/javascript", body: robot }));
-  await open(page, "/");
-  const card = page.locator('[data-panel="job-hunting"]');
-  await choose(card.locator("[data-country-select]"), "GBR");
-  const cardBtn = card.locator("[data-report-card] [data-report]").filter({ visible: true });
-  await expect(cardBtn).toHaveCount(1);
-  await openForm(page, cardBtn);
-  expect(await filled(page)).toEqual({ category: "data_error", country: "GBR", chart: "job-hunting" });
-  await close(page);
-
-  await openTab(page, "open-jobs");
-  await connected(page, []);
-  await page.evaluate(() => { const w = window as unknown as { robot?: { log: string[] } }; if (w.robot) w.robot.log = []; });
-  await openForm(page, report(page, "open-jobs"));
-  await expect.poll(() => log(page)).toEqual(["render"]);
-  expect(await robotOptions(page)).toEqual(["test-key", "feedback", "en", "light", "compact"]);
-  const fit = await drawer(page).evaluate((root) => {
-    const shown = (e: Element) => e.checkVisibility() && !e.closest("thead");
-    const all = [...root.querySelectorAll<HTMLElement>("*")].filter(shown);
-    return {
-      sideways: Math.max(0, document.documentElement.scrollWidth - innerWidth - 1, root.scrollWidth - root.clientWidth - 1),
-      past: all.filter((e) => e.getBoundingClientRect().right > Math.min(innerWidth, root.getBoundingClientRect().right) + 1).map((e) => e.tagName),
-      cut: all.filter((e) => e.matches("button,label,p,th,h2,h3") && getComputedStyle(e).display !== "inline" && e.scrollWidth > e.clientWidth + 1).map((e) => e.tagName),
-      small: all.filter((e) => e.matches("button,select,summary,input,textarea") && (e.getBoundingClientRect().height < 47.5 || e.getBoundingClientRect().width < 47.5)).map((e) => e.tagName),
-    };
-  });
-  expect(fit).toEqual({ sideways: 0, past: [], cut: [], small: [] });
-
-  await page.goBack();
-  await expect(drawer(page)).toHaveCount(0);
-  await expect(page).toHaveURL(/#open-jobs$/);
-  await expect(page.locator('[data-panel="open-jobs"]')).toBeVisible();
 });

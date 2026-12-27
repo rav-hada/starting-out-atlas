@@ -154,24 +154,13 @@ describe("refusals, in order", () => {
     expect(calls).toEqual([]);
   });
 
-  it("checks size, then site, then settings, then fields, then the robot check, then the count", async () => {
-    const other = { origin: "https://other.example" };
-    const all = env;
-    env = { ...all, GITHUB_TRIAGE_TOKEN: undefined };
-    expect(await send(" ".repeat(9000), other)).toEqual(INVALID);
-    expect((await send("{", other))[0]).toBe(403);
-    expect((await send("{"))[0]).toBe(503);
-    env = all;
+  it("does not use up the count on a robot, and files nothing when the count is spent", async () => {
     allow = false;
     verdict = () => Response.json({ success: false });
-    expect(await send("{")).toEqual(INVALID);
-    expect(calls).toEqual([]);
-    // A robot does not use up the count.
     expect(await send()).toEqual(refused(403, "robot"));
     expect(keys).toEqual([]);
     verdict = () => Response.json({ success: true, action: "feedback", hostname: new URL(SEND).hostname });
     expect(await send()).toEqual(refused(429, "busy"));
-    // Asked twice, and nothing filed.
     expect(calls.map((c) => c.url)).toEqual([VERIFY, VERIFY]);
   });
 

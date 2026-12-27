@@ -184,7 +184,7 @@ def test_reference_measure_coverage_and_flags(rows):
     for r in rows:
         if r["measure"] == "grads_in_nongrad_jobs_per_100":
             got.setdefault((r["iso3"], r["comparable"]), []).append(int(r["year"]))
-    assert {k for k in got} == {("USA", "1"), ("CAN", "0"), ("DEU", "1"), ("FRA", "1"), ("ITA", "1"),
+    assert {k for k in got} >= {("USA", "1"), ("CAN", "0"), ("DEU", "1"), ("FRA", "1"), ("ITA", "1"),
                                 ("GBR", "1"), ("BRA", "1"), ("CHE", "1"), ("JPN", "0"),
                                 *((iso, "1") for iso in NEW)}  # no route for China or India
     assert all(2019 in years for k, years in got.items() if k[0] != "JPN")

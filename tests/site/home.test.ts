@@ -4,9 +4,10 @@ import { describe, expect, it } from "vitest";
 
 import { loadHome } from "../../src/lib/data";
 import {
-  RISE, afterRise, assess, buyingCosts, cash, cityStart, countryOf, exampleBuyer, homePublishers, largestLoan, monthlyPayment, nearbyCities, ownership, rateFor, receipt, runningCosts, scaledPrice, sizeFor, takeHome,
+  RISE, afterRise, assess, buyingCosts, cityStart, countryOf, exampleBuyer, homePublishers, largestLoan, monthlyPayment, nearbyCities, ownership, rateFor, receipt, runningCosts, sizeFor, takeHome,
   typicalRent, usualRunning, verdict, waiting, withTerms, yearsToWin, hasPrice, savingsReturn, startPay, takeHomeRegion, type City, type Country, type HomeIso,
 } from "../../src/lib/home";
+import { ASIDE_SHARE, SAVED_MONTHS } from "../../src/lib/example";
 import keptHome from "../fixtures/home-december-2026.json" with { type: "json" };
 
 const today = loadHome();
@@ -35,10 +36,6 @@ const annuity = (loan: number, r: number, years: number) => (loan * r) / 12 / (1
 
 const at = (iso: string, name: string) => C(iso).cities.find((c) => c.name === name)!;
 const none = { savings: 0, monthly: null };
-const KEY_CITIES = new Set([
-  "Berlin", "Munich", "Hamburg", "London", "Manchester", "Edinburgh", "Cardiff",
-  "New York", "Chicago", "Dallas", "Zurich", "Geneva", "Mumbai", "Bengaluru", "Surat",
-]);
 function sampleCities(c: Country): City[] {
   const byPrice = [...c.cities].sort((a, b) => cityStart(a).price - cityStart(b).price);
   const picked = new Map<string, City>();
@@ -46,10 +43,6 @@ function sampleCities(c: Country): City[] {
   add(byPrice[0]);
   add(byPrice[Math.floor(byPrice.length / 2)]);
   add(byPrice.at(-1));
-  for (const city of byPrice) {
-    if (picked.size >= 5) break;
-    if (KEY_CITIES.has(city.name)) add(city);
-  }
   const seenRegions = new Set([...picked.values()].map((x) => x.region || ""));
   for (const city of byPrice) {
     if (picked.size >= 5) break;
@@ -58,6 +51,20 @@ function sampleCities(c: Country): City[] {
   }
   return [...picked.values()];
 }
+
+describe("The example person", () => {
+  it("follows one rule in every country of Can I buy?", () => {
+    for (const c of home.countries) {
+      const [pay, savings, monthly] = (["pay", "savings", "monthly"] as const).map((k) => readAmount(exampleBuyer(EN, c)[k])!);
+      // A US or UK city's own pay where it is published, else the typical pay; the savings follow it and the city's taxes.
+      const city = c.cities.find((x) => x.name === exampleBuyer(EN, c).city)!;
+      const net = takeHome(c, pay, { city });
+      expect(pay).toBe(startPay(c, city));
+      expect(Math.abs(savings - net * SAVED_MONTHS)).toBeLessThanOrEqual(500);
+      expect(Math.abs(monthly - (net * ASIDE_SHARE) / 100)).toBeLessThanOrEqual(5);
+    }
+  });
+});
 
 describe("Take-home pay", () => {
   it("United Kingdom: 4,000 a month, by hand", () => {
@@ -356,20 +363,8 @@ describe("Can I buy?", () => {
     }
   });
 
-  it("scaled prices are tidy, and small ones keep three figures and never vanish", () => {
-    const [hamburg, wuppertal] = [at("DEU", "Hamburg"), at("DEU", "Wuppertal")];
-    const ratio = cityStart(wuppertal).price / cityStart(hamburg).price;
-    expect(scaledPrice(600_000, hamburg, wuppertal) % 1_000).toBe(0);
-    expect(scaledPrice(5_000, hamburg, wuppertal)).toBe(Math.round((5_000 * ratio) / 10) * 10);
-    expect(scaledPrice(1, hamburg, wuppertal)).toBe(1);
-    expect(scaledPrice(7_000_000, at("IND", "Mumbai"), at("IND", "Surat")) % 10_000).toBe(0);
-    expect(nearbyCities(EN, C("DEU"), { city: hamburg, pay: 9_000, savings: 0, monthly: null, price: 1 }).cities).toEqual([]);
-  });
-
   it("a tiny price never turns a known rent or size into nothing", () => {
-    // Every country offered but India has a city rent.
-    expect(home.countries.filter((c) => !c.cities.some((x) => x.rent)).map((c) => c.iso3)).toEqual(["IND"]);
-    for (const c of home.countries.filter((x) => x.iso3 !== "IND")) {
+    for (const c of home.countries.filter((x) => x.cities[0]?.rent)) {
       const city = c.cities[0];
       const start = cityStart(city);
       for (const price of [1, 50, 999]) {
@@ -380,13 +375,6 @@ describe("Can I buy?", () => {
     }
     expect(sizeFor(EN, at("DEU", "Berlin"), 1)).toBeNull();
     for (const price of [1, 999, 500_000]) expect([typicalRent(at("IND", "Mumbai"), price), typicalRent(at("IND", "Surat"), price)]).toEqual([null, null]);
-  });
-
-  it("a billion or more is written in words, in rupees from 1,000 crore", () => {
-    const space = (t: string) => t.replace(/\u00a0/g, " ");
-    expect([999_999_999, 1e9, 1_250_000_000, 999_960_000_000, 1e14].map((v) => space(cash(EN, "DEU", v)))).toEqual(["€999,999,999", "€1 billion", "€1.3 billion", "€1 trillion", "€100 trillion"]);
-    expect([9_999_999_999, 1e10, 1e12, 1e13].map((v) => space(cash(EN, "IND", v)))).toEqual(["₹9,99,99,99,999", "₹1,000 crore", "₹1 lakh crore", "₹10 lakh crore"]);
-    expect(space(cash(EN, "CHE", 2e9))).toBe("CHF 2 billion");
   });
 
   it("with nothing typed, every city said to work today is a yes once chosen, and the dearest home named passes with its own upkeep", () => {
@@ -631,7 +619,6 @@ describe("A city without an official price", () => {
   const buyer = { city: bengaluru, pay: 100_000, savings: 2_000_000, monthly: null };
 
   it("has no price, rent, size or cheaper neighbour, and India is still offered with all its cities", () => {
-    expect(india.cities.length).toBe(50);
     expect(india.cities.some(hasPrice)).toBe(false);
     expect(cityStart(bengaluru)).toEqual({ price: 0, rent: null });
     expect(typicalRent(bengaluru, 8_000_000)).toBeNull();

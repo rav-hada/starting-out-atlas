@@ -20,6 +20,8 @@ import { packJob, packPaid, slimHome, slimChecks, unpackJob, unpackPaid } from "
 import { OPENINGS, RATES } from "@/lib/step1";
 import { MEASURE, changeChart } from "@/lib/step3";
 
+export { verifyStatic } from "./static";
+
 export interface Input {
   job: FullStepFile; paid: FullStepFile; home: FullHomeFile; checks: FullPriceChecks;
   /** The clean tables, parsed: name → rows. */
@@ -36,6 +38,9 @@ const YEAR_TO: Record<Code, string> = { en: "year to", de: "Jahr bis", es: "año
 const FIELDS = { period_type: "string", period_label: "string", is_estimate: "boolean", is_provisional: "boolean", unit: "string", axis_baseline: "number" } as const;
 /** A change this small, in percent, may take at most this share of the trend chart's height. */
 export const SMALL = 4;
+/** Bytes an island is sent for each country, with about a tenth to spare. */
+const ISLAND_BUDGET = { job: 3300, paid: 8300 };
+const BROKEN = /NaN|undefined|Infinity|∞|\[object/;
 export const CLIFF = 0.14;
 
 const plainText = (html: string) => html.replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/[\u2060\u00ad]/g, "").replace(/[\s\u00a0\u202f]+/g, " ").trim();
@@ -172,6 +177,7 @@ export function verify(input: Input): { errors: string[]; table: string[][]; dra
     officeSources: Object.fromEntries(checks.countries.map((c) => [c.iso3, { name: c.office, url: c.office_url }])),
     built: "",
   };
+  const newestYear = Math.max(...[job, paid].flatMap((f) => f.comparison.flatMap((s) => s.points.map((p) => p.year))));
   const isos = job.countries.map((c) => c.iso3);
   const stage = globalThis as { mine?: string; kept?: Record<string, unknown> };
   const seen = new Map<string, string>();
@@ -181,11 +187,26 @@ export function verify(input: Input): { errors: string[]; table: string[][]; dra
   for (const code of LANGS) {
     const L: PageLang = pageLang(code);
     const words = { estimate: L.t.job.estimated, provisional: L.t.paid.provisional };
-    const draw = (el: ReactElement) => { drawn += 1; return renderToStaticMarkup(h(LangContext.Provider, { value: L }, el)); };
+    const draw = (el: ReactElement) => {
+      drawn += 1;
+      const html = renderToStaticMarkup(h(LangContext.Provider, { value: L }, el));
+      // ---- 5. Whatever is drawn prints no broken value and no year after the newest in the data.
+      const text = plainText(html);
+      const broken = BROKEN.exec(text) ?? (code !== "de" ? /\bnull\b/.exec(text) : null);
+      if (broken) fail(`${code}: a page prints "${text.slice(Math.max(0, broken.index - 30), broken.index + 30)}"`);
+      for (const year of text.match(/\b20\d\d\b/g) ?? []) if (+year > newestYear) fail(`${code}: a page prints ${year}, later than any figure`);
+      return html;
+    };
     const pass = passport(L, job, paid, checks, home.countries.map((c) => c.iso3));
     card = code === "en" ? pass : card;
     const jobSent = packJob({ data: job, about, passport: pass }, sayJob(L));
     const paidSent = packPaid({ data: paid, home, checks, about: paidAbout, passport: pass }, sayPaid(L));
+    // ---- 6. What an island is sent grows with the countries, not past a budget for each.
+    if (code === "en") for (const [what, text, countries, budget] of [["Looking for work", jobSent, job.countries.length, ISLAND_BUDGET.job], ["Pay, renting and buying", paidSent, paid.countries.length, ISLAND_BUDGET.paid]] as const) {
+      const bytes = Buffer.byteLength(JSON.stringify(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+      if (process.env.ISLAND_SIZE) console.log(what, Math.round(bytes / countries));
+      if (bytes / countries > budget) fail(`${what}: ${Math.round(bytes / countries)} bytes per country are sent to the page, over the budget of ${budget}`);
+    }
 
     /**
      * One row: its period in words, its marks, its axis. `measures` are the series its figure is made of. A figure that is

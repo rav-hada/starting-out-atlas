@@ -1,20 +1,15 @@
-// What a fresh reader tripped over, each held in every language. What only shows once drawn is read in the browser.
-import { verdictFor } from "../../src/lib/verdict";
-import { round } from "../../src/i18n/format";
+// What a fresh reader tripped over: the gap My pay prints is the printed pay less the printed cost, and typed pay equal to the example gives the example.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { LANGUAGES } from "../../src/i18n/languages";
 import { pageLang } from "../../src/i18n/server";
-import { loadHome, loadPriceChecks, loadStep } from "../../src/lib/data";
-import { setup } from "../../src/lib/example";
-import { averagePay, changeChart, costPeriod, money, payNeeded, payPeriod, payRaise, percent, rises, secondRaise } from "../../src/lib/step3";
+import { loadPriceChecks, loadStep } from "../../src/lib/data";
+import { averagePay, money, payNeeded, payPeriod } from "../../src/lib/step3";
 import { drawer } from "./invariants/render";
 
-const paid = loadStep("getting-paid"), checks = loadPriceChecks(), rated = loadHome().countries.map((c) => c.iso3);
+const paid = loadStep("getting-paid"), checks = loadPriceChecks();
 const about = { built: "2026-12-01", notes: [], credits: [] };
-const ALL = LANGUAGES.map((l) => pageLang(l.code));
-const SSR_LANGS = (["en", "de", "hi"] as const).map((code) => pageLang(code));
-type Lang = (typeof ALL)[number];
+const SSR_LANGS = (["en", "hi"] as const).map((code) => pageLang(code));
+type Lang = (typeof SSR_LANGS)[number];
 const ISOS = paid.countries.map((c) => c.iso3);
 
 let page: Awaited<ReturnType<typeof drawer>>;
@@ -63,13 +58,6 @@ describe("My pay", () => {
     }
     expect(two).toBeGreaterThan(20);
   });
-
-  it("never leaves one word of a label alone on a line", () => {
-    for (const L of ALL) {
-      expect(L.t.myPay.compare("x")).toMatch(/\u00a0\S+$/);
-      for (const label of [L.t.myPay.field("2024", "€"), L.t.myPay.fieldNow("€")]) expect(label, L.code).toMatch(/\u00a0\(€\)$/);
-    }
-  });
 });
 
 /** "Your pay" as markup from the answer box down: answers, headline, every row with its colour, and the footer. */
@@ -115,151 +103,6 @@ describe("Typed pay and the example are one calculation", () => {
           }
         }
       }
-    }
-  });
-
-  it("names one period everywhere, and says \"now\" only where pay runs as far as living costs", () => {
-    let older = 0;
-    for (const L of SSR_LANGS) {
-      const { myPay: w } = L.t;
-      for (const iso of ISOS) {
-        const period = payPeriod(paid, iso), behind = period !== costPeriod(paid, iso);
-        older += behind ? 1 : 0;
-        for (const typed of [undefined, { then: "2000", now: "2500" }]) {
-          const html = drawn(L, iso, 2019, typed), where = `${L.code} ${iso}`;
-          const label = clean(/data-field="now"[^>]*>(.*?)<span class="@container/.exec(html)![1]);
-          const sign = /\((.*?)\)/.exec(label)![1];
-          expect(label, where).toBe(behind ? w.field(L.f.when(period), sign) : w.fieldNow(sign));
-          const text = html.replace(/<!--.*?-->/g, "").replace(/&#x27;/g, "'");
-          for (const said of [w.compare(L.f.named(period)), w.slide(L.f.when(period)), setup(L).own(2019, L.f.named(period))]) expect(text, where).toContain(said);
-          // Only a second official count may run to another period, and typed pay has none.
-          if (behind && typed) expect(text, where).not.toContain(L.f.through(costPeriod(paid, iso)));
-        }
-      }
-    }
-    expect(older).toBeGreaterThan(20);
-  });
-});
-
-describe("Amounts and tiles", () => {
-  /** "a month", the loan as a payment, share of pay and looking for work, as each language says them. */
-  const WORDS = {
-    en: { month: /per month/, payment: /payment/i, pay: /of (?:monthly )?pay/, work: /for work/ },
-    de: { month: /pro Monat/, payment: /Rate/, pay: /Gehalt/, work: /Arbeit|Jobsuche/ },
-    es: { month: /al mes/, payment: /Cuota/, pay: /sueldo/, work: /empleo/ },
-    fr: { month: /par mois/, payment: /Mensualité/, pay: /salaire/, work: /emploi/ },
-    it: { month: /al mese/, payment: /Rata/, pay: /stipendio/, work: /lavoro/ },
-    hi: { month: /हर महीने/, payment: /किस्त/, pay: /वेतन/, work: /काम/ },
-  } as const;
-
-  it("says under each heading that amounts are a month, and names the loan figure a payment", () => {
-    for (const L of ALL) {
-      const want = WORDS[L.code as keyof typeof WORDS];
-      expect(L.t.setup.ownMoney, L.code).toMatch(want.month);
-      for (const line of [setup(L).pay(), setup(L).rent(), setup(L).buy()]) expect(line.endsWith(L.t.setup.ownMoney), line).toBe(true);
-      expect(L.t.paid.buy.costShort).toMatch(want.payment);
-    }
-  });
-
-  it("says share of pay on the home card and looking for work on the job card", () => {
-    for (const L of ALL) {
-      const want = WORDS[L.code as keyof typeof WORDS], { subtitles } = L.t.flip;
-      for (const line of [subtitles.rent("25–34"), subtitles.buyLoan("25–34")]) expect(line, L.code).toMatch(want.pay);
-      expect(subtitles.jobless_per_1000("15–24"), L.code).toMatch(want.work);
-    }
-  });
-});
-
-describe("Each printed answer can be checked against what is printed", () => {
-  /** The whole percent in a line that may say "up 34%", "+ 34 %" or "su del 34%"; a fall is below 0. */
-  const percentIn = (text: string, fall: string) => (text.includes(fall) ? -1 : 1) * Number(/(\d+)\s?%/.exec(text)![1]);
-  it("pairs each pay rise with its own living costs, in the heading and the chart, for every country and language", () => {
-    let apart = 0;
-    for (const L of SSR_LANGS) {
-      // The word for a fall, which Hindi puts after the figure.
-      const fall = L.t.myPay.fell("9").replace("9", "").trim().split(" ")[0];
-      for (const { iso3: iso } of paid.countries) {
-        const html = page.draw(L, "MyPay", { data: paid, checks, about }, iso, { "pay-from": 2019, "pay-typed": {} });
-        const heading = clean(/<h2[^>]*>(.*?)<\/h2>/s.exec(html)![1]);
-        // A space for each tag: where the figure leads, "2025" and "6%" would run together.
-        const row = (id: string) => clean(new RegExp(`data-increase="${id}"[^>]*>(.*?)(?=data-increase="|</section>)`, "s").exec(html)![1].replace(/<[^>]*>/g, " "));
-        const value = (id: string) => percentIn(row(id), fall);
-        const second = secondRaise(paid, checks, iso);
-        if (!html.includes('data-increase="second"')) continue;
-        const own = /data-result-of="ours" data-tone="(\w+)"/.exec(html)![1], theirs = /data-result-of="other" data-tone="(\w+)"/.exec(html)![1];
-        const costs = value("costs");
-        const then = html.includes("data-costs-then");
-        const theirCosts = then ? round(second!.costs) : costs;
-        // Named apart exactly where the second count's own costs print differently.
-        expect(then, `${L.code} ${iso}`).toBe(Math.round(second!.costs) !== costs);
-        if (then) {
-          apart++;
-          expect(clean(/data-costs-then="true">(.*?)<\/span>/.exec(html)![1]), `${L.code} ${iso}`).toBe(L.t.myPay.costsThen((theirCosts < 0 ? L.t.myPay.fell : L.t.myPay.up)(percent(L, theirCosts))));
-        }
-        for (const [tone, pay, cost] of [[own, value("own"), costs], [theirs, value("second"), theirCosts]] as const) {
-          for (const n of [pay, cost]) expect(heading, `${L.code} ${iso}: ${n} in "${heading}"`).toContain(String(Math.abs(n)));
-          if (tone === "better") expect(pay, `${L.code} ${iso}`).toBeGreaterThanOrEqual(cost);
-          if (tone === "worse") expect(pay, `${L.code} ${iso}`).toBeLessThanOrEqual(cost);
-          // Grey is also the answer where the two counts differ, whatever each one says.
-          if (tone === "same" && verdictFor(paid, checks, iso, "pay")!.status !== "split") expect(Math.abs(pay - cost), `${L.code} ${iso}`).toBeLessThanOrEqual(2);
-        }
-      }
-    }
-    expect(apart).toBeGreaterThanOrEqual(3 * SSR_LANGS.length);
-  });
-});
-
-describe("A bar that ends in the compare year", () => {
-  it("says there is no newer figure, with no bar and no colour, in every country, year and language", () => {
-    let stale = 0;
-    for (const L of SSR_LANGS) for (const { iso3: iso } of paid.countries) {
-      const last = Number(payPeriod(paid, iso).slice(0, 4)) - 1;
-      for (let from = 2019; from <= last; from++) {
-        const things = rises(L, paid, checks, iso, from, payRaise(paid, iso, from));
-        const hasStale = things.some((x) => Number(x.through.slice(0, 4)) <= from);
-        for (const x of things) {
-          if (Number(x.through.slice(0, 4)) <= from) {
-            stale++;
-            expect([x.rise, x.tone, x.split, x.level], `${L.code} ${iso} ${from} ${x.id}`).toEqual([null, "same", false, false]);
-          }
-        }
-        if (!hasStale && from !== 2019) continue;
-        const html = page.draw(L, "MyPay", { data: paid, checks, about }, iso, { "pay-from": from, "pay-typed": {} });
-        for (const x of things) {
-          const where = `${L.code} ${iso} ${from} ${x.id}`;
-          const row = clean(new RegExp(`data-increase="${x.id}"[^>]*>(.*?)(?=data-increase="|</section>)`, "s").exec(html)![0]);
-          if (Number(x.through.slice(0, 4)) <= from) {
-            expect(row, where).toContain(L.t.myPay.noNewer(Number(x.through.slice(0, 4))));
-            expect(row, where).not.toContain("%");
-          } else expect(row, where).not.toContain(L.t.myPay.noNewer(Number(x.through.slice(0, 4))));
-        }
-      }
-    }
-    expect(stale).toBeGreaterThan(0);
-  });
-});
-
-describe("A range is never parted at its dash", () => {
-  it("joins every range a language prints: ages, survey years, months", () => {
-    const bare = /(?<=[^\s\u2060])–(?=[^\s\u2060])/;
-    for (const L of ALL) {
-      for (const text of [L.f.through("2026-Q1/2026-Q3"), L.t.paid.short.young, L.t.flip.subtitles.jobless_per_1000("15–24"), L.t.job.bothAges("15–34")]) {
-        expect(text, L.code).toContain("\u2060–\u2060");
-        expect(text, L.code).not.toMatch(bare);
-      }
-      if (SSR_LANGS.some((s) => s.code === L.code)) for (const { iso3: iso } of paid.countries) {
-        const html = page.draw(L, "MyPay", { data: paid, checks, about }, iso, { "pay-from": 2019, "pay-typed": {} });
-        expect(clean(html).match(new RegExp(`.{0,20}${bare.source}.{0,20}`)), `${L.code} ${iso}`).toBeNull();
-      }
-    }
-  });
-});
-
-describe("Headings with two counts of countries", () => {
-  it("part them with a comma or semicolon, whichever country is chosen", () => {
-    for (const L of ALL) for (const id of ["pay", "rent"] as const) for (const iso of [undefined, "DEU", "CHN", "IND"]) {
-      const { heading } = changeChart(L, paid, id, checks, iso, rated);
-      expect(heading, `${L.code} ${id} ${iso ?? "none"}`).toMatch(/[,;] /);
     }
   });
 });

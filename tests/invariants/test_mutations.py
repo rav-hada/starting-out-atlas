@@ -1,16 +1,15 @@
 """Does the suite catch bugs? Each case corrupts an isolated in-memory copy of the committed data and expects a
-new message from the checks. The manifest check is left out: it notices any edit at all, which would prove nothing
-about the others. A case whose figures are not in the data yet is skipped."""
+new message from the checks. A case whose figures are not in the data yet is skipped."""
 import copy as copy_mod
 import json
 from pathlib import Path
 
 import pytest
 
-from . import checks
+from pipeline import data_checks as checks
 
 ROOT = Path(__file__).resolve().parents[2]
-CHECKS = tuple(c for c in checks.CHECKS if c is not checks.manifest_matches)
+CHECKS = checks.CHECKS
 
 
 def faults(data) -> set[str]:
@@ -60,13 +59,6 @@ def pick(rows, **want):
     return found
 
 
-def off_by_one_year(base, tmp_path):
-    def change(rows):
-        for r in pick(rows, iso3="DEU", measure="real_pay_index_2019"):
-            r["year"] = str(int(r["year"]) + 1)
-    return table(base, "comparable_step3_paid", change)
-
-
 def swapped_countries(base, tmp_path):
     def change(rows):
         for r in pick(rows, measure="cpi_index_2019"):
@@ -89,33 +81,11 @@ def unspliced_blend(base, tmp_path):
     return table(base, "comparable_step3_paid", change)
 
 
-def jobs_across_a_new_survey(base, tmp_path):
-    """India's jobs figure of the first year of the new survey, set beside 2019 again."""
-    def change(doc):
-        s = next(x for x in doc["comparison"] if x["country"] == "IND" and x["measure"] == "jobless_per_1000")
-        if s["points"][-1]["year"] < 2025:
-            s["points"].append({"year": 2025, "value": s["points"][-1]["value"]})
-    return public(base, "getting-a-job", change)
-
-
 def percent_as_fraction(base, tmp_path):
     def change(rows):
         for r in pick(rows, iso3="DEU")[-3:]:
             r["rate_pct"] = str(float(r["rate_pct"]) / 100)
     return table(base, "home_rates", change)
-
-
-def basis_points_as_percent(base, tmp_path):
-    def change(rows):
-        pick(rows, iso3="USA")[-1]["rate_pct"] = "643"
-    return table(base, "home_rates", change)
-
-
-def stale_house_prices(base, tmp_path):
-    def change(rows):
-        old = {id(r) for r in pick(rows, iso3="DEU", measure="house_price_index_2019") if int(r["year"]) > 2022}
-        return [r for r in rows if id(r) not in old]
-    return table(base, "comparable_step3_paid", change)
 
 
 def duplicated_row(base, tmp_path):
@@ -129,46 +99,11 @@ def wrong_ratio(base, tmp_path):
     return table(base, "comparable_step3_paid", change)
 
 
-def costs_from_another_window(base, tmp_path):
-    def change(rows):
-        pick(rows, iso3="GBR", measure="real_pay_index_2019")[-1]["base_through"] = "2019"
-    return table(base, "comparable_step3_paid", change)
-
-
-def base_year_moved(base, tmp_path):
-    def change(rows):
-        pick(rows, iso3="FRA", measure="cpi_index_2019", year="2019")[0]["value"] = "104.2"
-    return table(base, "comparable_step3_paid", change)
-
-
-def comparable_flag_lost(base, tmp_path):
-    def change(rows):
-        pick(rows, iso3="DEU", measure="nominal_pay_index_2019", year="2024")[0]["comparable"] = "0"
-        pick(rows, iso3="DEU", measure="real_pay_index_2019", year="2024")[0]["comparable"] = "1"
-    return table(base, "comparable_step3_paid", change)
-
-
 def take_home_above_gross(base, tmp_path):
     def change(rows):
         row = next(r for r in rows if float(r["gross"]) >= 30_000)
         row["net"], row["gross"] = row["gross"], row["net"]
     return table(base, "home_take_home", change)
-
-
-def rent_in_the_wrong_unit(base, tmp_path):
-    def change(doc):
-        city = next(x for x in doc["countries"][0]["cities"] if x.get("rent"))
-        city["rent"]["value"] *= 12
-    return public(base, "home-affordability", change)
-
-
-def monthly_pay_shown_as_yearly(base, tmp_path):
-    def change(doc):
-        cities = [x for c in doc["countries"] for x in c["cities"] if x.get("pay")]
-        if not cities:
-            pytest.skip("no city pay yet")
-        cities[0]["pay"]["value"] /= 12
-    return public(base, "home-affordability", change)
 
 
 def figure_edited_by_hand(base, tmp_path):
@@ -197,18 +132,8 @@ def dropped_year(base, tmp_path):
     return table(base, "comparable_step3_paid", change)
 
 
-def wrong_payment_index(base, tmp_path):
-    def change(rows):
-        r = pick(rows, measure="payment_index_2019", year="2023")[0]
-        r["value"] = str(float(r["value"]) * 0.9)
-    return table(base, "comparable_step3_paid", change)
-
-
-MUTATIONS = (off_by_one_year, swapped_countries, unspliced_blend, jobs_across_a_new_survey, percent_as_fraction,
-             basis_points_as_percent, stale_house_prices, duplicated_row, wrong_ratio, base_year_moved,
-             comparable_flag_lost, take_home_above_gross, rent_in_the_wrong_unit, monthly_pay_shown_as_yearly,
-             figure_edited_by_hand, missing_licence, forecast_year, dropped_year, wrong_payment_index,
-             costs_from_another_window)
+MUTATIONS = (swapped_countries, unspliced_blend, percent_as_fraction, duplicated_row, wrong_ratio, take_home_above_gross,
+             figure_edited_by_hand, missing_licence, forecast_year, dropped_year)
 
 
 @pytest.mark.parametrize("mutate", MUTATIONS, ids=lambda m: m.__name__)

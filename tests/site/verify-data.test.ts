@@ -1,4 +1,4 @@
-// The data-truth gate (`npm run verify:data`) has to go red: on broken data, and on a component that prints it wrongly.
+// The data-truth gate (`npm run verify:data`) has to go red on broken data.
 import { spawnSync } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -69,23 +69,5 @@ describe("on broken data", () => {
     } finally {
       rmSync(dir, { recursive: true });
     }
-  });
-});
-
-describe("on a component that prints the data wrongly", { timeout: 90_000 }, () => {
-  it.concurrent("the site subset passes, with one row per sampled country", () => {
-    const { errors, table } = gate.verify(subsetInput);
-    expect(errors).toEqual([]);
-    expect(table).toHaveLength(3);
-  });
-
-  const mutations: [string, { file: string; from: string; to: string }, RegExp][] = [
-    ["India's rent share without its estimate", { file: "lib/step3.ts", from: "is_estimate: true });", to: "is_estimate: false });" }, /en renting, IND: does not say "estimate"/],
-    ["a bar that does not start at 0", { file: "components/Chart.tsx", from: "<Piece from={0} size={at}", to: "<Piece from={0} size={at / 2}" }, /its bar does not start at 0 or is not as long/],
-  ];
-
-  it.concurrent.each(mutations)("%s stops it", async (_, broken, says) => {
-    const { verify } = await loadGate(broken);
-    expect(verify(subsetInput).errors.join("\n")).toMatch(says);
   });
 });

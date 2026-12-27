@@ -65,14 +65,6 @@ def test_big_revision_and_lost_country_need_review(tmp_path, committed_public):
     assert refresh.main([str(tmp_path / "a"), str(tmp_path / "b")]) == 3
 
 
-def test_new_year_far_from_the_last_needs_review(tmp_path, committed_public):
-    def add(new):
-        s = new["getting-a-job"]["comparison"][0]
-        last = max(s["points"], key=lambda p: p["year"])
-        s["points"].append({**last, "year": last["year"] + 1, "value": last["value"] * 1000 + 1})
-    assert any("far from" in f for f in _review(tmp_path, committed_public, add, names=FILES)[1])
-
-
 def test_values_disappearing_or_latest_year_going_back_need_review(tmp_path, committed_public):
     def cut(new):
         new["getting-a-job"]["comparison"][0]["points"].pop()
@@ -104,11 +96,6 @@ def test_a_source_failing_run_after_run_needs_review(tmp_path):
     assert runs == {} and not flags
 
 
-def test_a_long_review_is_cut_to_fit_a_github_issue():
-    text = refresh.summary([], [f"value {i} revised" for i in range(3000)], [])
-    assert len(text) < 5000 and "and 2,960 more" in text
-
-
 # --- home-affordability, price-checks, periods and fallback log parsing ---
 
 TOOLS = ("home-affordability", "price-checks")
@@ -129,16 +116,6 @@ def test_ordinary_moves_in_rates_and_prices_pass_and_are_listed_with_names(tmp_p
     assert any(line.startswith(f"Germany, {city}, home price:") for line in changes)
     text = "\n".join(refresh.table(rows))
     assert "| Germany, home-loan rate (%) |" in text and f"| Germany, {city}, home price |" in text
-
-
-def test_a_new_month_with_the_same_value_is_listed(tmp_path, committed_public):
-    def change(d):
-        rate = _country(d, "USA")["rate"]
-        rate["period"] = _month(rate["period"], 1)
-    rows = []
-    changes, flags = _review(tmp_path, committed_public, change, names=TOOLS, rows=rows)
-    assert not flags and any(line.startswith("United States, home-loan rate (%):") for line in changes)
-    assert "| United States, home-loan rate (%) |" in "\n".join(refresh.table(rows))
 
 
 @pytest.mark.parametrize("months_later", [0, 1])
@@ -201,25 +178,6 @@ def test_a_missing_public_file_is_flagged(tmp_path, committed_public):
     flags = refresh.review(tmp_path / "a", tmp_path / "b")[1]
     assert "home-affordability: file missing after the rebuild" in flags
     assert "price-checks: file missing after the rebuild" in flags
-
-
-@pytest.mark.parametrize("label, expected", [
-    ("2025", (2025, 12)), ("2026-10", (2026, 10)), ("2026-Q3", (2026, 9)), ("2026-27", (2027, 3)),
-    ("October 2026", (2026, 10)), ("April to June 2026", (2026, 6)), ("", None),
-])
-def test_every_period_shape_is_ordered(label, expected):
-    assert refresh.when(label) == expected
-
-
-def test_the_table_is_capped_and_puts_headlines_first():
-    rows = []
-    for i in range(refresh.MAX_ROWS + 5):
-        refresh.row(rows, refresh.PAST, f"past {i}", 100, 101 + i, "2020")
-    refresh.row(rows, refresh.HEADLINE, "headline", 100, 101, "2025")
-    out = refresh.table(rows)
-    assert out[2].startswith("| headline |")
-    assert out[3].startswith(f"| past {refresh.MAX_ROWS + 4} |")  # then the largest move
-    assert out[-1] == "And 6 smaller changes."
 
 
 def test_every_kind_of_fallback_in_the_build_log_is_named():

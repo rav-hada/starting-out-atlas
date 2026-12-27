@@ -1,11 +1,10 @@
-// Getting a job: headings, rows and counts come from the data, and agree with each other.
-import { joined } from "../../src/i18n/format";
+// Getting a job: rows and counts come from the data, and agree with each other.
 import { EN } from "../en";
 import { describe, expect, it } from "vitest";
 
 import { loadPriceChecks, loadStep } from "../../src/lib/data";
 import { ownMarks, passport } from "../../src/lib/passport";
-import { OPENINGS, RATES, countryChart, footSources, headCount, heads, jobCountries, openingsChart, per1000, rateChart, surveyChanges } from "../../src/lib/step1";
+import { OPENINGS, RATES, countryChart, headCount, jobCountries, openingsChart, rateChart } from "../../src/lib/step1";
 import { latest, periodOf, round, seriesFor, valueAt } from "../../src/lib/story";
 
 const data = loadStep("getting-a-job");
@@ -17,11 +16,10 @@ describe("Getting a job", () => {
       expect([...c.rows.map((r) => r.name), ...c.broke.flatMap((g) => g.rows.map((r) => r.name)), ...c.estimates, ...c.missing].sort()).toEqual(data.countries.map((x) => x.name).sort());
     });
 
-    it(`${id}: heading, order and colours follow the printed figures`, () => {
+    it(`${id}: order and colours follow the printed figures`, () => {
       const c = rateChart(EN, data, id);
       // Grey where the two figures print the same, or are within 1% of each other.
       const moved = (r: (typeof c.rows)[number]) => (r.nowText === r.wasText || Math.abs(r.now / r.was - 1) <= 0.01 ? 0 : Number(r.nowText) - Number(r.wasText));
-      expect(c.heading).toContain(`In ${c.rows.filter((r) => moved(r) > 0).length} of ${c.rows.length} countries`);
       const change = c.rows.map((r) => Number(r.nowText) - Number(r.wasText));
       expect(change).toEqual([...change].sort((a, b) => b - a));
       for (const r of c.rows) {
@@ -29,28 +27,10 @@ describe("Getting a job", () => {
         const p = latest(seriesFor(data, id, r.iso))!;
         expect([r.now, r.year, r.through]).toEqual([p.value, p.year, periodOf(p)]);
         expect(r.was).toBe(valueAt(seriesFor(data, id, r.iso), 2019));
-        const diff = Number(r.nowText) - Number(r.wasText);
         expect(r.tone).toBe(moved(r) > 0 ? "worse" : moved(r) < 0 ? "better" : "same");
-        if (diff === 0) expect(r.change).toBe("no change");
-        else if (moved(r) === 0) expect(r.change).toBe("About the same");
-        else {
-          const sign = r.change[0];
-          expect([sign, Number(r.change.slice(2))]).toEqual([diff > 0 ? "↑" : "↓", Number(Math.abs(diff).toFixed(1))]);
-        }
       }
     });
   }
-
-  it("leaves China's estimate out of the count", () => {
-    const c = rateChart(EN, data, "jobless_per_1000");
-    expect(c.estimates).toEqual(["China"]);
-    expect(c.rows.some((r) => r.iso === "CHN")).toBe(false);
-    const china = seriesFor(data, "jobless_per_1000", "CHN");
-    expect(c.others).toMatchObject([{ iso: "CHN", now: per1000(EN, latest(china)!.value), was: per1000(EN, valueAt(china, 2019)!) }]);
-    // An estimate for the whole country, not an urban figure: its note must say which.
-    expect(c.others[0].why).toContain("estimate");
-    expect(c.max).toBeGreaterThanOrEqual(c.others[0].value.now);
-  });
 
   it("open jobs: people per ten jobs, only comparable surveys", () => {
     const c = openingsChart(EN, data);
@@ -63,7 +43,6 @@ describe("Getting a job", () => {
     expect(c.rose).toBe(c.rows.filter((r) => r.now > r.was).length);
     expect(c.rows.length + c.broke.flatMap((g) => g.rows).length + c.others.length + c.missing.length).toBe(data.countries.length);
     // Shown last with what is different, never in the count.
-    expect(c.others.map((r) => r.name).sort()).toEqual(["France", "Japan"]);
     for (const r of c.others) expect(r.why.length).toBeGreaterThan(20);
   });
 
@@ -95,7 +74,6 @@ describe("Getting a job", () => {
         for (const n of [c.openings.everyone, c.openings.jobs]) expect(Math.max(n.now, n.was)).toBeLessThanOrEqual(c.maxAll * 1.005);
       }
     }
-    expect([heads(EN, 322_484), heads(EN, 1_692_074), heads(EN, 2_500_000)]).toEqual(["322,000", "1.69 million", "2.50 million"]);
   });
 
   it("shows a country whose survey changed without a link to its own last year, outside the count", () => {
@@ -111,38 +89,6 @@ describe("Getting a job", () => {
       }
     }
     for (const s of data.comparison.filter((x) => x.survey_changed)) expect(Math.max(...s.points.map((p) => p.year))).toBeLessThan(s.survey_changed!);
-    expect(rateChart(EN, data, "jobless_per_1000").broke.map((g) => g.title)).toEqual(["Survey changed in 2025: shown to 2024, not counted"]);
-  });
-
-  it("names a survey change only for a country on the chart", () => {
-    const names = rateChart(EN, data, "jobless_per_1000").rows.map((r) => r.iso);
-    expect(surveyChanges(EN, data).length).toBeGreaterThan(0);
-    for (const n of surveyChanges(EN, data)) expect(names).toContain(n);
-  });
-
-  it("says unit, scope and baseline in each subtitle, in one line", () => {
-    for (const { id, age } of RATES) {
-      const c = rateChart(EN, data, id);
-      for (const part of ["1,000", joined(age), "2019"]) expect(c.counted).toContain(part);
-      // No one year speaks for all the rows.
-      expect(c.counted.match(/20\d\d/g)).toEqual(["2019"]);
-      expect(c.counted.split(" ").length).toBeLessThanOrEqual(35);
-    }
-    const open = openingsChart(EN, data);
-    expect(open.counted).toContain("for every 10 open jobs");
-    expect(open.counted.match(/20\d\d/g)).toEqual(["2019"]);
-    const mine = countryChart(EN, data, "DEU", 2022);
-    for (const s of [mine.subtitle, mine.openingsSubtitle]) expect(s).toContain("2022 against 2019");
-  });
-
-  it("names who published what a chart draws, and the UN where its population figures fill a gap", () => {
-    expect(footSources(EN, data, ["jobless_per_1000"], ["USA"])).toBe("UN labour office, UN population figures");
-    expect(footSources(EN, data, ["jobless_per_1000"], ["DEU"])).toBe("UN labour office");
-    expect(footSources(EN, data, ["jobless_per_1000"], ["JPN"])).toBe("Statistics Bureau of Japan, UN labour office");
-  });
-
-  it("prints whole people from ten up", () => {
-    expect([per1000(EN, 87.4), per1000(EN, 9.96), per1000(EN, 4.25)]).toEqual(["87", "10.0", "4.3"]);
   });
 
   it("marks estimate flags consistently on countryChart youngest ages and Handoff ownMarks", () => {

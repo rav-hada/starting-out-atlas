@@ -34,32 +34,16 @@ export function readInput(publicDir) {
   return { job: read("getting-a-job"), paid: read("getting-paid"), home: read("home-affordability"), checks: read("price-checks"), clean };
 }
 
-/**
- * The gate and the site's own components in one module, made by the bundler the site is built with. A test can hand in
- * `broken`: a file of src/ and what to put for a piece of its text, to see that the gate notices.
- * @param {{ file: string, from: string, to: string }} [broken]
- */
-export async function loadGate(broken) {
+/** The gate and the site's own components in one module, made by the bundler the site is built with. */
+export async function loadGate() {
   const { build } = createRequire(import.meta.url)("esbuild");
   const stub = (name) => join(ROOT, "tests", "site", "invariants", "fixtures", `${name}-stub.ts`);
-  const breaks = broken && {
-    name: "broken",
-    setup(b) {
-      b.onLoad({ filter: /\.tsx?$/ }, ({ path }) => {
-        if (path !== join(ROOT, "src", broken.file)) return;
-        const text = readFileSync(path, "utf8");
-        if (!text.includes(broken.from)) throw new Error(`${broken.file} has no "${broken.from}" to break`);
-        return { contents: text.replace(broken.from, broken.to), loader: path.endsWith("x") ? "tsx" : "ts" };
-      });
-    },
-  };
   const made = await build({
     entryPoints: [join(ROOT, "scripts", "verify", "gate.tsx")], bundle: true, write: false, format: "esm", platform: "node", jsx: "automatic", logLevel: "silent",
     define: { "process.env.NODE_ENV": '"production"' },
     // "Your country" and what a reader typed are set by the gate.
     alias: { "@/lib/country": stub("country"), "@/lib/kept": stub("kept"), "@": join(ROOT, "src") },
     banner: { js: 'import { createRequire as makeRequire } from "node:module"; const require = makeRequire(import.meta.url);' },
-    plugins: breaks ? [breaks] : [],
   });
   const dir = mkdtempSync(join(tmpdir(), "verify-data-"));
   try {

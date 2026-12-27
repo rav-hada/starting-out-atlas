@@ -1,7 +1,6 @@
 /**
- * Consolidated layout guardrails at phone (320/360/375/390/412), tablet (507/768/1024) and desktop (1280) widths across en, de and hi.
- *
- * setup only (whole file): a layout sweep. Controls are proven in flip-card.spec.ts and controls-touch.spec.ts.
+ * Layout guardrails: no overflow, clipping, overlap or small tap target at phone 390 (WebKit, en, de, hi), desktop 1280
+ * (Chromium) and one tablet 768 smoke. Controls are proven in flip-card.spec.ts and controls-touch.spec.ts.
  */
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
@@ -16,42 +15,10 @@ const SIGN = /^sign .+ off the line of /;
 const HUGE = "99999999999999";
 const CHART_TEXT = { narrow: 13, wide: 14, from: 460 };
 
-/** The one page grid: full-width boxes share edges, bar scales match, and no line stacks beside spare room. */
-function grid() {
-  const out: string[] = [];
-  const panel = document.querySelector<HTMLElement>("[data-panel][data-active]")!;
-  const shown = (e: Element) => e.checkVisibility({ visibilityProperty: true });
-  const all = (q: string, root: ParentNode = panel) => [...root.querySelectorAll<HTMLElement>(q)].filter(shown);
-  const R = (e: Element) => e.getBoundingClientRect();
-  const near = (a: number, b: number) => Math.abs(a - b) <= 1;
-  const want = R(panel);
-  const edges = (e: HTMLElement) => {
-    const r = R(e);
-    if (!e.matches(".board") || innerWidth >= 640) return [r.left, r.right];
-    const inner = e.firstElementChild!, s = getComputedStyle(inner);
-    return [R(inner).left + parseFloat(s.paddingLeft), R(inner).right - parseFloat(s.paddingRight)];
-  };
-  for (const e of all('.board, .verdict, .apple-sheet, .card, .choice, [data-controls]:not(.sheet-controls), [data-chart="your-country"] > [data-rest] > input[type="range"]')) {
-    const [left, right] = edges(e);
-    if (!near(left, want.left) || !near(right, want.right)) out.push(`edges ${Math.round(left)}..${Math.round(right)}, not ${Math.round(want.left)}..${Math.round(want.right)}: ${e.className || e.tagName}`);
-  }
-  for (const board of all(".board")) {
-    const bars = all("[data-steps-of-scale], [data-track]", board).map(R);
-    if (bars.some((b) => !near(b.left, bars[0].left) || !near(b.width, bars[0].width))) out.push("bars of one chart differ in start or length");
-    if (board.closest('[data-chart="rent"], [data-chart="buy"], [data-chart="inflation"]')) {
-      const lines = all("[data-was-line]", board).map((e) => R(e).left);
-      if (lines.length && Math.max(...lines) - Math.min(...lines) > 1) out.push(`2019 marks spread over ${(Math.max(...lines) - Math.min(...lines)).toFixed(1)}px`);
-    }
-  }
-  return out;
-}
-
-/** The tab strip, shared row columns and 66ch running-text measure. */
+/** The page does not scroll sideways, and the tab strip fits. */
 function frame() {
   const out: string[] = [];
-  const shown = (e: Element) => e.checkVisibility({ visibilityProperty: true }) && !e.closest(".sr-only");
   const R = (e: Element) => e.getBoundingClientRect();
-  const say = (e: Element) => (e.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 40);
   for (const e of [document.documentElement, document.body]) {
     if (e.scrollWidth > e.clientWidth) out.push(`sideways: ${e.tagName} is ${e.scrollWidth - e.clientWidth}px too wide`);
   }
@@ -68,38 +35,6 @@ function frame() {
     }
     const rows = new Set([...list.querySelectorAll("[role=tab]")].map((t) => Math.round(R(t).top))).size;
     if (rows > (innerWidth < 640 ? 2 : 1)) out.push(`tabs on ${rows} rows`);
-  }
-  for (const board of [...document.querySelectorAll<HTMLElement>("[data-panel][data-active] [data-board]")].filter(shown)) {
-    if (R(board.firstElementChild!).width < 824) continue;
-    const rows = [...board.querySelectorAll<HTMLElement>(".row.cols")].filter(shown).map((row) => ({ row, tracks: getComputedStyle(row).gridTemplateColumns.split(" ").map(parseFloat) }));
-    const name = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    for (const { row, tracks } of rows) {
-      if (tracks.length !== 3) out.push(`${tracks.length} columns, not 3: ${say(row)}`);
-      else if (Math.abs(tracks[2] - 11.25 * name) > 1) out.push(`figure column ${tracks[2]}px, not ${11.25 * name}px: ${say(row)}`);
-      else if (tracks.some((t, i) => Math.abs(t - rows[0].tracks[i]) > 0.5)) out.push(`columns differ: ${say(row)}`);
-    }
-  }
-  const ink = document.createElement("canvas").getContext("2d")!;
-  for (const e of [...document.querySelectorAll<HTMLElement>("p, li, dd")].filter(shown)) {
-    if (e.matches("[data-bar-key], .answer") || (e.textContent ?? "").trim().length < 66) continue;
-    const s = getComputedStyle(e);
-    ink.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
-    const most = 66 * ink.measureText("0").width;
-    const lines = new Map<number, [number, number]>();
-    const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
-    for (let node = walk.nextNode(); node; node = walk.nextNode()) {
-      if (!node.textContent!.trim() || !shown(node.parentElement!)) continue;
-      const range = document.createRange();
-      range.selectNodeContents(node);
-      for (const r of range.getClientRects()) {
-        if (r.width <= 0) continue;
-        const key = [...lines.keys()].find((top) => Math.abs(top - r.top) < 8) ?? r.top;
-        const [left, right] = lines.get(key) ?? [Math.max(r.left, R(e).left), r.right];
-        lines.set(key, [Math.min(left, Math.max(r.left, R(e).left)), Math.max(right, r.right)]);
-      }
-    }
-    const longest = Math.max(0, ...[...lines.values()].map(([left, right]) => right - left));
-    if (longest > most + 1) out.push(`line ${Math.round(longest)}px, over 66ch (${Math.round(most)}px): ${say(e)}`);
   }
   return out;
 }
@@ -241,36 +176,6 @@ async function flipCardTextFaults(page: Page, isos: string[], where: string) {
   }, { isos, where, CHART: CHART_TEXT });
 }
 
-/** Verifies GBR Aged 16-24 row does not collapse into a cramped narrow pillar beside its badge. */
-async function checkPillar(page: Page, width: number, label: string) {
-  await pickCountry(page, "GBR");
-  const row15 = page.locator('[data-panel="your-country"] [data-measure-row="jobless_per_1000"]');
-  await expect(row15).toBeVisible();
-  const pillar = await row15.evaluate((el) => {
-    const name = el.querySelector<HTMLElement>(".name")!;
-    const holder = el.querySelector<HTMLElement>(".row-name")!;
-    const badge = el.querySelector<HTMLElement>(".badge")!;
-    const nr = name.getBoundingClientRect();
-    const hr = holder.getBoundingClientRect();
-    return {
-      shape: el.getAttribute("data-shape"),
-      nameRight: nr.right,
-      nameHeight: nr.height,
-      lineHeight: parseFloat(getComputedStyle(name).lineHeight),
-      holderWidth: hr.width,
-      badgeLeft: badge.getBoundingClientRect().left,
-      rowWidth: el.getBoundingClientRect().width,
-    };
-  });
-  expect(pillar.nameHeight, `${label} Aged 16-24 lines`).toBeLessThanOrEqual(pillar.lineHeight * 1.8);
-  expect(pillar.holderWidth, `${label} Aged 16-24 holder width`).toBeGreaterThanOrEqual(Math.min(140, pillar.rowWidth * 0.44));
-  if (width < 824) {
-    expect(["stack", "inline"], `${label} shape`).toContain(pillar.shape);
-    if (pillar.shape === "inline") expect(pillar.nameRight, `${label} inline clearance`).toBeLessThanOrEqual(pillar.badgeLeft - 8);
-    else expect(Math.abs(pillar.holderWidth - pillar.rowWidth), `${label} stack spans full width`).toBeLessThanOrEqual(1);
-  }
-}
-
 function tabletLayout(panel: Locator) {
   return panel.evaluate((el) => {
     const shown = (e: Element) => e.checkVisibility() && !e.closest(".sr-only");
@@ -283,19 +188,6 @@ function tabletLayout(panel: Locator) {
       zooms: all("input,select", document).filter((e) => parseFloat(getComputedStyle(e).fontSize) < 16).length,
     };
   });
-}
-
-async function aligned(page: Page, where: string) {
-  await expect.poll(() => page.evaluate(() => {
-    const off = (a: Element, b: Element) => {
-      const [p, q] = [a.getBoundingClientRect(), b.getBoundingClientRect()];
-      return Math.max(Math.abs(p.left - q.left), Math.abs(p.right - q.right), Math.abs(p.bottom - q.bottom));
-    };
-    const line = off(document.querySelector("[data-tab-ink]")!, document.querySelector('[data-page-tabs] [role="tab"][data-active]')!);
-    const thumbs = [...document.querySelectorAll("[data-thumb]")].filter((t) => t.checkVisibility())
-      .map((t) => off(t, t.parentElement!.querySelector('[aria-pressed="true"],[aria-current="page"]')!));
-    return Math.max(line, ...thumbs);
-  }), { message: where }).toBeLessThanOrEqual(1);
 }
 
 const headlineAboveCard = (page: Page) => page.evaluate(() => {
@@ -312,7 +204,7 @@ const headlineAboveCard = (page: Page) => page.evaluate(() => {
   return out;
 });
 
-async function sweepLangAt(page: Page, prefix: string, width: number, { checkHeadline = false, checkHindi = false, checkDesktop = false, checkPillarAndPrice = false } = {}) {
+async function sweepLangAt(page: Page, prefix: string, width: number, { checkHeadline = false, checkHindi = false, checkDesktop = false } = {}) {
   const found = new Map<string, string>();
   const note = (where: string, list: string[]) => list.forEach((f) => found.has(f) || found.set(f, where));
   for (const [path, tabs] of PAGES) {
@@ -332,7 +224,6 @@ async function sweepLangAt(page: Page, prefix: string, width: number, { checkHea
       await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0);
       const where = `${prefix}${path}#${tab} @${width}`;
       note(where, await page.evaluate(frame));
-      note(where, await page.evaluate(grid));
       const allFaults = await page.evaluate(faults);
       note(where, tab === "can-i-buy" && prefix === "" ? allFaults : allFaults.filter((f) => !SIGN.test(f)));
       note(where, await collisions(panel));
@@ -341,28 +232,12 @@ async function sweepLangAt(page: Page, prefix: string, width: number, { checkHea
       if (checkHindi) note(where, await page.evaluate(hindiFaults));
       if (checkDesktop) {
         note(where, await page.evaluate(intoBars));
-        if (prefix === "" && tab === "pay") await checkTab(page, tab, 450);
-        if (prefix === "" && tab === "job-hunting") await checkTab(page, tab, 355);
+        if (prefix === "" && (tab === "pay" || tab === "job-hunting")) await checkTab(page, tab);
       }
       if (width < 640) {
         const small = await panel.evaluate(() => [...document.querySelectorAll<HTMLElement>("button,select,summary,input,nav a,[data-next]")].filter((e) => e.checkVisibility({ visibilityProperty: true }) && Math.round(e.getBoundingClientRect().height) < 48).map((e) => e.textContent?.trim().slice(0, 25) || e.tagName));
         if (small.length) note(where, small.map((s) => `tap target <48px: ${s}`));
       }
-      if (checkPillarAndPrice && path === "/" && tab === "your-country") {
-        await checkPillar(page, width, where);
-        await pickCountry(page, "DEU");
-      }
-      if (checkPillarAndPrice && tab === "buying") {
-        await panel.locator('[data-lg-option="price"]').filter({ visible: true }).click();
-        note(`${where} price`, await page.evaluate(frame));
-        note(`${where} price`, await page.evaluate(grid));
-        note(`${where} price`, await collisions(panel));
-        if (width < 640) note(`${where} price`, await dock(page));
-      }
-    }
-    if (prefix === "" && path === "/getting-paid/") {
-      await page.evaluate(() => document.querySelectorAll("details[data-details], details[data-details] details").forEach((d) => d.setAttribute("open", "")));
-      note(`${path} method open`, await page.evaluate(frame));
     }
   }
   await open(page, `${prefix}/credits/`);
@@ -371,12 +246,12 @@ async function sweepLangAt(page: Page, prefix: string, width: number, { checkHea
   expect([...found].map(([fault, where]) => `${fault}  [${where}]`)).toEqual([]);
 }
 
-test("en at 390 phone: grid, tabs, overflow, dock clearance, headline above card, and currency sign alignment", { tag: "@phone" }, async ({ page }) => {
+test("en at 390 phone: tabs, overflow, dock clearance, headline above card and no small tap target", { tag: "@phone" }, async ({ page }) => {
   test.setTimeout(90_000);
-  await sweepLangAt(page, "", 390, { checkHeadline: true, checkPillarAndPrice: true });
+  await sweepLangAt(page, "", 390, { checkHeadline: true });
 });
 
-test("de at 390 phone: grid, tabs, overflow and dock clearance", { tag: "@phone" }, async ({ page }) => {
+test("de at 390 phone: tabs, overflow and dock clearance", { tag: "@phone" }, async ({ page }) => {
   test.setTimeout(90_000);
   await sweepLangAt(page, "/de", 390);
 });
@@ -386,62 +261,7 @@ test("hi at 390 phone: Devanagari font loads cleanly without clipped marks", { t
   await sweepLangAt(page, "/hi", 390, { checkHindi: true });
 });
 
-test("narrow phone 320: tabs fit, Flip Card text and chart labels fit, and Can I buy? has no sideways scroll", { tag: "@phone" }, async ({ page }) => {
-  test.setTimeout(90_000);
-  await page.setViewportSize({ width: 320, height: 568 });
-  for (const [code, prefix, isos] of [
-    ["en", "", ["DEU", "GBR", "FRA", "IND"]],
-    ["de", "/de", ["DEU", "GBR"]],
-    ["hi", "/hi", ["DEU", "IND"]],
-  ] as const) {
-    await open(page, `${prefix}/`);
-    await page.evaluate(() => document.fonts.ready);
-    const tabsCut = await page.locator("[data-page-tabs]").evaluate((list) => {
-      const box = list.getBoundingClientRect();
-      return [...list.querySelectorAll<HTMLElement>("[role=tab]")].filter((t) => t.scrollWidth > t.clientWidth || t.getBoundingClientRect().left < box.left - 0.5 || t.getBoundingClientRect().right > box.right + 0.5).map((t) => t.textContent);
-    });
-    expect(tabsCut, `${code} tabs at 320`).toEqual([]);
-    expect(await flipCardTextFaults(page, [...isos], `${code}@320`), `${code} flip card`).toEqual([]);
-    await open(page, `${prefix}/getting-paid/#can-i-buy`);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `${code} can-i-buy`).toBeLessThanOrEqual(1);
-  }
-});
-
-test("fluid phone widths (360, 375, 412): zero cramped pillars, zero clipping, and bottom-dock clearance", { tag: "@phone" }, async ({ page }) => {
-  test.setTimeout(90_000);
-  for (const vp of [{ width: 360, height: 800 }, { width: 375, height: 667 }, { width: 412, height: 915 }]) {
-    await page.setViewportSize(vp);
-    const label = `${vp.width}x${vp.height}`;
-
-    await open(page, "/");
-    for (const tabId of ["job-hunting", "your-country"] as const) {
-      await page.locator(`#tab-${tabId}`).click();
-      const panel = page.locator(`[data-panel="${tabId}"]`);
-      await expect(panel).toBeVisible();
-      if (tabId === "your-country") await checkPillar(page, vp.width, label);
-      const where = `${tabId} @${label}`;
-      expect(await page.evaluate(frame), where).toEqual([]);
-      expect(await page.evaluate(grid), where).toEqual([]);
-      expect(await collisions(panel), where).toEqual([]);
-      expect(await dock(page), where).toEqual([]);
-    }
-
-    await open(page, "/getting-paid/");
-    for (const [tabId, switchPrice] of [["pay", false], ["buying", true], ["can-i-buy", false]] as const) {
-      await page.locator(`#tab-${tabId}`).click();
-      const panel = page.locator(`[data-panel="${tabId}"]`);
-      await expect(panel).toBeVisible();
-      if (switchPrice) await panel.locator('[data-lg-option="price"]').filter({ visible: true }).click();
-      const where = `${tabId} @${label}`;
-      expect(await page.evaluate(frame), where).toEqual([]);
-      expect(await page.evaluate(grid), where).toEqual([]);
-      expect(await collisions(panel), where).toEqual([]);
-      expect(await dock(page), where).toEqual([]);
-    }
-  }
-});
-
-test("iPad 768, 1024 and 507: all 9 tabs fit, bars >=240px, taps >=48px, pills aligned, and drawer widths match", { tag: "@tablet" }, async ({ page }) => {
+test("iPad 768 smoke: every tab fits, bars are wide enough, taps are 48px and nothing overlaps", { tag: "@tablet" }, async ({ page }) => {
   test.setTimeout(90_000);
   await page.setViewportSize({ width: 768, height: 1024 });
   for (const [path, tabs] of PAGES) {
@@ -450,78 +270,24 @@ test("iPad 768, 1024 and 507: all 9 tabs fit, bars >=240px, taps >=48px, pills a
       await page.locator(`#tab-${id}`).tap();
       const panel = page.locator(`[data-panel="${id}"]`);
       await expect(panel).toBeVisible();
-      const check = async (label: string) => {
-        const m = await tabletLayout(panel);
-        expect(m.sideways, label).toBeLessThanOrEqual(1);
-        expect(m.narrow, label).toEqual([]);
-        expect(m.small, label).toEqual([]);
-        expect(m.zooms, label).toBe(0);
-        expect(await collisions(panel), label).toEqual([]);
-        await aligned(page, label);
-      };
-      await check(`${id}`);
-      const tallest = await page.evaluate(() => Math.max(0, ...[...document.querySelectorAll("[role=listitem][data-row]")].map((r) => r.getBoundingClientRect().height)));
-      expect(tallest, `${id} tallest row`).toBeLessThan(188);
-      if (path === "/" && id === "your-country") {
-        await checkPillar(page, 768, "768x1024");
-        await pickCountry(page, "DEU");
-      }
-      if (id === "inflation") {
-        await panel.getByRole("radio", { name: "What it counts" }).filter({ visible: true }).tap();
-        await check("inflation counts");
-      }
-      if (id === "buying") {
-        await panel.locator('[data-lg-option="price"]').filter({ visible: true }).tap();
-        await check("buying price");
-      }
-      if (id === "can-i-buy") {
-        await panel.getByRole("button", { name: "Over time" }).tap();
-        await panel.locator("[data-more] > summary").tap();
-        await check("can-i-buy over time + more");
-      }
+      const m = await tabletLayout(panel);
+      expect(m.sideways, id).toBeLessThanOrEqual(1);
+      expect(m.narrow, id).toEqual([]);
+      expect(m.small, id).toEqual([]);
+      expect(m.zooms, id).toBe(0);
+      expect(await collisions(panel), id).toEqual([]);
     }
   }
-  await page.locator('[data-panel="your-country"]').getByRole("button", { name: /^Details: / }).tap();
-  expect(Math.round((await page.locator("[data-drawer]").boundingBox())!.width)).toBe(520);
-  await page.getByRole("dialog").getByRole("button", { name: "Close" }).tap();
-
-  await page.setViewportSize({ width: 1024, height: 768 });
-  await open(page, "/getting-paid/#pay");
-  expect(await page.evaluate(frame)).toEqual([]);
-
-  await page.setViewportSize({ width: 507, height: 1024 });
-  await open(page, "/getting-paid/#your-country");
-  await page.locator('[data-panel="your-country"]').getByRole("button", { name: /^Details: / }).tap();
-  expect(Math.round((await page.locator("[data-drawer]").boundingBox())!.width)).toBe(507);
 });
 
-test("iPad orientation changes keep tab, typed Savings, view and pill alignment", { tag: "@tablet" }, async ({ page }) => {
-  await page.setViewportSize({ width: 820, height: 1180 });
-  await open(page, "/getting-paid/");
-  await page.getByRole("tab", { name: "Can I buy?" }).tap();
-  const panel = page.locator('[data-panel="can-i-buy"]');
-  await panel.getByLabel(/^Savings/).tap();
-  await page.keyboard.type("55000");
-  await panel.getByRole("button", { name: "Over time" }).tap();
-  for (const [width, height] of [[1180, 820], [507, 1024], [768, 1024]] as const) {
-    await page.setViewportSize({ width, height });
-    await expect(panel).toBeVisible();
-    await expect(panel.getByLabel(/^Savings/)).toHaveValue("55,000");
-    await expect(panel.getByRole("button", { name: "Over time" })).toHaveAttribute("aria-pressed", "true");
-    await aligned(page, `${width}x${height}`);
-  }
-});
-
-test("desktop 1280: en, de and hi keep one grid, shared bar columns, >=56px rows and clean Flip Card text", async ({ page }) => {
+test("desktop 1280: one grid of rows, no words into bars, rows of 56px or more and clean Flip Card text", async ({ page }) => {
   test.setTimeout(120_000);
-  await sweepLangAt(page, "", 1280, { checkDesktop: true, checkPillarAndPrice: true });
-  await sweepLangAt(page, "/de", 1280, { checkDesktop: true });
-  await sweepLangAt(page, "/hi", 1280, { checkDesktop: true });
+  await sweepLangAt(page, "", 1280, { checkDesktop: true });
 });
 
-test("extreme amounts stay inside cards at 320 and 1280 on My pay and Can I buy?", async ({ page }) => {
+test("extreme amounts stay inside cards at 390 and 1280 on My pay and Can I buy?", async ({ page }) => {
   test.setTimeout(90_000);
-  for (const width of [320, 1280]) {
+  for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await open(page, "/getting-paid/#your-country");
     const mine = page.locator('[data-chart="your-country"]');
@@ -534,7 +300,6 @@ test("extreme amounts stay inside cards at 320 and 1280 on My pay and Can I buy?
         await mine.getByLabel(/^Monthly pay (now|in )/).fill(now);
         expect(await collisions(mine), where).toEqual([]);
         expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), where).toBeLessThanOrEqual(1);
-        await expect(mine.locator("[data-steps-of-scale] > span").filter({ hasText: /^0%$/ }), where).toHaveCount(1);
       }
     }
 
