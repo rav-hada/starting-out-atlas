@@ -34,6 +34,13 @@ const moved = (down: boolean, size: string) => `a ${down ? "baissé" : "augment�
 const examplePay = (salaried: boolean) => (salaried ? "le salaire moyen des salariés" : "le salaire moyen");
 
 /** Sent to the browser with the charts. */
+/** Where a place is: "à Lyon", but "en Autriche" or "au Japon" when the place is a whole country. */
+const inPlace = (place: string) => Object.values(fr.countries).find((c) => c.name === place)?.in ?? `à ${place}`;
+/** "Lyon", but "l’Autriche" or "le Japon": a country with its article. */
+const thePlace = (place: string) => Object.values(fr.countries).find((c) => c.name === place)?.subject ?? place;
+/** "pour Lyon", but "pour l’Autriche" or "pour le Japon". */
+const forPlace = (place: string) => `pour ${Object.values(fr.countries).find((c) => c.name === place)?.object ?? place}`;
+
 export const fr: Dictionary = {
   site: {
     name: "Starting Out Atlas",
@@ -337,6 +344,7 @@ export const fr: Dictionary = {
   unPopulation: "chiffres de population de l’ONU",
   unPopulationFull: "Nations unies, Perspectives de la population mondiale",
   publishers: {
+    oecd_taxing_wages: "OCDE", br_tax_law_2026: "droit fiscal brésilien", cn_tax_law: "droit fiscal chinois", ibge_sidra_5437: "office statistique du Brésil", cbs_prices: "office statistique des Pays-Bas", cbs_housing_costs: "office statistique des Pays-Bas", dvf_stats: "registre des ventes immobilières (DVF)", carte_loyers: "ministère de la Transition écologique", cso_rppr: "office statistique d’Irlande", cso_rtb_rents: "Residential Tenancies Board", ecb_deposits_eu_west: "Banque centrale européenne",
     ilostat: "Bureau de l’ONU pour le travail", statcan: "Statistique Canada", statcan_jvws: "Statistique Canada", estat_japan: "Bureau des statistiques du Japon", japan_cpi: "Bureau des statistiques du Japon",
     eurostat: "Eurostat", eurostat_jvs: "Eurostat", eurostat_lci: "Eurostat", destatis_wage_index: "Office statistique allemand", bls_jolts: "Bureau américain des statistiques du travail", bls_cpi: "Bureau américain des statistiques du travail", ons_vacancies: "Office britannique des statistiques", ons_lfs: "Office britannique des statistiques", ons_cpi: "Office britannique des statistiques",
     oecd_wages: "OCDE", oecd_cpi: "OCDE", nbs_wages: "Bureau national des statistiques de Chine", worldbank: "Banque mondiale", bis_rpp: "Banque des règlements internationaux",
@@ -370,6 +378,7 @@ export const fr: Dictionary = {
     POL: { name: "Pologne", subject: "la Pologne", object: "la Pologne", in: "en Pologne" },
   },
   cities: {
+    "The Hague": "La Haye",
     Dresden: "Dresde", Duisburg: "Duisbourg", Frankfurt: "Francfort", Hamburg: "Hambourg",
     London: "Londres", Edinburgh: "Édimbourg", "Newcastle upon Tyne": "Newcastle",
     Philadelphia: "Philadelphie",
@@ -668,28 +677,32 @@ export const fr: Dictionary = {
 
   buy: {
     heading: "Peux-tu acheter ce logement ?",
-    home: { eur_per_sqm: "appartement de 75 m²", chf_per_sqm: "appartement de 75 m²", inr_per_sqft_carpet: "appartement de 600 pieds carrés", usd_typical_home: "logement type", gbp_first_home: "premier logement type" },
-    costsAbout: (home, city, price, period) => `Un ${home} à ${city} coûte environ ${price} (${period}).`,
-    lendersSay: (home, city, price, period) => `Les prêteurs ont évalué un ${home} à ${city}, mesuré à l’intérieur des murs, à environ ${price} (${period}).`,
-    ownersSay: (city, price, period) => `Les propriétaires à ${city} et dans les environs estiment un logement type à environ ${price} (${period}).`,
-    homeOf: (price, city, size) => `Un logement à ${price} à ${city}${size ? `, soit environ ${size}` : ""}.`,
-    homeIn: (city) => `Un logement à ${city}.`,
+    home: { eur_per_sqm: "appartement de 75 m²", chf_per_sqm: "appartement de 75 m²", inr_per_sqft_carpet: "appartement de 600 pieds carrés", usd_typical_home: "logement type", gbp_first_home: "premier logement type", eur_first_home: "premier logement typique", eur_average_home: "logement moyen", own_typed: "logement" },
+    costsAbout: (home, city, price, period) => `Un ${home} ${inPlace(city)} coûte environ ${price} (${period}).`,
+    lendersSay: (home, city, price, period) => `Les prêteurs ont évalué un ${home} ${inPlace(city)}, mesuré à l’intérieur des murs, à environ ${price} (${period}).`,
+    ownersSay: (city, price, period) => `Les propriétaires ${inPlace(city)} et dans les environs estiment un logement type à environ ${price} (${period}).`,
+    homeOf: (price, city, size) => `Un logement à ${price} ${inPlace(city)}${size ? `, soit environ ${size}` : ""}.`,
+    homeIn: (city) => `Un logement ${inPlace(city)}.`,
     greyBoth: (whose) => `En gris, un exemple : ${whose}, et un an de salaire après impôt épargné.`,
     greySavings: "L’épargne en gris est un exemple : un an de salaire après impôt.",
     greyPay: (whose) => `Le salaire en gris est un exemple : ${whose}.`,
     whoseCity: (p) => `le salaire médian à temps plein des habitants ${p.usa ? "de l’agglomération de" : "de"} ${p.city}, tous âges (${p.year})`,
     whoseNation: (p) => `salaire type à temps plein ${p.where}, ${p.from ? `de ${p.from} à ${p.to} ans` : `jusqu’à ${p.to} ans`} (${p.year})`,
     whoseIndia: (year) => `salaire d’un salarié de grande ville, tous âges, moyenne des villes (${year})`,
+    whoseAll: (p) => `salaire moyen à temps plein ${p.where}, tous âges (${p.year})`,
     payStart: "Salaire d’exemple",
     startCity: (city, year) => `${city}, tous âges, ${year}`,
     startYoung: (p) => `${p.nation}, ${p.ages} ans, ${p.year}`,
     shortNation: { GBR: "R.-U.", USA: "É.-U." },
-    noPriceYet: (city) => `Nous n’avons pas de prix officiel pour ${city} : écris-en un.`,
-    pendingPrices: (_source, city) => `Prix officiels par ville pas encore autorisés · Écris un prix pour ${city}`,
+    noPriceYet: (city) => `Nous n’avons pas de prix officiel ${forPlace(city)} : écris-en un.`,
+    pendingPrices: (_source, city) => `Prix officiels par ville pas encore autorisés · Écris un prix ${forPlace(city)}`,
     pendingDetail: (source) => `Les prix officiels par ville (${source}) attendent l’autorisation écrite avant publication.`,
     typeHere: "Écris un prix",
     typePrice: "Écris le prix du logement",
-    reach: (most, city) => `Aujourd’hui, ce salaire et cette épargne permettent un logement jusqu’à environ ${most} à ${city}.`,
+    typeRate: "Écris le taux de ton prêt",
+    ownRate: "Taux du prêt par an",
+    noRate: (country) => `Aucun taux moyen officiel des nouveaux prêts immobiliers ${forPlace(country)} ne peut être montré ici : écris le taux que ta banque te propose.`,
+    reach: (most, city) => `Aujourd’hui, ce salaire et cette épargne permettent un logement jusqu’à environ ${most} ${inPlace(city)}.`,
     reachNone: "Aucun logement ne passe encore : l’apport et les frais doivent venir de l’épargne.",
     clearPrice: "Effacer",
     noCity: (country, city) => `Aucun prix local pour ${country.object} · ${city} affiché`,
@@ -703,6 +716,7 @@ export const fr: Dictionary = {
     },
     isYear: (month) => `C’est un salaire annuel ? = ${month} par mois`,
     writeLike: (like) => `Écris-le en entier, comme ${like}`,
+    rateLike: (like) => `Écris un taux annuel inférieur à 30 %, comme ${like}`,
     more: "Changer épargne, second salaire, dettes ou prêt",
     rate: "Taux du prêt",
     rateNow: (rate) => `Taux du prêt *${rate}* par an`,
@@ -718,9 +732,9 @@ export const fr: Dictionary = {
     planOption: (name, rate, over) => `${name} : ${rate} du salaire au-delà de ${over} par an`,
     planNote: "Pris sur ton propre salaire, pas sur celui d’une deuxième personne.",
     checkFigure: "Vérifie le chiffre signalé.",
-    targetHome: (home, city) => `${capital(home.replace(/^appartement\b/, "appartement type"))} à ${city}`,
+    targetHome: (home, city) => `${capital(home.replace(/^appartement\b/, "appartement type"))} ${inPlace(city)}`,
     ticketVerdict: { better: "À ta portée", worse: "Hors de portée", same: "Très juste" },
-    customHome: (city) => `Ton prix cible à ${city}`,
+    customHome: (city) => `Ton prix cible ${inPlace(city)}`,
     resetPrice: "Prix type",
     adjust: (label) => {
       const low = lowerFirst(label);
@@ -728,11 +742,11 @@ export const fr: Dictionary = {
     },
     share: "Partager le résultat",
     shared: "Enregistré",
-    flipsBlue: (city, price) => `Accessible à ${city} (${price})`,
-    loanFitsCity: (city, price) => `Prêt viable à ${city} (${price})`,
+    flipsBlue: (city, price) => `Accessible ${inPlace(city)} (${price})`,
+    loanFitsCity: (city, price) => `Prêt viable ${inPlace(city)} (${price})`,
     trendSplit: {
-      easierNational: (city) => `Au niveau national, recul depuis 2019 ; ${city} reste hors portée.`,
-      harderNational: (city) => `Au niveau national, hausse depuis 2019 ; ${city} reste accessible.`,
+      easierNational: (city) => `Au niveau national, recul depuis 2019 ; ${thePlace(city)} reste hors portée.`,
+      harderNational: (city) => `Au niveau national, hausse depuis 2019 ; ${thePlace(city)} reste accessible.`,
     },
     loanLabel: { none: "Prêt", gbp: "Prêt nécessaire", usd: "Prêt, taxe et assurance par mois", other: "Mensualité du prêt" },
     noLoan: "Pas de prêt",
@@ -772,6 +786,9 @@ export const fr: Dictionary = {
     },
     typeRent: "Écris un loyer pour comparer achat et location",
     averageRent: (own, rent) => `Acheter ce logement coûte ${own} par mois ; un logement de deux chambres se loue ${rent}`,
+    /** The Dutch and Irish rent: a city's average, the same whatever the price. */
+    cityAverageRent: (own, rent, city, renters) =>
+      renters ? `Acheter ce logement coûte ${own} par mois ; les ménages locataires ${inPlace(city)} paient ${rent} par mois (valeur médiane)` : `Acheter ce logement coûte ${own} par mois ; un nouveau bail ${inPlace(city)} coûte en moyenne ${rent} par mois`,
     sameRent: "Louer coûte autant par mois qu’acheter",
     rentDiff: (diff, less) => `Louer coûte ${diff} de ${less ? "moins" : "plus"} par mois qu’acheter`,
     rentLine: (p) => {
@@ -782,15 +799,18 @@ export const fr: Dictionary = {
         asking_same_size: "le loyer moyen demandé pour un appartement de même taille",
         three_bed_bills: "le loyer médian, factures comprises, que paient aujourd’hui les locataires d’un logement de trois chambres",
         three_rooms: "le loyer d’un 3 pièces",
+        renters_pay: "ce que paient les ménages locataires de la ville, la valeur médiane après aide au logement",
+        new_tenancies: "le loyer moyen des nouveaux baux",
       }[p.against];
-      return `Coût par mois à ${p.city}, en ${p.currency} : ${costs}, contre ${against}${p.scaled ? ", ajusté à ton prix" : ""}.`;
+      return `Coût par mois ${inPlace(p.city)}, en ${p.currency} : ${costs}, contre ${against}${p.scaled ? ", ajusté à ton prix" : ""}.`;
     },
-    noRent: (city) => `Pas de loyer officiel trouvé pour ${city}.`,
+    noRent: (city) => `Pas de loyer officiel trouvé ${forPlace(city)}.`,
     buyRow: "Achat",
     rentRow: "Loyer",
     buyKey: (loan) => (loan ? "Achat : prêt et charges" : "Achat : charges"),
     rentKey: "Location : le loyer",
     differentHomes: "Un premier achat est souvent plus grand qu’un logement de deux chambres. Écris le loyer d’un logement comme celui-ci pour voir ce qui gagne avec le temps.",
+    otherHomes: "Ce loyer est ce que paient en général les locataires de la ville, pas le loyer d’un logement comme celui-ci. Écris le loyer d’un logement comme celui-ci pour voir ce qui gagne avec le temps.",
     rateSaid: {
       yours: (rate) => `Taux du prêt : ${rate} par an, ton propre chiffre.`,
       usa: (rate, period) => `Taux du prêt : ${rate} par an, moyenne américaine des nouveaux prêts immobiliers classiques, ${period}, pour toutes les villes des États-Unis.`,
@@ -800,6 +820,7 @@ export const fr: Dictionary = {
     earnLabel: "En location, l’épargne va dans",
     earnName: { fund: "Fonds d’actions", provident: "Fonds de prévoyance", account: "Compte d’épargne" },
     earnSaid: (p) => `${p.name} : ${p.rate} par an avant impôt, ${p.from} (${p.period}).`,
+    earnFromOwn: { fund: "le dépôt à terme nouveau moyen", account: "le dépôt à terme nouveau moyen" },
     earnFrom: {
       DEU: { fund: "l’exemple du ministère des Finances pour les fonds", account: "moyenne des nouveaux dépôts à terme" },
       GBR: { fund: "l’hypothèse moyenne du régulateur pour les comptes sans impôt", account: "moyenne des placements fixes à un an" },
@@ -836,9 +857,9 @@ export const fr: Dictionary = {
     yearValue: (year, share) => `Après ${ans(year)} : ${share} à toi`,
     noCheaper: "Aucune ville moins chère de notre liste ne convient à ce salaire",
     cheaperStill: (city) => `${city} est encore moins cher, et ce serait aussi oui`,
-    averageCould: (city) => `Avec le salaire moyen et un an d’épargne, on pourrait acheter à ${city} aujourd’hui`,
-    youCould: (city) => `Tu pourrais acheter à ${city} aujourd’hui`,
-    payCovers: (p) => `${p.example ? "Le salaire moyen" : "Ton salaire"} couvre déjà le prêt à ${p.here} ; ${p.there} est moins cher`,
+    averageCould: (city) => `Avec le salaire moyen et un an d’épargne, on pourrait acheter ${inPlace(city)} aujourd’hui`,
+    youCould: (city) => `Tu pourrais acheter ${inPlace(city)} aujourd’hui`,
+    payCovers: (p) => `${p.example ? "Le salaire moyen" : "Ton salaire"} couvre déjà le prêt ${inPlace(p.here)} ; ${p.there} est moins cher`,
     nearest: (p) => `${p.city} est la ville la plus proche où ${p.example ? "le salaire moyen" : "ton salaire"} pourrait couvrir le prêt, une fois l’apport épargné`,
     checkedYours: (cities, n) => `On a calculé ce que coûterait un logement comme le tien dans ${cities} ${n === 1 ? "autre ville" : "autres villes"}.`,
     checked: (home, cities, n) => `On a comparé le prix d’un ${home} dans ${cities} ${n === 1 ? "autre ville" : "autres villes"}.`,
@@ -856,9 +877,11 @@ export const fr: Dictionary = {
     test: {
       DEU: () => "La mensualité, c’est les intérêts plus la part remboursée.",
       GBR: () => "Les banques britanniques comparent la taille du prêt à ton salaire annuel. Au-dessus de 4,5 fois le salaire, le prêt est jugé élevé ; certaines l’acceptent.",
-      USA: (city) => `La mensualité d’un prêt sur 30 ans, plus la taxe foncière et l’assurance à ${city}. La banque ne compte pas l’entretien.`,
+      USA: (city) => `La mensualité d’un prêt sur 30 ans, plus la taxe foncière et l’assurance ${inPlace(city)}. La banque ne compte pas l’entretien.`,
       CHE: (_, rate) => `Les banques suisses ne testent pas le taux du jour. Elles comptent ${rate} d’intérêts, ou le tien s’il est plus haut, plus l’entretien et une partie du prêt à rembourser.`,
       IND: () => "La mensualité du prêt.",
+      IRL: () => "Les banques irlandaises comparent le prêt à ton salaire annuel brut : un premier acheteur peut en général emprunter jusqu’à 4 fois ce salaire.",
+      own: () => "La mensualité du prêt, remboursé en mensualités égales.",
     },
     timesLimit: (times, afterDebts, limit) => `La limite habituelle est de ${times} fois ton salaire annuel${afterDebts ? ", autres prêts déduits" : ""} : ${limit}.`,
     beforeTax: "salaire brut",
@@ -900,9 +923,9 @@ export const fr: Dictionary = {
       leftUk: "= Reste, avant la taxe locale", leftMonth: "= Reste chaque mois",
     },
     mostTitle: "Le maximum que tu peux payer",
-    mostNoPay: (most, city) => `Sans salaire, aucune banque ne prête. Ton épargne seule permet d’acheter un logement jusqu’à environ *${most}* à ${city}.`,
-    mostStretch: (most, stretch, city) => `À ${city} aujourd’hui, jusqu’à environ *${most}* c’est confortable, et jusqu’à environ *${stretch}* c’est serré.`,
-    mostLimited: (most, city, byPay) => `Le maximum que tu peux payer à ${city} aujourd’hui est d’environ *${most}*, limité par ${byPay ? "ton salaire" : "ton épargne"}.`,
+    mostNoPay: (most, city) => `Sans salaire, aucune banque ne prête. Ton épargne seule permet d’acheter un logement jusqu’à environ *${most}* ${inPlace(city)}.`,
+    mostStretch: (most, stretch, city) => `${capital(inPlace(city))} aujourd’hui, jusqu’à environ *${most}* c’est confortable, et jusqu’à environ *${stretch}* c’est serré.`,
+    mostLimited: (most, city, byPay) => `Le maximum que tu peux payer ${inPlace(city)} aujourd’hui est d’environ *${most}*, limité par ${byPay ? "ton salaire" : "ton épargne"}.`,
     saveFirst: "Épargne d’abord pour l’apport.",
     mustCover: "Ton épargne doit couvrir tout le prix, les taxes et les frais.",
     covers: (cash, pay) => `Ton épargne couvre l’apport et les frais d’un logement jusqu’à ${cash}. Ton salaire supporte le prêt pour un logement jusqu’à ${pay}, une fois son apport épargné. C’est le plus bas qui compte aujourd’hui.`,
@@ -912,13 +935,17 @@ export const fr: Dictionary = {
     rateFrom: {
       IND: (period) => `${period}, pour les nouveaux prêts immobiliers des banques commerciales`,
       GBR: (period) => `${period}, pour des prêts à taux fixe sur 5 ans. Un petit apport coûte plus cher, donc le taux suit ton épargne tant que tu ne le règles pas toi-même`,
-      other: (period, product) => `${period}, pour un ${product}`,
+      other: (period, product) => `${period}, ${product}`,
     },
     rateGermany: "Un apport plus gros le fait souvent baisser. Le curseur ne suit pas ton épargne : règle-le toi-même. Avec un taux plus bas, le prêt ici met plus de temps à être remboursé, car tu en rembourses 2 % par an plus les intérêts économisés.",
     depositRate: (deposit, rate) => `Apport de ${deposit} : ${rate}`,
     rateUsa: "Cette moyenne concerne les nouveaux prêts classiques pour l’achat d’un logement (sans assurance publique). Publiée par trimestre, elle date de quelques mois. Votre taux peut être différent.",
     rateSwiss: (test) => `Les banques te testent à environ ${test}. En dessous, bouger le curseur change ce que tu paies, pas leur réponse. La moyenne porte sur les taux publiés par les banques ; le taux que tu négocies peut être plus bas.`,
     rateIndia: "La plupart des prêts immobiliers en Inde ont un taux variable, qui peut changer après l’achat. Ta banque peut demander plus ou moins que cette moyenne, qui exclut les sociétés de crédit immobilier.",
+    rateNote: {
+      BRA: "La moyenne du Brésil laisse de côté l’ajustement à l’inflation ou au taux de référence que la plupart des prêts ajoutent à la dette : le coût réel est plus élevé.",
+      CHN: "Le chiffre de la Chine est la moyenne des nouveaux prêts immobiliers aux particuliers le dernier mois de chaque trimestre.",
+    },
     scoreTitle: (germany) => (germany ? "Mon score de crédit (SCHUFA) compte-t-il ?" : "Le score de crédit compte-t-il ?"),
     schufa: "Les banques peuvent le consulter avant de prêter. Le score SCHUFA va de 100 à 999 :",
     schufaBands: {
@@ -938,6 +965,9 @@ export const fr: Dictionary = {
     assume: (rise, earn, sell) => `On suppose que prix et loyers montent de ${rise} par an, que l’épargne rapporte ${earn} et que revendre coûte ${sell}. Ce sont des estimations.`,
     flat: (years, text) => `Si les prix des logements stagnent : ${years === null ? "le locataire reste devant" : `l’acheteur est devant après ${text} ${one(years) ? "an" : "ans"}`}.`,
     cityRent: {
+      NLD: "Le loyer de la ville : ce que paient par mois les ménages locataires, la valeur médiane après aide au logement. La plupart louent un logement social ; un nouveau loyer privé est souvent plus élevé.",
+      FRA: "Le loyer de la ville : le loyer au m² des appartements proposés à la location, charges comprises (carte des loyers 2025).",
+      IRL: "Le loyer de la ville : le loyer mensuel moyen des nouveaux baux enregistrés auprès du Residential Tenancies Board.",
       DEU: "Loyer de la ville : le loyer moyen au m² demandé pour les logements proposés, hors chauffage et autres factures.",
       GBR: "Loyer de la ville : moyenne d’un logement de deux chambres. Un premier achat est souvent plus grand.",
       USA: "Loyer de la ville : le loyer médian, factures comprises, que paient aujourd’hui les locataires d’un logement de trois chambres.",
@@ -945,13 +975,13 @@ export const fr: Dictionary = {
     },
     sourcesTitle: "Chaque chiffre, sa source et sa date",
     row: {
-      price: (city) => `Prix d’un logement à ${city}`,
-      rent: (city) => `Loyer à ${city}`,
+      price: (city) => `Prix d’un logement ${inPlace(city)}`,
+      rent: (city) => `Loyer ${inPlace(city)}`,
       rate: "Taux du prêt",
-      lendersValue: (city) => `Évaluation des prêteurs à ${city}, à l’intérieur des murs`,
-      ownersValue: (city) => `Valeur d’un logement à ${city} et dans les environs, estimée par les propriétaires`,
+      lendersValue: (city) => `Évaluation des prêteurs ${inPlace(city)}, à l’intérieur des murs`,
+      ownersValue: (city) => `Valeur d’un logement ${inPlace(city)} et dans les environs, estimée par les propriétaires`,
       pay: (who) => `Salaire type : ${who}`,
-      cityPay: (city) => `Salaire médian à temps plein à ${city}, tous âges`,
+      cityPay: (city) => `Salaire médian à temps plein ${inPlace(city)}, tous âges`,
       studentLoan: (plan) => `Remboursement du prêt étudiant (${plan})`,
       above: (rate, over) => `${rate} du salaire au-delà de ${over} par an`,
       stamp_duty: "Droit de timbre de l’État",
@@ -963,10 +993,10 @@ export const fr: Dictionary = {
       between: "Entre des niveaux de salaire calculés avec les règles fiscales",
       buyerTax: "Taxe à l’achat, premier achat",
       buyerTaxWales: "Taxe à l’achat (le pays de Galles n’a pas de réduction pour un premier achat)",
-      propertyTax: (city) => `Taxe foncière à ${city}`,
+      propertyTax: (city) => `Taxe foncière ${inPlace(city)}`,
       ofValue: (share) => `${share} de la valeur du logement par an`,
-      insurance: (city) => `Assurance habitation à ${city}`,
-      buyTax: (city) => `Taxe à l’achat à ${city}`,
+      insurance: (city) => `Assurance habitation ${inPlace(city)}`,
+      buyTax: (city) => `Taxe à l’achat ${inPlace(city)}`,
       perSquareMetre: (price) => `${price} le m²`,
       perSquareFoot: (price) => `${price} le pied carré`,
       threeRooms: (rent) => `${rent} par mois pour 3 pièces`,
@@ -976,6 +1006,7 @@ export const fr: Dictionary = {
       times: (n) => `${n} fois`,
     },
     rules: {
+      buying_cost_share: "Taxes et frais à l’achat, en part du prix", starter_price_limit: "Les acheteurs de moins de 35 ans ne paient pas de droits de mutation sur un premier logement jusqu’à",
       max_payment_share_net: "Part maximale du salaire après impôt pour le prêt", max_payment_share_gross: "Part maximale du salaire brut pour le logement",
       max_debt_share_gross: "Part maximale du salaire brut pour le logement et toutes les dettes", max_loan_income_multiple: "Plus gros prêt, en années de salaire brut",
       deposit_share: "Apport, en part du prix", loan_years: "Durée du prêt", fix_years: "Années à taux fixe", initial_repayment_share: "Part du prêt remboursée la première année",
@@ -1058,7 +1089,7 @@ export const frPages: PagesDictionary = {
     same: { label: "À peu près pareil", text: "Sur les graphiques loyer et logement : un écart d’environ 1 % ou moins. Les petites barres montrent le sens exact." },
     canIBuy: (pending) => ({
       label: "J’achète ?",
-      text: `Le prêt, c’est le prix plus les taxes et frais, moins ton épargne, une fois l’apport réuni. On suppose que le prix et le taux ne changent pas pendant que tu épargnes. Le salaire après impôt vaut pour une personne seule sans enfant : calculé avec le barème de l’impôt au Royaume-Uni et en Inde, et lu entre des niveaux de salaire calculés avec les règles fiscales en Allemagne, aux États-Unis et en Suisse. Les taxes à l’achat en Angleterre et en Écosse sont celles d’un premier achat ; le pays de Galles n’a pas de réduction pour cela. Le salaire écossais est imposé avec le barème écossais. Un prêt étudiant britannique n’est déduit que si tu en choisis un. En Suisse, le prêt doit descendre aux deux tiers du prix en 15 ans ; le reste peut rester. La taxe foncière et l’assurance aux États-Unis sont ce que les propriétaires de la région de chaque ville payaient en général en 2025. Aux États-Unis, le prix d’un logement est la valeur médiane que les propriétaires donnent au leur, ville et banlieue (2025). En Allemagne, ce sont des prix de vente moyens des commissions d’évaluation officielles. ${pending ? "Les prix par ville en Inde sont encore en préparation : la National Housing Bank (NHB) doit confirmer que nous pouvons montrer ses chiffres officiels. D’ici là, tu écris le prix ; le droit de timbre et l’enregistrement de l’État s’ajoutent, certains estimés." : "Les prix par ville en Inde sont les évaluations des prêteurs publiées par la National Housing Bank (NHB) par pied carré habitable ; le droit de timbre et l’enregistrement de l’État s’ajoutent, certains estimés."} Les taux des prêts du Canada sont aussi collectés, mais le Canada n’est pas proposé, faute de prix par ville.`,
+      text: `Le prêt, c’est le prix plus les taxes et frais, moins ton épargne, une fois l’apport réuni. On suppose que le prix et le taux ne changent pas pendant que tu épargnes. Le salaire après impôt vaut pour une personne seule sans enfant : calculé avec le barème de l’impôt au Royaume-Uni et en Inde, et lu entre des niveaux de salaire calculés avec les règles fiscales en Allemagne, aux États-Unis et en Suisse. Les taxes à l’achat en Angleterre et en Écosse sont celles d’un premier achat ; le pays de Galles n’a pas de réduction pour cela. Le salaire écossais est imposé avec le barème écossais. Un prêt étudiant britannique n’est déduit que si tu en choisis un. En Suisse, le prêt doit descendre aux deux tiers du prix en 15 ans ; le reste peut rester. La taxe foncière et l’assurance aux États-Unis sont ce que les propriétaires de la région de chaque ville payaient en général en 2025. Aux États-Unis, le prix d’un logement est la valeur médiane que les propriétaires donnent au leur, ville et banlieue (2025). En Allemagne, ce sont des prix de vente moyens des commissions d’évaluation officielles. ${pending ? "Les prix par ville en Inde sont encore en préparation : la National Housing Bank (NHB) doit confirmer que nous pouvons montrer ses chiffres officiels. D’ici là, tu écris le prix ; le droit de timbre et l’enregistrement de l’État s’ajoutent, certains estimés." : "Les prix par ville en Inde sont les évaluations des prêteurs publiées par la National Housing Bank (NHB) par pied carré habitable ; le droit de timbre et l’enregistrement de l’État s’ajoutent, certains estimés."} Les prix des villes des Pays-Bas, de France et d’Irlande viennent de leurs offices statistiques et du registre public des ventes immobilières en France. Là où aucun prix officiel ouvert par ville n’existe, tu écris le prix ; le salaire, les impôts et, sauf au Japon, le taux du prêt restent ceux du pays, tandis que les limites de crédit et les frais d’achat sont notre propre hypothèse, signalée comme telle.`,
     }),
     rateUp: { label: "Si le taux monte", text: "Ce qui reste dû à la fin des années à taux fixe, remboursé sur les années restantes, avec un taux supérieur de deux points. C’est un test, pas une prévision." },
     rentOrBuy: { label: "Louer ou acheter", text: "Non pris en compte : l’impôt sur le revenu des deux côtés, les frais de gestion de l’immeuble et le déménagement. La hausse des prix et le rendement de l’épargne sont des hypothèses, pas des prévisions ; un petit changement déplace la réponse de plusieurs années." },
@@ -2069,6 +2100,88 @@ Wrangler (MIT ou Apache 2.0).
       "Notre hypothèse : un apport de 20 % du prix, plus tous les frais d’achat. Deutsche Bundesbank, rapport de stabilité financière 2025 : les acheteurs apportent en moyenne un peu plus d’un cinquième",
     "Our assumption: above 40% of take-home pay is too much. No law sets a limit; the regulator BaFin (notice 12/2026) counts 41% of new loans above 40% of income":
       "Notre hypothèse : au-dessus de 40 % du salaire après impôt, c’est trop. Aucune loi ne fixe de limite ; selon le superviseur BaFin (avis 12/2026), 41 % des nouveaux prêts dépassent 40 % du revenu",
+    "new home loans to households, all fixation periods (annualised agreed rate)":
+      "nouveaux prêts à l’habitat aux ménages, toutes durées de fixation (taux annuel convenu)",
+    "average full-time wage, all ages":
+      "salaire moyen à temps plein, tous âges",
+    "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay":
+      "Notre hypothèse pour tout pays sans règle propre : la mensualité du prêt au plus 35 % du salaire net",
+    "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much":
+      "Notre hypothèse pour tout pays sans règle propre : au-delà de 40 % du salaire net, c’est trop",
+    "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs":
+      "Notre hypothèse pour tout pays sans règle propre : un apport de 20 % du prix, plus les frais d’achat",
+    "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts":
+      "Notre hypothèse pour tout pays sans règle propre : un prêt sur 25 ans, remboursé en mensualités égales",
+    "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years":
+      "Notre hypothèse pour tout pays sans règle propre : le taux reste le même les 5 premières années",
+    "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home":
+      "Notre hypothèse pour tout pays sans règle propre : des taxes et frais d’achat d’environ 5 % du prix ; le vrai montant dépend de la région et du logement",
+    "Assumption: agent and legal fees of about 3% of the price when selling":
+      "Hypothèse : frais d’agence et juridiques d’environ 3 % du prix à la vente",
+    "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)":
+      "Hypothèse : prix et loyers montent avec l’objectif d’inflation de la banque centrale (Banque centrale européenne, Riksbank, Banque du Canada et Banque du Japon 2 %, Narodowy Bank Polski 2,5 %, Banco Central do Brasil 3 % ; Chine : l’objectif de prix du gouvernement, environ 2 %)",
+    "new real-estate loans to households, market and regulated rates, without the inflation or reference-rate adjustment added to the balance":
+      "nouveaux prêts immobiliers aux ménages, taux de marché et réglementés, sans l’ajustement à l’inflation ou au taux de référence ajouté à la dette",
+    "people aged 25 to 39 with work, average usual monthly earnings from the main job, times 12":
+      "personnes de 25 à 39 ans en emploi, revenu mensuel habituel moyen de l’emploi principal, fois 12",
+    "new uninsured mortgage, rate fixed for 5 years or more":
+      "nouveau prêt hypothécaire non assuré, taux fixe sur 5 ans ou plus",
+    "new personal housing loans (weighted average, quarter's last month)":
+      "nouveaux prêts immobiliers aux particuliers (moyenne pondérée, dernier mois du trimestre)",
+    "average wage in urban non-private units (state and large firms in towns), all ages":
+      "salaire moyen des unités urbaines non privées (État et grandes entreprises en ville), tous âges",
+    "employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings":
+      "salariés de 25 à 34 ans, temps partiel et année incomplète compris, gain annuel brut moyen",
+    "High Council for Financial Stability (HCSF), decision D-HCSF-2021-7, binding since January 2022: loan payments, insurance included, at most 35% of net income":
+      "Haut Conseil de stabilité financière (HCSF), décision D-HCSF-2021-7, contraignante depuis janvier 2022 : mensualités, assurance comprise, au plus 35 % des revenus nets",
+    "HCSF decision D-HCSF-2021-7: banks may go above 35% for only 20% of their new loans, mostly first homes; we count 35% as the limit":
+      "Décision D-HCSF-2021-7 du HCSF : les banques ne peuvent dépasser 35 % que pour 20 % de leurs nouveaux prêts, surtout des résidences principales ; nous retenons 35 % comme limite",
+    "Our assumption: French banks usually ask for about 10% of the price as own funds, enough to pay the notary fees":
+      "Notre hypothèse : les banques françaises demandent en général un apport d’environ 10 % du prix, de quoi payer les frais de notaire",
+    "HCSF decision D-HCSF-2021-7: at most 25 years (27 for a new home)":
+      "Décision D-HCSF-2021-7 du HCSF : au plus 25 ans (27 pour un logement neuf)",
+    "Most French home loans have a rate fixed for the whole loan (Banque de France)":
+      "La plupart des prêts immobiliers français ont un taux fixe sur toute la durée (Banque de France)",
+    "Notaires de France: buying an older home costs about 7% to 8% of the price in transfer taxes and notary fees (about 2% to 3% for a new home)":
+      "Notaires de France : acheter un logement ancien coûte environ 7 % à 8 % du prix en droits de mutation et frais de notaire (environ 2 % à 3 % dans le neuf)",
+    "Our assumption: an agent's fee of about 5% of the price when selling":
+      "Notre hypothèse : des frais d’agence d’environ 5 % du prix à la vente",
+    "Central Bank of Ireland mortgage measures: first-time buyers may borrow up to 90% of the price":
+      "Mesures hypothécaires de la Banque centrale d’Irlande : un premier acheteur peut emprunter jusqu’à 90 % du prix",
+    "Our assumption: a 30-year loan, common for first-time buyers in Ireland":
+      "Notre hypothèse : un prêt sur 30 ans, courant pour un premier achat en Irlande",
+    "Our assumption: the rate is fixed for 4 years":
+      "Notre hypothèse : le taux est fixe pendant 4 ans",
+    "Our assumption: legal, valuation and survey fees of about 1% of the price":
+      "Notre hypothèse : frais juridiques, d’expertise et d’inspection d’environ 1 % du prix",
+    "Our assumption: agent and legal fees of about 2% of the price when selling":
+      "Notre hypothèse : frais d’agence et juridiques d’environ 2 % du prix à la vente",
+    "Central Bank of Ireland mortgage measures (since January 2023): first-time buyers may borrow up to 4 times their yearly pay before tax; banks may go higher for some loans":
+      "Mesures hypothécaires de la Banque centrale d’Irlande (depuis janvier 2023) : un premier acheteur peut emprunter jusqu’à 4 fois son salaire annuel brut ; les banques peuvent aller plus haut pour certains prêts",
+    "Irish stamp duty on homes (Revenue): 1% up to €1 million":
+      "Droit de timbre irlandais sur les logements (Revenue) : 1 % jusqu’à 1 million d’€",
+    "full-time employees aged 25 to 34, private firms of 10 or more: mean June pay times 12 plus bonuses":
+      "salariés à temps plein de 25 à 34 ans, entreprises privées de 10 salariés ou plus : salaire moyen de juin fois 12, primes comprises",
+    "people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage":
+      "personnes de 25 à 34 ans salariées, temps partiel et année incomplète compris, salaire annuel médian",
+    "Our assumption: the loan payment at most 35% of take-home pay. Dutch lenders follow tables set each year by the government (Nibud housing-cost ratios) by income and rate; they are not modelled here":
+      "Notre hypothèse : la mensualité au plus 35 % du salaire net. Les banques néerlandaises suivent des tableaux fixés chaque année par le gouvernement selon le revenu et le taux (ratios de coût du logement du Nibud) ; ils ne sont pas reproduits ici",
+    "Dutch mortgage rules (Tijdelijke regeling hypothecair krediet): a loan of up to 100% of the home's value; the buying costs come from savings":
+      "Règles hypothécaires néerlandaises (Tijdelijke regeling hypothecair krediet) : un prêt jusqu’à 100 % de la valeur du logement ; les frais d’achat viennent de l’épargne",
+    "Dutch tax law (Wet IB 2001, art. 3.119c): mortgage interest is deductible only on a loan repaid in full within 30 years. The deduction itself is not counted here":
+      "Droit fiscal néerlandais (Wet IB 2001, art. 3.119c) : les intérêts ne sont déductibles que pour un prêt remboursé en entier en 30 ans. La déduction elle-même n’est pas comptée ici",
+    "Our assumption: the rate is fixed for 10 years, the most common Dutch choice":
+      "Notre hypothèse : le taux est fixe pendant 10 ans, le choix le plus courant aux Pays-Bas",
+    "Our assumption: notary, valuation and advice fees of about 1% of the price":
+      "Notre hypothèse : frais de notaire, d’expertise et de conseil d’environ 1 % du prix",
+    "Our assumption: agent fees of about 1.5% of the price when selling":
+      "Notre hypothèse : frais d’agence d’environ 1,5 % du prix à la vente",
+    "Dutch transfer tax (Wet op belastingen van rechtsverkeer, art. 14): 2% on a home the buyer will live in":
+      "Droit de mutation néerlandais (Wet op belastingen van rechtsverkeer, art. 14) : 2 % sur un logement que l’acheteur habitera",
+    "Dutch transfer tax, starters' exemption 2026 (art. 15, first paragraph, under p): a buyer under 35 pays none on a first home worth up to €555,000":
+      "Droit de mutation néerlandais, exonération des primo-accédants 2026 (art. 15, alinéa 1, point p) : un acheteur de moins de 35 ans ne paie rien sur un premier logement jusqu’à 555 000 €",
+    "employees aged 25 to 34, mean monthly salary at full time, times 12":
+      "salariés de 25 à 34 ans, salaire mensuel moyen à temps plein, fois 12",
     "Assumption: prices and rents rise with the central bank's inflation goal (euro area, US and UK 2%, India 4%, Switzerland under 2%, taken as 1%)":
       "Hypothèse : les prix et les loyers montent avec l’objectif d’inflation de la banque centrale (zone euro, États-Unis et Royaume-Uni 2 %, Inde 4 %, Suisse moins de 2 %, pris à 1 %)",
     "Assumption: savings left in the bank earn one point more than prices rise":

@@ -438,14 +438,14 @@ class HomeRule(Strict):
     rule: str
     region: str | None = Field(default=None, description="State code when the rule differs by state")
     value: float = Field(ge=0)
-    unit: Literal["percent", "years", "times", "chf", "usd", "gbp", "inr"]
+    unit: Literal["percent", "years", "times", "chf", "usd", "gbp", "inr", "eur"]
     estimate: bool = Field(description="True for a typical value, false for a rule set in law or regulation")
     source: str = Field(min_length=20, description="Where the rule is set down")
 
 
 class HomeCityRent(Strict):
     value: float = Field(gt=0)
-    unit: Literal["usd_per_month", "gbp_per_month", "eur_per_sqm", "chf_3_rooms", "inr_per_sqft"] = Field(description="A month: whole home, per m2 or sq ft, or a 3-room flat")
+    unit: Literal["usd_per_month", "gbp_per_month", "eur_per_month", "eur_per_sqm", "chf_3_rooms", "inr_per_sqft"] = Field(description="A month: whole home, per m2 or sq ft, or a 3-room flat")
     period_label: str
     source_id: str
     clean_table: Literal["data/clean/home_rents.csv"]
@@ -500,7 +500,7 @@ class HomeTakeHome(Strict):
 
 class HomeTypicalPay(Strict):
     value: float = Field(gt=0, description="A month, before tax")
-    age: Literal["22-29", "25-34", "25-54", "up to 29", "all"]
+    age: Literal["22-29", "25-34", "25-39", "25-54", "up to 29", "all"]
     who: str
     period_label: str
     source_id: str
@@ -518,7 +518,10 @@ class HomeSavingsReturn(Strict):
 class HomeCity(Strict):
     name: str
     region: str
-    unit: Literal["usd_typical_home", "gbp_first_home", "eur_per_sqm", "inr_per_sqft_carpet", "chf_per_sqm"]
+    unit: Literal["usd_typical_home", "gbp_first_home", "eur_first_home", "eur_average_home", "eur_per_sqm",
+                  "inr_per_sqft_carpet", "chf_per_sqm", "own_typed"] = Field(
+        description="own_typed: no open city price, the reader types one")
+    whole_country: bool = Field(default=False, description="The whole country as one place: no open city price exists")
     value: float | None = Field(default=None, gt=0, description="Missing where no official price may be shown")
     period: str | None = None
     period_label: str | None = None
@@ -528,8 +531,8 @@ class HomeCity(Strict):
     rent: HomeCityRent | None = Field(default=None, description="Missing where no source was found")
     pay: HomeCityPay | None = Field(default=None, description="United States and United Kingdom: pay in the same place")
     costs: HomeCityCosts | None = Field(default=None, description="United States only")
-    lat: float = Field(ge=-90, le=90)
-    lon: float = Field(ge=-180, le=180)
+    lat: float | None = Field(default=None, ge=-90, le=90, description="Missing only for the whole country")
+    lon: float | None = Field(default=None, ge=-180, le=180)
     source_id: str | None = None
     metric: Metric | None = Field(default=None, description="Of the home price; missing only where the price is")
     clean_table: Literal["data/clean/home_prices.csv"] | None = None
@@ -543,18 +546,19 @@ class HomeCity(Strict):
 
 
 class HomeCountry(Strict):
-    iso3: Literal["USA", "DEU", "IND", "CHE", "GBR"]
+    iso3: Literal["USA", "DEU", "IND", "CHE", "GBR", "AUT", "BRA", "CAN", "CHN", "ESP", "FRA", "IRL", "ITA", "JPN", "NLD",
+                  "POL", "PRT", "SWE"]
     name: str
-    currency: Literal["USD", "EUR", "INR", "CHF", "GBP"]
+    currency: Literal["USD", "EUR", "INR", "CHF", "GBP", "BRL", "CAD", "CNY", "JPY", "PLN", "SEK"]
     coverage: Coverage = Field(description="Availability state of official city home prices for this country")
-    rate: HomeRate
+    rate: HomeRate | None = Field(default=None, description="Missing where no loan rate may be shown (Japan): the reader types one")
     typical_pay: HomeTypicalPay
     tax_bands: list[HomeTaxBand] = Field(description="Used for take-home pay where the country's own bands are known")
     take_home: list[HomeTakeHome] = Field(description="Otherwise: points of pay before and after tax, by region")
-    savings_returns: list[HomeSavingsReturn] = Field(min_length=1)
+    savings_returns: list[HomeSavingsReturn] = Field(description="Empty where no source is read yet: no rent-or-buy sum")
     rules: list[HomeRule] = Field(min_length=3)
     rules_checked: str = Field(description="When the rules were last read against their sources")
-    cities: list[HomeCity] = Field(min_length=2, description="A price only where it is openly licensed and official")
+    cities: list[HomeCity] = Field(min_length=1, description="A price only where it is openly licensed and official")
 
 
 class HomeMeta(Strict):
@@ -573,7 +577,7 @@ class HomeAffordability(Strict):
         for c in self.countries:
             if not any(b.kind == "income_tax" for b in c.tax_bands) and len(c.take_home) < 2:
                 raise ValueError(f"{c.iso3}: no way to work out take-home pay")
-            named = [c.rate.source_id, c.typical_pay.source_id, *(b.source_id for b in c.tax_bands),
+            named = [c.rate and c.rate.source_id, c.typical_pay.source_id, *(b.source_id for b in c.tax_bands),
                      *(h.source_id for h in c.take_home), *(r.source_id for r in c.savings_returns)]
             for x in c.cities:
                 named += [x.source_id, x.rent and x.rent.source_id, x.pay and x.pay.source_id,

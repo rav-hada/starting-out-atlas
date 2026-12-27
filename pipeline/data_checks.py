@@ -499,7 +499,12 @@ def home_tool_matches_tables(data: Data) -> list[str]:
     for c in doc.get("countries", []):
         iso = c["iso3"]
         rate = rates.get((iso,))
-        if not rate or not _close(c["rate"]["value"], float(rate["rate_pct"]), 0, 0.006) or c["rate"]["period"] != rate["date"]:
+        tool = c.get("rate")
+        if not rate and not tool:  # no official rate may be shown (Japan): the reader types one
+            pass
+        elif not rate or not tool:
+            out.append(f"{iso} home-loan rate: the tool and home_rates.csv disagree on whether there is one. Rebuild.")
+        elif not _close(tool["value"], float(rate["rate_pct"]), 0, 0.006) or tool["period"] != rate["date"]:
             out.append(f"{iso} home-loan rate {c['rate']['period']}: the tool's {c['rate']['value']} is not the newest "
                        "row of home_rates.csv. Rebuild.")
         for city in c["cities"]:
@@ -534,7 +539,9 @@ def cities_are_believable(data: Data) -> list[str]:
                 by_unit.setdefault(("price", city["unit"]), []).append(city["value"])
             if rent:
                 by_unit.setdefault(("rent", rent["unit"]), []).append(rent["value"])
-            if rent and "value" in city:
+            # What all Dutch renting households pay, most of them in regulated social homes, is far below a market rent:
+            # its yield is not a test of the units (the page says so). Every other rent is.
+            if rent and "value" in city and rent.get("source_id") != "cbs_housing_costs":
                 same = city["unit"].endswith("per_sqm") == rent["unit"].endswith("per_sqm")
                 if same and "rooms" not in rent["unit"]:
                     gross = rent["value"] * 12 / city["value"]

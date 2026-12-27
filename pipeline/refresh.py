@@ -223,10 +223,12 @@ def _home_figures(doc: dict) -> dict[tuple, dict]:
     for c in doc.get("countries", []):
         iso, name = c["iso3"], c["name"]
         figure(out, (iso,), name, name, "", "text", HOME_OTHER)
-        rate = c["rate"]
-        figure(out, (iso, "rate"), f"{name}, home-loan rate (%)", rate["value"], rate["period"], "rate", HOME_MAIN)
-        figure(out, (iso, "rate_2019"), f"{name}, home-loan rate in 2019 (%)", rate.get("value_2019"), "2019", "rate",
-               HOME_OTHER)
+        rate = c.get("rate") or {}  # Japan: no loan rate may be shown
+        if rate:
+            figure(out, (iso, "rate"), f"{name}, home-loan rate (%)", rate["value"], rate["period"], "rate", HOME_MAIN)
+        if rate:
+            figure(out, (iso, "rate_2019"), f"{name}, home-loan rate in 2019 (%)", rate.get("value_2019"), "2019", "rate",
+                   HOME_OTHER)
         for s in rate.get("steps", []):
             share = s["loan_share"]
             figure(out, (iso, "rate_step", share), f"{name}, home-loan rate at {share:g}% of the price (%)", s["value"],

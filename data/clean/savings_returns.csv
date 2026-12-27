@@ -3,9 +3,12 @@ CHE,savings_account,0.52,2026-10,"two-year term deposit, average of banks' publi
 CHE,share_fund,5.0,2023,"Federal Tax Administration's estimate for investment fund units, before tax",estv_return_estimate
 DEU,savings_account,2.63,2026-10,"new term deposits of households, average",ecb_deposit_rates
 DEU,share_fund,5.0,2026,"Finance Ministry's example for funds, before costs and tax",bmf_fund_example
+FRA,savings_account,2.83,2026-10,"new term deposits of households, average",ecb_deposits_eu_west
 GBR,savings_account,4.47,2026-11,"one-year fixed-rate savings bond, average",boe_deposit_rates
 GBR,share_fund,5.0,2018,"Financial regulator's highest middle assumption for tax-free accounts, before charges",fca_projection_rate
 IND,savings_account,5.82,2026-10,"new term deposits, average",rbi_deposit_rates
 IND,share_fund,8.25,2025-26,"Employees' Provident Fund rate (mostly bonds, not a share fund)",epfo_interest_rate
+IRL,savings_account,1.96,2026-10,"new term deposits of households, average",ecb_deposits_eu_west
+NLD,savings_account,2.77,2026-10,"new term deposits of households, average",ecb_deposits_eu_west
 USA,savings_account,1.84,2026-12,"12-month certificate of deposit, national average",fdic_national_rates
 USA,share_fund,7.0,2026,Forecasters' middle view of US shares over 10 years,philadelphia_fed_spf

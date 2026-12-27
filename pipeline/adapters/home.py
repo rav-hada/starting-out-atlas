@@ -17,7 +17,8 @@ RATE_STEPS = Table("home_rate_steps", ("iso3", "date", "loan_share", "rate_pct",
 PRICES = Table("home_prices", ("iso3", "city", "state", "date", "value", "unit", "avg_size_sqm", "sales", "source_id",
                                "estimate"), ("iso3", "city", "date"),
                ranges={"value": (500, 20_000_000), "avg_size_sqm": (10, 1000), "sales": (0, 1_000_000)})
-RENTS = Table("home_rents", ("iso3", "city", "date", "value", "unit", "source_id"), ("iso3", "city", "date"),
+RENTS = Table("home_rents", ("iso3", "city", "date", "value", "unit", "source_id", "estimate", "provisional"),
+              ("iso3", "city", "date"),
               ranges={"value": (1, 100_000)})
 US_COSTS = Table("home_us_costs", ("iso3", "city", "date", "property_tax_year", "home_value", "property_tax_share",
                                    "insurance_year", "property_tax_at_least", "source_id"), ("iso3", "city"),
@@ -34,6 +35,12 @@ LISTED = {s["id"]: s for s in home.SOURCES}  # the credit entries, as the site s
 def _adapter(id, table, countries, sources, fetch, max_age_months=None, **kw):
     return Adapter(id, table, (countries,) if isinstance(countries, str) else tuple(countries),
                    tuple(LISTED[s] for s in sources), fetch, max_age_months, **kw)
+
+
+def _official(fetch):
+    """A rent read as published: neither our estimate nor a provisional figure, unless the row says so. `fetch` is
+    looked up when the adapter runs, so a source swapped out in a test is the one called."""
+    return lambda cache, done: [{"estimate": 0, "provisional": 0, **r} for r in fetch()(cache)]
 
 
 def _rates(iso, product, rows, source_id):
@@ -118,7 +125,7 @@ def _us_costs(cache, done):
 
 def _places(cache, done):
     cities = dict.fromkeys((r["iso3"], r["city"]) for r in [*done["home_prices"], *done["home_cities"]]
-                           if r["iso3"] in home.SHOWN)
+                           if r["iso3"] in home.PLACED)
     return geonames.fetch(cache, list(cities))
 
 
@@ -137,17 +144,17 @@ ADAPTERS = (
     _adapter("swiss_prices", PRICES, "CHE", ("zurich_sales", "geneva_ocstat"), _ch_prices, 17),
     _adapter("uk_hpi_ftb", PRICES, "GBR", ("uk_hpi_ftb",), _gb_prices, 4),
     _adapter("census_acs_homes:rents", RENTS, "USA", ("census_acs_homes",),
-             lambda cache, done: census_homes.fetch_rents(cache), 22),
+             _official(lambda: census_homes.fetch_rents), 22),
     _adapter("deutschlandatlas_rents", RENTS, "DEU", ("deutschlandatlas_rents",),
-             lambda cache, done: deutschlandatlas.fetch(cache), 22),
-    _adapter("bfs_rents", RENTS, "CHE", ("bfs_rents",), lambda cache, done: home_rents.fetch_ch(cache), 30),
-    _adapter("ons_pipr", RENTS, "GBR", (ons_rents.SOURCE["id"],), lambda cache, done: uk_rents_like.home_rents(uk_rents_like.fetch(cache)), 4),
+             _official(lambda: deutschlandatlas.fetch), 22),
+    _adapter("bfs_rents", RENTS, "CHE", ("bfs_rents",), _official(lambda: home_rents.fetch_ch), 30),
+    _adapter("ons_pipr", RENTS, "GBR", (ons_rents.SOURCE["id"],), _official(lambda: lambda cache: uk_rents_like.home_rents(uk_rents_like.fetch(cache))), 4),
     _adapter("uk_taxes", TAX_BANDS, "GBR",
              ("uk_income_tax", "uk_national_insurance", "uk_stamp_duty", "wales_ltt", "scotland_lbtt"),
              lambda cache, done: uk_home.fetch_taxes(cache), 17),
     _adapter("india_income_tax", TAX_BANDS, "IND", (india_tax.SOURCE["id"],), lambda cache, done: india_tax.rows()),
     _adapter("census_acs_homes:costs", US_COSTS, "USA", ("census_acs_homes",), _us_costs, 22, needs=("home_prices",)),
-    _adapter("geonames", PLACES, home.SHOWN, (geonames.SOURCE["id"],), _places, needs=("home_prices", "home_cities")),
+    _adapter("geonames", PLACES, home.PLACED, (geonames.SOURCE["id"],), _places, needs=("home_prices", "home_cities")),
     Adapter("home_rules", RULES, tuple(dict.fromkeys(r[0] for r in home.RULES)), tuple(home.RULE_SOURCES),
             lambda cache, done: home.rules_rows()),
 )

@@ -24,6 +24,8 @@
 const plural = new Intl.PluralRules("en-GB");
 const one = (n: number) => plural.select(n) === "one";
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+/** "a" or "an" before a home's name: "a typical home", "an average home". */
+const an = (home: string) => `${/^[aeiou]/i.test(home) ? "an" : "a"} ${home}`;
 /** "fell" or "rose", before a size. */
 const moved = (down: boolean, size: string) => `${down ? "fell" : "rose"} ${size}`;
 
@@ -357,6 +359,7 @@ export const en = {
   unPopulationFull: "United Nations, World Population Prospects",
   /** Publishers, short, for the footer line of a chart. Keep proper names; translate descriptions. */
   publishers: {
+    oecd_taxing_wages: "OECD", br_tax_law_2026: "Brazilian tax law", cn_tax_law: "Chinese tax law", ibge_sidra_5437: "Brazil’s statistics office", cbs_prices: "Statistics Netherlands", cbs_housing_costs: "Statistics Netherlands", dvf_stats: "French property sales register", carte_loyers: "French ecology ministry", cso_rppr: "Ireland’s statistics office", cso_rtb_rents: "Residential Tenancies Board", ecb_deposits_eu_west: "European Central Bank",
     ilostat: "UN labour office", statcan: "Statistics Canada", statcan_jvws: "Statistics Canada", estat_japan: "Statistics Bureau of Japan", japan_cpi: "Statistics Bureau of Japan",
     eurostat: "Eurostat", eurostat_jvs: "Eurostat", eurostat_lci: "Eurostat", destatis_wage_index: "German statistics office", bls_jolts: "US Bureau of Labor Statistics", bls_cpi: "US Bureau of Labor Statistics", ons_vacancies: "UK statistics office", ons_lfs: "UK statistics office", ons_cpi: "UK statistics office",
     oecd_wages: "OECD", oecd_cpi: "OECD", nbs_wages: "National Bureau of Statistics of China", worldbank: "World Bank", bis_rpp: "Bank for International Settlements",
@@ -756,8 +759,8 @@ export const en = {
   buy: {
     heading: "Can you buy this home?",
     /** The home a city's price stands for. `whole` says it is a whole home, not a size we picked. */
-    home: { eur_per_sqm: "75 m² flat", chf_per_sqm: "75 m² flat", inr_per_sqft_carpet: "600 sq ft flat", usd_typical_home: "typical home", gbp_first_home: "typical first home" },
-    costsAbout: (home: string, city: string, price: string, period: string) => `A ${home} in ${city} costs about ${price} (${period}).`,
+    home: { eur_per_sqm: "75 m² flat", chf_per_sqm: "75 m² flat", inr_per_sqft_carpet: "600 sq ft flat", usd_typical_home: "typical home", gbp_first_home: "typical first home", eur_first_home: "typical first home", eur_average_home: "average home", own_typed: "home" },
+    costsAbout: (home: string, city: string, price: string, period: string) => `${capital(an(home))} in ${city} costs about ${price} (${period}).`,
     /** US prices are what owners say, city with suburbs: never "costs". */
     ownersSay: (city: string, price: string, period: string) => `Owners around ${city} value a typical home at about ${price} (${period}).`,
     /** Indian prices are lenders' valuations, never sale prices. */
@@ -772,6 +775,7 @@ export const en = {
     /** `from` is null where the figure is for everyone up to an age. */
     whoseNation: (p: { where: string; from: string | null; to: string; year: string }) => `full-time pay ${p.where}, ${p.from ? `ages ${p.from}–${p.to}` : `ages up to ${p.to}`} (${p.year})`,
     whoseIndia: (year: string) => `average salaried pay in big cities, all ages (${year})`,
+    whoseAll: (p: { where: string; year: string }) => `average full-time pay ${p.where}, all ages (${p.year})`,
     /** The one-tap choice of where a US or UK pay starts: two short buttons. */
     payStart: "Example pay",
     startCity: (city: string, year: string) => `${city}, all ages, ${year}`,
@@ -783,6 +787,9 @@ export const en = {
     pendingDetail: (source: string) => `Official city home prices from ${source} await publisher permission before reproduction.`,
     typeHere: "Type a price",
     typePrice: "Type the home’s price",
+    typeRate: "Type your loan rate",
+    ownRate: "Loan rate a year",
+    noRate: (country: string) => `No official average rate for new home loans in ${country} may be shown here, so type the rate your bank offers.`,
     reach: (most: string, city: string) => `Today this pay and these savings allow a home of up to about ${most} in ${city}.`,
     reachNone: "No home fits yet: the deposit and fees have to come from savings.",
     clearPrice: "Clear",
@@ -798,6 +805,7 @@ export const en = {
     },
     isYear: (month: string) => `Is this a year? = ${month} a month`,
     writeLike: (like: string) => `Write it in full, like ${like}`,
+    rateLike: (like: string) => `Type a yearly rate under 30%, like ${like}`,
     more: "Change monthly saving, second income, debts or loan",
     rate: "Loan rate",
     rateNow: (rate: string) => `Loan rate *${rate}* a year`,
@@ -813,7 +821,7 @@ export const en = {
     planOption: (name: string, rate: string, over: string) => `${name}: ${rate} of pay above ${over} a year`,
     planNote: "Taken from your own pay, not a second person’s.",
     checkFigure: "Check the figure marked above.",
-    targetHome: (home: string, city: string) => `${/^typical\b/i.test(home) ? capital(home) : `Typical ${home}`} in ${city}`,
+    targetHome: (home: string, city: string) => `${/^(typical|average)\b/i.test(home) ? capital(home) : `Typical ${home}`} in ${city}`,
     /** The label on the share ticket: today's answer, not a comparison with 2019. */
     ticketVerdict: { better: "Within reach", worse: "Out of reach", same: "A tight fit" },
     customHome: (city: string) => `Your target home in ${city}`,
@@ -870,11 +878,14 @@ export const en = {
     /** The view "Buy or rent?". */
     typeRent: "Type a rent to compare buying with renting",
     averageRent: (own: string, rent: string) => `This home costs ${own} a month to buy; a two-bedroom home rents for ${rent}`,
+    /** The Dutch and Irish rent: a city's average, the same whatever the price. */
+    cityAverageRent: (own: string, rent: string, city: string, renters: boolean) =>
+      renters ? `This home costs ${own} a month to buy; renting households in ${city} pay ${rent} a month, the middle figure` : `This home costs ${own} a month to buy; a new tenancy in ${city} rents for ${rent} a month on average`,
     sameRent: "Renting costs the same each month as buying",
     rentDiff: (diff: string, less: boolean) => `Renting costs ${diff} a month ${less ? "less" : "more"} than buying`,
     rentLine: (p: {
       city: string; currency: string; loan: boolean; usa: boolean;
-      against: "yours" | "average" | "asking_same_size" | "three_bed_bills" | "three_rooms";
+      against: "yours" | "average" | "asking_same_size" | "three_bed_bills" | "three_rooms" | "renters_pay" | "new_tenancies";
       scaled: boolean;
       /** When the city's rent was counted. */
       period: string;
@@ -886,10 +897,12 @@ export const en = {
         asking_same_size: "the average asking rent for a flat of the same size",
         three_bed_bills: "the middle rent, bills included, that tenants now pay for a three-bedroom home",
         three_rooms: "rent for 3 rooms",
+        renters_pay: "what renting households in the city pay, the middle figure after any housing benefit",
+        new_tenancies: "the average rent of new tenancies",
       }[p.against];
       return `Cost a month in ${p.city}, in ${p.currency}: ${costs} against ${against}${p.scaled ? ", scaled to your price" : ""}.`;
     },
-    noRent: (city: string) => `We found no official city rent for ${city}.`,
+    noRent: (city: string) => `We found no official rent figure for ${city}.`,
     /** The two bars' names, one word. */
     buyRow: "Buy",
     rentRow: "Rent",
@@ -897,6 +910,7 @@ export const en = {
     buyKey: (loan: boolean) => (loan ? "Buying: loan and running costs" : "Buying: running costs"),
     rentKey: "Renting: the rent",
     differentHomes: "A first home is often bigger than a two-bedroom flat. Type the rent of a home like this one to see which wins over time.",
+    otherHomes: "That rent is what the city's renters pay in general, not the rent of a home like this one. Type the rent of a home like this one to see which wins over time.",
     /** The mortgage rate, said under the rent comparison. */
     rateSaid: {
       yours: (rate: string) => `Loan rate: ${rate} a year, your own figure.`,
@@ -908,6 +922,7 @@ export const en = {
     earnLabel: "While renting, savings go into",
     earnName: { fund: "Share fund", provident: "Provident fund", account: "Savings account" },
     earnSaid: (p: { name: string; rate: string; from: string; period: string }) => `${p.name}: ${p.rate} a year before tax, ${p.from} (${p.period}).`,
+    earnFromOwn: { fund: "the average new term deposit", account: "the average new term deposit" },
     earnFrom: {
       DEU: { fund: "the Finance Ministry’s example for funds", account: "the average new term deposit" },
       GBR: { fund: "the financial regulator’s middle guess for tax-free accounts", account: "the average one-year fixed bond" },
@@ -951,13 +966,13 @@ export const en = {
     payCovers: (p: { example: boolean; here: string; there: string }) => `${p.example ? "Average" : "Your"} pay already covers the loan in ${p.here}; ${p.there} is cheaper`,
     nearest: (p: { example: boolean; city: string }) => `${p.city} is the nearest city where ${p.example ? "average" : "your"} pay could cover the loan, once the deposit is saved`,
     checkedYours: (cities: string, n: number) => `We checked what a home like yours would cost in ${cities} other ${one(n) ? "city" : "cities"}.`,
-    checked: (home: string, cities: string, n: number) => `We checked the price of a ${home} in ${cities} other ${one(n) ? "city" : "cities"}.`,
+    checked: (home: string, cities: string, n: number) => `We checked the price of ${an(home)} in ${cities} other ${one(n) ? "city" : "cities"}.`,
     /** On the share ticket, where the pay or savings are the example's. */
     ticket: { pay: "Example pay", savings: "Example savings", yearSaved: "one year of take-home pay" },
     nearYours: (p: { currency: string; dated: boolean; city: string }) =>
       `Your price, and what a home like it would cost elsewhere: scaled by each city’s typical price${p.dated ? " in the year shown" : ""}, in ${p.currency}. Straight-line distance from ${p.city}.`,
     nearTypical: (p: { by: "owners" | "lenders" | null; home: string; whole: boolean; currency: string; dated: boolean; city: string }) =>
-      `${p.by === "owners" ? "What owners say a typical home is worth, city with suburbs" : p.by === "lenders" ? `Lenders’ valuation of a ${p.home}` : `${p.whole ? "Price" : "Typical price"} of a ${p.home}`}, in ${p.currency}${p.dated ? ", in the year shown" : ""}. Straight-line distance from ${p.city}.`,
+      `${p.by === "owners" ? "What owners say a typical home is worth, city with suburbs" : p.by === "lenders" ? `Lenders’ valuation of ${an(p.home)}` : `${p.whole ? "Price" : "Typical price"} of ${an(p.home)}`}, in ${p.currency}${p.dated ? ", in the year shown" : ""}. Straight-line distance from ${p.city}.`,
     footNote: "Bank limit, take-home pay and upkeep are estimates, not an offer",
     footTitle: "How this is worked out",
 
@@ -970,6 +985,8 @@ export const en = {
       USA: (city: string) => `The payment on a 30-year loan, plus ${city}’s property tax and insurance. The bank does not count upkeep.`,
       CHE: (_: string, rate: string) => `Swiss banks do not test today’s rate. They count ${rate} interest, or yours if higher, plus upkeep and paying back part of the loan.`,
       IND: () => "The payment on the loan.",
+      IRL: () => "Irish banks look at the size of the loan against your yearly pay before tax: first-time buyers may usually borrow up to 4 times it.",
+      own: () => "The payment on the loan, repaid in equal monthly amounts.",
     },
     timesLimit: (times: string, afterDebts: boolean, limit: string) => `The usual limit is ${times} times your yearly pay${afterDebts ? " after other loans" : ""}: ${limit}.`,
     /** Whose pay the bank measures, inside the sentences below. */
@@ -1024,13 +1041,17 @@ export const en = {
     rateFrom: {
       IND: (period: string) => `${period}, for new housing loans across commercial banks`,
       GBR: (period: string) => `${period}, for loans fixed for 5 years. A smaller deposit costs more, so it moves with your savings until you set it yourself`,
-      other: (period: string, product: string) => `${period}, for a ${product}`,
+      other: (period: string, product: string) => `${period}: ${product}`,
     },
     rateGermany: "A bigger deposit often lowers it. The slider does not follow your savings: set it yourself. At a lower rate the loan here takes longer to pay off, as you pay back 2% of it a year plus the interest you save.",
     depositRate: (deposit: string, rate: string) => `Deposit of ${deposit}: ${rate}`,
     rateUsa: "This average is for new conventional home-purchase loans (no government insurance), published by quarter, so it is some months old. Your own rate can differ.",
     rateSwiss: (test: string) => `Banks test you at about ${test}. Below that, moving the slider changes what you pay, not their answer. The average is of the rates banks publish; the rate you agree on can be lower.`,
     rateIndia: "Most Indian home loans have a floating rate, which can change after you buy. Your bank may quote more or less than this average, which leaves out housing finance companies.",
+    rateNote: {
+      BRA: "Brazil’s average leaves out the inflation or reference-rate adjustment most loans add to what is owed, so the real cost is higher.",
+      CHN: "China’s figure is the average for new personal housing loans in the last month of each quarter.",
+    },
     scoreTitle: (germany: boolean) => (germany ? "Does my credit score (SCHUFA) matter?" : "Does a credit score matter?"),
     schufa: "Banks may check it before they lend. SCHUFA’s score runs from 100 to 999:",
     schufaBands: {
@@ -1050,6 +1071,9 @@ export const en = {
     assume: (rise: string, earn: string, sell: string) => `We assume prices and rents rise ${rise} a year, savings earn ${earn} and selling costs ${sell}. These are estimates.`,
     flat: (years: number | null, text: string) => `If home prices stay flat instead: ${years === null ? "the renter stays ahead" : `the buyer is ahead after ${text} ${one(years) ? "year" : "years"}`}.`,
     cityRent: {
+      NLD: "The city’s rent: what renting households pay a month, the middle figure after any housing benefit. Most of them rent a social home; a new private rent is usually higher.",
+      FRA: "The city’s rent: the rent per m² of flats on offer, charges included (rent map 2025).",
+      IRL: "The city’s rent: the average monthly rent of new tenancies registered with the Residential Tenancies Board.",
       DEU: "The city’s rent: the average rent per m² asked for homes on offer, before heating and other bills.",
       GBR: "The city’s rent: the average rent of a two-bedroom home. A typical first home is often bigger.",
       USA: "The city’s rent: the middle rent, bills included, that tenants now pay for a three-bedroom home.",
@@ -1089,6 +1113,7 @@ export const en = {
     },
     /** The bank rules and buying costs the sums use, named as a person would. */
     rules: {
+      buying_cost_share: "Taxes and fees when buying, of the price", starter_price_limit: "Buyers under 35 pay no transfer tax on a first home up to",
       max_payment_share_net: "Most the loan may take of take-home pay", max_payment_share_gross: "Most the home may take of pay before tax",
       max_debt_share_gross: "Most the home and all debts may take of pay before tax", max_loan_income_multiple: "Largest loan, in years of pay before tax",
       deposit_share: "Deposit, of the price", loan_years: "Length of the loan", fix_years: "Years the rate stays the same", initial_repayment_share: "Part of the loan paid back in the first year",
@@ -1184,7 +1209,7 @@ export const enPages = {
     same: { label: "About the same", text: "On the rent and home charts: changed by about 1% or less. The small bars there show the exact direction." },
     canIBuy: (pending: boolean) => ({
       label: "Can I buy?",
-      text: `The loan is the price plus taxes and fees, minus your savings, once the deposit is saved. The price and the loan rate are assumed to stay the same while you save. Take-home pay is for a single person without children: worked out from the tax bands in the UK and India, and read between pay levels worked from each country’s tax rules in Germany, the United States and Switzerland. Taxes on buying in England and Scotland are for a first-time buyer; Wales has no discount for one. Scottish pay is taxed with Scotland’s bands. A UK student loan is taken off only if you pick one. In Switzerland the loan must fall to two thirds of the price within 15 years; the rest can stay. US property tax and insurance are what owners in each city’s area typically paid in 2025. US home prices are the middle value owners give for their own home, city with suburbs (2025). German prices are average sale prices from official valuation boards. ${pending ? "India’s city home prices are still being built: the National Housing Bank (NHB) has to confirm that we may show its official figures. Until then you type the price; state stamp duty and registration are added, some of them estimates." : "Indian city prices are National Housing Bank (NHB) lenders’ valuations per square foot inside the walls; state stamp duty and registration are added, some of them estimates."} Canada’s loan rates are collected too, but Canada is not offered because we have no city prices for it yet.`,
+      text: `The loan is the price plus taxes and fees, minus your savings, once the deposit is saved. The price and the loan rate are assumed to stay the same while you save. Take-home pay is for a single person without children: worked out from the tax bands in the UK and India, and read between pay levels worked from each country’s tax rules in Germany, the United States and Switzerland. Taxes on buying in England and Scotland are for a first-time buyer; Wales has no discount for one. Scottish pay is taxed with Scotland’s bands. A UK student loan is taken off only if you pick one. In Switzerland the loan must fall to two thirds of the price within 15 years; the rest can stay. US property tax and insurance are what owners in each city’s area typically paid in 2025. US home prices are the middle value owners give for their own home, city with suburbs (2025). German prices are average sale prices from official valuation boards. ${pending ? "India’s city home prices are still being built: the National Housing Bank (NHB) has to confirm that we may show its official figures. Until then you type the price; state stamp duty and registration are added, some of them estimates." : "Indian city prices are National Housing Bank (NHB) lenders’ valuations per square foot inside the walls; state stamp duty and registration are added, some of them estimates."} Dutch, French and Irish city prices come from their statistics offices and France’s open register of home sales. Where no open official city price exists, you type the price; pay, tax and, except in Japan, the loan rate are still that country’s own, while the lending limits and buying costs are our own assumption, marked as such.`,
     }),
     rateUp: { label: "If the rate goes up", text: "What is still owed when the fixed years end, paid off over the years that remain, at a rate two points higher. It is a test, not a forecast." },
     rentOrBuy: { label: "Rent or buy", text: "Left out: income tax on either side, house-management fees and moving costs. The rise in prices and the return on savings are assumptions, not forecasts; a small change moves the answer by years." },
@@ -1511,6 +1536,47 @@ export const enPages = {
     "Statistics Portugal",
     "Statistics Sweden",
     "Statistics Poland",
+    "new home loans to households, all fixation periods (annualised agreed rate)",
+    "average full-time wage, all ages",
+    "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay",
+    "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much",
+    "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs",
+    "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts",
+    "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years",
+    "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home",
+    "Assumption: agent and legal fees of about 3% of the price when selling",
+    "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)",
+    "new real-estate loans to households, market and regulated rates, without the inflation or reference-rate adjustment added to the balance",
+    "people aged 25 to 39 with work, average usual monthly earnings from the main job, times 12",
+    "new uninsured mortgage, rate fixed for 5 years or more",
+    "new personal housing loans (weighted average, quarter's last month)",
+    "average wage in urban non-private units (state and large firms in towns), all ages",
+    "employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings",
+    "High Council for Financial Stability (HCSF), decision D-HCSF-2021-7, binding since January 2022: loan payments, insurance included, at most 35% of net income",
+    "HCSF decision D-HCSF-2021-7: banks may go above 35% for only 20% of their new loans, mostly first homes; we count 35% as the limit",
+    "Our assumption: French banks usually ask for about 10% of the price as own funds, enough to pay the notary fees",
+    "HCSF decision D-HCSF-2021-7: at most 25 years (27 for a new home)",
+    "Most French home loans have a rate fixed for the whole loan (Banque de France)",
+    "Notaires de France: buying an older home costs about 7% to 8% of the price in transfer taxes and notary fees (about 2% to 3% for a new home)",
+    "Our assumption: an agent's fee of about 5% of the price when selling",
+    "Central Bank of Ireland mortgage measures: first-time buyers may borrow up to 90% of the price",
+    "Our assumption: a 30-year loan, common for first-time buyers in Ireland",
+    "Our assumption: the rate is fixed for 4 years",
+    "Our assumption: legal, valuation and survey fees of about 1% of the price",
+    "Our assumption: agent and legal fees of about 2% of the price when selling",
+    "Central Bank of Ireland mortgage measures (since January 2023): first-time buyers may borrow up to 4 times their yearly pay before tax; banks may go higher for some loans",
+    "Irish stamp duty on homes (Revenue): 1% up to €1 million",
+    "full-time employees aged 25 to 34, private firms of 10 or more: mean June pay times 12 plus bonuses",
+    "people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage",
+    "Our assumption: the loan payment at most 35% of take-home pay. Dutch lenders follow tables set each year by the government (Nibud housing-cost ratios) by income and rate; they are not modelled here",
+    "Dutch mortgage rules (Tijdelijke regeling hypothecair krediet): a loan of up to 100% of the home's value; the buying costs come from savings",
+    "Dutch tax law (Wet IB 2001, art. 3.119c): mortgage interest is deductible only on a loan repaid in full within 30 years. The deduction itself is not counted here",
+    "Our assumption: the rate is fixed for 10 years, the most common Dutch choice",
+    "Our assumption: notary, valuation and advice fees of about 1% of the price",
+    "Our assumption: agent fees of about 1.5% of the price when selling",
+    "Dutch transfer tax (Wet op belastingen van rechtsverkeer, art. 14): 2% on a home the buyer will live in",
+    "Dutch transfer tax, starters' exemption 2026 (art. 15, first paragraph, under p): a buyer under 35 pays none on a first home worth up to €555,000",
+    "employees aged 25 to 34, mean monthly salary at full time, times 12",
   ] as const),
 };
 

@@ -529,6 +529,59 @@ terms were not checked one by one.
 
 </details>
 
+<details>
+<summary><strong>"Can I buy?" in every country's own currency</strong></summary>
+
+**[OECD, Taxing Wages 2026: take-home pay and average wage (CC BY 4.0)](<https://www.oecd.org/en/publications/taxing-wages-2026_cfd5b1a4-en.html>)**\
+Take-home pay at each pay level, 11 OECD countries in "Can I buy?".\
+[Terms: Creative Commons Attribution 4.0 International (OECD terms and conditions, since July 2024)](https://www.oecd.org/en/about/terms-conditions.html)
+
+**[Brazil: Receita Federal income tax table 2026 and INSS contribution table 2026](<https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026>)**\
+Brazil take-home pay, worked out from the 2026 tax and social-security tables.\
+[Terms: Texts of law and official acts are not protected by copyright (Lei 9.610/1998, art. 8, IV)](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm)
+
+**[China: Individual Income Tax Law and employee social contribution rates](<https://www.chinatax.gov.cn/chinatax/n810341/n810755/c3967308/content.html>)**\
+China take-home pay, worked out from the income tax law and contribution rates.\
+[Terms: Laws and official documents are not protected by copyright (Copyright Law of the PRC, art. 5)](http://www.npc.gov.cn/englishnpc/c2759/c23934/202109/t20210908_384111.html)
+
+**[IBGE, PNAD Contínua table 5437: average usual monthly earnings by age](<https://sidra.ibge.gov.br/tabela/5437>)**\
+Brazil pay of people aged 25 to 39.\
+[Terms: IBGE's own terms: selected data from its publications may be used, citing IBGE](https://web.archive.org/web/20261210115136/https://biblioteca.ibge.gov.br/biblioteca-servicos.html)
+
+**[Statistics Netherlands (CBS), average sale price of existing homes by municipality, table 83625NED (CC BY 4.0)](<https://opendata.cbs.nl/statline/#/CBS/nl/dataset/83625NED>)**\
+Average sale price of a home in five Dutch cities.\
+[Terms: Creative Commons Attribution 4.0 International](https://www.cbs.nl/en-gb/about-us/website/copyright)
+
+**[Statistics Netherlands (CBS), housing costs of households by municipality, table 85950NED (CC BY 4.0)](<https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85950NED>)**\
+What renting households pay in five Dutch cities.\
+[Terms: Creative Commons Attribution 4.0 International](https://www.cbs.nl/en-gb/about-us/website/copyright)
+
+**[Statistics Netherlands (CBS), StatLine 84494NED](<https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84494NED/table>)**\
+Dutch pay of people aged 25 to 34.\
+[Terms: CC BY 4.0](https://www.cbs.nl/en-gb/about-us/website/copyright)
+
+**[Spain, INE, Annual Wage Structure Survey](<https://www.ine.es/jaxiT3/Tabla.htm?t=28201>)**\
+Spanish pay of people aged 25 to 34.\
+[Terms: CC BY 4.0](https://www.ine.es/dyngs/AYU/index.htm?cid=125)
+
+**[Etalab, statistics from the French open register of property sales (DVF), Licence Ouverte 2.0](<https://www.data.gouv.fr/datasets/statistiques-dvf>)**\
+Price per m² of flats sold in six French cities.\
+[Terms: Licence Ouverte / Open Licence 2.0](https://www.data.gouv.fr/datasets/statistiques-dvf)
+
+**[French ecology ministry, ANIL and DHUP, rent map 2025 (Carte des loyers), Licence Ouverte 2.0](<https://www.data.gouv.fr/datasets/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025>)**\
+Rent per m² of flats on offer in six French cities.\
+[Terms: Licence Ouverte / Open Licence 2.0](https://www.data.gouv.fr/datasets/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025)
+
+**[Central Statistics Office Ireland, median price paid by first-time buyers, table HPM07 (CC BY 4.0)](<https://data.cso.ie/table/HPM07>)**\
+Price paid by first-time buyers in four Irish cities.\
+[Terms: Creative Commons Attribution 4.0 International](https://www.cso.ie/en/aboutus/lgdp/csodatapolicies/copyrightpolicy/)
+
+**[Residential Tenancies Board and CSO Ireland, average monthly rent of new tenancies, table RIQ02 (CC BY 4.0)](<https://data.cso.ie/table/RIQ02>)**\
+Rent of new tenancies in four Irish cities.\
+[Terms: Creative Commons Attribution 4.0 International](https://www.cso.ie/en/aboutus/lgdp/csodatapolicies/copyrightpolicy/)
+
+</details>
+
 ## Design, type and software
 
 <details>

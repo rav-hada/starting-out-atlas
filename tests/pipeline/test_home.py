@@ -72,8 +72,11 @@ def test_public_file_validates_and_every_city_traces_to_the_clean_table(built):
     rows = list((clean / "home_prices.csv").read_text().splitlines())
     named = list((clean / "home_cities.csv").read_text().splitlines())
     for c in doc["countries"]:
-        assert c["rate"]["value"] > 0 and c["rate"]["period"] >= "2026-01"
+        # Japan shows no average loan rate: the reader types one.
+        assert c["iso3"] == "JPN" if "rate" not in c else c["rate"]["value"] > 0 and c["rate"]["period"] >= "2026-01"
         for city in c["cities"]:
+            if city.get("whole_country"):  # a country without open city prices: the reader types one
+                continue
             priced = "value" in city
             assert any(f",{city['name']}," in line for line in (rows if priced else named)), city["name"]
             assert not priced or (city["period_label"] and city["value"] > 0)
@@ -198,12 +201,12 @@ def test_house_prices_come_from_the_bulk_file_when_the_api_is_down(tmp_path):
 def test_every_country_offered_has_a_rate_price_limit_and_take_home_pay(built):
     _, public, _ = built
     doc = json.loads((public / "home-affordability.json").read_text())
-    assert [c["iso3"] for c in doc["countries"]] == list(home.SHOWN)
+    assert [c["iso3"] for c in doc["countries"]] == list(home.SHOWN + home.OWN_CURRENCY)
     limit = {"max_payment_share_gross", "max_payment_share_net", "max_loan_income_multiple"}
     for c in doc["countries"]:
         assert {r["rule"] for r in c["rules"]} & limit, c["iso3"]
-        assert c["rate"]["value"] and c["typical_pay"]["value"] and (c["tax_bands"] or c["take_home"])
-        assert all(-90 < x["lat"] < 90 for x in c["cities"])
+        assert (c["iso3"] == "JPN" or c["rate"]["value"]) and c["typical_pay"]["value"] and (c["tax_bands"] or c["take_home"])
+        assert all(-90 < x["lat"] < 90 for x in c["cities"] if not x.get("whole_country"))
     assert all(s["kind"] in {"official", "market", "estimate"} for s in doc["meta"]["sources"])
 
 

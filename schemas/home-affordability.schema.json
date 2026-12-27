@@ -72,15 +72,25 @@
           "type": "string"
         },
         "unit": {
+          "description": "own_typed: no open city price, the reader types one",
           "enum": [
             "usd_typical_home",
             "gbp_first_home",
+            "eur_first_home",
+            "eur_average_home",
             "eur_per_sqm",
             "inr_per_sqft_carpet",
-            "chf_per_sqm"
+            "chf_per_sqm",
+            "own_typed"
           ],
           "title": "Unit",
           "type": "string"
+        },
+        "whole_country": {
+          "default": false,
+          "description": "The whole country as one place: no open city price exists",
+          "title": "Whole Country",
+          "type": "boolean"
         },
         "value": {
           "anyOf": [
@@ -190,16 +200,33 @@
           "description": "United States only"
         },
         "lat": {
-          "maximum": 90,
-          "minimum": -90,
-          "title": "Lat",
-          "type": "number"
+          "anyOf": [
+            {
+              "maximum": 90,
+              "minimum": -90,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Missing only for the whole country",
+          "title": "Lat"
         },
         "lon": {
-          "maximum": 180,
-          "minimum": -180,
-          "title": "Lon",
-          "type": "number"
+          "anyOf": [
+            {
+              "maximum": 180,
+              "minimum": -180,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lon"
         },
         "source_id": {
           "anyOf": [
@@ -242,9 +269,7 @@
       "required": [
         "name",
         "region",
-        "unit",
-        "lat",
-        "lon"
+        "unit"
       ],
       "title": "HomeCity",
       "type": "object"
@@ -381,6 +406,7 @@
           "enum": [
             "usd_per_month",
             "gbp_per_month",
+            "eur_per_month",
             "eur_per_sqm",
             "chf_3_rooms",
             "inr_per_sqft"
@@ -425,7 +451,20 @@
             "DEU",
             "IND",
             "CHE",
-            "GBR"
+            "GBR",
+            "AUT",
+            "BRA",
+            "CAN",
+            "CHN",
+            "ESP",
+            "FRA",
+            "IRL",
+            "ITA",
+            "JPN",
+            "NLD",
+            "POL",
+            "PRT",
+            "SWE"
           ],
           "title": "Iso3",
           "type": "string"
@@ -440,7 +479,13 @@
             "EUR",
             "INR",
             "CHF",
-            "GBP"
+            "GBP",
+            "BRL",
+            "CAD",
+            "CNY",
+            "JPY",
+            "PLN",
+            "SEK"
           ],
           "title": "Currency",
           "type": "string"
@@ -450,7 +495,16 @@
           "description": "Availability state of official city home prices for this country"
         },
         "rate": {
-          "$ref": "#/$defs/HomeRate"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HomeRate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Missing where no loan rate may be shown (Japan): the reader types one"
         },
         "typical_pay": {
           "$ref": "#/$defs/HomeTypicalPay"
@@ -472,10 +526,10 @@
           "type": "array"
         },
         "savings_returns": {
+          "description": "Empty where no source is read yet: no rent-or-buy sum",
           "items": {
             "$ref": "#/$defs/HomeSavingsReturn"
           },
-          "minItems": 1,
           "title": "Savings Returns",
           "type": "array"
         },
@@ -497,7 +551,7 @@
           "items": {
             "$ref": "#/$defs/HomeCity"
           },
-          "minItems": 2,
+          "minItems": 1,
           "title": "Cities",
           "type": "array"
         }
@@ -507,7 +561,6 @@
         "name",
         "currency",
         "coverage",
-        "rate",
         "typical_pay",
         "tax_bands",
         "take_home",
@@ -671,7 +724,8 @@
             "chf",
             "usd",
             "gbp",
-            "inr"
+            "inr",
+            "eur"
           ],
           "title": "Unit",
           "type": "string"
@@ -923,6 +977,7 @@
           "enum": [
             "22-29",
             "25-34",
+            "25-39",
             "25-54",
             "up to 29",
             "all"

@@ -393,7 +393,8 @@
     "status": "quoted_with_credit",
     "latest_period": "2025",
     "used_in": [
-     "getting-paid.json"
+     "getting-paid.json",
+     "home-affordability.json"
     ]
    },
    {
@@ -425,7 +426,8 @@
     "status": "open",
     "latest_period": "2025",
     "used_in": [
-     "getting-paid.json"
+     "getting-paid.json",
+     "home-affordability.json"
     ]
    },
    {
@@ -493,7 +495,8 @@
     "status": "open",
     "latest_period": "2025",
     "used_in": [
-     "getting-paid.json"
+     "getting-paid.json",
+     "home-affordability.json"
     ]
    },
    {
@@ -524,9 +527,10 @@
     "licence": "Bank of Canada terms: free use and distribution with attribution",
     "licence_url": "https://www.bankofcanada.ca/terms/",
     "status": "open",
-    "latest_period": "2026",
+    "latest_period": "2026-10",
     "used_in": [
-     "getting-paid.json"
+     "getting-paid.json",
+     "home-affordability.json"
     ]
    },
    {
@@ -540,9 +544,10 @@
     "licence": "No open licence found; figures quoted with credit",
     "licence_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/index.html",
     "status": "quoted_with_credit",
-    "latest_period": "2026",
+    "latest_period": "2026-09",
     "used_in": [
-     "getting-paid.json"
+     "getting-paid.json",
+     "home-affordability.json"
     ]
    },
    {
@@ -599,9 +604,10 @@
     "licence": "Open Data Commons Open Database License (ODbL)",
     "licence_url": "http://www.opendefinition.org/licenses/odc-odbl",
     "status": "share_alike",
-    "latest_period": "2026",
+    "latest_period": "2026-10",
     "used_in": [
-     "getting-paid.json"
+     "getting-paid.json",
+     "home-affordability.json"
     ]
    },
    {
@@ -1111,6 +1117,187 @@
     ]
    },
    {
+    "id": "oecd_taxing_wages",
+    "name": "OECD, Taxing Wages 2026: take-home pay and average wage (CC BY 4.0)",
+    "publisher": "OECD",
+    "url": "https://www.oecd.org/en/publications/taxing-wages-2026_cfd5b1a4-en.html",
+    "datasets": [
+     "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+    ],
+    "licence": "Creative Commons Attribution 4.0 International (OECD terms and conditions, since July 2024)",
+    "licence_url": "https://www.oecd.org/en/about/terms-conditions.html",
+    "status": "open",
+    "latest_period": "2025",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "br_tax_law_2026",
+    "name": "Brazil: Receita Federal income tax table 2026 and INSS contribution table 2026",
+    "publisher": "Receita Federal do Brasil and Ministério da Previdência Social",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026",
+    "datasets": [
+     "IRPF monthly table 2026 with the Lei 15.270/2025 reduction",
+     "Portaria Interministerial MPS/MF no. 13 of 9 January 2026, Annex II"
+    ],
+    "licence": "Texts of law and official acts are not protected by copyright (Lei 9.610/1998, art. 8, IV)",
+    "licence_url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+    "status": "open",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "cn_tax_law",
+    "name": "China: Individual Income Tax Law and employee social contribution rates",
+    "publisher": "National People's Congress and State Council of China",
+    "url": "https://www.chinatax.gov.cn/chinatax/n810341/n810755/c3967308/content.html",
+    "datasets": [
+     "Individual Income Tax Law (2018), art. 3 and 6",
+     "employee social insurance and housing fund rates"
+    ],
+    "licence": "Laws and official documents are not protected by copyright (Copyright Law of the PRC, art. 5)",
+    "licence_url": "http://www.npc.gov.cn/englishnpc/c2759/c23934/202109/t20210908_384111.html",
+    "status": "open",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ibge_sidra_5437",
+    "name": "IBGE, PNAD Contínua table 5437: average usual monthly earnings by age",
+    "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+    "url": "https://sidra.ibge.gov.br/tabela/5437",
+    "datasets": [
+     "SIDRA table 5437, variable 5932, ages 25 to 39"
+    ],
+    "licence": "IBGE's own terms: selected data from its publications may be used, citing IBGE",
+    "licence_url": "https://web.archive.org/web/20261210115136/https://biblioteca.ibge.gov.br/biblioteca-servicos.html",
+    "status": "quoted_with_credit",
+    "note": "As for ibge_pnadc: not a named open licence.",
+    "latest_period": "July to September 2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "cbs_prices",
+    "name": "Statistics Netherlands (CBS), average sale price of existing homes by municipality, table 83625NED (CC BY 4.0)",
+    "publisher": "Statistics Netherlands (CBS)",
+    "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/83625NED",
+    "datasets": [
+     "83625NED"
+    ],
+    "licence": "Creative Commons Attribution 4.0 International",
+    "licence_url": "https://www.cbs.nl/en-gb/about-us/website/copyright",
+    "status": "open",
+    "latest_period": "2025",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "cbs_housing_costs",
+    "name": "Statistics Netherlands (CBS), housing costs of households by municipality, table 85950NED (CC BY 4.0)",
+    "publisher": "Statistics Netherlands (CBS)",
+    "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85950NED",
+    "datasets": [
+     "85950NED"
+    ],
+    "licence": "Creative Commons Attribution 4.0 International",
+    "licence_url": "https://www.cbs.nl/en-gb/about-us/website/copyright",
+    "status": "open",
+    "latest_period": "2024",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "dvf_stats",
+    "name": "Etalab, statistics from the French open register of property sales (DVF), Licence Ouverte 2.0",
+    "publisher": "Etalab (DINUM), from the DGFiP open register of property sales (DVF)",
+    "url": "https://www.data.gouv.fr/datasets/statistiques-dvf",
+    "datasets": [
+     "Statistiques DVF, stats_dvf.csv, communes, monthly"
+    ],
+    "licence": "Licence Ouverte / Open Licence 2.0",
+    "licence_url": "https://www.data.gouv.fr/datasets/statistiques-dvf",
+    "status": "open",
+    "latest_period": "2026-06",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "carte_loyers",
+    "name": "French ecology ministry, ANIL and DHUP, rent map 2025 (Carte des loyers), Licence Ouverte 2.0",
+    "publisher": "Ministère de la Transition écologique, ANIL and DHUP",
+    "url": "https://www.data.gouv.fr/datasets/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025",
+    "datasets": [
+     "Carte des loyers 2025, pred-app-mef-dhup.csv"
+    ],
+    "licence": "Licence Ouverte / Open Licence 2.0",
+    "licence_url": "https://www.data.gouv.fr/datasets/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025",
+    "status": "open",
+    "latest_period": "2025",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "cso_rppr",
+    "name": "Central Statistics Office Ireland, median price paid by first-time buyers, table HPM07 (CC BY 4.0)",
+    "publisher": "Central Statistics Office, Ireland",
+    "url": "https://data.cso.ie/table/HPM07",
+    "datasets": [
+     "HPM07"
+    ],
+    "licence": "Creative Commons Attribution 4.0 International",
+    "licence_url": "https://www.cso.ie/en/aboutus/lgdp/csodatapolicies/copyrightpolicy/",
+    "status": "open",
+    "latest_period": "2026-10",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "cso_rtb_rents",
+    "name": "Residential Tenancies Board and CSO Ireland, average monthly rent of new tenancies, table RIQ02 (CC BY 4.0)",
+    "publisher": "Residential Tenancies Board, published by the Central Statistics Office, Ireland",
+    "url": "https://data.cso.ie/table/RIQ02",
+    "datasets": [
+     "RIQ02"
+    ],
+    "licence": "Creative Commons Attribution 4.0 International",
+    "licence_url": "https://www.cso.ie/en/aboutus/lgdp/csodatapolicies/copyrightpolicy/",
+    "status": "open",
+    "latest_period": "October to December 2025",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ecb_deposits_eu_west",
+    "name": "European Central Bank, bank interest rates on household term deposits, Netherlands, France and Ireland",
+    "publisher": "European Central Bank",
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "datasets": [
+     "MIR.M.NL.B.L22.A.R.A.2250.EUR.N",
+     "MIR.M.FR.B.L22.A.R.A.2250.EUR.N",
+     "MIR.M.IE.B.L22.A.R.A.2250.EUR.N"
+    ],
+    "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+    "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "status": "open",
+    "latest_period": "October 2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
     "id": "scottish_income_tax",
     "name": "GOV.UK, Scottish Income Tax",
     "publisher": "GOV.UK (HM Revenue & Customs)",
@@ -1414,6 +1601,38 @@
     ],
     "licence": "OPEN-BY: free use, source must be given",
     "licence_url": "https://opendata.swiss/en/terms-of-use",
+    "status": "open",
+    "latest_period": "2024",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ine_eaes",
+    "name": "Spain, INE, Annual Wage Structure Survey",
+    "publisher": "Instituto Nacional de Estadística, Spain",
+    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=28201",
+    "datasets": [
+     "Annual Wage Structure Survey, series EAES1588"
+    ],
+    "licence": "CC BY 4.0",
+    "licence_url": "https://www.ine.es/dyngs/AYU/index.htm?cid=125",
+    "status": "open",
+    "latest_period": "2024",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "cbs_income",
+    "name": "Statistics Netherlands (CBS), StatLine 84494NED",
+    "publisher": "Statistics Netherlands (CBS)",
+    "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84494NED/table",
+    "datasets": [
+     "84494NED"
+    ],
+    "licence": "CC BY 4.0",
+    "licence_url": "https://www.cbs.nl/en-gb/about-us/website/copyright",
     "status": "open",
     "latest_period": "2024",
     "used_in": [
@@ -8550,6 +8769,243 @@
      "iso3": "IND",
      "comparable": true,
      "national_definition": "new housing loan, average across commercial banks"
+    },
+    {
+     "source_ids": [
+      "ecb_mir"
+     ],
+     "datasets": [
+      "MIR.M.AT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.DE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.ES.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.FR.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.NL.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.PL.B.A2C.A.R.A.2250.PLN.N",
+      "MIR.M.PT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.SE.B.A2C.A.R.A.2250.SEK.N"
+     ],
+     "latest": "2026-10",
+     "estimate": false,
+     "iso3": "AUT",
+     "comparable": true,
+     "national_definition": "new home loans to households, all fixation periods (annualised agreed rate)"
+    },
+    {
+     "source_ids": [
+      "bcb_sgs"
+     ],
+     "datasets": [
+      "SGS 20774"
+     ],
+     "latest": "2026-10",
+     "estimate": false,
+     "iso3": "BRA",
+     "comparable": true,
+     "national_definition": "new real-estate loans to households, market and regulated rates, without the inflation or reference-rate adjustment added to the balance"
+    },
+    {
+     "source_ids": [
+      "boc_rates"
+     ],
+     "datasets": [
+      "V122667781"
+     ],
+     "latest": "2026-10",
+     "estimate": false,
+     "iso3": "CAN",
+     "comparable": true,
+     "national_definition": "new uninsured mortgage, rate fixed for 5 years or more"
+    },
+    {
+     "source_ids": [
+      "pboc_mpr"
+     ],
+     "datasets": [
+      "Monetary Policy Report, new personal housing loans"
+     ],
+     "latest": "2026-09",
+     "estimate": false,
+     "iso3": "CHN",
+     "comparable": true,
+     "national_definition": "new personal housing loans (weighted average, quarter's last month)"
+    },
+    {
+     "source_ids": [
+      "ecb_mir"
+     ],
+     "datasets": [
+      "MIR.M.AT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.DE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.ES.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.FR.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.NL.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.PL.B.A2C.A.R.A.2250.PLN.N",
+      "MIR.M.PT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.SE.B.A2C.A.R.A.2250.SEK.N"
+     ],
+     "latest": "2026-10",
+     "estimate": false,
+     "iso3": "ESP",
+     "comparable": true,
+     "national_definition": "new home loans to households, all fixation periods (annualised agreed rate)"
+    },
+    {
+     "source_ids": [
+      "ecb_mir"
+     ],
+     "datasets": [
+      "MIR.M.AT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.DE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.ES.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.FR.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.NL.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.PL.B.A2C.A.R.A.2250.PLN.N",
+      "MIR.M.PT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.SE.B.A2C.A.R.A.2250.SEK.N"
+     ],
+     "latest": "2026-10",
+     "estimate": false,
+     "iso3": "FRA",
+     "comparable": true,
+     "national_definition": "new home loans to households, all fixation periods (annualised agreed rate)"
+    },
+    {
+     "source_ids": [
+      "ecb_mir"
+     ],
+     "datasets": [
+      "MIR.M.AT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.DE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.ES.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.FR.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.NL.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.PL.B.A2C.A.R.A.2250.PLN.N",
+      "MIR.M.PT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.SE.B.A2C.A.R.A.2250.SEK.N"
+     ],
+     "latest": "2026-10",
+     "estimate": false,
+     "iso3": "IRL",
+     "comparable": true,
+     "national_definition": "new home loans to households, all fixation periods (annualised agreed rate)"
+    },
+    {
+     "source_ids": [
+      "ecb_mir"
+     ],
+     "datasets": [
+      "MIR.M.AT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.DE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.ES.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.FR.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.NL.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.PL.B.A2C.A.R.A.2250.PLN.N",
+      "MIR.M.PT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.SE.B.A2C.A.R.A.2250.SEK.N"
+     ],
+     "latest": "2026-10",
+     "estimate": false,
+     "iso3": "ITA",
+     "comparable": true,
+     "national_definition": "new home loans to households, all fixation periods (annualised agreed rate)"
+    },
+    {
+     "source_ids": [
+      "ecb_mir"
+     ],
+     "datasets": [
+      "MIR.M.AT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.DE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.ES.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.FR.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.NL.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.PL.B.A2C.A.R.A.2250.PLN.N",
+      "MIR.M.PT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.SE.B.A2C.A.R.A.2250.SEK.N"
+     ],
+     "latest": "2026-10",
+     "estimate": false,
+     "iso3": "NLD",
+     "comparable": true,
+     "national_definition": "new home loans to households, all fixation periods (annualised agreed rate)"
+    },
+    {
+     "source_ids": [
+      "ecb_mir"
+     ],
+     "datasets": [
+      "MIR.M.AT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.DE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.ES.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.FR.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.NL.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.PL.B.A2C.A.R.A.2250.PLN.N",
+      "MIR.M.PT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.SE.B.A2C.A.R.A.2250.SEK.N"
+     ],
+     "latest": "2026-10",
+     "estimate": false,
+     "iso3": "POL",
+     "comparable": true,
+     "national_definition": "new home loans to households, all fixation periods (annualised agreed rate)"
+    },
+    {
+     "source_ids": [
+      "ecb_mir"
+     ],
+     "datasets": [
+      "MIR.M.AT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.DE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.ES.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.FR.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.NL.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.PL.B.A2C.A.R.A.2250.PLN.N",
+      "MIR.M.PT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.SE.B.A2C.A.R.A.2250.SEK.N"
+     ],
+     "latest": "2026-10",
+     "estimate": false,
+     "iso3": "PRT",
+     "comparable": true,
+     "national_definition": "new home loans to households, all fixation periods (annualised agreed rate)"
+    },
+    {
+     "source_ids": [
+      "ecb_mir"
+     ],
+     "datasets": [
+      "MIR.M.AT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.DE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.ES.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.FR.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.NL.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.PL.B.A2C.A.R.A.2250.PLN.N",
+      "MIR.M.PT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.SE.B.A2C.A.R.A.2250.SEK.N"
+     ],
+     "latest": "2026-10",
+     "estimate": false,
+     "iso3": "SWE",
+     "comparable": true,
+     "national_definition": "new home loans to households, all fixation periods (annualised agreed rate)"
     }
    ]
   },
@@ -8637,6 +9093,164 @@
      "estimate": false,
      "iso3": "IND",
      "comparable": true
+    },
+    {
+     "source_ids": [
+      "oecd_taxing_wages"
+     ],
+     "datasets": [
+      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "AUT",
+     "comparable": true
+    },
+    {
+     "source_ids": [
+      "br_tax_law_2026"
+     ],
+     "datasets": [
+      "IRPF monthly table 2026 with the Lei 15.270/2025 reduction",
+      "Portaria Interministerial MPS/MF no. 13 of 9 January 2026, Annex II"
+     ],
+     "latest": "2026",
+     "estimate": false,
+     "iso3": "BRA",
+     "comparable": true
+    },
+    {
+     "source_ids": [
+      "oecd_taxing_wages"
+     ],
+     "datasets": [
+      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "CAN",
+     "comparable": true
+    },
+    {
+     "source_ids": [
+      "cn_tax_law"
+     ],
+     "datasets": [
+      "Individual Income Tax Law (2018), art. 3 and 6",
+      "employee social insurance and housing fund rates"
+     ],
+     "latest": "2026",
+     "estimate": false,
+     "iso3": "CHN",
+     "comparable": true
+    },
+    {
+     "source_ids": [
+      "oecd_taxing_wages"
+     ],
+     "datasets": [
+      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "ESP",
+     "comparable": true
+    },
+    {
+     "source_ids": [
+      "oecd_taxing_wages"
+     ],
+     "datasets": [
+      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "FRA",
+     "comparable": true
+    },
+    {
+     "source_ids": [
+      "oecd_taxing_wages"
+     ],
+     "datasets": [
+      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "IRL",
+     "comparable": true
+    },
+    {
+     "source_ids": [
+      "oecd_taxing_wages"
+     ],
+     "datasets": [
+      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "ITA",
+     "comparable": true
+    },
+    {
+     "source_ids": [
+      "oecd_taxing_wages"
+     ],
+     "datasets": [
+      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "JPN",
+     "comparable": true
+    },
+    {
+     "source_ids": [
+      "oecd_taxing_wages"
+     ],
+     "datasets": [
+      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "NLD",
+     "comparable": true
+    },
+    {
+     "source_ids": [
+      "oecd_taxing_wages"
+     ],
+     "datasets": [
+      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "POL",
+     "comparable": true
+    },
+    {
+     "source_ids": [
+      "oecd_taxing_wages"
+     ],
+     "datasets": [
+      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "PRT",
+     "comparable": true
+    },
+    {
+     "source_ids": [
+      "oecd_taxing_wages"
+     ],
+     "datasets": [
+      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "SWE",
+     "comparable": true
     }
    ]
   },
@@ -8710,6 +9324,175 @@
      "iso3": "IND",
      "comparable": true,
      "national_definition": "average salaried job in a city of over a million"
+    },
+    {
+     "source_ids": [
+      "oecd_taxing_wages"
+     ],
+     "datasets": [
+      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "AUT",
+     "comparable": true,
+     "national_definition": "average full-time wage, all ages"
+    },
+    {
+     "source_ids": [
+      "ibge_sidra_5437"
+     ],
+     "datasets": [
+      "SIDRA table 5437, variable 5932, ages 25 to 39"
+     ],
+     "latest": "July to September 2026",
+     "estimate": false,
+     "iso3": "BRA",
+     "comparable": true,
+     "national_definition": "people aged 25 to 39 with work, average usual monthly earnings from the main job, times 12"
+    },
+    {
+     "source_ids": [
+      "oecd_taxing_wages"
+     ],
+     "datasets": [
+      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "CAN",
+     "comparable": true,
+     "national_definition": "average full-time wage, all ages"
+    },
+    {
+     "source_ids": [
+      "nbs_wages"
+     ],
+     "datasets": [
+      "Average wage of employed persons in urban non-private units (yearly releases)"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "CHN",
+     "comparable": true,
+     "national_definition": "average wage in urban non-private units (state and large firms in towns), all ages"
+    },
+    {
+     "source_ids": [
+      "ine_eaes"
+     ],
+     "datasets": [
+      "Annual Wage Structure Survey, series EAES1588"
+     ],
+     "latest": "2024",
+     "estimate": false,
+     "iso3": "ESP",
+     "comparable": true,
+     "national_definition": "employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings"
+    },
+    {
+     "source_ids": [
+      "oecd_taxing_wages"
+     ],
+     "datasets": [
+      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "FRA",
+     "comparable": true,
+     "national_definition": "average full-time wage, all ages"
+    },
+    {
+     "source_ids": [
+      "oecd_taxing_wages"
+     ],
+     "datasets": [
+      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "IRL",
+     "comparable": true,
+     "national_definition": "average full-time wage, all ages"
+    },
+    {
+     "source_ids": [
+      "oecd_taxing_wages"
+     ],
+     "datasets": [
+      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "ITA",
+     "comparable": true,
+     "national_definition": "average full-time wage, all ages"
+    },
+    {
+     "source_ids": [
+      "estat_bsws"
+     ],
+     "datasets": [
+      "BSWS general workers, ages 25 to 34"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "JPN",
+     "comparable": true,
+     "national_definition": "full-time employees aged 25 to 34, private firms of 10 or more: mean June pay times 12 plus bonuses"
+    },
+    {
+     "source_ids": [
+      "cbs_income"
+     ],
+     "datasets": [
+      "84494NED"
+     ],
+     "latest": "2024",
+     "estimate": false,
+     "iso3": "NLD",
+     "comparable": true,
+     "national_definition": "people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage"
+    },
+    {
+     "source_ids": [
+      "oecd_taxing_wages"
+     ],
+     "datasets": [
+      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "POL",
+     "comparable": true,
+     "national_definition": "average full-time wage, all ages"
+    },
+    {
+     "source_ids": [
+      "oecd_taxing_wages"
+     ],
+     "datasets": [
+      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "PRT",
+     "comparable": true,
+     "national_definition": "average full-time wage, all ages"
+    },
+    {
+     "source_ids": [
+      "scb_salary"
+     ],
+     "datasets": [
+      "AM0110 LonYrkeAlder4A and 4AN, ages 25 to 34"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "SWE",
+     "comparable": true,
+     "national_definition": "employees aged 25 to 34, mean monthly salary at full time, times 12"
     }
    ]
   },
@@ -8856,6 +9639,51 @@
      "iso3": "IND",
      "comparable": true,
      "national_definition": "new term deposits, average"
+    },
+    {
+     "source_ids": [
+      "ecb_deposits_eu_west"
+     ],
+     "datasets": [
+      "MIR.M.NL.B.L22.A.R.A.2250.EUR.N",
+      "MIR.M.FR.B.L22.A.R.A.2250.EUR.N",
+      "MIR.M.IE.B.L22.A.R.A.2250.EUR.N"
+     ],
+     "latest": "October 2026",
+     "estimate": false,
+     "iso3": "FRA",
+     "comparable": true,
+     "national_definition": "new term deposits of households, average"
+    },
+    {
+     "source_ids": [
+      "ecb_deposits_eu_west"
+     ],
+     "datasets": [
+      "MIR.M.NL.B.L22.A.R.A.2250.EUR.N",
+      "MIR.M.FR.B.L22.A.R.A.2250.EUR.N",
+      "MIR.M.IE.B.L22.A.R.A.2250.EUR.N"
+     ],
+     "latest": "October 2026",
+     "estimate": false,
+     "iso3": "IRL",
+     "comparable": true,
+     "national_definition": "new term deposits of households, average"
+    },
+    {
+     "source_ids": [
+      "ecb_deposits_eu_west"
+     ],
+     "datasets": [
+      "MIR.M.NL.B.L22.A.R.A.2250.EUR.N",
+      "MIR.M.FR.B.L22.A.R.A.2250.EUR.N",
+      "MIR.M.IE.B.L22.A.R.A.2250.EUR.N"
+     ],
+     "latest": "October 2026",
+     "estimate": false,
+     "iso3": "NLD",
+     "comparable": true,
+     "national_definition": "new term deposits of households, average"
     }
    ]
   }
@@ -11595,6 +12423,431 @@
    "iso3": "IND",
    "name": "Visakhapatnam",
    "region": "AP"
+  },
+  {
+   "iso3": "AUT",
+   "name": "Austria",
+   "region": ""
+  },
+  {
+   "iso3": "BRA",
+   "name": "Brazil",
+   "region": ""
+  },
+  {
+   "iso3": "CAN",
+   "name": "Canada",
+   "region": ""
+  },
+  {
+   "iso3": "CHN",
+   "name": "China",
+   "region": ""
+  },
+  {
+   "iso3": "ESP",
+   "name": "Spain",
+   "region": ""
+  },
+  {
+   "iso3": "FRA",
+   "name": "Bordeaux",
+   "region": "33",
+   "price": {
+    "source_ids": [
+     "dvf_stats"
+    ],
+    "datasets": [
+     "Statistiques DVF, stats_dvf.csv, communes, monthly"
+    ],
+    "latest": "2026-06",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "carte_loyers"
+    ],
+    "datasets": [
+     "Carte des loyers 2025, pred-app-mef-dhup.csv"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "FRA",
+   "name": "Lille",
+   "region": "59",
+   "price": {
+    "source_ids": [
+     "dvf_stats"
+    ],
+    "datasets": [
+     "Statistiques DVF, stats_dvf.csv, communes, monthly"
+    ],
+    "latest": "2026-06",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "carte_loyers"
+    ],
+    "datasets": [
+     "Carte des loyers 2025, pred-app-mef-dhup.csv"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "FRA",
+   "name": "Lyon",
+   "region": "69",
+   "price": {
+    "source_ids": [
+     "dvf_stats"
+    ],
+    "datasets": [
+     "Statistiques DVF, stats_dvf.csv, communes, monthly"
+    ],
+    "latest": "2026-06",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "carte_loyers"
+    ],
+    "datasets": [
+     "Carte des loyers 2025, pred-app-mef-dhup.csv"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "FRA",
+   "name": "Marseille",
+   "region": "13",
+   "price": {
+    "source_ids": [
+     "dvf_stats"
+    ],
+    "datasets": [
+     "Statistiques DVF, stats_dvf.csv, communes, monthly"
+    ],
+    "latest": "2026-06",
+    "estimate": true
+   },
+   "rent": {
+    "source_ids": [
+     "carte_loyers"
+    ],
+    "datasets": [
+     "Carte des loyers 2025, pred-app-mef-dhup.csv"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "FRA",
+   "name": "Paris",
+   "region": "75",
+   "price": {
+    "source_ids": [
+     "dvf_stats"
+    ],
+    "datasets": [
+     "Statistiques DVF, stats_dvf.csv, communes, monthly"
+    ],
+    "latest": "2026-06",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "carte_loyers"
+    ],
+    "datasets": [
+     "Carte des loyers 2025, pred-app-mef-dhup.csv"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "FRA",
+   "name": "Toulouse",
+   "region": "31",
+   "price": {
+    "source_ids": [
+     "dvf_stats"
+    ],
+    "datasets": [
+     "Statistiques DVF, stats_dvf.csv, communes, monthly"
+    ],
+    "latest": "2026-06",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "carte_loyers"
+    ],
+    "datasets": [
+     "Carte des loyers 2025, pred-app-mef-dhup.csv"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "IRL",
+   "name": "Cork",
+   "region": "CO",
+   "price": {
+    "source_ids": [
+     "cso_rppr"
+    ],
+    "datasets": [
+     "HPM07"
+    ],
+    "latest": "2026-10",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "cso_rtb_rents"
+    ],
+    "datasets": [
+     "RIQ02"
+    ],
+    "latest": "October to December 2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "IRL",
+   "name": "Dublin",
+   "region": "D",
+   "price": {
+    "source_ids": [
+     "cso_rppr"
+    ],
+    "datasets": [
+     "HPM07"
+    ],
+    "latest": "2026-10",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "cso_rtb_rents"
+    ],
+    "datasets": [
+     "RIQ02"
+    ],
+    "latest": "October to December 2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "IRL",
+   "name": "Galway",
+   "region": "G",
+   "price": {
+    "source_ids": [
+     "cso_rppr"
+    ],
+    "datasets": [
+     "HPM07"
+    ],
+    "latest": "2026-10",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "cso_rtb_rents"
+    ],
+    "datasets": [
+     "RIQ02"
+    ],
+    "latest": "October to December 2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "IRL",
+   "name": "Limerick",
+   "region": "L",
+   "price": {
+    "source_ids": [
+     "cso_rppr"
+    ],
+    "datasets": [
+     "HPM07"
+    ],
+    "latest": "2026-10",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "cso_rtb_rents"
+    ],
+    "datasets": [
+     "RIQ02"
+    ],
+    "latest": "October to December 2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "ITA",
+   "name": "Italy",
+   "region": ""
+  },
+  {
+   "iso3": "JPN",
+   "name": "Japan",
+   "region": ""
+  },
+  {
+   "iso3": "NLD",
+   "name": "Amsterdam",
+   "region": "NH",
+   "price": {
+    "source_ids": [
+     "cbs_prices"
+    ],
+    "datasets": [
+     "83625NED"
+    ],
+    "latest": "2025",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "cbs_housing_costs"
+    ],
+    "datasets": [
+     "85950NED"
+    ],
+    "latest": "2024",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "NLD",
+   "name": "Eindhoven",
+   "region": "NB",
+   "price": {
+    "source_ids": [
+     "cbs_prices"
+    ],
+    "datasets": [
+     "83625NED"
+    ],
+    "latest": "2025",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "cbs_housing_costs"
+    ],
+    "datasets": [
+     "85950NED"
+    ],
+    "latest": "2024",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "NLD",
+   "name": "Rotterdam",
+   "region": "ZH",
+   "price": {
+    "source_ids": [
+     "cbs_prices"
+    ],
+    "datasets": [
+     "83625NED"
+    ],
+    "latest": "2025",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "cbs_housing_costs"
+    ],
+    "datasets": [
+     "85950NED"
+    ],
+    "latest": "2024",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "NLD",
+   "name": "The Hague",
+   "region": "ZH",
+   "price": {
+    "source_ids": [
+     "cbs_prices"
+    ],
+    "datasets": [
+     "83625NED"
+    ],
+    "latest": "2025",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "cbs_housing_costs"
+    ],
+    "datasets": [
+     "85950NED"
+    ],
+    "latest": "2024",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "NLD",
+   "name": "Utrecht",
+   "region": "UT",
+   "price": {
+    "source_ids": [
+     "cbs_prices"
+    ],
+    "datasets": [
+     "83625NED"
+    ],
+    "latest": "2025",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "cbs_housing_costs"
+    ],
+    "datasets": [
+     "85950NED"
+    ],
+    "latest": "2024",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "POL",
+   "name": "Poland",
+   "region": ""
+  },
+  {
+   "iso3": "PRT",
+   "name": "Portugal",
+   "region": ""
+  },
+  {
+   "iso3": "SWE",
+   "name": "Sweden",
+   "region": ""
   }
  ]
 }

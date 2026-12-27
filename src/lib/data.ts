@@ -217,7 +217,8 @@ export interface HomeFile {
     name: string;
     currency: string;
     coverage: Coverage;
-    rate: { value: number; period_label: string; product: string; value_2019?: number | null; steps: { loan_share: number; value: number }[]; source_id: string; metric?: Metric };
+    /** Missing where no loan rate may be shown (Japan): the reader types one. */
+    rate?: { value: number; period_label: string; product: string; value_2019?: number | null; steps: { loan_share: number; value: number }[]; source_id: string; metric?: Metric };
     /** `value` is a month before tax. */
     typical_pay: { value: number; age: string; who: string; period_label: string; source_id: string; metric?: Metric };
     /** `cap` and `estimate` belong to India's fees, whose rate is on the whole price. */
@@ -226,14 +227,15 @@ export interface HomeFile {
     savings_returns: { kind: "fund" | "account"; rate: number; period_label: string; source_id: string }[];
     rules_checked: string;
     rules: { rule: string; region?: string | null; value: number; unit: string; estimate: boolean }[];
-    cities: { name: string; region: string; unit: string; value?: number | null; value_2019?: number | null; typical_size_sqm?: number | null; estimate?: boolean; period_label?: string | null; source_id?: string | null; lat: number; lon: number; costs?: { property_tax_share: number; property_tax_at_least?: boolean; insurance_year: number; period_label: string; source_id: string } | null; rent?: { value: number; unit: string; period_label: string; source_id: string } | null; pay?: { value: number; period_label: string; source_id: string; metric?: Metric } | null }[];
+    /** `whole_country`: no open city price, so the country is one place; it has no position. */
+    cities: { name: string; region: string; unit: string; whole_country?: boolean; value?: number | null; value_2019?: number | null; typical_size_sqm?: number | null; estimate?: boolean; period_label?: string | null; source_id?: string | null; lat?: number; lon?: number; costs?: { property_tax_share: number; property_tax_at_least?: boolean; insurance_year: number; period_label: string; source_id: string } | null; rent?: { value: number; unit: string; period_label: string; source_id: string; metric?: Metric; estimate?: boolean } | null; pay?: { value: number; period_label: string; source_id: string; metric?: Metric } | null }[];
   }[];
 }
 
 export interface FullHomeFile extends HomeFile {
   meta: { built: string; sources: { id: string; name: string; url: string; kind: "official" | "market" | "estimate" }[] };
   countries: (Omit<HomeFile["countries"][number], "rate" | "typical_pay" | "take_home" | "savings_returns" | "rules" | "cities"> & {
-    rate: HomeFile["countries"][number]["rate"] & { metric: Metric };
+    rate?: NonNullable<HomeFile["countries"][number]["rate"]> & { metric: Metric };
     typical_pay: HomeFile["countries"][number]["typical_pay"] & { metric: Metric };
     take_home: { region?: string | null; gross: number; net: number; period_label: string; source_id: string }[];
     savings_returns: { kind: "fund" | "account"; rate: number; label: string; period_label: string; source_id: string }[];

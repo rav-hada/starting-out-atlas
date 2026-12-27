@@ -16,7 +16,7 @@ import { currencyName, currencyPrefix } from "@/lib/currency";
 import type { HomeFile, StepFile } from "@/lib/data";
 import {
   HORIZON, RISE, afterRise, assess, cash, cityStart, countryOf, exampleBuyer, homePublishers, nearbyCities, ownership, payRule, profileOf, rateFor, rateMarks, receipt, roughly, rule,
-  sizeFor, typed as written, typicalRent, usualRunning, verdict, waiting, wholeHome, withTerms, yearsToWin, savingsReturn, hasPrice, savingsOf, takeHomeRegion, taxRegion, PLANS,
+  sizeFor, typed as written, typicalRent, usualRunning, verdict, waiting, wholeHome, withTerms, yearsToWin, savingsReturn, hasPrice, savingsOf, earnKinds, takeHomeRegion, taxRegion, wholeCountry, PLANS,
   type Assessment, type City, type Country, type Earn, type HomeInput, type HomeIso, type PayChoice, type Plan,
 } from "@/lib/home";
 import { lessMotion, swap, toTop, useFlipList } from "@/lib/motion";
@@ -37,6 +37,10 @@ const AMOUNTS: Field[] = ["price", "pay", "savings", "monthly", "rent", "second"
 
 /** A city as this language calls it; the data's name stays its id. */
 const cityName = ({ t }: Lang, name: string) => (t.cities as Record<string, string>)[name] ?? name;
+/** The place a sentence names: the city, or the country itself where no open city price exists. */
+const placeOf = (L: Lang, iso: string, city: City) => (city.whole_country ? nameOf(L, iso) : cityName(L, city.name));
+/** A country's own wording where it has one; the own-currency wording elsewhere. */
+const ownWords = <T,>(by: Record<string, T | undefined>, iso: string, fallback: T): T => by[iso] ?? fallback;
 /** A publisher still to give permission, by its full name: the pipeline names it by its initials ("NHB"). */
 const publisherName = (L: Lang, source: string | null | undefined) => (!source || source === "NHB" ? L.t.publishers.nhb_residex : source);
 
@@ -127,6 +131,7 @@ function whosePay(L: Lang, c: Country, city: City, choice: PayChoice): string {
   if (choice === "city" && city.pay) return words.whoseCity({ city: cityName(L, city.name), year: city.pay.period_label, usa: profile.usaMetroHouseholdWording });
   const year = c.typical_pay.period_label;
   if (profile.salariedPayExample) return words.whoseIndia(year);
+  if (c.typical_pay.age === "all") return words.whoseAll({ where: country(L, iso).in, year });
   const [from, to] = c.typical_pay.age.match(/\d+/g)!.length > 1 ? c.typical_pay.age.split("-") : [null, c.typical_pay.age.match(/\d+/)![0]];
   return words.whoseNation({ where: country(L, iso).in, from, to: to!, year });
 }
@@ -249,7 +254,7 @@ function Rate({ c, iso, rate, going, set }: { c: Country; iso: HomeIso; rate: nu
         label={words.rate}
         said={pct(L, rate)}
       />
-      {marks.length > 1 ? (
+      {marks.length === 0 ? null : marks.length > 1 ? (
         <Segmented
           label={words.startFrom}
           options={marks.map((m) => ({ id: m.label, label: words.mark(m.label, pct(L, m.rate)) }))}
@@ -307,7 +312,7 @@ function Sum({ rows, id }: { rows: [string, string][]; id: string }) {
   );
 }
 
-const START_UNIT: Record<string, "perSquareMetre" | "perSquareFoot" | null> = { eur_per_sqm: "perSquareMetre", chf_per_sqm: "perSquareMetre", inr_per_sqft_carpet: "perSquareFoot", usd_typical_home: null, gbp_first_home: null };
+const START_UNIT: Record<string, "perSquareMetre" | "perSquareFoot" | null> = { eur_per_sqm: "perSquareMetre", chf_per_sqm: "perSquareMetre", inr_per_sqft_carpet: "perSquareFoot", usd_typical_home: null, gbp_first_home: null, eur_first_home: null, eur_average_home: null, own_typed: null };
 
 /** Every figure behind the answer, with who published it and when. */
 function Sources({ c, city, iso, sources, plan }: { c: Country; city: City; iso: HomeIso; sources: HomeFile["meta"]["sources"]; plan: Plan | undefined }) {
@@ -315,13 +320,13 @@ function Sources({ c, city, iso, sources, plan }: { c: Country; city: City; iso:
   const words = L.t.buy;
   const text = words.row;
   const profile = profileOf(iso);
-  const place = cityName(L, city.name);
+  const place = placeOf(L, iso, city);
   const by = (id: string) => sources.find((s) => s.id === id)!;
   const row = (what: string, value: string, id: string, date: string, kind?: Kind) => ({ what, value, kind: kind ?? by(id).kind, date: date === "undated" ? words.undated : date, name: by(id).name, url: by(id).url });
   const unit = (v: number, u: string) => ({ percent: pct(L, v), years: v === 0 ? text.none : words.yearsOption(v, L.f.num(v)), times: text.times(L.f.num(v)), gbp: cash(L, "GBR", v) })[u] ?? cash(L, iso, v);
   const each = START_UNIT[city.unit];
   const stamp = c.tax_bands.find((b) => b.kind.startsWith("stamp") && b.region === city.region);
-  const land = c.rules.find((r) => r.rule === "land_tax_share" && r.region === city.region);
+  const land = c.rules.find((r) => r.rule === "land_tax_share" && (r.region === city.region || (!r.region && profile.buyingCostsMode === "own_share")));
   const rent = (v: number, u: string) =>
     u === "chf_3_rooms" ? text.threeRooms(cash(L, iso, v)) : text.aMonth(u === "eur_per_sqm" ? text.perSquareMetre(L.f.withSign("€", L.f.fixed(v, 2))) : u === "inr_per_sqft" ? text.perSquareFoot(cash(L, iso, v)) : cash(L, iso, v));
   const bands = c.tax_bands.find((b) => b.kind === "income_tax" && (b.region || undefined) === taxRegion(c, city));
@@ -337,8 +342,9 @@ function Sources({ c, city, iso, sources, plan }: { c: Country; city: City; iso:
   const priceRowLabel = profile.priceSourceKind === "owners" ? text.ownersValue : profile.priceSourceKind === "lenders" ? text.lendersValue : text.price;
   const rows = [
     ...(hasPrice(city) ? [row(priceRowLabel(place), each ? text[each](cash(L, iso, city.value!)) : cash(L, iso, city.value!), city.source_id!, city.period_label!, city.estimate ? "estimate" : undefined)] : []),
-    ...(city.rent ? [row(text.rent(place), rent(city.rent.value, city.rent.unit), city.rent.source_id, city.rent.period_label)] : []),
-    row(text.rate, c.rate.steps.length ? c.rate.steps.map((s) => pct(L, s.value)).join(", ") : pct(L, c.rate.value), c.rate.source_id, c.rate.period_label),
+    // The period already says "provisional" (sayPaid); a rent we averaged over districts says "estimate".
+    ...(city.rent ? [row(text.rent(place), rent(city.rent.value, city.rent.unit), city.rent.source_id, city.rent.period_label, city.rent.estimate ? "estimate" : undefined)] : []),
+    ...(c.rate ? [row(text.rate, c.rate.steps.length ? c.rate.steps.map((s) => pct(L, s.value)).join(", ") : pct(L, c.rate.value), c.rate.source_id, c.rate.period_label)] : []),
     ...(city.pay ? [row(text.cityPay(place), text.aYear(cash(L, iso, city.pay.value)), city.pay.source_id, city.pay.period_label)] : []),
     row(text.pay(c.typical_pay.who), text.aMonth(cash(L, iso, c.typical_pay.value)), c.typical_pay.source_id, c.typical_pay.period_label),
     bands
@@ -378,22 +384,29 @@ function Sources({ c, city, iso, sources, plan }: { c: Country; city: City; iso:
 export default function CanIBuy({ home, countries, about, passport, spotlight, onViewHomePrices }: { home: HomeFile; countries: StepFile["countries"]; about: About; passport?: Passport; spotlight?: ReactNode; onViewHomePrices?: () => void }) {
   const L = useLang();
   const words = L.t.buy;
-  // The country is the site's one choice; we have city prices for only some of them.
+  // The country is the site's one choice. Every country of the site has an entry, in its own currency: city prices
+  // where an open official source gives them, else the whole country with a price the reader types. The fallback
+  // below only guards a country code the file does not know.
   const chosen = useCountry(countries);
   const known = home.countries.some((x) => x.iso3 === chosen);
   const iso = (known ? chosen : "DEU") as HomeIso;
   const inputs = useRef<HTMLDivElement>(null);
   const [view, setView] = useKept<View>("buy-view", "rent");
-  const [earn, setEarn] = useKept<Earn>("buy-earn", "fund");
+  const [earnKept, setEarn] = useKept<Earn>("buy-earn", "fund");
   const [shared, setShared] = useState(false);
+  const [rateDraft, setRateDraft] = useState("");
+  // A typed rate that cannot be read, or is not between 0 and 30%, is marked like any other wrong figure.
+  const rateBad = rateDraft.trim() !== "" && !((L.f.readRate(rateDraft) ?? 0) > 0 && (L.f.readRate(rateDraft) ?? 0) < 30);
   // Kept per country: the money differs, and coming back should lose nothing.
   const [typed, setTyped] = useKept<Partial<Record<HomeIso, Mine>>>("buy-typed", {}, (all) =>
-    Object.fromEntries(Object.entries(all).map(([at, mine]) => [at, { ...mine, ...Object.fromEntries(AMOUNTS.filter((id) => mine[id] !== undefined).map((id) => [id, asDigits(L.f.read, mine[id])])) }])));
+    Object.fromEntries(Object.entries(all).map(([at, mine = {}]) => [at, { ...mine, ...Object.fromEntries(AMOUNTS.filter((id) => mine[id] !== undefined).map((id) => [id, asDigits(L.f.read, mine[id])])) }])));
   const mine = typed[iso] ?? {};
   const put = (change: Mine) => setTyped({ ...typed, [iso]: { ...mine, ...change } });
   const profile = profileOf(iso);
   const { prefix: heroPrefix, wide: wideHeroPrefix } = currencyPrefix(iso);
   const c = withTerms(countryOf(home, iso), { loan_years: mine.years, initial_repayment_share: mine.repay });
+  // Where only an account rate is read (France, Ireland, the Netherlands), savings earn that.
+  const earn: Earn = earnKinds(c).includes(earnKept) ? earnKept : earnKinds(c)[0] ?? earnKept;
   const choice: PayChoice = mine.young ? "young" : "city";
   const plan = profile.hasStudentLoans ? mine.plan : undefined;
   const from = { typedPay: mine.pay ? L.f.read(mine.pay, true) : null, choice, plan };
@@ -407,7 +420,10 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   const money = (n: number) => cash(L, iso, n);
   const homeName = words.home[city.unit as keyof typeof words.home];
   if (!homeName) throw new Error(`No words for the kind of home ${city.unit}`);
-  const place = cityName(L, city.name);
+  const place = placeOf(L, iso, city);
+  const whole = wholeCountry(c);
+  // No average loan rate may be shown (Japan): nothing is answered until the reader types their bank's rate.
+  const rateMissing = !c.rate && mine.rate === undefined;
   // By the length of the longest name a box may have to show: India's and Britain's cities need a whole line on a phone.
   const longest = Math.max(...c.cities.map((x) => cityName(L, x.name).length));
   // "Estados Unidos" is too wide for half a phone, unlike "United Kingdom" at the same length.
@@ -422,8 +438,9 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   const debts = mine.debts === undefined ? 0 : L.f.read(mine.debts, true);
   const estimate = price ? usualRunning(c, city, price) : 0;
   const running = mine.running === undefined ? estimate : L.f.read(mine.running, true);
-  // The British rent is for a two-bedroom home whatever the price; elsewhere it follows the home's price.
-  const cityRent = !price ? null : profile.rentScaleMode === "uk_two_bed_average" ? cityStart(city).rent : typicalRent(city, price);
+  // The British, Dutch and Irish rents are a city's average whatever the price; elsewhere it follows the home's price.
+  const average = cityStart(city).rent;
+  const cityRent = !price ? null : profile.rentScaleMode === "uk_two_bed_average" || profile.rentScaleMode === "city_average" ? average && Math.round(average) : typicalRent(city, price);
   const rent = mine.rent === undefined ? cityRent : L.f.read(mine.rent);
   const start: Record<Field, string> = { ...example, price: priced ? plain(typical.price) : "", rent: cityRent === null ? "" : plain(cityRent), second: "0", debts: "0", running: plain(estimate) };
   const value: Record<Field, number | null> = { price, pay, savings, monthly, rent, second, debts, running };
@@ -457,7 +474,7 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   const savStep = sliderStep(Math.max(firstSaved, typical.price * 0.1));
   const savMax = upTo(Math.max(typical.price * 0.6, firstSaved * 5), savStep);
 
-  const buyer = pay !== null && savings !== null && second !== null && debts !== null && running !== null ? { city, pay, savings, second, debts, monthly, rate: mine.rate, plan } : null;
+  const buyer = !rateMissing && pay !== null && savings !== null && second !== null && debts !== null && running !== null ? { city, pay, savings, second, debts, monthly, rate: mine.rate, plan } : null;
   const ownRunning = mine.running === undefined ? undefined : running!;
   const a = price && buyer ? assess(c, { ...buyer, price, running: ownRunning }) : null;
   const unpriced = !priced && mine.price === undefined;
@@ -499,7 +516,8 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
     };
   };
   const near = a && buyer && listed ? nearbyCities(L, c, { ...buyer, price: typedPrice }, 3, there) : null;
-  const views = (["rent", "time", "near"] as const).filter((id) => id !== "near" || listed);
+  // Rent or buy needs what savings earn; the own-currency countries without that source leave it out.
+  const views = (["rent", "time", "near"] as const).filter((id) => (id !== "near" || listed) && (id !== "rent" || c.savings_returns.length > 0));
   const shown: View = views.includes(view) ? view : "rent";
   const nearCities = (near?.cities ?? []).map((x) => c.cities.find((y) => y.name === x.name)!);
   const nationalTone = passport?.countries.find((x) => x.iso === iso)?.buy?.tone;
@@ -518,7 +536,7 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
       country: nameOf(L, iso),
       homeLabel: mine.price === undefined ? words.home[city.unit as keyof typeof words.home] : words.customHome(place),
       price: money(price),
-      period: city.period_label ?? c.rate.period_label,
+      period: city.period_label ?? c.rate?.period_label ?? "",
       verdict: v.title,
       statusLabel: words.ticketVerdict[v.tone],
       tone: v.tone,
@@ -618,12 +636,12 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
                 {home.countries.map((x) => <option key={x.iso3} value={x.iso3}>{nameOf(L, x.iso3)}</option>)}
               </select>
             </label>
-            <label className={cn("sheet-cell", wide, LINED)}>
+            {!whole && <label className={cn("sheet-cell", wide, LINED)}>
               <span className="sheet-label">{words.city}</span>
               <select value={city.name} onChange={(e) => put({ city: e.target.value, rent: undefined, running: undefined })} className="sheet-input">
                 {c.cities.map((x) => <option key={x.name} value={x.name}>{cityName(L, x.name)}</option>)}
               </select>
-            </label>
+            </label>}
           </Controls>
         </div>
 
@@ -705,6 +723,33 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
           ))}
         </div>
 
+        {!c.rate && (
+          <div className="sheet-cell border-t border-black/[0.07]" data-own-rate>
+            <label htmlFor="buy-rate" className="sheet-label">{words.ownRate}</label>
+            <span className="@container relative flow-root">
+              <input
+                id="buy-rate"
+                value={mine.rate !== undefined && L.f.readRate(rateDraft) !== mine.rate ? L.f.num(mine.rate) : rateDraft}
+                placeholder={L.f.num(2.5)}
+                onChange={(e) => {
+                  setRateDraft(e.target.value);
+                  const n = L.f.readRate(e.target.value);
+                  put({ rate: n !== null && n > 0 && n < 30 ? n : undefined });
+                }}
+                inputMode="decimal"
+                autoComplete="off"
+                maxLength={6}
+                aria-invalid={rateBad}
+                aria-describedby={rateBad ? "buy-rate-help buy-rate-note" : "buy-rate-note"}
+                className="sheet-input placeholder:text-ink-subtle placeholder:opacity-100"
+              />
+              <span aria-hidden className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-row font-medium text-ink-muted">%</span>
+            </span>
+            {rateBad && <p id="buy-rate-help" role="alert" className={cn("mt-1 self-start text-note", WRONG)}><AlertIcon /><span>{words.rateLike(L.f.num(2.5))}</span></p>}
+            <p id="buy-rate-note" className="mt-1 text-note text-ink-muted">{words.noRate(nameOf(L, iso))}</p>
+          </div>
+        )}
+
         {city.pay && profile.shortNationKey && (
           <div className="border-t border-black/[0.07] px-[14px] py-0.5 @min-[600px]/sheet:flex @min-[600px]/sheet:items-center @min-[600px]/sheet:gap-3 @min-[600px]/sheet:py-0" data-pay-choice>
             {/* On a phone the two buttons say enough by themselves. */}
@@ -769,7 +814,7 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
         </p>
       )}
       <p className={cn("answer", v ? TEXT[v.tone] : "text-ink-muted")} aria-live="polite" data-verdict>
-        {v ? v.title : unpriced ? words.typePrice : words.checkFigure}
+        {v ? v.title : rateMissing ? words.typeRate : unpriced ? words.typePrice : words.checkFigure}
       </p>
       {reach !== null && <p className="pb-1 text-row text-ink" data-reach>{reach > 0 ? words.reach(money(reach), place) : words.reachNone}</p>}
       {trendNote && <p className="verdict-clarifier" data-trend-note>{trendNote}</p>}
@@ -846,20 +891,21 @@ function RentView({ c, iso, city, price, a, rent, cityRent, typed, priced, ownRa
   const words = L.t.buy;
   const profile = profileOf(iso);
   const money = (n: number) => cash(L, iso, n);
-  const place = cityName(L, city.name);
+  const place = placeOf(L, iso, city);
   const own = Math.round(a.payment + a.running);
   const stay = rent === null ? undefined : yearsToWin(c, price, a, rent, undefined, earn);
   const kind = (id: Earn) => words.earnName[id === "fund" ? profile.fundKind : id];
   const saved = savingsOf(c, earn);
-  const average = profile.rentScaleMode === "uk_two_bed_average" && !typed;
+  const average = (profile.rentScaleMode === "uk_two_bed_average" || profile.rentScaleMode === "city_average") && !typed;
+  const britain = profile.rentScaleMode === "uk_two_bed_average";
   const max = roundEnd(Math.max(own, rent ?? 0) * 1.45);
-  const source = typed ? "yours" : average ? "average" : profile.rentBenchmarkKey;
-  const rateText = ownRate ? words.rateSaid.yours(pct(L, a.rate)) : words.rateSaid[profile.rateSaidKey](pct(L, a.rate), c.rate.period_label);
+  const source = typed ? "yours" : average && britain ? "average" : profile.rentBenchmarkKey;
+  const rateText = ownRate ? words.rateSaid.yours(pct(L, a.rate)) : words.rateSaid[profile.rateSaidKey](pct(L, a.rate), c.rate?.period_label ?? "");
   return (
     <>
       <Heading as="h2">
         {rent === null ? words.typeRent
-          : <span data-difference>{average ? words.averageRent(money(own), money(rent)) : own === Math.round(rent) ? words.sameRent : words.rentDiff(money(Math.abs(own - rent)), rent < own)}</span>}
+          : <span data-difference>{average ? (britain ? words.averageRent(money(own), money(rent)) : words.cityAverageRent(money(own), money(rent), place, profile.rentBenchmarkKey === "renters_pay")) : own === Math.round(rent) ? words.sameRent : words.rentDiff(money(Math.abs(own - rent)), rent < own)}</span>}
       </Heading>
       <Subtitle>
         {rent !== null || cityRent !== null
@@ -886,13 +932,13 @@ function RentView({ c, iso, city, price, a, rent, cityRent, typed, priced, ownRa
             </div>
           </div>
           <p className="mt-g2 text-row text-ink" data-years>
-            {average ? words.differentHomes : words.wins({ counting: own < rent, rise: pct(L, rule(c, "price_rent_growth")), years: stay ?? null, yearsText: L.f.num(stay ?? 0), horizon: L.f.num(HORIZON) })}
+            {average ? (britain ? words.differentHomes : words.otherHomes) : words.wins({ counting: own < rent, rise: pct(L, rule(c, "price_rent_growth")), years: stay ?? null, yearsText: L.f.num(stay ?? 0), horizon: L.f.num(HORIZON) })}
           </p>
           {!average && (
             <div className="mt-g2" data-earn>
               <p className="text-note text-ink-muted">{words.earnLabel}</p>
-              <Segmented label={words.earnLabel} options={(["fund", "account"] as const).map((id) => ({ id, label: `${kind(id)} ${pct(L, savingsReturn(c, id))}` }))} value={earn} pick={setEarn} className="mt-1 sm:w-[520px]" />
-              <p className="mt-1 text-note text-ink-muted" data-earn-said>{words.earnSaid({ name: kind(earn), rate: pct(L, saved.rate), from: words.earnFrom[iso][earn], period: saved.period_label })}</p>
+              {earnKinds(c).length > 1 && <Segmented label={words.earnLabel} options={earnKinds(c).map((id) => ({ id, label: `${kind(id)} ${pct(L, savingsReturn(c, id))}` }))} value={earn} pick={setEarn} className="mt-1 sm:w-[520px]" />}
+              <p className="mt-1 text-note text-ink-muted" data-earn-said>{words.earnSaid({ name: kind(earn), rate: pct(L, saved.rate), from: ownWords<Record<Earn, string>>(words.earnFrom, iso, words.earnFromOwn)[earn], period: saved.period_label })}</p>
             </div>
           )}
         </>
@@ -953,7 +999,7 @@ function NearView({ c, iso, city, price, priced, near, already, loanFits, untouc
   const max = roundEnd(Math.max(...rows.map((x) => x.price)) * 1.6);
   const first = near.cities[0] ? cityName(L, near.cities[0].name) : undefined;
   const others = c.cities.filter((x) => hasPrice(x) && x.name !== city.name).length;
-  const place = cityName(L, city.name);
+  const place = placeOf(L, iso, city);
   const what = words.home[city.unit as keyof typeof words.home];
   const row = "choice items-stretch text-left max-sm:py-1 text-row text-ink sm:min-h-[60px]";
   return (
@@ -1001,7 +1047,7 @@ function Details({ home, c, iso, city, price, a, pay, savings, monthly, second, 
   const L = useLang();
   const words = L.t.buy;
   const profile = profileOf(iso);
-  const place = cityName(L, city.name);
+  const place = placeOf(L, iso, city);
   const r = payRule(c);
   const payName = r.beforeTax ? words.beforeTax : words.takeHome;
   const money = (n: number) => (n < 0 ? `−${cash(L, iso, -n)}` : cash(L, iso, n));
@@ -1012,13 +1058,13 @@ function Details({ home, c, iso, city, price, a, pay, savings, monthly, second, 
   const term = profile.showsTermInLoanAt ? L.f.num(rule(c, "loan_years")) : null;
   const sum = a && price ? receipt(a, price, savings!) : null;
   // The average British rent is for other homes than these, so no year is named until the reader types a rent.
-  const flat = a && price && rent !== null && !(profile.rentScaleMode === "uk_two_bed_average" && mine.rent === undefined) ? yearsToWin(c, price, a, rent, 0, earn) : undefined;
+  const flat = a && price && rent !== null && !((profile.rentScaleMode === "uk_two_bed_average" || profile.rentScaleMode === "city_average") && mine.rent === undefined) ? yearsToWin(c, price, a, rent, 0, earn) : undefined;
   return (
     <>
       {a && price && (
         <>
           <Part title={a.loan === 0 ? words.loanTitle : words.testTitle}>
-            <p>{words.test[iso](place, profile.countedCostMode === "swiss_stress_test" ? share("test_rate") : "")}</p>
+            <p>{ownWords<(city: string, rate: string) => string>(words.test, iso, words.test.own)(place, profile.countedCostMode === "swiss_stress_test" ? share("test_rate") : "")}</p>
             {r.times > 0 ? <p>{words.timesLimit(L.f.num(r.times), debts! > 0, money(a.limit))}</p>
               : <p>{r.most > r.share ? words.comfortable(pct(L, r.share), pct(L, r.most), payName) : words.mostStop(pct(L, r.share), payName)}{r.debts > 0 && ` ${words.allDebtsMost(pct(L, r.debts))}`}</p>}
             {r.times === 0 && a.loan > 0 && <p data-limit>{allDebts ? words.limitAll({ limit: money(a.limit), share: pct(L, r.debts), pay: payName, debts: money(debts!) }) : words.limitShare({ limit: money(a.limit), share: pct(L, r.share), pay: payName, lessDebts: debts! > 0 && !r.debts })}</p>}
@@ -1036,7 +1082,7 @@ function Details({ home, c, iso, city, price, a, pay, savings, monthly, second, 
             {profile.depositDetailKey === "che" && <p>{words.swissCash(money((price * rule(c, "own_cash_share")) / 100))}</p>}
           </Part>
           <Part title={words.liveTitle}>
-            <p>{words.liveOn(c.tax_bands.some((b) => b.kind === "income_tax") ? words.liveBands(c.tax_bands.find((b) => b.kind === "income_tax")!.period_label) : words.liveOecd(c.take_home[0]!.period_label!), words.liveBut[iso])}{second! > 0 && ` ${words.secondTaxed}`}</p>
+            <p>{words.liveOn(c.tax_bands.some((b) => b.kind === "income_tax") ? words.liveBands(c.tax_bands.find((b) => b.kind === "income_tax")!.period_label) : words.liveOecd(c.take_home[0]!.period_label!), ownWords<string>(words.liveBut, iso, ""))}{second! > 0 && ` ${words.secondTaxed}`}</p>
             <p>{words.costIs(profile.includesCityTaxAndInsurance)}{!a.cashOk && ` ${words.withDeposit}`}</p>
           </Part>
           {sum && (
@@ -1070,9 +1116,10 @@ function Details({ home, c, iso, city, price, a, pay, savings, monthly, second, 
         </>
       )}
       <Part title={words.rateTitle}>
-        <p>{words.rateAverage(profile.rateFromKey === "other" ? words.rateFrom.other(c.rate.period_label, c.rate.product) : words.rateFrom[profile.rateFromKey](c.rate.period_label))}</p>
+        <p>{!c.rate ? words.noRate(nameOf(L, iso)) : words.rateAverage(profile.rateFromKey === "other" ? words.rateFrom.other(c.rate.period_label, c.rate.product) : words.rateFrom[profile.rateFromKey](c.rate.period_label))}</p>
+        {c.rate && (words.rateNote as Record<string, string | undefined>)[iso] && <p>{(words.rateNote as Record<string, string>)[iso]}</p>}
         {profile.amortization === "german_tilgung" && <p>{words.rateGermany}</p>}
-        {profile.rateFromKey === "GBR" && <ul>{c.rate.steps.map((s) => <li key={s.loan_share}>{words.depositRate(pct(L, 100 - s.loan_share), pct(L, s.value))}</li>)}</ul>}
+        {profile.rateFromKey === "GBR" && c.rate && <ul>{c.rate.steps.map((s) => <li key={s.loan_share}>{words.depositRate(pct(L, 100 - s.loan_share), pct(L, s.value))}</li>)}</ul>}
         {profile.fixedRateForever && <p>{words.rateUsa}</p>}
         {profile.countedCostMode === "swiss_stress_test" && <p>{words.rateSwiss(share("test_rate"))}</p>}
         {profile.rateFromKey === "IND" && <p>{words.rateIndia}</p>}
@@ -1083,12 +1130,12 @@ function Details({ home, c, iso, city, price, a, pay, savings, monthly, second, 
           <p>{words.cheaperText(place)}</p>
         </Part>
       )}
-      <Part title={words.rentOrBuyTitle}>
+      {c.savings_returns.length > 0 && <Part title={words.rentOrBuyTitle}>
         <p>{words.rentOrBuy}</p>
         <p>{words.assume(share("price_rent_growth"), pct(L, savingsReturn(c, earn)), share("selling_cost_share"))}</p>
         {flat !== undefined && <p data-flat>{words.flat(flat, L.f.num(flat ?? 0))}</p>}
         {city.rent && (words.cityRent as Record<string, string | undefined>)[iso] && <p>{(words.cityRent as Record<string, string>)[iso]}</p>}
-      </Part>
+      </Part>}
       <Part title={words.sourcesTitle}>
         <Sources c={countryOf(home, iso)} city={city} iso={iso} sources={home.meta.sources} plan={plan} />
       </Part>

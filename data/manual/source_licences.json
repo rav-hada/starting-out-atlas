@@ -1790,6 +1790,121 @@
    "licence_url": "https://www.e-stat.go.jp/en/terms-of-use",
    "status": "open",
    "checked": "2026-12-25"
+  },
+  "br_tax_law_2026": {
+   "publisher": "Receita Federal do Brasil and Ministério da Previdência Social",
+   "datasets": [
+    "IRPF monthly table 2026 with the Lei 15.270/2025 reduction",
+    "Portaria Interministerial MPS/MF no. 13 of 9 January 2026, Annex II"
+   ],
+   "licence": "Texts of law and official acts are not protected by copyright (Lei 9.610/1998, art. 8, IV)",
+   "licence_url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "carte_loyers": {
+   "publisher": "Ministère de la Transition écologique, ANIL and DHUP",
+   "datasets": [
+    "Carte des loyers 2025, pred-app-mef-dhup.csv"
+   ],
+   "licence": "Licence Ouverte / Open Licence 2.0",
+   "licence_url": "https://www.data.gouv.fr/datasets/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "cbs_housing_costs": {
+   "publisher": "Statistics Netherlands (CBS)",
+   "datasets": [
+    "85950NED"
+   ],
+   "licence": "Creative Commons Attribution 4.0 International",
+   "licence_url": "https://www.cbs.nl/en-gb/about-us/website/copyright",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "cbs_prices": {
+   "publisher": "Statistics Netherlands (CBS)",
+   "datasets": [
+    "83625NED"
+   ],
+   "licence": "Creative Commons Attribution 4.0 International",
+   "licence_url": "https://www.cbs.nl/en-gb/about-us/website/copyright",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "cn_tax_law": {
+   "publisher": "National People's Congress and State Council of China",
+   "datasets": [
+    "Individual Income Tax Law (2018), art. 3 and 6",
+    "employee social insurance and housing fund rates"
+   ],
+   "licence": "Laws and official documents are not protected by copyright (Copyright Law of the PRC, art. 5)",
+   "licence_url": "http://www.npc.gov.cn/englishnpc/c2759/c23934/202109/t20210908_384111.html",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "cso_rppr": {
+   "publisher": "Central Statistics Office, Ireland",
+   "datasets": [
+    "HPM07"
+   ],
+   "licence": "Creative Commons Attribution 4.0 International",
+   "licence_url": "https://www.cso.ie/en/aboutus/lgdp/csodatapolicies/copyrightpolicy/",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "cso_rtb_rents": {
+   "publisher": "Residential Tenancies Board, published by the Central Statistics Office, Ireland",
+   "datasets": [
+    "RIQ02"
+   ],
+   "licence": "Creative Commons Attribution 4.0 International",
+   "licence_url": "https://www.cso.ie/en/aboutus/lgdp/csodatapolicies/copyrightpolicy/",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "dvf_stats": {
+   "publisher": "Etalab (DINUM), from the DGFiP open register of property sales (DVF)",
+   "datasets": [
+    "Statistiques DVF, stats_dvf.csv, communes, monthly"
+   ],
+   "licence": "Licence Ouverte / Open Licence 2.0",
+   "licence_url": "https://www.data.gouv.fr/datasets/statistiques-dvf",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "ecb_deposits_eu_west": {
+   "publisher": "European Central Bank",
+   "datasets": [
+    "MIR.M.NL.B.L22.A.R.A.2250.EUR.N",
+    "MIR.M.FR.B.L22.A.R.A.2250.EUR.N",
+    "MIR.M.IE.B.L22.A.R.A.2250.EUR.N"
+   ],
+   "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+   "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "ibge_sidra_5437": {
+   "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+   "datasets": [
+    "SIDRA table 5437, variable 5932, ages 25 to 39"
+   ],
+   "licence": "IBGE's own terms: selected data from its publications may be used, citing IBGE",
+   "licence_url": "https://web.archive.org/web/20261210115136/https://biblioteca.ibge.gov.br/biblioteca-servicos.html",
+   "status": "quoted_with_credit",
+   "note": "As for ibge_pnadc: not a named open licence.",
+   "checked": "2026-12-25"
+  },
+  "oecd_taxing_wages": {
+   "publisher": "OECD",
+   "datasets": [
+    "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+   ],
+   "licence": "Creative Commons Attribution 4.0 International (OECD terms and conditions, since July 2024)",
+   "licence_url": "https://www.oecd.org/en/about/terms-conditions.html",
+   "status": "open",
+   "checked": "2026-12-27"
   }
  }
 }

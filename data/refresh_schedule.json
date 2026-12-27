@@ -1234,6 +1234,213 @@
         "mospi_hces_2023"
       ],
       "hand": "Optional: download the survey files with a free login, then run npm run refresh:local (docs/v2/india.md). It writes data/manual/mospi_summary/."
+    },
+    {
+      "id": "oecd_taxing_wages",
+      "name": "OECD Taxing Wages: gross and take-home pay at each pay level, 11 countries",
+      "cadence": "annual",
+      "fetch": "api",
+      "published": "each April or May for the year before",
+      "due_months": 20,
+      "watch": [
+        {
+          "table": "home_take_home.csv",
+          "time": "year",
+          "where": {
+            "source_id": "oecd_taxing_wages"
+          }
+        }
+      ],
+      "note": "YEAR in pipeline/sources/own_currency.py names the year read.",
+      "hand": "When a new year is out, move YEAR on in pipeline/sources/own_currency.py."
+    },
+    {
+      "id": "br_tax_law_2026",
+      "name": "Brazil income tax and social security tables",
+      "yearly": 1,
+      "checked": "2026-12-27",
+      "cadence": "when_changed",
+      "fetch": "manual_code",
+      "published": "each January",
+      "due_months": null,
+      "watch": [
+        {
+          "table": "home_take_home.csv",
+          "time": "year",
+          "where": {
+            "source_id": "br_tax_law_2026"
+          }
+        }
+      ],
+      "hand": "Update the INSS bands and IRPF table in pipeline/sources/own_currency.py from the linked Receita Federal and INSS pages."
+    },
+    {
+      "id": "cn_tax_law",
+      "name": "China individual income tax and employee contribution rates",
+      "yearly": 1,
+      "checked": "2026-12-27",
+      "cadence": "when_changed",
+      "fetch": "manual_code",
+      "published": "when the law or contribution rates change",
+      "due_months": null,
+      "watch": [
+        {
+          "table": "home_take_home.csv",
+          "time": "year",
+          "where": {
+            "source_id": "cn_tax_law"
+          }
+        }
+      ],
+      "hand": "Re-read the tax law and contribution rates, then edit pipeline/sources/own_currency.py."
+    },
+    {
+      "id": "ibge_sidra_5437",
+      "name": "IBGE SIDRA 5437: Brazil pay of people aged 25 to 39",
+      "cadence": "quarterly",
+      "fetch": "api",
+      "published": "about two months after the quarter",
+      "due_months": 6,
+      "watch": [
+        {
+          "table": "home_pay.csv",
+          "time": "date",
+          "where": {
+            "source_id": "ibge_sidra_5437"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cbs_prices",
+      "name": "Statistics Netherlands 83625NED: average sale price by city",
+      "cadence": "annual",
+      "fetch": "api",
+      "published": "early in the year after",
+      "due_months": 16,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "date",
+          "where": {
+            "source_id": "cbs_prices"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cbs_housing_costs",
+      "name": "Statistics Netherlands 85950NED: what renting households pay, by city",
+      "cadence": "annual",
+      "fetch": "api",
+      "published": "late in the year after, provisional first",
+      "due_months": 26,
+      "watch": [
+        {
+          "table": "home_rents.csv",
+          "time": "date",
+          "where": {
+            "source_id": "cbs_housing_costs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dvf_stats",
+      "name": "France, open register of property sales (DVF statistics)",
+      "cadence": "quarterly",
+      "fetch": "file",
+      "published": "twice a year, April and October",
+      "due_months": 9,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "date",
+          "where": {
+            "source_id": "dvf_stats"
+          }
+        }
+      ]
+    },
+    {
+      "id": "carte_loyers",
+      "name": "France, rent map (Carte des loyers)",
+      "cadence": "annual",
+      "fetch": "manual_code",
+      "published": "once a year, an edition per year",
+      "due_months": 18,
+      "watch": [
+        {
+          "table": "home_rents.csv",
+          "time": "date",
+          "where": {
+            "source_id": "carte_loyers"
+          }
+        }
+      ],
+      "hand": "A new edition has a new data.gouv.fr link: change LOYERS_URL and LOYERS_PERIOD in pipeline/sources/eu_west.py."
+    },
+    {
+      "id": "cso_rppr",
+      "name": "CSO Ireland HPM07: price paid by first-time buyers, by city",
+      "cadence": "monthly",
+      "fetch": "api",
+      "published": "about two months after the month",
+      "due_months": 4,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "date",
+          "where": {
+            "source_id": "cso_rppr"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cso_rtb_rents",
+      "name": "Residential Tenancies Board rents (CSO RIQ02), by city",
+      "cadence": "quarterly",
+      "fetch": "api",
+      "published": "two to three quarters after the quarter",
+      "due_months": 15,
+      "watch": [
+        {
+          "table": "home_rents.csv",
+          "time": "date",
+          "where": {
+            "source_id": "cso_rtb_rents"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ecb_deposits_eu_west",
+      "name": "ECB: household term deposit rates, Netherlands, France, Ireland",
+      "cadence": "monthly",
+      "fetch": "api",
+      "published": "about 5 weeks after the month",
+      "due_months": 3,
+      "watch": [
+        {
+          "table": "savings_returns.csv",
+          "time": "period",
+          "where": {
+            "source_id": "ecb_deposits_eu_west"
+          }
+        }
+      ]
+    },
+    {
+      "id": "own_currency_rules",
+      "name": "Lending rules and buying costs: Netherlands, France, Ireland and the shared assumption",
+      "yearly": 1,
+      "checked": "2026-12-27",
+      "cadence": "when_changed",
+      "fetch": "manual_code",
+      "published": "when a law or guideline changes",
+      "watch": [],
+      "hand": "Re-read the linked Dutch, French and Irish rules, then edit OWN_RULES in pipeline/own_currency.py."
     }
   ]
 }

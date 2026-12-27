@@ -1,8 +1,12 @@
 iso3,city,date,age,value,unit,who,source_id,provisional
+AUT,,2025,all,63054,eur_per_year,"average full-time wage, all ages",oecd_taxing_wages,0
+BRA,,2026-Q3,25-39,43308,brl_per_year,"people aged 25 to 39 with work, average usual monthly earnings from the main job, times 12",ibge_sidra_5437,0
+CAN,,2025,all,92401,cad_per_year,"average full-time wage, all ages",oecd_taxing_wages,0
 CHE,,2018,under 30,61896,chf_per_year,"employees aged up to 29, median gross monthly pay at full time, times 12",bfs_lse,0
 CHE,,2020,under 30,63036,chf_per_year,"employees aged up to 29, median gross monthly pay at full time, times 12",bfs_lse,0
 CHE,,2022,under 30,64788,chf_per_year,"employees aged up to 29, median gross monthly pay at full time, times 12",bfs_lse,0
 CHE,,2024,under 30,66840,chf_per_year,"employees aged up to 29, median gross monthly pay at full time, times 12",bfs_lse,0
+CHN,,2025,all,129441,cny_per_year,"average wage in urban non-private units (state and large firms in towns), all ages",nbs_wages,0
 DEU,,2019-12,25-54,41405,eur_per_year,"full-time employees in social insurance, trainees left out, median gross monthly pay times 12",ba_entgelt,0
 DEU,,2019-12,under 25,29926,eur_per_year,"full-time employees in social insurance, trainees left out, median gross monthly pay times 12",ba_entgelt,0
 DEU,,2020-12,25-54,41686,eur_per_year,"full-time employees in social insurance, trainees left out, median gross monthly pay times 12",ba_entgelt,0
@@ -23,6 +27,7 @@ ESP,,2021,25-34,20848,eur_per_year,"employees aged 25 to 34, part-time and part-
 ESP,,2022,25-34,22485,eur_per_year,"employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings",ine_eaes,0
 ESP,,2023,25-34,23376,eur_per_year,"employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings",ine_eaes,0
 ESP,,2024,25-34,25103,eur_per_year,"employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings",ine_eaes,0
+FRA,,2025,all,45964,eur_per_year,"average full-time wage, all ages",oecd_taxing_wages,0
 GBR,,2019-04,22-29,25078,gbp_per_year,"full-time employees aged 22 to 29, median gross annual pay (same job over a year)",ons_ashe6,0
 GBR,,2020-04,22-29,26021,gbp_per_year,"full-time employees aged 22 to 29, median gross annual pay (same job over a year)",ons_ashe6,0
 GBR,,2021-04,22-29,26000,gbp_per_year,"full-time employees aged 22 to 29, median gross annual pay (same job over a year)",ons_ashe6,0
@@ -79,6 +84,8 @@ GBR,Swansea,2019-04,all,28121,gbp_per_year,"full-time employees living in the ci
 GBR,Swansea,2025-04,all,36879,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
 GBR,York,2019-04,all,28555,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
 GBR,York,2025-04,all,40437,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+IRL,,2025,all,60258,eur_per_year,"average full-time wage, all ages",oecd_taxing_wages,0
+ITA,,2025,all,36594,eur_per_year,"average full-time wage, all ages",oecd_taxing_wages,0
 JPN,,2019,25-34,4275827,jpy_per_year,"full-time employees aged 25 to 34, private firms of 10 or more: mean June pay times 12 plus bonuses",estat_bsws,0
 JPN,,2020,25-34,4148371,jpy_per_year,"full-time employees aged 25 to 34, private firms of 10 or more: mean June pay times 12 plus bonuses",estat_bsws,0
 JPN,,2021,25-34,4220664,jpy_per_year,"full-time employees aged 25 to 34, private firms of 10 or more: mean June pay times 12 plus bonuses",estat_bsws,0
@@ -92,6 +99,8 @@ NLD,,2021,25-34,34200,eur_per_year,"people aged 25 to 34 with a wage, part-time 
 NLD,,2022,25-34,36500,eur_per_year,"people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage",cbs_income,0
 NLD,,2023,25-34,39200,eur_per_year,"people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage",cbs_income,0
 NLD,,2024,25-34,41900,eur_per_year,"people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage",cbs_income,1
+POL,,2025,all,105738,pln_per_year,"average full-time wage, all ages",oecd_taxing_wages,0
+PRT,,2025,all,24254,eur_per_year,"average full-time wage, all ages",oecd_taxing_wages,0
 SWE,,2019,25-34,379200,sek_per_year,"employees aged 25 to 34, mean monthly salary at full time, times 12",scb_salary,0
 SWE,,2020,25-34,388800,sek_per_year,"employees aged 25 to 34, mean monthly salary at full time, times 12",scb_salary,0
 SWE,,2021,25-34,398400,sek_per_year,"employees aged 25 to 34, mean monthly salary at full time, times 12",scb_salary,0

@@ -107,9 +107,10 @@ def _use(ids, datasets: dict, latest, **more) -> dict:
 def _home_metrics(home: dict, datasets: dict) -> list[dict]:
     rows: dict[str, list] = {k: [] for k in HOME_MEASURES}
     for c in home["countries"]:
-        rate, pay = c["rate"], c["typical_pay"]
-        rows["home_loan_rate"].append({"iso3": c["iso3"], **_use([rate["source_id"]], datasets, rate["period"]),
-                                       "national_definition": rate["product"]})
+        rate, pay = c.get("rate"), c["typical_pay"]
+        if rate:  # Japan: no loan rate may be shown
+            rows["home_loan_rate"].append({"iso3": c["iso3"], **_use([rate["source_id"]], datasets, rate["period"]),
+                                           "national_definition": rate["product"]})
         parts = c["tax_bands"] or c["take_home"]
         rows["take_home_pay"].append({"iso3": c["iso3"], **_use([p["source_id"] for p in parts], datasets,
                                                                max(p["period_label"] for p in parts))})
@@ -154,7 +155,8 @@ def _latest(docs: dict) -> dict[str, str]:
         for s in docs[name]["series"]:
             add(s["source_id"], max(p["year"] for p in s["points"]))
     for c in docs["home-affordability"]["countries"]:
-        add(c["rate"]["source_id"], c["rate"]["period"])
+        if c.get("rate"):
+            add(c["rate"]["source_id"], c["rate"]["period"])
         for x in [c["typical_pay"], *c["tax_bands"], *c["take_home"], *c["savings_returns"]]:
             add(x["source_id"], x["period_label"])
         for x in c["cities"]:

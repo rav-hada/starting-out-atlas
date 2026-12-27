@@ -100,22 +100,30 @@ Written by the pipeline (`pipeline/freshness.py`) from `data/clean/`; do not edi
 | Series | Countries | Newest period | Publisher's rhythm | Why it stops there |
 |---|---|---|---|---|
 | city rents (bfs_rents) | CHE | 2024 | yearly | newest the publisher has |
+| city rents (carte_loyers) | FRA | 2025 | yearly | newest the publisher has |
+| city rents (cbs_housing_costs) | NLD | 2024 | yearly | newest the publisher has |
 | city rents (census_acs_homes) | USA | 2025 | yearly | newest the publisher has |
+| city rents (cso_rtb_rents) | IRL | 2025-Q4 | quarterly | newest the publisher has |
 | city rents (deutschlandatlas_rents) | DEU | 2025 | yearly | newest the publisher has |
 | city rents (ons_pipr) | GBR | 2026-11 | monthly | newest the publisher has |
 | home prices (berlin_gaa) | DEU | 2025 | yearly | newest the publisher has |
 | home prices (brandenburg_board) | DEU | 2025 | yearly | newest the publisher has |
+| home prices (cbs_prices) | NLD | 2025 | yearly | newest the publisher has |
 | home prices (census_acs_homes) | USA | 2025 | yearly | newest the publisher has |
+| home prices (cso_rppr) | IRL | 2026-10 | monthly | newest the publisher has |
+| home prices (dvf_stats) | FRA | 2026-06 | monthly | newest the publisher has |
 | home prices (geneva_ocstat) | CHE | 2025 | yearly | newest the publisher has |
 | home prices (hamburg_board) | DEU | 2025 | yearly | newest the publisher has |
 | home prices (luebeck_board) | DEU | 2025 | yearly | newest the publisher has |
 | home prices (nrw_boards) | DEU | 2025 | yearly | newest the publisher has |
 | home prices (uk_hpi_ftb) | GBR | 2026-10 | monthly | newest the publisher has |
 | home prices (zurich_sales) | CHE | 2025 | yearly | newest the publisher has |
+| loan rate (bcb_sgs) | BRA | 2026-10 | monthly | newest the publisher has |
 | loan rate (boc_rates) | CAN | 2026-10 | monthly | newest the publisher has |
 | loan rate (boe_rates) | GBR | 2026-11 | monthly | newest the publisher has |
-| loan rate (ecb_mir) | DEU | 2026-10 | monthly | newest the publisher has |
+| loan rate (ecb_mir) | DEU FRA ITA IRL AUT NLD ESP PRT SWE POL | 2026-10 | monthly | newest the publisher has |
 | loan rate (fhfa_nmdb) | USA | 2026-03 | quarterly | newest the publisher has |
+| loan rate (pboc_mpr) | CHN | 2026-09 | quarterly | newest the publisher has |
 | loan rate (rbi_walr) | IND | 2026-10 | monthly | newest the publisher has |
 | loan rate (snb_rates) | CHE | 2026-10 | monthly | newest the publisher has |
 | pay in the calculator (ba_entgelt) | DEU | 2025-12 | monthly | newest the publisher has |
@@ -124,7 +132,10 @@ Written by the pipeline (`pipeline/freshness.py`) from `data/clean/`; do not edi
 | pay in the calculator (cbs_income) | NLD | 2024 | yearly | newest the publisher has |
 | pay in the calculator (census_acs_homes) | USA | 2025 | yearly | newest the publisher has |
 | pay in the calculator (estat_bsws) | JPN | 2025 | yearly (June) | newest the publisher has |
+| pay in the calculator (ibge_sidra_5437) | BRA | 2026-Q3 | quarterly | newest the publisher has |
 | pay in the calculator (ine_eaes) | ESP | 2024 | yearly | newest the publisher has |
+| pay in the calculator (nbs_wages) | CHN | 2025 | yearly | newest the publisher has |
+| pay in the calculator (oecd_taxing_wages) | CAN FRA ITA IRL AUT PRT POL | 2025 | yearly | newest the publisher has |
 | pay in the calculator (ons_ashe6) | GBR | 2026-04 | yearly (April) | newest the publisher has |
 | pay in the calculator (ons_ashe8) | GBR | 2025-04 | yearly (April) | newest the publisher has |
 | pay in the calculator (scb_salary) | SWE | 2025 | yearly | newest the publisher has |
@@ -132,6 +143,7 @@ Written by the pipeline (`pipeline/freshness.py`) from `data/clean/`; do not edi
 | savings returns (bmf_fund_example) | DEU | 2026 | when reviewed | newest the publisher has |
 | savings returns (boe_deposit_rates) | GBR | 2026-11 | monthly | newest the publisher has |
 | savings returns (ecb_deposit_rates) | DEU | 2026-10 | monthly | newest the publisher has |
+| savings returns (ecb_deposits_eu_west) | FRA IRL NLD | 2026-10 | monthly | newest the publisher has |
 | savings returns (epfo_interest_rate) | IND | 2025-26 | yearly | newest the publisher has |
 | savings returns (estv_return_estimate) | CHE | 2023 | yearly | newest the publisher has |
 | savings returns (fca_projection_rate) | GBR | 2018 | when reviewed | newest the publisher has |

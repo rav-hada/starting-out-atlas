@@ -13,7 +13,10 @@ import { yearsMonths } from "./step3";
 
 export type Country = HomeFile["countries"][number];
 export type City = Country["cities"][number];
-export type HomeIso = "DEU" | "GBR" | "USA" | "CHE" | "IND";
+/** The countries with their own profile below; every other country uses the own-currency profile (OWN_PROFILES). */
+export type ProfiledIso = "DEU" | "GBR" | "USA" | "CHE" | "IND";
+/** Any of the site's countries: all open in their own currency. */
+export type HomeIso = string;
 
 export interface HomeCountryProfile {
   startCity: string;
@@ -26,7 +29,7 @@ export interface HomeCountryProfile {
   distanceUnit: "miles" | "km";
   taxMode: "uk_bands" | "india_regime" | "points";
   loanLimitKind: "income_multiple" | "payment_share";
-  buyingCostsMode: "deu_shares" | "usa_closing" | "gbr_stamp" | "ind_stamp" | "che_canton";
+  buyingCostsMode: "deu_shares" | "usa_closing" | "gbr_stamp" | "ind_stamp" | "che_canton" | "own_share";
   loanCapMode: "deposit_share" | "rbi_tiers";
   amortization: "standard" | "german_tilgung" | "swiss_two_thirds";
   countedCostMode: "loan_amount" | "swiss_stress_test" | "payment_plus_city_costs";
@@ -34,8 +37,8 @@ export interface HomeCountryProfile {
   hasStudentLoans: boolean;
   loanYearChoices?: readonly number[];
   repayShareChoices?: readonly number[];
-  rentScaleMode: "uk_two_bed_average" | "scaled_with_price" | "unscaled";
-  rentBenchmarkKey: "asking_same_size" | "three_bed_bills" | "three_rooms" | "yours";
+  rentScaleMode: "uk_two_bed_average" | "city_average" | "scaled_with_price" | "unscaled";
+  rentBenchmarkKey: "asking_same_size" | "three_bed_bills" | "three_rooms" | "yours" | "renters_pay" | "new_tenancies";
   priceSourceKind: "owners" | "lenders" | "typical";
   salariedPayExample: boolean;
   fundKind: "fund" | "provident";
@@ -53,7 +56,7 @@ export interface HomeCountryProfile {
   showsBuyerTaxSourceRow: boolean;
 }
 
-export const HOME_PROFILES: Record<HomeIso, HomeCountryProfile> = {
+export const HOME_PROFILES: Record<ProfiledIso, HomeCountryProfile> = {
   DEU: {
     startCity: "Berlin",
     rateRange: [1, 8],
@@ -229,7 +232,40 @@ export const HOME_PROFILES: Record<HomeIso, HomeCountryProfile> = {
   },
 };
 
-export const profileOf = (iso: string): HomeCountryProfile => HOME_PROFILES[iso as HomeIso];
+/**
+ * Own-currency mode: every other country of the site. The payment is measured against take-home pay (OECD Taxing Wages, or
+ * the law), the loan is repaid in equal monthly amounts, and taxes and fees are a share of the price (home_rules.csv).
+ */
+const OWN_BASE: HomeCountryProfile = {
+  ...HOME_PROFILES.DEU,
+  startCity: "",
+  rateRange: [0.5, 9],
+  buyingCostsMode: "own_share",
+  amortization: "standard",
+  repayShareChoices: undefined,
+  loanYearChoices: [15, 20, 25, 30, 35],
+  rentScaleMode: "scaled_with_price",
+  rentBenchmarkKey: "yours",
+  scoreKind: "none",
+  showsTermInLoanAt: true,
+};
+const OWN_PROFILES: Record<string, Partial<HomeCountryProfile>> = {
+  // The Dutch and Irish rents are what a city's renters pay on average, not a rent per m2: never scaled to a price.
+  NLD: { startCity: "Amsterdam", rentBenchmarkKey: "renters_pay", rentScaleMode: "city_average" },
+  FRA: { startCity: "Paris", rentBenchmarkKey: "asking_same_size" },
+  // As in the UK, the bank caps the loan, not the payment: the card shows the loan needed.
+  IRL: { startCity: "Dublin", rentBenchmarkKey: "new_tenancies", rentScaleMode: "city_average", loanLimitKind: "income_multiple", countedCostMode: "loan_amount", loanLabelKey: "gbp" },
+  BRA: { rateRange: [5, 20], priceErrorFallback: 500_000 },
+  CHN: { rateRange: [1, 8], priceErrorFallback: 2_000_000 },
+  JPN: { rateRange: [0.2, 6], priceStep: 100_000, tidyStep: 10_000, hintFallback: { small: 50_000, large: 2_500_000 }, priceErrorFallback: 40_000_000 },
+  POL: { rateRange: [2, 12], priceErrorFallback: 600_000 },
+  SWE: { priceStep: 10_000, tidyStep: 1_000, hintFallback: { small: 5_000, large: 250_000 }, priceErrorFallback: 3_000_000 },
+};
+const ownProfile = (iso: string): HomeCountryProfile => ({ ...OWN_BASE, ...OWN_PROFILES[iso] });
+
+export const profileOf = (iso: string): HomeCountryProfile => HOME_PROFILES[iso as ProfiledIso] ?? ownProfile(iso);
+/** True for a country with no open city price: the whole country is one place, priced by the reader. */
+export const wholeCountry = (c: Country) => c.cities.length === 1 && !!c.cities[0].whole_country;
 
 /** A UK student loan repayment plan. */
 export type Plan = "plan2" | "plan4" | "plan5";
@@ -247,7 +283,7 @@ export const startPay = (c: Country, city: City, choice: PayChoice = "city") => 
 export function exampleBuyer(L: Lang, c: Country, from: { typedPay?: number | null; city?: City; choice?: PayChoice; plan?: Plan } = {}) {
   const profile = profileOf(c.iso3);
   const text = (v: number) => typed(L, c.iso3, v);
-  const city = from.city ?? c.cities.find((x) => x.name === profile.startCity)!;
+  const city = from.city ?? c.cities.find((x) => x.name === profile.startCity) ?? c.cities[0];
   const pay = startPay(c, city, from.choice);
   const net = takeHome(c, from.typedPay ?? pay, { city, plan: from.plan });
   const tidy = profile.tidyStep;
@@ -327,6 +363,9 @@ const START_SIZE: Record<keyof Lang["t"]["buy"]["home"], number> = {
   inr_per_sqft_carpet: 600,
   usd_typical_home: 1,
   gbp_first_home: 1,
+  eur_first_home: 1,
+  eur_average_home: 1,
+  own_typed: 1,
 };
 const sizeOf = (city: City) => START_SIZE[city.unit as keyof typeof START_SIZE];
 /** False where there is no official price we may show. */
@@ -338,7 +377,7 @@ export const wholeHome = (city: City) => sizeOf(city) === 1;
 export function cityStart(city: City) {
   const size = sizeOf(city);
   const step = city.unit === "inr_per_sqft_carpet" ? 10_000 : 1_000;
-  const rent = city.rent ? city.rent.value * (city.rent.unit.startsWith("eur_per") || city.rent.unit.startsWith("inr_per") ? size : 1) : null;
+  const rent = city.rent ? city.rent.value * (city.rent.unit === "eur_per_sqm" || city.rent.unit.startsWith("inr_per") ? size : 1) : null;
   return { price: hasPrice(city) ? round((city.value! * size) / step) * step : 0, rent };
 }
 
@@ -430,7 +469,9 @@ export function bankLimit(c: Country, gross: number, net: number, debts: number)
 }
 
 /** Rates the slider can start from. An average older than a rate rise names its month and year. */
-export function rateMarks(L: Lang, c: Country, going = c.rate.value): { label: string; rate: number }[] {
+export function rateMarks(L: Lang, c: Country, going = c.rate?.value ?? NaN): { label: string; rate: number }[] {
+  // Japan: no average may be shown, so there is nothing to start from but the reader's own rate.
+  if (!c.rate) return [];
   // "October 2026 average, provisional": the mark follows the name (sayPaid puts it after the period).
   const [period, ...marks] = c.rate.period_label.split(", ");
   return [
@@ -438,16 +479,11 @@ export function rateMarks(L: Lang, c: Country, going = c.rate.value): { label: s
     ...(c.rate.value_2019 ? [{ label: "2019", rate: c.rate.value_2019 }] : []),
   ];
 }
-export const RATE_RANGE: Record<HomeIso, [number, number]> = {
-  DEU: HOME_PROFILES.DEU.rateRange,
-  GBR: HOME_PROFILES.GBR.rateRange,
-  USA: HOME_PROFILES.USA.rateRange,
-  CHE: HOME_PROFILES.CHE.rateRange,
-  IND: HOME_PROFILES.IND.rateRange,
-};
+export const rateRange = (iso: string): [number, number] => profileOf(iso).rateRange;
 
 /** The going rate for a loan of this size. In the United Kingdom a smaller deposit costs more; elsewhere there is one average. */
 export function rateFor(c: Country, loan: number, price: number): number {
+  if (!c.rate) return NaN; // Japan: the reader types the rate (assess is only called with one)
   const share = price > 0 ? (100 * loan) / price : 0;
   return (c.rate.steps.find((s) => share <= s.loan_share + 1e-9) ?? c.rate.steps.at(-1) ?? c.rate).value;
 }
@@ -458,6 +494,12 @@ export function buyingCosts(c: Country, region: string, price: number): number {
   const { buyingCostsMode } = profileOf(c.iso3);
   if (buyingCostsMode === "deu_shares") return pct(rule(c, "land_tax_share", region) + rule(c, "notary_registry_share") + rule(c, "agent_share"));
   if (buyingCostsMode === "usa_closing") return pct(rule(c, "closing_cost_share"));
+  if (buyingCostsMode === "own_share") {
+    // A share of the price, plus a transfer tax where the country sets one. Dutch starters under 35 pay none up to a limit.
+    const land = c.rules.find((r) => r.rule === "land_tax_share")?.value ?? 0;
+    const starter = c.rules.find((r) => r.rule === "starter_price_limit")?.value ?? 0;
+    return pct(rule(c, "buying_cost_share") + (price <= starter ? 0 : land));
+  }
   if (buyingCostsMode === "gbr_stamp") {
     const top = bandsOf(c, "stamp_first_limit", region)[0]?.over ?? Infinity;
     const first = bandsOf(c, "stamp_duty_first", region);
@@ -663,7 +705,8 @@ export function afterRise(c: Country, price: number, a: Assessment): { years: nu
 const EARTH_KM = 6371;
 function kilometres(a: City, b: City): number {
   const rad = (d: number) => (d * Math.PI) / 180;
-  const h = Math.sin(rad(b.lat - a.lat) / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lon - a.lon) / 2) ** 2;
+  const [la, lo, lb, mb] = [a.lat ?? 0, a.lon ?? 0, b.lat ?? 0, b.lon ?? 0];
+  const h = Math.sin(rad(lb - la) / 2) ** 2 + Math.cos(rad(la)) * Math.cos(rad(lb)) * Math.sin(rad(mb - lo) / 2) ** 2;
   return 2 * EARTH_KM * Math.asin(Math.sqrt(h));
 }
 
@@ -718,7 +761,9 @@ export function verdict(L: Lang, iso: string, a: Assessment, example = false): {
 
 /** What the renter's savings can go into: a fund (India: the provident fund) or a savings account. */
 export type Earn = "fund" | "account";
-export const savingsOf = (c: Country, kind: Earn = "fund") => c.savings_returns.find((r) => r.kind === kind)!;
+export const savingsOf = (c: Country, kind: Earn = "fund") => c.savings_returns.find((r) => r.kind === kind) ?? c.savings_returns[0];
+/** What the renter's savings may go into here: France, Ireland and the Netherlands have an account rate only. */
+export const earnKinds = (c: Country): Earn[] => (["fund", "account"] as const).filter((k) => c.savings_returns.some((r) => r.kind === k));
 /** What long-run savings are assumed to earn, percent a year. */
 export const savingsReturn = (c: Country, kind: Earn = "fund") => savingsOf(c, kind).rate;
 
@@ -790,7 +835,7 @@ export function homePublishers(L: Lang, c: Country, cities: City[], plan?: Plan)
   const points = new Set(cities.map((x) => takeHomeRegion(c, x)));
   const ids = [
     ...cities.flatMap((x) => [x.source_id, x.rent?.source_id, x.costs?.source_id, x.pay?.source_id]),
-    c.rate.source_id, c.typical_pay.source_id,
+    c.rate?.source_id, c.typical_pay.source_id,
     ...c.tax_bands
       .filter((b) => (b.kind === "student_loan" ? b.region === plan : b.kind === "income_tax" ? taxes.has(b.region || undefined) : !b.region || cities.some((x) => x.region === b.region)))
       .map((b) => b.source_id),

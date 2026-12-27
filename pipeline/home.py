@@ -23,22 +23,29 @@ from __future__ import annotations
 
 from collections import defaultdict
 
+from . import own_currency as own
 from .metric import metric
 from .sources import (census_homes, deutschlandatlas, geonames, german_boards, home_prices, home_rates, home_rents,
-                      india_property, india_tax, mortgage_rates, ons_rents, savings_returns, take_home, uk_home, uk_more_tax, uk_pay,
-                      youth_pay)
+                      eu_west, india_property, india_tax, mortgage_rates, nbs_wages, ons_rents, savings_returns, take_home,
+                      uk_home, uk_more_tax, uk_pay, youth_pay)
+from .sources import own_currency as own_sources
 
 TABLES = ("home_rates", "home_rate_steps", "home_prices", "home_rents", "home_take_home", "home_tax_bands",
           "home_us_costs", "home_pay", "home_places", "home_rules", "savings_returns", "home_cities", "india_stamp_duty")
 # The young-adult pay the tool starts from where no city figure exists: the age band each country publishes.
-TYPICAL_AGE = {"GBR": "22-29", "USA": "25-34", "DEU": "25-54", "CHE": "under 30"}
+TYPICAL_AGE = {"GBR": "22-29", "USA": "25-34", "DEU": "25-54", "CHE": "under 30",
+               **{iso: own.YOUNG_AGE.get(iso, "all") for iso in own.OWN}}
 AGE_SHOWN = {"under 30": "up to 29"}
 PRICE_UNIT = {"IND": "inr_per_sqft_carpet"}  # of a city listed without a price
 SAVINGS_KINDS = {"share_fund": "fund", "savings_account": "account"}  # the fund is the default, so it comes first
-CURRENCY = {"USA": "USD", "DEU": "EUR", "IND": "INR", "CHE": "CHF", "GBR": "GBP"}
-NAMES = {"USA": "United States", "DEU": "Germany", "IND": "India", "CHE": "Switzerland", "GBR": "United Kingdom"}
+CURRENCY = {"USA": "USD", "DEU": "EUR", "IND": "INR", "CHE": "CHF", "GBR": "GBP", **own.CURRENCY}
+NAMES = {"USA": "United States", "DEU": "Germany", "IND": "India", "CHE": "Switzerland", "GBR": "United Kingdom", **own.NAMES}
 # Offered only with a sourced loan rate, price and lending limit. Canada's rates are in the clean tables; prices are not.
 SHOWN = ("DEU", "GBR", "USA", "CHE", "IND")
+# Every country of the site: the rest open in their own currency (pipeline/own_currency.py).
+OWN_CURRENCY = own.OWN  # read inside make(), where `own` is India's own pay
+# Where city prices are listed, and so where each city is placed on the map.
+PLACED = SHOWN + own.PRICED
 RULES_CHECKED = "2026-12"  # when a person last read the rules below against their sources; no feed exists for them
 
 # Lending rules and buying costs. Policy settings, not statistics: each row names where it is set down.
@@ -192,6 +199,7 @@ CITY_ORDER = {"USA": [city for city, _ in census_homes.METROS.values()], "GBR": 
 BAND_REGIONS = ("", "ENG", "WAL", "SCT", "plan2", "plan4", "plan5")
 BAND_KINDS = ("income_tax", "surcharge", "national_insurance", "student_loan", "stamp_duty", "stamp_duty_first", "stamp_first_limit")
 RULE_ORDER = {(i, r, g): n for n, (i, r, g, *_) in enumerate(RULES)}
+RULE_ORDER |= {(i, r, ""): len(RULES) + n for i in own.OWN for n, r in enumerate(own.RULE_ORDER)}
 
 
 def _duty_bands(t, iso: str) -> list[dict]:
@@ -220,11 +228,14 @@ def make(t: dict[str, list[dict]], built: str, sources: list[dict]) -> dict:
     us_costs = {r["city"]: r for r in t["home_us_costs"]}
     countries = []
     used = set()
-    for iso in SHOWN:
+    # The own-currency countries come with their pay and take-home pay; a set of tables without them (the test fixtures) leaves
+    # them out, as it leaves out a SHOWN country without a rate. The real build has every one of them.
+    taxed = {r["iso3"] for r in t["home_take_home"]}
+    for iso in SHOWN + tuple(i for i in OWN_CURRENCY if i in taxed and _latest_pay(_pay(t, i), "", TYPICAL_AGE[i])):
         pay = _pay(t, iso)
         rr = sorted((r for r in rates if r["iso3"] == iso), key=lambda r: r["date"])
-        latest = rr[-1]
-        quarter = _rate_quarter(latest)
+        latest = rr[-1] if rr else None  # Japan: no loan rate may be shown, the reader types one
+        quarter = _rate_quarter(latest) if latest else ""
         r2019 = [float(r["rate_pct"]) for r in rr if r["date"].startswith("2019")]
         by_city = defaultdict(list)
         for p in prices:
@@ -261,7 +272,10 @@ def make(t: dict[str, list[dict]], built: str, sources: list[dict]) -> dict:
             if rent := rents.get((iso, city)):
                 c["rent"] = {"value": float(rent["value"]), "unit": rent["unit"], "period_label": _period_label(rent["date"]),
                              "source_id": rent["source_id"], "clean_table": "data/clean/home_rents.csv",
-                             "metric": metric(unit=rent["unit"], through=rent["date"], estimate=False, provisional=False)}
+                             "metric": metric(unit=rent["unit"], through=rent["date"],
+                                               since=rent["date"] if "-Q" in rent["date"] else "",  # one quarter
+                                               estimate=rent.get("estimate") in (1, "1"),
+                                               provisional=rent.get("provisional") in (1, "1"))}
                 used.add(rent["source_id"])
             if place := places.get((iso, city)):
                 c["lat"], c["lon"] = float(place["lat"]), float(place["lon"])
@@ -285,6 +299,8 @@ def make(t: dict[str, list[dict]], built: str, sources: list[dict]) -> dict:
             cities.append({k: v for k, v in c.items() if v is not None})
         order = CITY_ORDER.get(iso)
         cities.sort(key=(lambda c: order.index(c["name"])) if order else (lambda c: c["name"]))
+        if not cities:  # no open city price: the whole country is one place, priced by the reader
+            cities = [{"name": NAMES[iso], "region": "", "unit": "own_typed", "whole_country": True}]
         bands = [{"kind": b["kind"], "region": b["region"] or None, "over": float(b["over"]), "rate": float(b["rate_pct"]),
                   "period_label": _period_label(b["period"]), "source_id": b["source_id"]} for b in sorted(
             (b for b in t["home_tax_bands"] if b["iso3"] == iso),
@@ -314,7 +330,7 @@ def make(t: dict[str, list[dict]], built: str, sources: list[dict]) -> dict:
                    for r in sorted((r for r in t["savings_returns"] if r["iso3"] == iso),
                                    key=lambda r: list(SAVINGS_KINDS).index(r["kind"]))]
         used |= {r["source_id"] for r in savings}
-        latest_steps = [r for r in t["home_rate_steps"] if r["iso3"] == iso and r["date"] == latest["date"]]
+        latest_steps = [r for r in t["home_rate_steps"] if latest and r["iso3"] == iso and r["date"] == latest["date"]]
         priced_count = sum(1 for x in cities if "value" in x)
         if priced_count == len(cities):
             coverage: dict = {"state": "live"}
@@ -322,11 +338,13 @@ def make(t: dict[str, list[dict]], built: str, sources: list[dict]) -> dict:
             coverage = {"state": "partial", **({"source": "NHB"} if iso == "IND" else {})}
         elif iso == "IND" and not india.SWITCH.on():
             coverage = {"state": "pending_permission", "reason": "awaiting_publisher_permission", "source": "NHB"}
+        elif cities[0].get("whole_country"):
+            coverage = {"state": "unavailable", "reason": "no_open_city_prices"}
         else:
             coverage = {"state": "unavailable", "reason": "no_city_prices"}
         countries.append({
             "iso3": iso, "name": NAMES[iso], "currency": CURRENCY[iso], "coverage": coverage,
-            "rate": {"value": float(latest["rate_pct"]), "period": latest["date"],
+            "rate": latest and {"value": float(latest["rate_pct"]), "period": latest["date"],
                      "period_label": _period_label(quarter or latest["date"]), "product": latest["product"],
                      "value_2019": round(sum(r2019) / len(r2019), 2) if r2019 else None,
                      "steps": [{"loan_share": float(r["loan_share"]), "value": float(r["rate_pct"])}
@@ -344,7 +362,7 @@ def make(t: dict[str, list[dict]], built: str, sources: list[dict]) -> dict:
             "rules_checked": _period_label(RULES_CHECKED),
             "cities": cities,
         })
-    used |= {c["rate"]["source_id"] for c in countries} | {x["source_id"] for c in countries for x in c["cities"] if "source_id" in x}
+    used |= {c["rate"]["source_id"] for c in countries if c["rate"]} | {x["source_id"] for c in countries for x in c["cities"] if "source_id" in x}
     used |= {s["id"] for s in RULE_SOURCES}
     return {"meta": {"built": built, "sources": [{"id": s["id"], "name": s["name"], "url": s["url"], "kind": KIND.get(s["id"], "estimate")} for s in sources if s["id"] in used]}, "countries": countries}
 
@@ -381,7 +399,8 @@ RULE_SOURCES = [
      "url": "https://www.schufa.de/en/scoring-data/new-score/"},
 ]
 _ALL = (home_rates.SOURCES + home_prices.SOURCES + home_rents.SOURCES + uk_home.SOURCES + RULE_SOURCES
-        + german_boards.SOURCES + take_home.SOURCES + uk_more_tax.SOURCES + savings_returns.SOURCES
+        + german_boards.SOURCES + take_home.SOURCES + list(own_sources.SOURCES.values()) + list(eu_west.SOURCES.values())
+        + [mortgage_rates.SOURCES[k] for k in ("bcb_sgs", "pboc_mpr")] + [nbs_wages.SOURCE] + uk_more_tax.SOURCES + savings_returns.SOURCES
         + [mortgage_rates.SOURCES["fhfa_nmdb"], deutschlandatlas.SOURCE, ons_rents.SOURCE, india_tax.SOURCE,
            census_homes.SOURCE, uk_pay.SOURCE_AGE, uk_pay.SOURCE_CITY,
            *(youth_pay.SOURCES[iso] for iso in TYPICAL_AGE if iso in youth_pay.SOURCES), india_property.DUTY_SOURCE,

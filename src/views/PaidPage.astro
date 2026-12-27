@@ -70,7 +70,7 @@ const notes = [
   ...(changed.homes.length ? [{ ...words.homesCare(these(changed.homes)), tabs: ["buying", "your-country"] }] : []),
   ...(changed.rent.length ? [{ ...words.rentCare(these(changed.rent)), tabs: ["renting", "your-country"] }] : []),
 ];
-const used = new Set(home.countries.flatMap((c) => [c.rate.source_id, ...c.cities.flatMap((x) => [x.source_id, ...(x.rent ? [x.rent.source_id] : []), ...(x.costs ? [x.costs.source_id] : [])]), c.typical_pay.source_id, ...c.tax_bands.map((b) => b.source_id), ...c.take_home.map((h) => h.source_id)]));
+const used = new Set(home.countries.flatMap((c) => [...(c.rate ? [c.rate.source_id] : []), ...c.cities.flatMap((x) => [x.source_id, ...(x.rent ? [x.rent.source_id] : []), ...(x.costs ? [x.costs.source_id] : [])]), c.typical_pay.source_id, ...c.tax_bands.map((b) => b.source_id), ...c.take_home.map((h) => h.source_id)]));
 const credits = [
   { label: heads.pay, tabs: PAY, sources: named(sourcesFor(data, [MEASURE.pay]).filter((s) => s.id !== "nbs_wages")) },
   {
@@ -88,7 +88,7 @@ const credits = [
 /** The bank rules and buying costs, in the data's own words; a state or canton tax is listed once with its range. */
 const rules = home.countries.map(({ rules: all, ...c }) => ({ ...c, rules: all.filter((r) => !r.region || c.cities.some((x) => x.region === r.region)) })).map((c) => ({
   name: nameOf(L, c.iso3),
-  rate: foot.loanRate(L.f.percentOf(L.f.num(c.rate.value)), d(c.rate.product), L.f.period(c.rate.period_label)),
+  rate: c.rate ? foot.loanRate(L.f.percentOf(L.f.num(c.rate.value)), d(c.rate.product), L.f.period(c.rate.period_label)) : null,
   rules: [...new Set(c.rules.map((r) => r.source))].map((source) => {
     const v = c.rules.filter((r) => r.source === source).map((r) => r.value);
     const unit = c.rules.find((r) => r.source === source)!.unit;

@@ -27,6 +27,12 @@
     "kind": "official"
    },
    {
+    "id": "boc_rates",
+    "name": "Bank of Canada, interest rates charged by chartered banks: mortgages",
+    "url": "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/",
+    "kind": "official"
+   },
+   {
     "id": "berlin_gaa",
     "name": "Gutachterausschuss für Grundstückswerte in Berlin, Immobilienmarktbericht",
     "url": "https://www.berlin.de/gutachterausschuss/marktinformationen/marktanalyse/",
@@ -213,6 +219,90 @@
     "kind": "official"
    },
    {
+    "id": "oecd_taxing_wages",
+    "name": "OECD, Taxing Wages 2026: take-home pay and average wage (CC BY 4.0)",
+    "url": "https://www.oecd.org/en/publications/taxing-wages-2026_cfd5b1a4-en.html",
+    "kind": "official"
+   },
+   {
+    "id": "br_tax_law_2026",
+    "name": "Brazil: Receita Federal income tax table 2026 and INSS contribution table 2026",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026",
+    "kind": "official"
+   },
+   {
+    "id": "cn_tax_law",
+    "name": "China: Individual Income Tax Law and employee social contribution rates",
+    "url": "https://www.chinatax.gov.cn/chinatax/n810341/n810755/c3967308/content.html",
+    "kind": "official"
+   },
+   {
+    "id": "ibge_sidra_5437",
+    "name": "IBGE, PNAD Contínua table 5437: average usual monthly earnings by age",
+    "url": "https://sidra.ibge.gov.br/tabela/5437",
+    "kind": "official"
+   },
+   {
+    "id": "cbs_prices",
+    "name": "Statistics Netherlands (CBS), average sale price of existing homes by municipality, table 83625NED (CC BY 4.0)",
+    "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/83625NED",
+    "kind": "official"
+   },
+   {
+    "id": "cbs_housing_costs",
+    "name": "Statistics Netherlands (CBS), housing costs of households by municipality, table 85950NED (CC BY 4.0)",
+    "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85950NED",
+    "kind": "official"
+   },
+   {
+    "id": "dvf_stats",
+    "name": "Etalab, statistics from the French open register of property sales (DVF), Licence Ouverte 2.0",
+    "url": "https://www.data.gouv.fr/datasets/statistiques-dvf",
+    "kind": "official"
+   },
+   {
+    "id": "carte_loyers",
+    "name": "French ecology ministry, ANIL and DHUP, rent map 2025 (Carte des loyers), Licence Ouverte 2.0",
+    "url": "https://www.data.gouv.fr/datasets/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025",
+    "kind": "official"
+   },
+   {
+    "id": "cso_rppr",
+    "name": "Central Statistics Office Ireland, median price paid by first-time buyers, table HPM07 (CC BY 4.0)",
+    "url": "https://data.cso.ie/table/HPM07",
+    "kind": "official"
+   },
+   {
+    "id": "cso_rtb_rents",
+    "name": "Residential Tenancies Board and CSO Ireland, average monthly rent of new tenancies, table RIQ02 (CC BY 4.0)",
+    "url": "https://data.cso.ie/table/RIQ02",
+    "kind": "official"
+   },
+   {
+    "id": "ecb_deposits_eu_west",
+    "name": "European Central Bank, bank interest rates on household term deposits, Netherlands, France and Ireland",
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "kind": "official"
+   },
+   {
+    "id": "bcb_sgs",
+    "name": "Banco Central do Brasil, time series 20774",
+    "url": "https://dadosabertos.bcb.gov.br/dataset/20774-taxa-media-de-juros-das-operacoes-de-credito-com-recursos-direcionados---pessoas-fisicas---fi",
+    "kind": "official"
+   },
+   {
+    "id": "pboc_mpr",
+    "name": "People's Bank of China, China Monetary Policy Report",
+    "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/index.html",
+    "kind": "official"
+   },
+   {
+    "id": "nbs_wages",
+    "name": "National Bureau of Statistics of China, average wage of employed persons",
+    "url": "https://www.stats.gov.cn/sj/zxfb/",
+    "kind": "official"
+   },
+   {
     "id": "scottish_income_tax",
     "name": "GOV.UK, Scottish Income Tax",
     "url": "https://www.gov.uk/scottish-income-tax",
@@ -342,6 +432,30 @@
     "id": "bfs_lse",
     "name": "Federal Statistical Office, Swiss Earnings Structure Survey",
     "url": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0304010000_205/",
+    "kind": "official"
+   },
+   {
+    "id": "ine_eaes",
+    "name": "Spain, INE, Annual Wage Structure Survey",
+    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=28201",
+    "kind": "official"
+   },
+   {
+    "id": "estat_bsws",
+    "name": "Japan MHLW, Basic Survey on Wage Structure (e-Stat)",
+    "url": "https://www.e-stat.go.jp/en/stat-search/files?toukei=00450091&tstat=000001011429",
+    "kind": "official"
+   },
+   {
+    "id": "cbs_income",
+    "name": "Statistics Netherlands (CBS), StatLine 84494NED",
+    "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84494NED/table",
+    "kind": "official"
+   },
+   {
+    "id": "scb_salary",
+    "name": "Statistics Sweden, salary structure statistics by age",
+    "url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__AM__AM0110__AM0110A/",
     "kind": "official"
    },
    {
@@ -726,6 +840,7 @@
      "name": "Berlin",
      "region": "BE",
      "unit": "eur_per_sqm",
+     "whole_country": false,
      "value": 5511.0,
      "period": "2025",
      "period_label": "2025",
@@ -762,6 +877,7 @@
      "name": "Cologne",
      "region": "NW",
      "unit": "eur_per_sqm",
+     "whole_country": false,
      "value": 4709.0,
      "period": "2025",
      "period_label": "2025",
@@ -799,6 +915,7 @@
      "name": "Hamburg",
      "region": "HH",
      "unit": "eur_per_sqm",
+     "whole_country": false,
      "value": 6345.0,
      "period": "2025",
      "period_label": "2025",
@@ -836,6 +953,7 @@
      "name": "Lübeck",
      "region": "SH",
      "unit": "eur_per_sqm",
+     "whole_country": false,
      "value": 3679.0,
      "period": "2025",
      "period_label": "2025",
@@ -873,6 +991,7 @@
      "name": "Münster",
      "region": "NW",
      "unit": "eur_per_sqm",
+     "whole_country": false,
      "value": 3980.0,
      "period": "2025",
      "period_label": "2025",
@@ -910,6 +1029,7 @@
      "name": "Potsdam",
      "region": "BB",
      "unit": "eur_per_sqm",
+     "whole_country": false,
      "value": 4131.0,
      "period": "2025",
      "period_label": "2025",
@@ -946,6 +1066,7 @@
      "name": "Wuppertal",
      "region": "NW",
      "unit": "eur_per_sqm",
+     "whole_country": false,
      "value": 1785.0,
      "period": "2025",
      "period_label": "2025",
@@ -1518,6 +1639,7 @@
      "name": "London",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 458859.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -1573,6 +1695,7 @@
      "name": "Birmingham",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 212487.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -1628,6 +1751,7 @@
      "name": "Leeds",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 216293.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -1683,6 +1807,7 @@
      "name": "Glasgow",
      "region": "SCT",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 178280.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -1738,6 +1863,7 @@
      "name": "Sheffield",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 196317.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -1793,6 +1919,7 @@
      "name": "Manchester",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 236752.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -1848,6 +1975,7 @@
      "name": "Edinburgh",
      "region": "SCT",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 254706.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -1903,6 +2031,7 @@
      "name": "Liverpool",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 174141.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -1958,6 +2087,7 @@
      "name": "Bristol",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 312467.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -2013,6 +2143,7 @@
      "name": "Cardiff",
      "region": "WAL",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 241794.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -2068,6 +2199,7 @@
      "name": "Leicester",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 214619.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -2123,6 +2255,7 @@
      "name": "Coventry",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 207295.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -2178,6 +2311,7 @@
      "name": "Newcastle upon Tyne",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 187293.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -2233,6 +2367,7 @@
      "name": "Brighton",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 342013.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -2288,6 +2423,7 @@
      "name": "Plymouth",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 196452.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -2343,6 +2479,7 @@
      "name": "Southampton",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 207513.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -2398,6 +2535,7 @@
      "name": "Portsmouth",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 222126.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -2453,6 +2591,7 @@
      "name": "Reading",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 308656.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -2508,6 +2647,7 @@
      "name": "Hull",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 126232.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -2563,6 +2703,7 @@
      "name": "Swansea",
      "region": "WAL",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 181205.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -2618,6 +2759,7 @@
      "name": "Oxford",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 414821.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -2673,6 +2815,7 @@
      "name": "Cambridge",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 397308.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -2728,6 +2871,7 @@
      "name": "York",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 259691.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -2783,6 +2927,7 @@
      "name": "Norwich",
      "region": "ENG",
      "unit": "gbp_first_home",
+     "whole_country": false,
      "value": 207508.0,
      "period": "2026-10",
      "period_label": "October 2026",
@@ -5369,6 +5514,7 @@
      "name": "New York",
      "region": "NY",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 691700.0,
      "period": "2025",
      "period_label": "2025",
@@ -5440,6 +5586,7 @@
      "name": "Los Angeles",
      "region": "CA",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 925900.0,
      "period": "2025",
      "period_label": "2025",
@@ -5511,6 +5658,7 @@
      "name": "Chicago",
      "region": "IL",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 347700.0,
      "period": "2025",
      "period_label": "2025",
@@ -5582,6 +5730,7 @@
      "name": "Dallas",
      "region": "TX",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 392000.0,
      "period": "2025",
      "period_label": "2025",
@@ -5653,6 +5802,7 @@
      "name": "Houston",
      "region": "TX",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 329000.0,
      "period": "2025",
      "period_label": "2025",
@@ -5724,6 +5874,7 @@
      "name": "Washington",
      "region": "DC",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 612500.0,
      "period": "2025",
      "period_label": "2025",
@@ -5795,6 +5946,7 @@
      "name": "Philadelphia",
      "region": "PA",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 395900.0,
      "period": "2025",
      "period_label": "2025",
@@ -5866,6 +6018,7 @@
      "name": "Miami",
      "region": "FL",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 525700.0,
      "period": "2025",
      "period_label": "2025",
@@ -5937,6 +6090,7 @@
      "name": "Atlanta",
      "region": "GA",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 407900.0,
      "period": "2025",
      "period_label": "2025",
@@ -6008,6 +6162,7 @@
      "name": "Boston",
      "region": "MA",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 713900.0,
      "period": "2025",
      "period_label": "2025",
@@ -6079,6 +6234,7 @@
      "name": "Phoenix",
      "region": "AZ",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 464400.0,
      "period": "2025",
      "period_label": "2025",
@@ -6150,6 +6306,7 @@
      "name": "San Francisco",
      "region": "CA",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 1152400.0,
      "period": "2025",
      "period_label": "2025",
@@ -6221,6 +6378,7 @@
      "name": "Riverside",
      "region": "CA",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 587200.0,
      "period": "2025",
      "period_label": "2025",
@@ -6292,6 +6450,7 @@
      "name": "Detroit",
      "region": "MI",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 284200.0,
      "period": "2025",
      "period_label": "2025",
@@ -6363,6 +6522,7 @@
      "name": "Seattle",
      "region": "WA",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 771100.0,
      "period": "2025",
      "period_label": "2025",
@@ -6434,6 +6594,7 @@
      "name": "Minneapolis",
      "region": "MN",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 396700.0,
      "period": "2025",
      "period_label": "2025",
@@ -6505,6 +6666,7 @@
      "name": "San Diego",
      "region": "CA",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 927700.0,
      "period": "2025",
      "period_label": "2025",
@@ -6576,6 +6738,7 @@
      "name": "Tampa",
      "region": "FL",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 382900.0,
      "period": "2025",
      "period_label": "2025",
@@ -6647,6 +6810,7 @@
      "name": "Denver",
      "region": "CO",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 626500.0,
      "period": "2025",
      "period_label": "2025",
@@ -6718,6 +6882,7 @@
      "name": "Baltimore",
      "region": "MD",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 419800.0,
      "period": "2025",
      "period_label": "2025",
@@ -6789,6 +6954,7 @@
      "name": "Charlotte",
      "region": "NC",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 415300.0,
      "period": "2025",
      "period_label": "2025",
@@ -6860,6 +7026,7 @@
      "name": "Austin",
      "region": "TX",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 459900.0,
      "period": "2025",
      "period_label": "2025",
@@ -6931,6 +7098,7 @@
      "name": "Orlando",
      "region": "FL",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 411400.0,
      "period": "2025",
      "period_label": "2025",
@@ -7002,6 +7170,7 @@
      "name": "San Antonio",
      "region": "TX",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 309800.0,
      "period": "2025",
      "period_label": "2025",
@@ -7073,6 +7242,7 @@
      "name": "Portland",
      "region": "OR",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 575500.0,
      "period": "2025",
      "period_label": "2025",
@@ -7144,6 +7314,7 @@
      "name": "Sacramento",
      "region": "CA",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 594600.0,
      "period": "2025",
      "period_label": "2025",
@@ -7215,6 +7386,7 @@
      "name": "Las Vegas",
      "region": "NV",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 453500.0,
      "period": "2025",
      "period_label": "2025",
@@ -7286,6 +7458,7 @@
      "name": "Pittsburgh",
      "region": "PA",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 240000.0,
      "period": "2025",
      "period_label": "2025",
@@ -7357,6 +7530,7 @@
      "name": "Nashville",
      "region": "TN",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 461800.0,
      "period": "2025",
      "period_label": "2025",
@@ -7428,6 +7602,7 @@
      "name": "Raleigh",
      "region": "NC",
      "unit": "usd_typical_home",
+     "whole_country": false,
      "value": 465500.0,
      "period": "2025",
      "period_label": "2025",
@@ -7970,6 +8145,7 @@
      "name": "Geneva",
      "region": "GE",
      "unit": "chf_per_sqm",
+     "whole_country": false,
      "value": 13446.0,
      "period": "2025",
      "period_label": "2025",
@@ -8007,6 +8183,7 @@
      "name": "Zurich",
      "region": "ZH",
      "unit": "chf_per_sqm",
+     "whole_country": false,
      "value": 17646.0,
      "period": "2025",
      "period_label": "2025",
@@ -8770,6 +8947,7 @@
      "name": "Ahmedabad",
      "region": "GJ",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 23.03,
      "lon": 72.59
@@ -8778,6 +8956,7 @@
      "name": "Bengaluru",
      "region": "KA",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 12.97,
      "lon": 77.59
@@ -8786,6 +8965,7 @@
      "name": "Bhiwadi",
      "region": "RJ",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 28.21,
      "lon": 76.86
@@ -8794,6 +8974,7 @@
      "name": "Bhopal",
      "region": "MP",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 23.25,
      "lon": 77.4
@@ -8802,6 +8983,7 @@
      "name": "Bhubaneswar",
      "region": "OD",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 20.27,
      "lon": 85.83
@@ -8810,6 +8992,7 @@
      "name": "Bidhan Nagar",
      "region": "WB",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 22.56,
      "lon": 88.36
@@ -8818,6 +9001,7 @@
      "name": "Chakan",
      "region": "MH",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 18.76,
      "lon": 73.86
@@ -8826,6 +9010,7 @@
      "name": "Chandigarh",
      "region": "CH",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 30.74,
      "lon": 76.79
@@ -8834,6 +9019,7 @@
      "name": "Chennai",
      "region": "TN",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 13.09,
      "lon": 80.28
@@ -8842,6 +9028,7 @@
      "name": "Coimbatore",
      "region": "TN",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 11.01,
      "lon": 76.97
@@ -8850,6 +9037,7 @@
      "name": "Dehradun",
      "region": "UK",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 30.32,
      "lon": 78.03
@@ -8858,6 +9046,7 @@
      "name": "Delhi",
      "region": "DL",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 28.65,
      "lon": 77.23
@@ -8866,6 +9055,7 @@
      "name": "Faridabad",
      "region": "HR",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 28.41,
      "lon": 77.31
@@ -8874,6 +9064,7 @@
      "name": "Gandhinagar",
      "region": "GJ",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 23.22,
      "lon": 72.68
@@ -8882,6 +9073,7 @@
      "name": "Ghaziabad",
      "region": "UP",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 28.67,
      "lon": 77.44
@@ -8890,6 +9082,7 @@
      "name": "Greater Noida",
      "region": "UP",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 28.58,
      "lon": 77.33
@@ -8898,6 +9091,7 @@
      "name": "Gurugram",
      "region": "HR",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 28.46,
      "lon": 77.03
@@ -8906,6 +9100,7 @@
      "name": "Guwahati",
      "region": "AS",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 26.18,
      "lon": 91.75
@@ -8914,6 +9109,7 @@
      "name": "Howrah",
      "region": "WB",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 22.58,
      "lon": 88.32
@@ -8922,6 +9118,7 @@
      "name": "Hyderabad",
      "region": "TS",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 17.38,
      "lon": 78.46
@@ -8930,6 +9127,7 @@
      "name": "Indore",
      "region": "MP",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 22.72,
      "lon": 75.83
@@ -8938,6 +9136,7 @@
      "name": "Jaipur",
      "region": "RJ",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 26.92,
      "lon": 75.79
@@ -8946,6 +9145,7 @@
      "name": "Kalyan Dombivali",
      "region": "MH",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 19.24,
      "lon": 73.14
@@ -8954,6 +9154,7 @@
      "name": "Kanpur",
      "region": "UP",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 26.47,
      "lon": 80.35
@@ -8962,6 +9163,7 @@
      "name": "Kochi",
      "region": "KL",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 9.94,
      "lon": 76.26
@@ -8970,6 +9172,7 @@
      "name": "Kolkata",
      "region": "WB",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 22.56,
      "lon": 88.36
@@ -8978,6 +9181,7 @@
      "name": "Lucknow",
      "region": "UP",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 26.84,
      "lon": 80.92
@@ -8986,6 +9190,7 @@
      "name": "Ludhiana",
      "region": "PB",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 30.91,
      "lon": 75.85
@@ -8994,6 +9199,7 @@
      "name": "Meerut",
      "region": "UP",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 28.98,
      "lon": 77.71
@@ -9002,6 +9208,7 @@
      "name": "Mira Bhayander",
      "region": "MH",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 19.3,
      "lon": 72.85
@@ -9010,6 +9217,7 @@
      "name": "Mumbai",
      "region": "MH/Mumbai",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 19.07,
      "lon": 72.88
@@ -9018,6 +9226,7 @@
      "name": "Nagpur",
      "region": "MH/Nagpur",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 21.15,
      "lon": 79.08
@@ -9026,6 +9235,7 @@
      "name": "Nashik",
      "region": "MH",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 20.0,
      "lon": 73.79
@@ -9034,6 +9244,7 @@
      "name": "Navi Mumbai",
      "region": "MH",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 19.04,
      "lon": 73.02
@@ -9042,6 +9253,7 @@
      "name": "New Town Kolkata",
      "region": "WB",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 22.56,
      "lon": 88.36
@@ -9050,6 +9262,7 @@
      "name": "Noida",
      "region": "UP",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 28.58,
      "lon": 77.33
@@ -9058,6 +9271,7 @@
      "name": "Panvel",
      "region": "MH",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 18.99,
      "lon": 73.11
@@ -9066,6 +9280,7 @@
      "name": "Patna",
      "region": "BR",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 25.59,
      "lon": 85.14
@@ -9074,6 +9289,7 @@
      "name": "Pimpri Chinchwad",
      "region": "MH/Pimpri Chinchwad",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 18.62,
      "lon": 73.81
@@ -9082,6 +9298,7 @@
      "name": "Pune",
      "region": "MH/Pune",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 18.52,
      "lon": 73.86
@@ -9090,6 +9307,7 @@
      "name": "Raipur",
      "region": "CG",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 21.23,
      "lon": 81.63
@@ -9098,6 +9316,7 @@
      "name": "Rajkot",
      "region": "GJ",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 22.29,
      "lon": 70.79
@@ -9106,6 +9325,7 @@
      "name": "Ranchi",
      "region": "JH",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 23.34,
      "lon": 85.31
@@ -9114,6 +9334,7 @@
      "name": "Surat",
      "region": "GJ",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 21.2,
      "lon": 72.83
@@ -9122,6 +9343,7 @@
      "name": "Thane",
      "region": "MH/Thane",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 19.2,
      "lon": 72.96
@@ -9130,6 +9352,7 @@
      "name": "Thiruvananthapuram",
      "region": "KL",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 8.49,
      "lon": 76.95
@@ -9138,6 +9361,7 @@
      "name": "Vadodara",
      "region": "GJ",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 22.3,
      "lon": 73.21
@@ -9146,6 +9370,7 @@
      "name": "Vasai Virar",
      "region": "MH",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 19.46,
      "lon": 72.81
@@ -9154,6 +9379,7 @@
      "name": "Vijayawada",
      "region": "AP",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 16.51,
      "lon": 80.65
@@ -9162,9 +9388,2920 @@
      "name": "Visakhapatnam",
      "region": "AP",
      "unit": "inr_per_sqft_carpet",
+     "whole_country": false,
      "estimate": false,
      "lat": 17.68,
      "lon": 83.2
+    }
+   ]
+  },
+  {
+   "iso3": "AUT",
+   "name": "Austria",
+   "currency": "EUR",
+   "coverage": {
+    "state": "unavailable",
+    "reason": "no_open_city_prices"
+   },
+   "rate": {
+    "value": 3.71,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "new home loans to households, all fixation periods (annualised agreed rate)",
+    "value_2019": 1.63,
+    "steps": [],
+    "source_id": "ecb_mir",
+    "clean_table": "data/clean/home_rates.csv",
+    "metric": {
+     "period_type": "month",
+     "period_label": "October 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "percent_a_year",
+     "axis_baseline": 0
+    }
+   },
+   "typical_pay": {
+    "value": 5254.0,
+    "age": "all",
+    "who": "average full-time wage, all ages",
+    "period_label": "2025",
+    "source_id": "oecd_taxing_wages",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "eur_per_month",
+     "axis_baseline": 0
+    }
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 31527.0,
+     "net": 25399.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 42246.0,
+     "net": 30875.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 47290.0,
+     "net": 33901.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 63054.0,
+     "net": 42574.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 78817.0,
+     "net": 50971.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 94581.0,
+     "net": 59865.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 105300.0,
+     "net": 66259.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 126108.0,
+     "net": 78328.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 157635.0,
+     "net": 96255.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    }
+   ],
+   "savings_returns": [],
+   "rules": [
+    {
+     "rule": "max_payment_share_net",
+     "value": 35.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+    },
+    {
+     "rule": "stretched_payment_share_net",
+     "value": 40.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 20.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+    },
+    {
+     "rule": "loan_years",
+     "value": 25.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+    },
+    {
+     "rule": "fix_years",
+     "value": 5.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+    },
+    {
+     "rule": "buying_cost_share",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 3.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: agent and legal fees of about 3% of the price when selling"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Austria",
+     "region": "",
+     "unit": "own_typed",
+     "whole_country": true,
+     "estimate": false
+    }
+   ]
+  },
+  {
+   "iso3": "BRA",
+   "name": "Brazil",
+   "currency": "BRL",
+   "coverage": {
+    "state": "unavailable",
+    "reason": "no_open_city_prices"
+   },
+   "rate": {
+    "value": 10.69,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "new real-estate loans to households, market and regulated rates, without the inflation or reference-rate adjustment added to the balance",
+    "value_2019": 7.74,
+    "steps": [],
+    "source_id": "bcb_sgs",
+    "clean_table": "data/clean/home_rates.csv",
+    "metric": {
+     "period_type": "month",
+     "period_label": "October 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "percent_a_year",
+     "axis_baseline": 0
+    }
+   },
+   "typical_pay": {
+    "value": 3609.0,
+    "age": "25-39",
+    "who": "people aged 25 to 39 with work, average usual monthly earnings from the main job, times 12",
+    "period_label": "July to September 2026",
+    "source_id": "ibge_sidra_5437",
+    "metric": {
+     "period_type": "quarter",
+     "period_label": "Jul–Sep 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "brl_per_month",
+     "axis_baseline": 0
+    }
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2026",
+     "source_id": "br_tax_law_2026"
+    },
+    {
+     "gross": 19452.0,
+     "net": 17993.0,
+     "period_label": "2026",
+     "source_id": "br_tax_law_2026"
+    },
+    {
+     "gross": 36000.0,
+     "net": 33017.0,
+     "period_label": "2026",
+     "source_id": "br_tax_law_2026"
+    },
+    {
+     "gross": 54000.0,
+     "net": 48822.0,
+     "period_label": "2026",
+     "source_id": "br_tax_law_2026"
+    },
+    {
+     "gross": 60000.0,
+     "net": 53982.0,
+     "period_label": "2026",
+     "source_id": "br_tax_law_2026"
+    },
+    {
+     "gross": 84000.0,
+     "net": 65565.0,
+     "period_label": "2026",
+     "source_id": "br_tax_law_2026"
+    },
+    {
+     "gross": 88200.0,
+     "net": 67624.0,
+     "period_label": "2026",
+     "source_id": "br_tax_law_2026"
+    },
+    {
+     "gross": 102000.0,
+     "net": 76258.0,
+     "period_label": "2026",
+     "source_id": "br_tax_law_2026"
+    },
+    {
+     "gross": 1000000.0,
+     "net": 727308.0,
+     "period_label": "2026",
+     "source_id": "br_tax_law_2026"
+    }
+   ],
+   "savings_returns": [],
+   "rules": [
+    {
+     "rule": "max_payment_share_net",
+     "value": 35.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+    },
+    {
+     "rule": "stretched_payment_share_net",
+     "value": 40.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 20.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+    },
+    {
+     "rule": "loan_years",
+     "value": 25.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+    },
+    {
+     "rule": "fix_years",
+     "value": 5.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+    },
+    {
+     "rule": "buying_cost_share",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 3.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: agent and legal fees of about 3% of the price when selling"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 3.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Brazil",
+     "region": "",
+     "unit": "own_typed",
+     "whole_country": true,
+     "estimate": false
+    }
+   ]
+  },
+  {
+   "iso3": "CAN",
+   "name": "Canada",
+   "currency": "CAD",
+   "coverage": {
+    "state": "unavailable",
+    "reason": "no_open_city_prices"
+   },
+   "rate": {
+    "value": 4.73,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "new uninsured mortgage, rate fixed for 5 years or more",
+    "value_2019": 3.19,
+    "steps": [
+     {
+      "loan_share": 80.0,
+      "value": 4.73
+     },
+     {
+      "loan_share": 95.0,
+      "value": 4.29
+     }
+    ],
+    "source_id": "boc_rates",
+    "clean_table": "data/clean/home_rates.csv",
+    "metric": {
+     "period_type": "month",
+     "period_label": "October 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "percent_a_year",
+     "axis_baseline": 0
+    }
+   },
+   "typical_pay": {
+    "value": 7700.0,
+    "age": "all",
+    "who": "average full-time wage, all ages",
+    "period_label": "2025",
+    "source_id": "oecd_taxing_wages",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "cad_per_month",
+     "axis_baseline": 0
+    }
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 46200.0,
+     "net": 38017.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 61909.0,
+     "net": 48206.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 69301.0,
+     "net": 53009.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 92401.0,
+     "net": 68738.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 115501.0,
+     "net": 84327.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 138601.0,
+     "net": 97418.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 154309.0,
+     "net": 106256.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 184802.0,
+     "net": 122840.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 231002.0,
+     "net": 146432.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    }
+   ],
+   "savings_returns": [],
+   "rules": [
+    {
+     "rule": "max_payment_share_net",
+     "value": 35.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+    },
+    {
+     "rule": "stretched_payment_share_net",
+     "value": 40.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 20.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+    },
+    {
+     "rule": "loan_years",
+     "value": 25.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+    },
+    {
+     "rule": "fix_years",
+     "value": 5.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+    },
+    {
+     "rule": "buying_cost_share",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 3.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: agent and legal fees of about 3% of the price when selling"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Canada",
+     "region": "",
+     "unit": "own_typed",
+     "whole_country": true,
+     "estimate": false
+    }
+   ]
+  },
+  {
+   "iso3": "CHN",
+   "name": "China",
+   "currency": "CNY",
+   "coverage": {
+    "state": "unavailable",
+    "reason": "no_open_city_prices"
+   },
+   "rate": {
+    "value": 3.05,
+    "period": "2026-09",
+    "period_label": "September 2026",
+    "product": "new personal housing loans (weighted average, quarter's last month)",
+    "value_2019": 5.59,
+    "steps": [],
+    "source_id": "pboc_mpr",
+    "clean_table": "data/clean/home_rates.csv",
+    "metric": {
+     "period_type": "month",
+     "period_label": "September 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "percent_a_year",
+     "axis_baseline": 0
+    }
+   },
+   "typical_pay": {
+    "value": 10787.0,
+    "age": "all",
+    "who": "average wage in urban non-private units (state and large firms in towns), all ages",
+    "period_label": "2025",
+    "source_id": "nbs_wages",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "cny_per_month",
+     "axis_baseline": 0
+    }
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2026",
+     "source_id": "cn_tax_law"
+    },
+    {
+     "gross": 72000.0,
+     "net": 60815.0,
+     "period_label": "2026",
+     "source_id": "cn_tax_law"
+    },
+    {
+     "gross": 113609.0,
+     "net": 94920.0,
+     "period_label": "2026",
+     "source_id": "cn_tax_law"
+    },
+    {
+     "gross": 241420.0,
+     "net": 192120.0,
+     "period_label": "2026",
+     "source_id": "cn_tax_law"
+    },
+    {
+     "gross": 432000.0,
+     "net": 320700.0,
+     "period_label": "2026",
+     "source_id": "cn_tax_law"
+    },
+    {
+     "gross": 588000.0,
+     "net": 418722.0,
+     "period_label": "2026",
+     "source_id": "cn_tax_law"
+    },
+    {
+     "gross": 876000.0,
+     "net": 588063.0,
+     "period_label": "2026",
+     "source_id": "cn_tax_law"
+    },
+    {
+     "gross": 1224000.0,
+     "net": 777774.0,
+     "period_label": "2026",
+     "source_id": "cn_tax_law"
+    },
+    {
+     "gross": 2000000.0,
+     "net": 1138420.0,
+     "period_label": "2026",
+     "source_id": "cn_tax_law"
+    }
+   ],
+   "savings_returns": [],
+   "rules": [
+    {
+     "rule": "max_payment_share_net",
+     "value": 35.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+    },
+    {
+     "rule": "stretched_payment_share_net",
+     "value": 40.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 20.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+    },
+    {
+     "rule": "loan_years",
+     "value": 25.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+    },
+    {
+     "rule": "fix_years",
+     "value": 5.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+    },
+    {
+     "rule": "buying_cost_share",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 3.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: agent and legal fees of about 3% of the price when selling"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "China",
+     "region": "",
+     "unit": "own_typed",
+     "whole_country": true,
+     "estimate": false
+    }
+   ]
+  },
+  {
+   "iso3": "ESP",
+   "name": "Spain",
+   "currency": "EUR",
+   "coverage": {
+    "state": "unavailable",
+    "reason": "no_open_city_prices"
+   },
+   "rate": {
+    "value": 3.0,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "new home loans to households, all fixation periods (annualised agreed rate)",
+    "value_2019": 1.99,
+    "steps": [],
+    "source_id": "ecb_mir",
+    "clean_table": "data/clean/home_rates.csv",
+    "metric": {
+     "period_type": "month",
+     "period_label": "October 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "percent_a_year",
+     "axis_baseline": 0
+    }
+   },
+   "typical_pay": {
+    "value": 2092.0,
+    "age": "25-34",
+    "who": "employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings",
+    "period_label": "2024",
+    "source_id": "ine_eaes",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2024",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "eur_per_month",
+     "axis_baseline": 0
+    }
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 16339.0,
+     "net": 15053.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 21895.0,
+     "net": 17766.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 24509.0,
+     "net": 19597.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 32678.0,
+     "net": 24985.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 40848.0,
+     "net": 30255.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 49018.0,
+     "net": 35085.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 54573.0,
+     "net": 38352.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 65357.0,
+     "net": 44861.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 81696.0,
+     "net": 53928.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    }
+   ],
+   "savings_returns": [],
+   "rules": [
+    {
+     "rule": "max_payment_share_net",
+     "value": 35.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+    },
+    {
+     "rule": "stretched_payment_share_net",
+     "value": 40.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 20.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+    },
+    {
+     "rule": "loan_years",
+     "value": 25.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+    },
+    {
+     "rule": "fix_years",
+     "value": 5.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+    },
+    {
+     "rule": "buying_cost_share",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 3.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: agent and legal fees of about 3% of the price when selling"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Spain",
+     "region": "",
+     "unit": "own_typed",
+     "whole_country": true,
+     "estimate": false
+    }
+   ]
+  },
+  {
+   "iso3": "FRA",
+   "name": "France",
+   "currency": "EUR",
+   "coverage": {
+    "state": "live"
+   },
+   "rate": {
+    "value": 3.23,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "new home loans to households, all fixation periods (annualised agreed rate)",
+    "value_2019": 1.36,
+    "steps": [],
+    "source_id": "ecb_mir",
+    "clean_table": "data/clean/home_rates.csv",
+    "metric": {
+     "period_type": "month",
+     "period_label": "October 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "percent_a_year",
+     "axis_baseline": 0
+    }
+   },
+   "typical_pay": {
+    "value": 3830.0,
+    "age": "all",
+    "who": "average full-time wage, all ages",
+    "period_label": "2025",
+    "source_id": "oecd_taxing_wages",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "eur_per_month",
+     "axis_baseline": 0
+    }
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 22982.0,
+     "net": 19741.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 30796.0,
+     "net": 23497.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 34473.0,
+     "net": 25974.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 45964.0,
+     "net": 33104.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 57455.0,
+     "net": 39687.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 68947.0,
+     "net": 46328.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 76761.0,
+     "net": 50843.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 91929.0,
+     "net": 59608.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 114911.0,
+     "net": 72799.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    }
+   ],
+   "savings_returns": [
+    {
+     "kind": "account",
+     "rate": 2.83,
+     "label": "new term deposits of households, average",
+     "period_label": "October 2026",
+     "source_id": "ecb_deposits_eu_west"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "max_payment_share_net",
+     "value": 35.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "High Council for Financial Stability (HCSF), decision D-HCSF-2021-7, binding since January 2022: loan payments, insurance included, at most 35% of net income"
+    },
+    {
+     "rule": "stretched_payment_share_net",
+     "value": 35.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "HCSF decision D-HCSF-2021-7: banks may go above 35% for only 20% of their new loans, mostly first homes; we count 35% as the limit"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 10.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption: French banks usually ask for about 10% of the price as own funds, enough to pay the notary fees"
+    },
+    {
+     "rule": "loan_years",
+     "value": 25.0,
+     "unit": "years",
+     "estimate": false,
+     "source": "HCSF decision D-HCSF-2021-7: at most 25 years (27 for a new home)"
+    },
+    {
+     "rule": "fix_years",
+     "value": 25.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Most French home loans have a rate fixed for the whole loan (Banque de France)"
+    },
+    {
+     "rule": "buying_cost_share",
+     "value": 7.5,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Notaires de France: buying an older home costs about 7% to 8% of the price in transfer taxes and notary fees (about 2% to 3% for a new home)"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption: an agent's fee of about 5% of the price when selling"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Bordeaux",
+     "region": "33",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 3986.0,
+     "period": "2026-06",
+     "period_label": "June 2026",
+     "estimate": false,
+     "rent": {
+      "value": 15.99,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "carte_loyers",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2025",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 44.84,
+     "lon": -0.58,
+     "source_id": "dvf_stats",
+     "metric": {
+      "period_type": "month",
+      "period_label": "June 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Lille",
+     "region": "59",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 3786.0,
+     "period": "2026-06",
+     "period_label": "June 2026",
+     "estimate": false,
+     "rent": {
+      "value": 15.76,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "carte_loyers",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2025",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 50.63,
+     "lon": 3.06,
+     "source_id": "dvf_stats",
+     "metric": {
+      "period_type": "month",
+      "period_label": "June 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Lyon",
+     "region": "69",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 4444.0,
+     "period": "2026-06",
+     "period_label": "June 2026",
+     "estimate": false,
+     "rent": {
+      "value": 16.57,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "carte_loyers",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2025",
+       "is_estimate": true,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 45.75,
+     "lon": 4.85,
+     "source_id": "dvf_stats",
+     "metric": {
+      "period_type": "month",
+      "period_label": "June 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Marseille",
+     "region": "13",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 3228.0,
+     "period": "2026-06",
+     "period_label": "June 2026",
+     "estimate": true,
+     "rent": {
+      "value": 16.3,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "carte_loyers",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2025",
+       "is_estimate": true,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 43.3,
+     "lon": 5.38,
+     "source_id": "dvf_stats",
+     "metric": {
+      "period_type": "month",
+      "period_label": "June 2026",
+      "is_estimate": true,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Paris",
+     "region": "75",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 9800.0,
+     "period": "2026-06",
+     "period_label": "June 2026",
+     "estimate": false,
+     "rent": {
+      "value": 32.13,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "carte_loyers",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2025",
+       "is_estimate": true,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 48.85,
+     "lon": 2.35,
+     "source_id": "dvf_stats",
+     "metric": {
+      "period_type": "month",
+      "period_label": "June 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Toulouse",
+     "region": "31",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 3362.0,
+     "period": "2026-06",
+     "period_label": "June 2026",
+     "estimate": false,
+     "rent": {
+      "value": 13.98,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "carte_loyers",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2025",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 43.6,
+     "lon": 1.44,
+     "source_id": "dvf_stats",
+     "metric": {
+      "period_type": "month",
+      "period_label": "June 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    }
+   ]
+  },
+  {
+   "iso3": "IRL",
+   "name": "Ireland",
+   "currency": "EUR",
+   "coverage": {
+    "state": "live"
+   },
+   "rate": {
+    "value": 3.43,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "new home loans to households, all fixation periods (annualised agreed rate)",
+    "value_2019": 2.93,
+    "steps": [],
+    "source_id": "ecb_mir",
+    "clean_table": "data/clean/home_rates.csv",
+    "metric": {
+     "period_type": "month",
+     "period_label": "October 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "percent_a_year",
+     "axis_baseline": 0
+    }
+   },
+   "typical_pay": {
+    "value": 5022.0,
+    "age": "all",
+    "who": "average full-time wage, all ages",
+    "period_label": "2025",
+    "source_id": "oecd_taxing_wages",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "eur_per_month",
+     "axis_baseline": 0
+    }
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 30129.0,
+     "net": 26418.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 40373.0,
+     "net": 33886.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 45193.0,
+     "net": 37161.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 60258.0,
+     "net": 45130.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 75322.0,
+     "net": 52836.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 90387.0,
+     "net": 60051.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 100630.0,
+     "net": 64958.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 120516.0,
+     "net": 74483.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 150644.0,
+     "net": 88915.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    }
+   ],
+   "savings_returns": [
+    {
+     "kind": "account",
+     "rate": 1.96,
+     "label": "new term deposits of households, average",
+     "period_label": "October 2026",
+     "source_id": "ecb_deposits_eu_west"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "deposit_share",
+     "value": 10.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Central Bank of Ireland mortgage measures: first-time buyers may borrow up to 90% of the price"
+    },
+    {
+     "rule": "loan_years",
+     "value": 30.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption: a 30-year loan, common for first-time buyers in Ireland"
+    },
+    {
+     "rule": "fix_years",
+     "value": 4.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption: the rate is fixed for 4 years"
+    },
+    {
+     "rule": "buying_cost_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption: legal, valuation and survey fees of about 1% of the price"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption: agent and legal fees of about 2% of the price when selling"
+    },
+    {
+     "rule": "max_loan_income_multiple",
+     "value": 4.0,
+     "unit": "times",
+     "estimate": false,
+     "source": "Central Bank of Ireland mortgage measures (since January 2023): first-time buyers may borrow up to 4 times their yearly pay before tax; banks may go higher for some loans"
+    },
+    {
+     "rule": "land_tax_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Irish stamp duty on homes (Revenue): 1% up to €1 million"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Cork",
+     "region": "CO",
+     "unit": "eur_first_home",
+     "whole_country": false,
+     "value": 342000.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 248271.0,
+     "rent": {
+      "value": 1730.9,
+      "unit": "eur_per_month",
+      "period_label": "October to December 2025",
+      "source_id": "cso_rtb_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "quarter",
+       "period_label": "Oct–Dec 2025",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 51.9,
+     "lon": -8.47,
+     "source_id": "cso_rppr",
+     "metric": {
+      "period_type": "month",
+      "period_label": "October 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_first_home",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Dublin",
+     "region": "D",
+     "unit": "eur_first_home",
+     "whole_country": false,
+     "value": 484821.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 342583.0,
+     "rent": {
+      "value": 2165.02,
+      "unit": "eur_per_month",
+      "period_label": "October to December 2025",
+      "source_id": "cso_rtb_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "quarter",
+       "period_label": "Oct–Dec 2025",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 53.33,
+     "lon": -6.25,
+     "source_id": "cso_rppr",
+     "metric": {
+      "period_type": "month",
+      "period_label": "October 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_first_home",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Galway",
+     "region": "G",
+     "unit": "eur_first_home",
+     "whole_country": false,
+     "value": 420000.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 248306.0,
+     "rent": {
+      "value": 1885.03,
+      "unit": "eur_per_month",
+      "period_label": "October to December 2025",
+      "source_id": "cso_rtb_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "quarter",
+       "period_label": "Oct–Dec 2025",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 53.27,
+     "lon": -9.05,
+     "source_id": "cso_rppr",
+     "metric": {
+      "period_type": "month",
+      "period_label": "October 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_first_home",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Limerick",
+     "region": "L",
+     "unit": "eur_first_home",
+     "whole_country": false,
+     "value": 297500.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 174667.0,
+     "rent": {
+      "value": 1773.72,
+      "unit": "eur_per_month",
+      "period_label": "October to December 2025",
+      "source_id": "cso_rtb_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "quarter",
+       "period_label": "Oct–Dec 2025",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 52.66,
+     "lon": -8.62,
+     "source_id": "cso_rppr",
+     "metric": {
+      "period_type": "month",
+      "period_label": "October 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_first_home",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    }
+   ]
+  },
+  {
+   "iso3": "ITA",
+   "name": "Italy",
+   "currency": "EUR",
+   "coverage": {
+    "state": "unavailable",
+    "reason": "no_open_city_prices"
+   },
+   "rate": {
+    "value": 3.7,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "new home loans to households, all fixation periods (annualised agreed rate)",
+    "value_2019": 1.69,
+    "steps": [],
+    "source_id": "ecb_mir",
+    "clean_table": "data/clean/home_rates.csv",
+    "metric": {
+     "period_type": "month",
+     "period_label": "October 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "percent_a_year",
+     "axis_baseline": 0
+    }
+   },
+   "typical_pay": {
+    "value": 3050.0,
+    "age": "all",
+    "who": "average full-time wage, all ages",
+    "period_label": "2025",
+    "source_id": "oecd_taxing_wages",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "eur_per_month",
+     "axis_baseline": 0
+    }
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 18297.0,
+     "net": 16043.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 24518.0,
+     "net": 19830.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 27445.0,
+     "net": 21516.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 36594.0,
+     "net": 26118.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 45742.0,
+     "net": 29506.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 54891.0,
+     "net": 33819.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 61112.0,
+     "net": 36758.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 73188.0,
+     "net": 42462.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 91485.0,
+     "net": 51105.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    }
+   ],
+   "savings_returns": [],
+   "rules": [
+    {
+     "rule": "max_payment_share_net",
+     "value": 35.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+    },
+    {
+     "rule": "stretched_payment_share_net",
+     "value": 40.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 20.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+    },
+    {
+     "rule": "loan_years",
+     "value": 25.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+    },
+    {
+     "rule": "fix_years",
+     "value": 5.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+    },
+    {
+     "rule": "buying_cost_share",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 3.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: agent and legal fees of about 3% of the price when selling"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Italy",
+     "region": "",
+     "unit": "own_typed",
+     "whole_country": true,
+     "estimate": false
+    }
+   ]
+  },
+  {
+   "iso3": "JPN",
+   "name": "Japan",
+   "currency": "JPY",
+   "coverage": {
+    "state": "unavailable",
+    "reason": "no_open_city_prices"
+   },
+   "typical_pay": {
+    "value": 397084.0,
+    "age": "25-34",
+    "who": "full-time employees aged 25 to 34, private firms of 10 or more: mean June pay times 12 plus bonuses",
+    "period_label": "2025",
+    "source_id": "estat_bsws",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "jpy_per_month",
+     "axis_baseline": 0
+    }
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 2851519.0,
+     "net": 2292846.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 3821036.0,
+     "net": 3035444.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 4277279.0,
+     "net": 3379619.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 5703038.0,
+     "net": 4411492.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 7128798.0,
+     "net": 5389565.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 8554558.0,
+     "net": 6314980.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 9524074.0,
+     "net": 6952388.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 11406077.0,
+     "net": 8171340.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 14257596.0,
+     "net": 9838100.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    }
+   ],
+   "savings_returns": [],
+   "rules": [
+    {
+     "rule": "max_payment_share_net",
+     "value": 35.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+    },
+    {
+     "rule": "stretched_payment_share_net",
+     "value": 40.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 20.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+    },
+    {
+     "rule": "loan_years",
+     "value": 25.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+    },
+    {
+     "rule": "fix_years",
+     "value": 5.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+    },
+    {
+     "rule": "buying_cost_share",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 3.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: agent and legal fees of about 3% of the price when selling"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Japan",
+     "region": "",
+     "unit": "own_typed",
+     "whole_country": true,
+     "estimate": false
+    }
+   ]
+  },
+  {
+   "iso3": "NLD",
+   "name": "Netherlands",
+   "currency": "EUR",
+   "coverage": {
+    "state": "live"
+   },
+   "rate": {
+    "value": 3.99,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "new home loans to households, all fixation periods (annualised agreed rate)",
+    "value_2019": 2.27,
+    "steps": [],
+    "source_id": "ecb_mir",
+    "clean_table": "data/clean/home_rates.csv",
+    "metric": {
+     "period_type": "month",
+     "period_label": "October 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "percent_a_year",
+     "axis_baseline": 0
+    }
+   },
+   "typical_pay": {
+    "value": 3492.0,
+    "age": "25-34",
+    "who": "people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage",
+    "period_label": "2024",
+    "source_id": "cbs_income",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2024",
+     "is_estimate": false,
+     "is_provisional": true,
+     "unit": "eur_per_month",
+     "axis_baseline": 0
+    }
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 34514.0,
+     "net": 30651.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 46249.0,
+     "net": 37769.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 51771.0,
+     "net": 40684.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 69028.0,
+     "net": 49794.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 86286.0,
+     "net": 58606.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 103543.0,
+     "net": 66796.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 115278.0,
+     "net": 72365.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 138057.0,
+     "net": 83268.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 172571.0,
+     "net": 100697.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    }
+   ],
+   "savings_returns": [
+    {
+     "kind": "account",
+     "rate": 2.77,
+     "label": "new term deposits of households, average",
+     "period_label": "October 2026",
+     "source_id": "ecb_deposits_eu_west"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "max_payment_share_net",
+     "value": 35.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption: the loan payment at most 35% of take-home pay. Dutch lenders follow tables set each year by the government (Nibud housing-cost ratios) by income and rate; they are not modelled here"
+    },
+    {
+     "rule": "stretched_payment_share_net",
+     "value": 40.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 0.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Dutch mortgage rules (Tijdelijke regeling hypothecair krediet): a loan of up to 100% of the home's value; the buying costs come from savings"
+    },
+    {
+     "rule": "loan_years",
+     "value": 30.0,
+     "unit": "years",
+     "estimate": false,
+     "source": "Dutch tax law (Wet IB 2001, art. 3.119c): mortgage interest is deductible only on a loan repaid in full within 30 years. The deduction itself is not counted here"
+    },
+    {
+     "rule": "fix_years",
+     "value": 10.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption: the rate is fixed for 10 years, the most common Dutch choice"
+    },
+    {
+     "rule": "buying_cost_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption: notary, valuation and advice fees of about 1% of the price"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 1.5,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption: agent fees of about 1.5% of the price when selling"
+    },
+    {
+     "rule": "land_tax_share",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Dutch transfer tax (Wet op belastingen van rechtsverkeer, art. 14): 2% on a home the buyer will live in"
+    },
+    {
+     "rule": "starter_price_limit",
+     "value": 555000.0,
+     "unit": "eur",
+     "estimate": false,
+     "source": "Dutch transfer tax, starters' exemption 2026 (art. 15, first paragraph, under p): a buyer under 35 pays none on a first home worth up to €555,000"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Amsterdam",
+     "region": "NH",
+     "unit": "eur_average_home",
+     "whole_country": false,
+     "value": 630621.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 484995.0,
+     "rent": {
+      "value": 594.0,
+      "unit": "eur_per_month",
+      "period_label": "2024",
+      "source_id": "cbs_housing_costs",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2024",
+       "is_estimate": false,
+       "is_provisional": true,
+       "unit": "eur_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 52.37,
+     "lon": 4.89,
+     "source_id": "cbs_prices",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_average_home",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Eindhoven",
+     "region": "NB",
+     "unit": "eur_average_home",
+     "whole_country": false,
+     "value": 469870.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 308793.0,
+     "rent": {
+      "value": 538.0,
+      "unit": "eur_per_month",
+      "period_label": "2024",
+      "source_id": "cbs_housing_costs",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2024",
+       "is_estimate": false,
+       "is_provisional": true,
+       "unit": "eur_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 51.44,
+     "lon": 5.48,
+     "source_id": "cbs_prices",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_average_home",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Rotterdam",
+     "region": "ZH",
+     "unit": "eur_average_home",
+     "whole_country": false,
+     "value": 414579.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 282910.0,
+     "rent": {
+      "value": 504.0,
+      "unit": "eur_per_month",
+      "period_label": "2024",
+      "source_id": "cbs_housing_costs",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2024",
+       "is_estimate": false,
+       "is_provisional": true,
+       "unit": "eur_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 51.92,
+     "lon": 4.48,
+     "source_id": "cbs_prices",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_average_home",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "The Hague",
+     "region": "ZH",
+     "unit": "eur_average_home",
+     "whole_country": false,
+     "value": 465418.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 324838.0,
+     "rent": {
+      "value": 550.0,
+      "unit": "eur_per_month",
+      "period_label": "2024",
+      "source_id": "cbs_housing_costs",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2024",
+       "is_estimate": false,
+       "is_provisional": true,
+       "unit": "eur_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 52.08,
+     "lon": 4.3,
+     "source_id": "cbs_prices",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_average_home",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Utrecht",
+     "region": "UT",
+     "unit": "eur_average_home",
+     "whole_country": false,
+     "value": 549113.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 379770.0,
+     "rent": {
+      "value": 625.0,
+      "unit": "eur_per_month",
+      "period_label": "2024",
+      "source_id": "cbs_housing_costs",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2024",
+       "is_estimate": false,
+       "is_provisional": true,
+       "unit": "eur_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 52.09,
+     "lon": 5.12,
+     "source_id": "cbs_prices",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_average_home",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    }
+   ]
+  },
+  {
+   "iso3": "POL",
+   "name": "Poland",
+   "currency": "PLN",
+   "coverage": {
+    "state": "unavailable",
+    "reason": "no_open_city_prices"
+   },
+   "rate": {
+    "value": 6.01,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "new home loans to households, all fixation periods (annualised agreed rate)",
+    "value_2019": 4.32,
+    "steps": [],
+    "source_id": "ecb_mir",
+    "clean_table": "data/clean/home_rates.csv",
+    "metric": {
+     "period_type": "month",
+     "period_label": "October 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "percent_a_year",
+     "axis_baseline": 0
+    }
+   },
+   "typical_pay": {
+    "value": 8812.0,
+    "age": "all",
+    "who": "average full-time wage, all ages",
+    "period_label": "2025",
+    "source_id": "oecd_taxing_wages",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "pln_per_month",
+     "axis_baseline": 0
+    }
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 52869.0,
+     "net": 41930.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 70844.0,
+     "net": 54840.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 79303.0,
+     "net": 60915.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 105738.0,
+     "net": 79900.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 132172.0,
+     "net": 98885.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 158606.0,
+     "net": 115098.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 176582.0,
+     "net": 124905.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 211475.0,
+     "net": 143944.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 264344.0,
+     "net": 172914.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    }
+   ],
+   "savings_returns": [],
+   "rules": [
+    {
+     "rule": "max_payment_share_net",
+     "value": 35.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+    },
+    {
+     "rule": "stretched_payment_share_net",
+     "value": 40.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 20.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+    },
+    {
+     "rule": "loan_years",
+     "value": 25.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+    },
+    {
+     "rule": "fix_years",
+     "value": 5.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+    },
+    {
+     "rule": "buying_cost_share",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 3.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: agent and legal fees of about 3% of the price when selling"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.5,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Poland",
+     "region": "",
+     "unit": "own_typed",
+     "whole_country": true,
+     "estimate": false
+    }
+   ]
+  },
+  {
+   "iso3": "PRT",
+   "name": "Portugal",
+   "currency": "EUR",
+   "coverage": {
+    "state": "unavailable",
+    "reason": "no_open_city_prices"
+   },
+   "rate": {
+    "value": 3.12,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "new home loans to households, all fixation periods (annualised agreed rate)",
+    "value_2019": 1.26,
+    "steps": [],
+    "source_id": "ecb_mir",
+    "clean_table": "data/clean/home_rates.csv",
+    "metric": {
+     "period_type": "month",
+     "period_label": "October 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "percent_a_year",
+     "axis_baseline": 0
+    }
+   },
+   "typical_pay": {
+    "value": 2021.0,
+    "age": "all",
+    "who": "average full-time wage, all ages",
+    "period_label": "2025",
+    "source_id": "oecd_taxing_wages",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "eur_per_month",
+     "axis_baseline": 0
+    }
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 12127.0,
+     "net": 10550.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 16250.0,
+     "net": 12859.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 18190.0,
+     "net": 14189.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 24254.0,
+     "net": 18207.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 30317.0,
+     "net": 21876.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 36381.0,
+     "net": 25245.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 40504.0,
+     "net": 27476.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 48508.0,
+     "net": 31985.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 60635.0,
+     "net": 37991.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    }
+   ],
+   "savings_returns": [],
+   "rules": [
+    {
+     "rule": "max_payment_share_net",
+     "value": 35.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+    },
+    {
+     "rule": "stretched_payment_share_net",
+     "value": 40.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 20.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+    },
+    {
+     "rule": "loan_years",
+     "value": 25.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+    },
+    {
+     "rule": "fix_years",
+     "value": 5.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+    },
+    {
+     "rule": "buying_cost_share",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 3.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: agent and legal fees of about 3% of the price when selling"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Portugal",
+     "region": "",
+     "unit": "own_typed",
+     "whole_country": true,
+     "estimate": false
+    }
+   ]
+  },
+  {
+   "iso3": "SWE",
+   "name": "Sweden",
+   "currency": "SEK",
+   "coverage": {
+    "state": "unavailable",
+    "reason": "no_open_city_prices"
+   },
+   "rate": {
+    "value": 2.86,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "new home loans to households, all fixation periods (annualised agreed rate)",
+    "value_2019": 1.52,
+    "steps": [],
+    "source_id": "ecb_mir",
+    "clean_table": "data/clean/home_rates.csv",
+    "metric": {
+     "period_type": "month",
+     "period_label": "October 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "percent_a_year",
+     "axis_baseline": 0
+    }
+   },
+   "typical_pay": {
+    "value": 38700.0,
+    "age": "25-34",
+    "who": "employees aged 25 to 34, mean monthly salary at full time, times 12",
+    "period_label": "2025",
+    "source_id": "scb_salary",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "sek_per_month",
+     "axis_baseline": 0
+    }
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 278527.0,
+     "net": 229990.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 373226.0,
+     "net": 300105.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 417790.0,
+     "net": 333116.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 557053.0,
+     "net": 430932.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 696317.0,
+     "net": 514409.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 835580.0,
+     "net": 580717.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 930279.0,
+     "net": 625784.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 1114107.0,
+     "net": 713230.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    },
+    {
+     "gross": 1392633.0,
+     "net": 845794.0,
+     "period_label": "2025",
+     "source_id": "oecd_taxing_wages"
+    }
+   ],
+   "savings_returns": [],
+   "rules": [
+    {
+     "rule": "max_payment_share_net",
+     "value": 35.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+    },
+    {
+     "rule": "stretched_payment_share_net",
+     "value": 40.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 20.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+    },
+    {
+     "rule": "loan_years",
+     "value": 25.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+    },
+    {
+     "rule": "fix_years",
+     "value": 5.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+    },
+    {
+     "rule": "buying_cost_share",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 3.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: agent and legal fees of about 3% of the price when selling"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Sweden",
+     "region": "",
+     "unit": "own_typed",
+     "whole_country": true,
+     "estimate": false
     }
    ]
   }

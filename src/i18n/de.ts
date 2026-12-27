@@ -319,6 +319,7 @@ export const de: Dictionary = {
   unPopulation: "UN-Bevölkerungsdaten",
   unPopulationFull: "Vereinte Nationen, World Population Prospects",
   publishers: {
+    oecd_taxing_wages: "OECD", br_tax_law_2026: "brasilianisches Steuerrecht", cn_tax_law: "chinesisches Steuerrecht", ibge_sidra_5437: "Statistikamt Brasiliens", cbs_prices: "Statistikamt der Niederlande", cbs_housing_costs: "Statistikamt der Niederlande", dvf_stats: "französisches Immobilienverkaufsregister", carte_loyers: "französisches Umweltministerium", cso_rppr: "Statistikamt Irlands", cso_rtb_rents: "Residential Tenancies Board", ecb_deposits_eu_west: "Europäische Zentralbank",
     ilostat: "UN-Arbeitsorganisation", statcan: "Statistics Canada", statcan_jvws: "Statistics Canada", estat_japan: "Statistikbüro Japan", japan_cpi: "Statistikbüro Japan",
     eurostat: "Eurostat", eurostat_jvs: "Eurostat", eurostat_lci: "Eurostat", destatis_wage_index: "Deutsches Statistikamt", bls_jolts: "US Bureau of Labor Statistics", bls_cpi: "US Bureau of Labor Statistics", ons_vacancies: "Britisches Statistikamt", ons_lfs: "Britisches Statistikamt", ons_cpi: "Britisches Statistikamt",
     oecd_wages: "OECD", oecd_cpi: "OECD", nbs_wages: "Nationales Statistikamt Chinas", worldbank: "Weltbank", bis_rpp: "Bank für Internationalen Zahlungsausgleich",
@@ -352,6 +353,7 @@ export const de: Dictionary = {
     POL: { name: "Polen", subject: "Polen", object: "Polen", in: "in Polen" },
   },
   cities: {
+    "The Hague": "Den Haag",
     Cologne: "Köln", Munich: "München", Geneva: "Genf", Lucerne: "Luzern", Zurich: "Zürich", Kolkata: "Kalkutta", "New Town Kolkata": "New Town Kalkutta",
   },
   money: {
@@ -641,7 +643,7 @@ export const de: Dictionary = {
 
   buy: {
     heading: "Kannst du diese Immobilie kaufen?",
-    home: { eur_per_sqm: "75-m²-Wohnung", chf_per_sqm: "75-m²-Wohnung", inr_per_sqft_carpet: "600-Quadratfuß-Wohnung", usd_typical_home: "typische Immobilie", gbp_first_home: "typische erste Immobilie" },
+    home: { eur_per_sqm: "75-m²-Wohnung", chf_per_sqm: "75-m²-Wohnung", inr_per_sqft_carpet: "600-Quadratfuß-Wohnung", usd_typical_home: "typische Immobilie", gbp_first_home: "typische erste Immobilie", eur_first_home: "typische erste Immobilie", eur_average_home: "durchschnittliche Immobilie", own_typed: "Immobilie" },
     costsAbout: (home, city, price, period) => `Eine ${home} in ${city} kostet etwa ${price} (${period}).`,
     lendersSay: (home, city, price, period) => `Kreditgeber bewerteten eine ${home} in ${city}, innerhalb der Wände, mit etwa ${price} (${period}).`,
     ownersSay: (city, price, period) => `Eigentümer in und um ${city} schätzen eine typische Immobilie auf etwa ${price} (${period}).`,
@@ -653,6 +655,7 @@ export const de: Dictionary = {
     whoseCity: (p) => `das mittlere Vollzeitgehalt der Menschen, die ${p.usa ? "in und um" : "in"} ${p.city} wohnen, alle Altersgruppen (${p.year})`,
     whoseNation: (p) => `typisches Vollzeitgehalt ${p.where}, ${p.from ? `${p.from} bis ${p.to} Jahre` : `bis ${p.to} Jahre`} (${p.year})`,
     whoseIndia: (year) => `Angestelltengehalt in Großstädten, alle Altersgruppen, Stadtdurchschnitt (${year})`,
+    whoseAll: (p) => `durchschnittliches Vollzeitgehalt ${p.where}, alle Altersgruppen (${p.year})`,
     payStart: "Beispielgehalt",
     startCity: (city, year) => `${city}, alle Alter, ${year}`,
     startYoung: (p) => `${p.nation}, ${p.ages} Jahre, ${p.year}`,
@@ -662,6 +665,9 @@ export const de: Dictionary = {
     pendingDetail: (source) => `Amtliche Städtepreise (${source}) warten noch auf die schriftliche Freigabe zur Wiedergabe.`,
     typeHere: "Preis eingeben",
     typePrice: "Gib den Kaufpreis ein",
+    typeRate: "Gib deinen Kreditzins ein",
+    ownRate: "Kreditzins pro Jahr",
+    noRate: (country) => `Für ${country} dürfen wir keinen amtlichen Durchschnittszins für neue Immobilienkredite zeigen. Gib den Zins ein, den deine Bank anbietet.`,
     reach: (most, city) => `Heute reichen dieses Gehalt und dieses Ersparte für eine Immobilie bis etwa ${most} in ${city}.`,
     reachNone: "Noch passt keine Immobilie: Eigenkapital und Nebenkosten müssen aus Erspartem kommen.",
     clearPrice: "Löschen",
@@ -676,6 +682,7 @@ export const de: Dictionary = {
     },
     isYear: (month) => `Ist das ein Jahresgehalt? = ${month} im Monat`,
     writeLike: (like) => `Schreib den vollen Betrag, z. B. ${like}`,
+    rateLike: (like) => `Gib einen Jahreszins unter 30 % ein, etwa ${like}`,
     more: "Sparrate, Zweitgehalt, Schulden oder Kredit ändern",
     rate: "Kreditzins",
     rateNow: (rate) => `Kreditzins *${rate}* pro Jahr`,
@@ -691,7 +698,7 @@ export const de: Dictionary = {
     planOption: (name, rate, over) => `${name}: ${rate} vom Gehalt über ${over} im Jahr`,
     planNote: "Geht von deinem eigenen Gehalt ab, nicht von dem einer zweiten Person.",
     checkFigure: "Prüf die markierte Zahl.",
-    targetHome: (home, city) => `${/^typisch/i.test(home) ? capital(home) : `Typische ${home}`} in ${city}`,
+    targetHome: (home, city) => `${/^(typisch|durchschnittlich)/i.test(home) ? capital(home) : `Typische ${home}`} in ${city}`,
     ticketVerdict: { better: "Machbar", worse: "Nicht machbar", same: "Knapp machbar" },
     customHome: (city) => `Dein Wunschpreis in ${city}`,
     resetPrice: "Typischen Preis nutzen",
@@ -740,6 +747,9 @@ export const de: Dictionary = {
     },
     typeRent: "Gib eine Miete ein, um Kaufen und Mieten zu vergleichen",
     averageRent: (own, rent) => `Diese Immobilie kostet im Kauf ${own} im Monat; eine Wohnung mit zwei Schlafzimmern kostet ${rent} Miete`,
+    /** The Dutch and Irish rent: a city's average, the same whatever the price. */
+    cityAverageRent: (own, rent, city, renters) =>
+      renters ? `Diese Immobilie kostet im Kauf ${own} im Monat; Mieterhaushalte in ${city} zahlen im Mittel ${rent} im Monat` : `Diese Immobilie kostet im Kauf ${own} im Monat; ein neuer Mietvertrag in ${city} kostet im Schnitt ${rent} im Monat`,
     sameRent: "Mieten kostet im Monat genauso viel wie Kaufen",
     rentDiff: (diff, less) => `Mieten kostet ${diff} im Monat ${less ? "weniger" : "mehr"} als Kaufen`,
     rentLine: (p) => {
@@ -750,15 +760,18 @@ export const de: Dictionary = {
         asking_same_size: "die durchschnittliche Angebotsmiete einer gleich großen Wohnung",
         three_bed_bills: "die mittlere Miete mit Nebenkosten, die Mieter jetzt für eine Immobilie mit drei Schlafzimmern zahlen",
         three_rooms: "die Miete für 3 Zimmer",
+        renters_pay: "das, was Mieterhaushalte in der Stadt zahlen, der mittlere Wert nach Wohngeld",
+        new_tenancies: "die durchschnittliche Miete neuer Mietverträge",
       }[p.against];
       return `Kosten im Monat in ${p.city}, in ${p.currency}: ${costs} gegen ${against}${p.scaled ? ", auf deinen Preis umgerechnet" : ""}.`;
     },
-    noRent: (city) => `Für ${city} fanden wir keine amtliche Miete für die Stadt.`,
+    noRent: (city) => `Für ${city} fanden wir keine amtliche Mietangabe.`,
     buyRow: "Kaufen",
     rentRow: "Mieten",
     buyKey: (loan) => (loan ? "Kaufen: Kredit und laufende Kosten" : "Kaufen: laufende Kosten"),
     rentKey: "Mieten: die Miete",
     differentHomes: "Die erste eigene Immobilie ist oft größer als eine Wohnung mit zwei Schlafzimmern. Gib die Miete einer ähnlichen ein, um zu sehen, was sich auf Dauer lohnt.",
+    otherHomes: "Diese Miete zahlen die Mieter der Stadt allgemein, nicht für eine Wohnung wie diese. Gib die Miete einer ähnlichen Wohnung ein, um zu sehen, was sich auf Dauer lohnt.",
     rateSaid: {
       yours: (rate) => `Kreditzins: ${rate} im Jahr, dein eigener Wert.`,
       usa: (rate, period) => `Kreditzins: ${rate} im Jahr, US-Durchschnitt neuer herkömmlicher Kaufkredite, ${period}, für jede US-Stadt.`,
@@ -768,6 +781,7 @@ export const de: Dictionary = {
     earnLabel: "Beim Mieten liegt das Ersparte in",
     earnName: { fund: "Aktienfonds", provident: "Vorsorgefonds", account: "Sparkonto" },
     earnSaid: (p) => `${p.name}: ${p.rate} im Jahr vor Steuern, ${p.from} (${p.period}).`,
+    earnFromOwn: { fund: "das durchschnittliche neue Festgeld", account: "das durchschnittliche neue Festgeld" },
     earnFrom: {
       DEU: { fund: "Beispielrechnung des Finanzministeriums für Fonds", account: "Durchschnitt neuer Festgelder" },
       GBR: { fund: "mittlere Annahme der Finanzaufsicht für steuerfreie Konten", account: "Durchschnitt fester Einjahresanleihen" },
@@ -826,6 +840,8 @@ export const de: Dictionary = {
       USA: (city) => `Die Rate für einen Kredit über 30 Jahre, plus Grundsteuer und Versicherung in ${city}. Instandhaltung rechnet die Bank nicht mit.`,
       CHE: (_, rate) => `Schweizer Banken prüfen nicht mit dem heutigen Zins. Sie rechnen mit ${rate} Zins (oder deinem, falls höher), plus Instandhaltung und Abzahlen eines Teils.`,
       IND: () => "Die Rate für den Kredit.",
+      IRL: () => "Irische Banken vergleichen die Kreditsumme mit deinem Jahresbrutto: Erstkäufer dürfen meist bis zum 4-Fachen leihen.",
+      own: () => "Die Rate für den Kredit, in gleichen Monatsraten zurückgezahlt.",
     },
     timesLimit: (times, afterDebts, limit) => `Üblich ist höchstens das ${times}-Fache deines Jahresgehalts${afterDebts ? ", andere Kredite abgezogen" : ""}: ${limit}.`,
     beforeTax: "Bruttogehalt",
@@ -885,6 +901,10 @@ export const de: Dictionary = {
     rateUsa: "Dieser Durchschnitt gilt für neue herkömmliche Immobilienkredite (ohne staatliche Versicherung). Er erscheint je Quartal und ist daher einige Monate alt. Ihr Zins kann abweichen.",
     rateSwiss: (test) => `Banken prüfen dich mit etwa ${test}. Darunter ändert der Regler, was du zahlst, aber nicht ihre Antwort. Der Durchschnitt stammt aus veröffentlichten Zinsen; dein vereinbarter Zins kann niedriger sein.`,
     rateIndia: "Die meisten Immobilienkredite in Indien haben variable Zinsen, die sich nach dem Kauf ändern können. Deine Bank kann mehr oder weniger verlangen als diesen Durchschnitt. Wohnbaufinanzierer zählen darin nicht mit.",
+    rateNote: {
+      BRA: "Brasiliens Durchschnitt lässt den Inflations- oder Referenzzins-Aufschlag weg, den die meisten Kredite auf die Restschuld legen; die echten Kosten sind höher.",
+      CHN: "Chinas Wert ist der Durchschnitt neuer privater Immobilienkredite im letzten Monat jedes Quartals.",
+    },
     scoreTitle: (germany) => (germany ? "Zählt mein SCHUFA-Score?" : "Zählt ein Kredit-Score?"),
     schufa: "Banken können ihn prüfen, bevor sie Geld leihen. Der SCHUFA-Score reicht von 100 bis 999:",
     schufaBands: {
@@ -904,6 +924,9 @@ export const de: Dictionary = {
     assume: (rise, earn, sell) => `Wir nehmen an: Preise und Mieten steigen um ${rise} im Jahr, Erspartes bringt ${earn}, und Verkaufen kostet ${sell}. Das sind Schätzungen.`,
     flat: (years, text) => `Bleiben die Kaufpreise gleich: ${years === null ? "Wer mietet, bleibt vorn" : `Wer kauft, liegt nach ${text} ${one(years) ? "Jahr" : "Jahren"} vorn`}.`,
     cityRent: {
+      NLD: "Die Miete der Stadt: was Mieterhaushalte im Monat zahlen, der mittlere Wert nach Wohngeld. Die meisten wohnen in einer Sozialwohnung; eine neue freie Miete ist meist höher.",
+      FRA: "Die Miete der Stadt: die Miete pro m² angebotener Wohnungen, Nebenkosten inklusive (Mietkarte 2025).",
+      IRL: "Die Miete der Stadt: die durchschnittliche Monatsmiete neuer Mietverträge, die beim Residential Tenancies Board gemeldet sind.",
       DEU: "Miete der Stadt: durchschnittliche Angebotsmiete je m², ohne Heizung und andere Nebenkosten.",
       GBR: "Miete der Stadt: Durchschnitt für eine Wohnung mit zwei Schlafzimmern. Die erste eigene Immobilie ist oft größer.",
       USA: "Miete der Stadt: mittlere Miete inklusive Nebenkosten, die Mieter jetzt für eine Immobilie mit drei Schlafzimmern zahlen.",
@@ -942,6 +965,7 @@ export const de: Dictionary = {
       times: (n) => `${n}-fach`,
     },
     rules: {
+      buying_cost_share: "Steuern und Gebühren beim Kauf, vom Preis", starter_price_limit: "Käufer unter 35 zahlen beim ersten Zuhause keine Grunderwerbsteuer bis",
       max_payment_share_net: "Höchster Anteil der Kreditrate am Netto", max_payment_share_gross: "Höchster Anteil der Wohnkosten am Brutto",
       max_debt_share_gross: "Höchster Anteil von Wohnen und allen Schulden am Brutto", max_loan_income_multiple: "Größter Kredit, in Brutto-Jahresgehältern",
       deposit_share: "Eigenkapital, vom Preis", loan_years: "Laufzeit des Kredits", fix_years: "Jahre mit festem Zins", initial_repayment_share: "Tilgung im ersten Jahr",
@@ -1619,7 +1643,7 @@ export const dePages: PagesDictionary = {
     same: { label: "Etwa gleich", text: "In den Miet- und Kauf-Diagrammen: höchstens rund 1\u00a0% Änderung. Die kleinen Balken dort zeigen die genaue Richtung." },
     canIBuy: (pending) => ({
       label: "Kauf-Check",
-      text: `Der Kredit ist der Preis plus Steuern und Gebühren minus Erspartes, sobald das Eigenkapital gespart ist. Wir nehmen an, dass Preis und Zins während des Sparens gleich bleiben. Das Netto gilt für eine Person ohne Kinder: in Großbritannien und Indien aus den Steuerstufen berechnet, in Deutschland, den USA und der Schweiz zwischen Gehaltsstufen abgelesen, die aus den Steuerregeln berechnet sind. Die Kaufsteuern in England und Schottland gelten für Erstkäufer; Wales hat keinen Rabatt für sie. Schottische Gehälter werden mit Schottlands Stufen besteuert. Ein britischer Studienkredit wird nur abgezogen, wenn du einen wählst. In der Schweiz muss der Kredit innerhalb von 15 Jahren auf zwei Drittel des Preises sinken; der Rest darf bleiben. US-Grundsteuer und -Versicherung sind, was Eigentümer in der Region jeder Stadt 2025 typischerweise zahlten. US-Kaufpreise sind der mittlere Wert, den Eigentümer für ihr Zuhause angeben, Stadt mit Umland (2025). Deutsche Preise sind durchschnittliche Verkaufspreise der amtlichen Gutachterausschüsse. ${pending ? "Die Kaufpreise für Indiens Städte bereiten wir noch vor: Die National Housing Bank (NHB) muss erst bestätigen, dass wir ihre amtlichen Zahlen zeigen dürfen. Bis dahin gibst du den Preis ein; Stempelsteuer und Registergebühr des Bundesstaats kommen dazu, teils geschätzt." : "Indiens Städtepreise sind Bewertungen der Kreditgeber laut National Housing Bank (NHB) je Quadratfuß Wohnfläche; Stempelsteuer und Registergebühr des Bundesstaats kommen dazu, teils geschätzt."} Kanadas Zinsen erfassen wir auch, aber Kanada fehlt hier, weil wir noch keine Städtepreise haben.`,
+      text: `Der Kredit ist der Preis plus Steuern und Gebühren minus Erspartes, sobald das Eigenkapital gespart ist. Wir nehmen an, dass Preis und Zins während des Sparens gleich bleiben. Das Netto gilt für eine Person ohne Kinder: in Großbritannien und Indien aus den Steuerstufen berechnet, in Deutschland, den USA und der Schweiz zwischen Gehaltsstufen abgelesen, die aus den Steuerregeln berechnet sind. Die Kaufsteuern in England und Schottland gelten für Erstkäufer; Wales hat keinen Rabatt für sie. Schottische Gehälter werden mit Schottlands Stufen besteuert. Ein britischer Studienkredit wird nur abgezogen, wenn du einen wählst. In der Schweiz muss der Kredit innerhalb von 15 Jahren auf zwei Drittel des Preises sinken; der Rest darf bleiben. US-Grundsteuer und -Versicherung sind, was Eigentümer in der Region jeder Stadt 2025 typischerweise zahlten. US-Kaufpreise sind der mittlere Wert, den Eigentümer für ihr Zuhause angeben, Stadt mit Umland (2025). Deutsche Preise sind durchschnittliche Verkaufspreise der amtlichen Gutachterausschüsse. ${pending ? "Die Kaufpreise für Indiens Städte bereiten wir noch vor: Die National Housing Bank (NHB) muss erst bestätigen, dass wir ihre amtlichen Zahlen zeigen dürfen. Bis dahin gibst du den Preis ein; Stempelsteuer und Registergebühr des Bundesstaats kommen dazu, teils geschätzt." : "Indiens Städtepreise sind Bewertungen der Kreditgeber laut National Housing Bank (NHB) je Quadratfuß Wohnfläche; Stempelsteuer und Registergebühr des Bundesstaats kommen dazu, teils geschätzt."} Preise in niederländischen, französischen und irischen Städten stammen von den Statistikämtern und Frankreichs offenem Register der Immobilienverkäufe. Wo es keinen offenen amtlichen Städtepreis gibt, gibst du den Preis ein; Lohn, Steuern und, außer in Japan, der Kreditzins sind trotzdem die des Landes; Kreditgrenzen und Kaufnebenkosten sind unsere eigene, so markierte Annahme.`,
     }),
     rateUp: { label: "Wenn der Zins steigt", text: "Was nach Ende der festen Zinsjahre noch offen ist, abbezahlt über die restlichen Jahre, mit einem um zwei Prozentpunkte höheren Zins. Das ist ein Test, keine Prognose." },
     rentOrBuy: { label: "Mieten oder kaufen", text: "Nicht gerechnet: Einkommensteuer auf beiden Seiten, Hausverwaltungsgebühren und Umzugskosten. Preisanstieg und Ertrag aufs Ersparte sind Annahmen, keine Prognosen; eine kleine Änderung verschiebt die Antwort um Jahre." },
@@ -2034,6 +2058,88 @@ export const dePages: PagesDictionary = {
       "Unsere Annahme: 20 % des Preises als Eigenkapital, plus alle Kaufnebenkosten. Deutsche Bundesbank, Finanzstabilitätsbericht 2025: Käufer bringen im Schnitt etwas mehr als ein Fünftel mit",
     "Our assumption: above 40% of take-home pay is too much. No law sets a limit; the regulator BaFin (notice 12/2026) counts 41% of new loans above 40% of income":
       "Unsere Annahme: über 40 % des Nettogehalts ist zu viel. Kein Gesetz setzt eine Grenze; laut der Aufsicht BaFin (Mitteilung 12/2026) liegen 41 % der neuen Kredite über 40 % des Einkommens",
+    "new home loans to households, all fixation periods (annualised agreed rate)":
+      "neue Wohnungsbaukredite an Haushalte, alle Zinsbindungen (effektiver Jahreszins der Vereinbarung)",
+    "average full-time wage, all ages":
+      "durchschnittliches Vollzeitgehalt, alle Altersgruppen",
+    "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay":
+      "Unsere Annahme für jedes Land ohne eigene Regel: die Kreditrate höchstens 35 % des Nettogehalts",
+    "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much":
+      "Unsere Annahme für jedes Land ohne eigene Regel: über 40 % des Nettogehalts ist zu viel",
+    "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs":
+      "Unsere Annahme für jedes Land ohne eigene Regel: Eigenkapital von 20 % des Preises plus die Kaufnebenkosten",
+    "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts":
+      "Unsere Annahme für jedes Land ohne eigene Regel: ein Kredit über 25 Jahre, in gleichen Monatsraten zurückgezahlt",
+    "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years":
+      "Unsere Annahme für jedes Land ohne eigene Regel: der Zins bleibt die ersten 5 Jahre gleich",
+    "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home":
+      "Unsere Annahme für jedes Land ohne eigene Regel: Steuern und Gebühren beim Kauf von etwa 5 % des Preises; der echte Wert hängt von Region und Wohnung ab",
+    "Assumption: agent and legal fees of about 3% of the price when selling":
+      "Annahme: Makler- und Rechtskosten von etwa 3 % des Preises beim Verkauf",
+    "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)":
+      "Annahme: Preise und Mieten steigen mit dem Inflationsziel der Zentralbank (Europäische Zentralbank, Riksbank, Bank of Canada und Bank of Japan 2 %, Narodowy Bank Polski 2,5 %, Banco Central do Brasil 3 %; China: das Preisziel der Regierung von etwa 2 %)",
+    "new real-estate loans to households, market and regulated rates, without the inflation or reference-rate adjustment added to the balance":
+      "neue Immobilienkredite an Haushalte, Markt- und regulierte Zinsen, ohne den Inflations- oder Referenzzins-Aufschlag auf die Restschuld",
+    "people aged 25 to 39 with work, average usual monthly earnings from the main job, times 12":
+      "Erwerbstätige von 25 bis 39 Jahren, durchschnittliches übliches Monatseinkommen aus der Hauptarbeit, mal 12",
+    "new uninsured mortgage, rate fixed for 5 years or more":
+      "neue nicht versicherte Hypothek, Zins für 5 Jahre oder länger fest",
+    "new personal housing loans (weighted average, quarter's last month)":
+      "neue private Immobilienkredite (gewichteter Durchschnitt, letzter Monat des Quartals)",
+    "average wage in urban non-private units (state and large firms in towns), all ages":
+      "Durchschnittslohn in städtischen nicht privaten Betrieben (Staat und große Firmen in Städten), alle Altersgruppen",
+    "employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings":
+      "Beschäftigte von 25 bis 34 Jahren, Teilzeit und unterjährig eingeschlossen, durchschnittlicher Bruttojahresverdienst",
+    "High Council for Financial Stability (HCSF), decision D-HCSF-2021-7, binding since January 2022: loan payments, insurance included, at most 35% of net income":
+      "Hoher Rat für Finanzstabilität (HCSF), Beschluss D-HCSF-2021-7, verbindlich seit Januar 2022: Kreditraten samt Versicherung höchstens 35 % des Nettoeinkommens",
+    "HCSF decision D-HCSF-2021-7: banks may go above 35% for only 20% of their new loans, mostly first homes; we count 35% as the limit":
+      "HCSF-Beschluss D-HCSF-2021-7: Banken dürfen nur bei 20 % ihrer neuen Kredite über 35 % gehen, meist beim ersten Zuhause; wir zählen 35 % als Grenze",
+    "Our assumption: French banks usually ask for about 10% of the price as own funds, enough to pay the notary fees":
+      "Unsere Annahme: Französische Banken verlangen meist etwa 10 % des Preises als Eigenkapital, genug für die Notarkosten",
+    "HCSF decision D-HCSF-2021-7: at most 25 years (27 for a new home)":
+      "HCSF-Beschluss D-HCSF-2021-7: höchstens 25 Jahre (27 für einen Neubau)",
+    "Most French home loans have a rate fixed for the whole loan (Banque de France)":
+      "Die meisten französischen Immobilienkredite haben einen Zins, der für die ganze Laufzeit fest ist (Banque de France)",
+    "Notaires de France: buying an older home costs about 7% to 8% of the price in transfer taxes and notary fees (about 2% to 3% for a new home)":
+      "Notaires de France: Der Kauf einer älteren Wohnung kostet etwa 7 bis 8 % des Preises an Grunderwerbsteuer und Notarkosten (bei einem Neubau etwa 2 bis 3 %)",
+    "Our assumption: an agent's fee of about 5% of the price when selling":
+      "Unsere Annahme: eine Maklergebühr von etwa 5 % des Preises beim Verkauf",
+    "Central Bank of Ireland mortgage measures: first-time buyers may borrow up to 90% of the price":
+      "Kreditregeln der irischen Zentralbank: Erstkäufer dürfen bis zu 90 % des Preises leihen",
+    "Our assumption: a 30-year loan, common for first-time buyers in Ireland":
+      "Unsere Annahme: ein Kredit über 30 Jahre, üblich für Erstkäufer in Irland",
+    "Our assumption: the rate is fixed for 4 years":
+      "Unsere Annahme: Der Zins ist für 4 Jahre fest",
+    "Our assumption: legal, valuation and survey fees of about 1% of the price":
+      "Unsere Annahme: Rechts-, Gutachter- und Prüfkosten von etwa 1 % des Preises",
+    "Our assumption: agent and legal fees of about 2% of the price when selling":
+      "Unsere Annahme: Makler- und Rechtskosten von etwa 2 % des Preises beim Verkauf",
+    "Central Bank of Ireland mortgage measures (since January 2023): first-time buyers may borrow up to 4 times their yearly pay before tax; banks may go higher for some loans":
+      "Kreditregeln der irischen Zentralbank (seit Januar 2023): Erstkäufer dürfen bis zum 4-Fachen ihres Jahresbruttos leihen; bei manchen Krediten dürfen Banken höher gehen",
+    "Irish stamp duty on homes (Revenue): 1% up to €1 million":
+      "Irische Stempelsteuer auf Wohnungen (Revenue): 1 % bis 1 Million €",
+    "full-time employees aged 25 to 34, private firms of 10 or more: mean June pay times 12 plus bonuses":
+      "Vollzeitbeschäftigte von 25 bis 34 Jahren, private Firmen ab 10 Beschäftigten: durchschnittlicher Juni-Lohn mal 12 plus Boni",
+    "people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage":
+      "Menschen von 25 bis 34 Jahren mit Lohn, Teilzeit und unterjährig eingeschlossen, mittlerer Jahreslohn",
+    "Our assumption: the loan payment at most 35% of take-home pay. Dutch lenders follow tables set each year by the government (Nibud housing-cost ratios) by income and rate; they are not modelled here":
+      "Unsere Annahme: die Kreditrate höchstens 35 % des Nettogehalts. Niederländische Banken folgen Tabellen, die die Regierung jedes Jahr nach Einkommen und Zins festlegt (Nibud-Wohnkostenquoten); sie sind hier nicht nachgebildet",
+    "Dutch mortgage rules (Tijdelijke regeling hypothecair krediet): a loan of up to 100% of the home's value; the buying costs come from savings":
+      "Niederländische Hypothekenregeln (Tijdelijke regeling hypothecair krediet): ein Kredit bis 100 % des Wohnungswerts; die Kaufnebenkosten kommen aus den Ersparnissen",
+    "Dutch tax law (Wet IB 2001, art. 3.119c): mortgage interest is deductible only on a loan repaid in full within 30 years. The deduction itself is not counted here":
+      "Niederländisches Steuerrecht (Wet IB 2001, Art. 3.119c): Hypothekenzinsen sind nur bei einem Kredit absetzbar, der binnen 30 Jahren ganz getilgt wird. Der Abzug selbst ist hier nicht gerechnet",
+    "Our assumption: the rate is fixed for 10 years, the most common Dutch choice":
+      "Unsere Annahme: Der Zins ist für 10 Jahre fest, die häufigste Wahl in den Niederlanden",
+    "Our assumption: notary, valuation and advice fees of about 1% of the price":
+      "Unsere Annahme: Notar-, Gutachter- und Beratungskosten von etwa 1 % des Preises",
+    "Our assumption: agent fees of about 1.5% of the price when selling":
+      "Unsere Annahme: Maklerkosten von etwa 1,5 % des Preises beim Verkauf",
+    "Dutch transfer tax (Wet op belastingen van rechtsverkeer, art. 14): 2% on a home the buyer will live in":
+      "Niederländische Grunderwerbsteuer (Wet op belastingen van rechtsverkeer, Art. 14): 2 % auf eine selbst bewohnte Wohnung",
+    "Dutch transfer tax, starters' exemption 2026 (art. 15, first paragraph, under p): a buyer under 35 pays none on a first home worth up to €555,000":
+      "Niederländische Grunderwerbsteuer, Starterbefreiung 2026 (Art. 15 Abs. 1 Buchst. p): Käufer unter 35 zahlen beim ersten Zuhause bis 555.000 € nichts",
+    "employees aged 25 to 34, mean monthly salary at full time, times 12":
+      "Beschäftigte von 25 bis 34 Jahren, durchschnittliches Monatsgehalt bei Vollzeit, mal 12",
     "Assumption: prices and rents rise with the central bank's inflation goal (euro area, US and UK 2%, India 4%, Switzerland under 2%, taken as 1%)":
       "Annahme: Preise und Mieten steigen mit dem Inflationsziel der Zentralbank (Euroraum, USA und Großbritannien 2 %, Indien 4 %, Schweiz unter 2 %, gerechnet als 1 %)",
     "Assumption: savings left in the bank earn one point more than prices rise":

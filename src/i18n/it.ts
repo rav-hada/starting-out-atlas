@@ -23,7 +23,10 @@ function art(kind: keyof typeof ARTICLES, figure: string) {
   return ARTICLES[kind][i] + figure;
 }
 /** "a Berlino", "ad Amburgo". */
-const at = (city: string) => (/^a/i.test(city) ? `ad ${city}` : `a ${city}`);
+/** "a Roma", "ad Amsterdam", but "in Austria" when the place is a whole country. */
+const at = (city: string) => Object.values(countries).find((c) => c.name === city)?.in ?? (/^a/i.test(city) ? `ad ${city}` : `a ${city}`);
+/** "per Roma", but "per l’Austria" when the place is a whole country. */
+const perPlace = (place: string) => `per ${Object.values(countries).find((c) => c.name === place)?.object ?? place}`;
 /** "tra 15 e 24 anni" from "15–24". */
 const aged = (ages: string) => `tra ${ages.replace("–", " e ")} anni`;
 /** "salito del 3%" or "sceso del 3%", for a masculine noun. */
@@ -358,6 +361,7 @@ export const it: Dictionary = {
   unPopulation: "dati ONU sulla popolazione",
   unPopulationFull: "Nazioni Unite, World Population Prospects",
   publishers: {
+    oecd_taxing_wages: "OCSE", br_tax_law_2026: "legge fiscale brasiliana", cn_tax_law: "legge fiscale cinese", ibge_sidra_5437: "istituto di statistica del Brasile", cbs_prices: "istituto di statistica dei Paesi Bassi", cbs_housing_costs: "istituto di statistica dei Paesi Bassi", dvf_stats: "registro francese delle compravendite", carte_loyers: "ministero francese della Transizione ecologica", cso_rppr: "istituto di statistica dell’Irlanda", cso_rtb_rents: "Residential Tenancies Board", ecb_deposits_eu_west: "Banca centrale europea",
     ilostat: "agenzia ONU del lavoro", statcan: "Statistics Canada", statcan_jvws: "Statistics Canada", estat_japan: "Ufficio di statistica giapponese", japan_cpi: "Ufficio di statistica giapponese",
     eurostat: "Eurostat", eurostat_jvs: "Eurostat", eurostat_lci: "Eurostat", destatis_wage_index: "ufficio di statistica tedesco", bls_jolts: "Ufficio di statistica del lavoro USA", bls_cpi: "Ufficio di statistica del lavoro USA", ons_vacancies: "ufficio di statistica britannico", ons_lfs: "ufficio di statistica britannico", ons_cpi: "ufficio di statistica britannico",
     oecd_wages: "OCSE", oecd_cpi: "OCSE", nbs_wages: "Ufficio nazionale di statistica cinese", worldbank: "Banca mondiale", bis_rpp: "Banca dei regolamenti internazionali",
@@ -372,6 +376,7 @@ export const it: Dictionary = {
   },
   countries,
   cities: {
+    "The Hague": "L’Aia", Paris: "Parigi", Marseille: "Marsiglia", Lyon: "Lione", Toulouse: "Tolosa", Dublin: "Dublino",
     Berlin: "Berlino", Cologne: "Colonia", Dresden: "Dresda", Frankfurt: "Francoforte", Hamburg: "Amburgo", Leipzig: "Lipsia", "Lübeck": "Lubecca", Munich: "Monaco di Baviera", Stuttgart: "Stoccarda",
     London: "Londra", Edinburgh: "Edimburgo",
     Philadelphia: "Filadelfia", Baltimore: "Baltimora",
@@ -669,7 +674,7 @@ export const it: Dictionary = {
 
   buy: {
     heading: "Puoi comprare questa casa?",
-    home: { eur_per_sqm: "un appartamento di 75 m²", chf_per_sqm: "un appartamento di 75 m²", inr_per_sqft_carpet: "un appartamento di 600 piedi quadrati", usd_typical_home: "una casa tipica", gbp_first_home: "una tipica prima casa" },
+    home: { eur_per_sqm: "un appartamento di 75 m²", chf_per_sqm: "un appartamento di 75 m²", inr_per_sqft_carpet: "un appartamento di 600 piedi quadrati", usd_typical_home: "una casa tipica", gbp_first_home: "una tipica prima casa", eur_first_home: "una prima casa tipica", eur_average_home: "una casa media", own_typed: "una casa" },
     costsAbout: (home: string, city: string, price: string, period: string) => `Per ${home} ${at(city)} servono circa ${price} (${period}).`,
     lendersSay: (home: string, city: string, price: string, period: string) => `Chi concede mutui ha valutato ${home} ${at(city)}, misurato dentro le pareti, circa ${price} (${period}).`,
     ownersSay: (city: string, price: string, period: string) => `I proprietari di ${city} e dintorni stimano il valore di una casa tipica in circa ${price} (${period}).`,
@@ -681,16 +686,20 @@ export const it: Dictionary = {
     whoseCity: (p: { city: string; year: string; usa: boolean }) => `lo stipendio mediano a tempo pieno di chi vive ${p.usa ? "nell’area di" : "a"} ${p.city}, tutte le età (${p.year})`,
     whoseNation: (p: { where: string; from: string | null; to: string; year: string }) => `stipendio tipico a tempo pieno ${p.where}, ${p.from ? `dai ${p.from} ai ${p.to} anni` : `fino a ${p.to} anni`} (${p.year})`,
     whoseIndia: (year: string) => `stipendio da dipendente in una grande città, tutte le età, media delle città (${year})`,
+    whoseAll: (p: { where: string; year: string }) => `stipendio medio a tempo pieno ${p.where}, tutte le età (${p.year})`,
     payStart: "Stipendio di esempio",
     startCity: (city: string, year: string) => `${city}, tutte le età, ${year}`,
     startYoung: (p: { nation: string; ages: string; year: string }) => `${p.nation}, ${p.ages} anni, ${p.year}`,
     shortNation: { GBR: "Regno Unito", USA: "USA" },
-    noPriceYet: (city: string) => `Non abbiamo un prezzo ufficiale per ${city}: scrivilo tu.`,
-    pendingPrices: (_source: string, city: string) => `Prezzi ufficiali della città non ancora autorizzati · Scrivi un prezzo per ${city}`,
+    noPriceYet: (city: string) => `Non abbiamo un prezzo ufficiale ${perPlace(city)}: scrivilo tu.`,
+    pendingPrices: (_source: string, city: string) => `Prezzi ufficiali della città non ancora autorizzati · Scrivi un prezzo ${perPlace(city)}`,
     pendingDetail: (source: string) => `I prezzi ufficiali per città (${source}) attendono il permesso scritto prima della pubblicazione.`,
     typeHere: "Scrivi un prezzo",
     typePrice: "Scrivi il prezzo della casa",
-    reach: (most: string, city: string) => `Oggi questo stipendio e questi risparmi permettono una casa fino a circa ${most} a ${city}.`,
+    typeRate: "Scrivi il tasso del tuo mutuo",
+    ownRate: "Tasso del mutuo all’anno",
+    noRate: (country: string) => `Qui non possiamo mostrare un tasso medio ufficiale dei nuovi mutui ${perPlace(country)}: scrivi il tasso che ti offre la tua banca.`,
+    reach: (most: string, city: string) => `Oggi questo stipendio e questi risparmi permettono una casa fino a circa ${most} ${at(city)}.`,
     reachNone: "Nessuna casa è ancora possibile: anticipo e spese devono venire dai risparmi.",
     clearPrice: "Cancella",
     noCity: (country: { name: string; object: string }, city: string) => `Nessun prezzo cittadino per ${country.object} · Ecco ${city}`,
@@ -704,6 +713,7 @@ export const it: Dictionary = {
     },
     isYear: (month: string) => `È lo stipendio annuo? = ${month} al mese`,
     writeLike: (like: string) => `Scrivi la cifra intera, tipo ${like}`,
+    rateLike: (like: string) => `Scrivi un tasso annuo sotto il 30%, come ${like}`,
     more: "Cambia risparmio mensile, secondo reddito, debiti o mutuo",
     rate: "Tasso del mutuo",
     rateNow: (rate: string) => `Tasso del mutuo *${rate}* l’anno`,
@@ -770,6 +780,9 @@ export const it: Dictionary = {
     },
     typeRent: "Scrivi un affitto per confrontarlo con l’acquisto",
     averageRent: (own: string, rent: string) => `Comprare questa casa costa ${own} al mese; una casa con due camere si affitta a ${rent}`,
+    /** The Dutch and Irish rent: a city's average, the same whatever the price. */
+    cityAverageRent: (own: string, rent: string, city: string, renters: boolean) =>
+      renters ? `Comprare questa casa costa ${own} al mese; le famiglie in affitto ${at(city)} pagano ${rent} al mese (il valore mediano)` : `Comprare questa casa costa ${own} al mese; un nuovo contratto d’affitto ${at(city)} costa in media ${rent} al mese`,
     sameRent: "Affittare costa al mese quanto comprare",
     rentDiff: (diff: string, less: boolean) => `Affittare costa ${diff} al mese ${less ? "in meno" : "in più"} che comprare`,
     rentLine: (p) => {
@@ -780,15 +793,18 @@ export const it: Dictionary = {
         asking_same_size: "l’affitto medio richiesto per un appartamento della stessa misura",
         three_bed_bills: "l’affitto mediano che pagano oggi gli inquilini, utenze incluse, per una casa con tre camere da letto",
         three_rooms: "l’affitto di 3 locali",
+        renters_pay: "quanto pagano le famiglie in affitto in città, il valore centrale dopo i sussidi per l’affitto",
+        new_tenancies: "l’affitto medio dei nuovi contratti",
       }[p.against];
       return `Costo al mese ${at(p.city)}, in ${p.currency}: ${costs} contro ${against}${p.scaled ? ", in proporzione al tuo prezzo" : ""}.`;
     },
-    noRent: (city: string) => `Non abbiamo trovato un dato ufficiale sugli affitti per ${city}.`,
+    noRent: (city: string) => `Non abbiamo trovato un dato ufficiale sugli affitti ${perPlace(city)}.`,
     buyRow: "Compri",
     rentRow: "Affitti",
     buyKey: (loan: boolean) => (loan ? "Comprare: mutuo e spese" : "Comprare: spese"),
     rentKey: "Affittare: l’affitto",
     differentHomes: "La prima casa è spesso più grande di una con due camere. Scrivi l’affitto di una casa come questa per vedere cosa conviene nel tempo.",
+    otherHomes: "Questo affitto è quello che pagano in generale gli inquilini della città, non l’affitto di una casa come questa. Scrivi l’affitto di una casa come questa per vedere cosa conviene nel tempo.",
     rateSaid: {
       yours: (rate: string) => `Tasso del mutuo: ${rate} all’anno, il tuo valore.`,
       usa: (rate: string, period: string) => `Tasso del mutuo: ${rate} all’anno, media USA dei nuovi mutui convenzionali per l’acquisto, ${period}, per tutte le città USA.`,
@@ -798,6 +814,7 @@ export const it: Dictionary = {
     earnLabel: "Se affitti, i risparmi vanno in",
     earnName: { fund: "Fondo azionario", provident: "Fondo previdenziale", account: "Conto di risparmio" },
     earnSaid: (p: { name: string; rate: string; from: string; period: string }) => `${p.name}: ${p.rate} all’anno prima delle tasse, ${p.from} (${p.period}).`,
+    earnFromOwn: { fund: "il deposito vincolato nuovo medio", account: "il deposito vincolato nuovo medio" },
     earnFrom: {
       DEU: { fund: "l’esempio del Ministero delle Finanze per i fondi", account: "la media dei nuovi depositi vincolati" },
       GBR: { fund: "l’ipotesi media dell’autorità per i conti esentasse", account: "la media dei vincoli a un anno" },
@@ -860,6 +877,8 @@ export const it: Dictionary = {
       USA: (city: string) => `La rata di un mutuo a 30 anni, più imposta sulla casa e assicurazione di ${city}. La banca non conta la manutenzione.`,
       CHE: (_: string, rate: string) => `Le banche svizzere non guardano il tasso di oggi. Calcolano ${art("il", rate)} di interessi, o il tuo se è più alto, più manutenzione e rimborso di parte del mutuo.`,
       IND: () => "La rata del mutuo.",
+      IRL: () => "Le banche irlandesi confrontano il prestito con il tuo stipendio annuo lordo: chi compra la prima casa di solito può chiedere fino a 4 volte lo stipendio.",
+      own: () => "La rata del mutuo, rimborsato in rate mensili uguali.",
     },
     timesLimit: (times: string, afterDebts: boolean, limit: string) => `Il limite usuale è ${times} volte lo stipendio annuo${afterDebts ? " dopo gli altri prestiti" : ""}: ${limit}.`,
     beforeTax: "stipendio lordo",
@@ -909,17 +928,21 @@ export const it: Dictionary = {
     covers: (cash: string, pay: string) => `I tuoi risparmi coprono anticipo e spese per una casa fino a ${cash}. Il tuo stipendio regge il mutuo per una fino a ${pay}, una volta risparmiato l’anticipo. Oggi conta la cifra più bassa.`,
     guide: "È un’indicazione, non un’offerta di mutuo. Ogni banca decide da sé.",
     rateTitle: "Il tasso del mutuo",
-    rateAverage: (from: string) => `È quanto la banca ti fa pagare ogni anno sui soldi che devi. Da dove viene la media: ${from}.`,
+    rateAverage: (from: string) => `È quanto la banca ti fa pagare ogni anno sui soldi che devi. La media si riferisce a ${from}.`,
     rateFrom: {
       IND: (period: string) => `${period}, per i nuovi mutui casa delle banche commerciali`,
       GBR: (period: string) => `${period}, per mutui a tasso fisso per 5 anni. Con un anticipo più piccolo si paga di più, quindi cambia con i tuoi risparmi finché non lo imposti tu`,
-      other: (period: string, product: string) => `${period}, per un ${product}`,
+      other: (period: string, product: string) => `${period}, ${product}`,
     },
     rateGermany: "Un anticipo più grande spesso lo abbassa. Il cursore non segue i tuoi risparmi: impostalo tu. Con un tasso più basso, qui il mutuo si estingue più lentamente, perché restituisci il 2% l’anno più gli interessi risparmiati.",
     depositRate: (deposit: string, rate: string) => `Anticipo ${art("di", deposit)}: ${rate}`,
     rateUsa: "Questa media riguarda i nuovi mutui ordinari per comprare casa (senza assicurazione pubblica). Esce ogni trimestre, quindi ha qualche mese. Il tuo tasso può essere diverso.",
     rateSwiss: (test: string) => `Le banche ti mettono alla prova intorno ${art("a", test)}. Sotto quella soglia, muovere il cursore cambia quanto paghi, non la loro risposta. La media è calcolata sui tassi pubblicati dalle banche; il tasso che concordi può essere più basso.`,
     rateIndia: "Quasi tutti i mutui in India hanno un tasso variabile, che può cambiare dopo l’acquisto. La tua banca può chiedere più o meno di questa media, che esclude le società di finanziamento immobiliare.",
+    rateNote: {
+      BRA: "La media del Brasile non conta l’adeguamento all’inflazione o al tasso di riferimento che quasi tutti i mutui aggiungono al debito: il costo vero è più alto.",
+      CHN: "Il dato della Cina è la media dei nuovi mutui alle persone nell’ultimo mese di ogni trimestre.",
+    },
     scoreTitle: (germany: boolean) => (germany ? "Il punteggio di credito (SCHUFA) conta?" : "Il punteggio di credito conta?"),
     schufa: "Le banche possono controllarlo prima di fare credito. Il punteggio SCHUFA va da 100 a 999:",
     schufaBands: {
@@ -939,6 +962,9 @@ export const it: Dictionary = {
     assume: (rise: string, earn: string, sell: string) => `Ipotizziamo che prezzi e affitti salgano ${art("di", rise)} l’anno, che i risparmi rendano ${art("il", earn)} e che vendere costi ${art("il", sell)}. Sono stime.`,
     flat: (years: number | null, text: string) => `Se invece i prezzi delle case restano fermi: ${years === null ? "resta avanti chi affitta" : `chi compra è avanti dopo ${text} ${one(years) ? "anno" : "anni"}`}.`,
     cityRent: {
+      NLD: "L’affitto della città: quanto pagano al mese le famiglie in affitto, il valore centrale dopo i sussidi. La maggior parte vive in case popolari; un nuovo affitto privato di solito costa di più.",
+      FRA: "L’affitto della città: l’affitto al m² degli appartamenti in offerta, spese incluse (mappa degli affitti 2025).",
+      IRL: "L’affitto della città: l’affitto mensile medio dei nuovi contratti registrati presso il Residential Tenancies Board.",
       DEU: "L’affitto della città: la media al m² richiesta per le case in offerta, esclusi riscaldamento e altre spese.",
       GBR: "L’affitto della città: media di una casa con due camere. La prima casa è spesso più grande.",
       USA: "L’affitto della città: l’affitto mediano, utenze incluse, che oggi pagano gli inquilini per una casa con tre camere da letto.",
@@ -977,6 +1003,7 @@ export const it: Dictionary = {
       times: (n: string) => `${n} volte`,
     },
     rules: {
+      buying_cost_share: "Imposte e spese d’acquisto, sul prezzo", starter_price_limit: "Chi ha meno di 35 anni non paga l’imposta di trasferimento sulla prima casa fino a",
       max_payment_share_net: "Quota massima dello stipendio netto per il mutuo", max_payment_share_gross: "Quota massima dello stipendio lordo per la casa",
       max_debt_share_gross: "Quota massima dello stipendio lordo per casa e tutti i debiti", max_loan_income_multiple: "Mutuo massimo, in anni di stipendio lordo",
       deposit_share: "Anticipo, sul prezzo", loan_years: "Durata del mutuo", fix_years: "Anni a tasso fisso", initial_repayment_share: "Quota di mutuo restituita il primo anno",
@@ -1058,7 +1085,7 @@ export const itPages: PagesDictionary = {
     same: { label: "Circa uguale", text: "Nei grafici su affitto e case: cambiato di circa l’1% o meno. Lì le piccole barre mostrano la direzione esatta." },
     canIBuy: (pending: boolean) => ({
       label: "La compro?",
-      text: `Il mutuo è il prezzo più tasse e spese, meno i tuoi risparmi, una volta messo da parte l’anticipo. Si suppone che prezzo e tasso restino uguali mentre risparmi. Lo stipendio netto è di una persona single senza figli: calcolato con gli scaglioni fiscali nel Regno Unito e in India, e ricavato da livelli di stipendio calcolati con le regole fiscali in Germania, negli Stati Uniti e in Svizzera. Le tasse d’acquisto in Inghilterra e Scozia sono quelle per la prima casa; in Galles non c’è sconto. Lo stipendio scozzese è tassato con gli scaglioni scozzesi. Un prestito studentesco britannico è tolto solo se ne scegli uno. In Svizzera il mutuo deve scendere a due terzi del prezzo entro 15 anni; il resto può restare. Imposta sulla casa e assicurazione negli Stati Uniti sono quanto pagavano di solito i proprietari di ogni area cittadina nel 2025. Negli Stati Uniti il prezzo delle case è il valore mediano che i proprietari danno alla propria casa, città e dintorni (2025). In Germania sono prezzi medi di vendita dei comitati di stima ufficiali. ${pending ? "I prezzi per città in India sono ancora in preparazione: la National Housing Bank (NHB) deve confermare che possiamo mostrare i suoi dati ufficiali. Fino ad allora il prezzo lo scrivi tu; si aggiungono bollo e registrazione dello stato, in parte stimati." : "I prezzi per città in India sono valutazioni degli istituti di credito della National Housing Bank (NHB) per piede quadrato interno; si aggiungono bollo e registrazione dello stato, in parte stimati."} Raccogliamo anche i tassi del Canada, ma il Canada non c’è perché non abbiamo ancora i prezzi delle sue città.`,
+      text: `Il mutuo è il prezzo più tasse e spese, meno i tuoi risparmi, una volta messo da parte l’anticipo. Si suppone che prezzo e tasso restino uguali mentre risparmi. Lo stipendio netto è di una persona single senza figli: calcolato con gli scaglioni fiscali nel Regno Unito e in India, e ricavato da livelli di stipendio calcolati con le regole fiscali in Germania, negli Stati Uniti e in Svizzera. Le tasse d’acquisto in Inghilterra e Scozia sono quelle per la prima casa; in Galles non c’è sconto. Lo stipendio scozzese è tassato con gli scaglioni scozzesi. Un prestito studentesco britannico è tolto solo se ne scegli uno. In Svizzera il mutuo deve scendere a due terzi del prezzo entro 15 anni; il resto può restare. Imposta sulla casa e assicurazione negli Stati Uniti sono quanto pagavano di solito i proprietari di ogni area cittadina nel 2025. Negli Stati Uniti il prezzo delle case è il valore mediano che i proprietari danno alla propria casa, città e dintorni (2025). In Germania sono prezzi medi di vendita dei comitati di stima ufficiali. ${pending ? "I prezzi per città in India sono ancora in preparazione: la National Housing Bank (NHB) deve confermare che possiamo mostrare i suoi dati ufficiali. Fino ad allora il prezzo lo scrivi tu; si aggiungono bollo e registrazione dello stato, in parte stimati." : "I prezzi per città in India sono valutazioni degli istituti di credito della National Housing Bank (NHB) per piede quadrato interno; si aggiungono bollo e registrazione dello stato, in parte stimati."} I prezzi delle città di Paesi Bassi, Francia e Irlanda vengono dai loro istituti di statistica e dal registro pubblico delle vendite di case in Francia. Dove non esiste un prezzo ufficiale aperto per città, scrivi tu il prezzo; stipendio, tasse e, tranne in Giappone, il tasso restano quelli del Paese, mentre i limiti del mutuo e le spese d’acquisto sono una nostra ipotesi, indicata come tale.`,
     }),
     rateUp: { label: "Se il tasso sale", text: "Quanto resta da pagare alla fine degli anni a tasso fisso, restituito negli anni rimanenti a un tasso di due punti più alto. È una prova, non una previsione." },
     rentOrBuy: { label: "Affittare o comprare", text: "Sono esclusi: le imposte sul reddito in entrambi i casi, le spese condominiali e il trasloco. L’aumento dei prezzi e il rendimento dei risparmi sono ipotesi, non previsioni; un piccolo cambiamento sposta la risposta di anni." },
@@ -2159,6 +2186,88 @@ Wrangler (MIT o Apache 2.0).
       "Nostra ipotesi: fondi propri del 20% del prezzo, più tutte le spese d’acquisto. Deutsche Bundesbank, Rapporto sulla stabilità finanziaria 2025: chi compra mette in media poco più di un quinto",
     "Our assumption: above 40% of take-home pay is too much. No law sets a limit; the regulator BaFin (notice 12/2026) counts 41% of new loans above 40% of income":
       "Nostra ipotesi: oltre il 40% dello stipendio netto è troppo. Nessuna legge fissa un limite; secondo l’autorità BaFin (avviso 12/2026), il 41% dei nuovi mutui supera il 40% del reddito",
+    "new home loans to households, all fixation periods (annualised agreed rate)":
+      "nuovi mutui alle famiglie per la casa, tutte le durate del tasso (tasso annuo concordato)",
+    "average full-time wage, all ages":
+      "stipendio medio a tempo pieno, tutte le età",
+    "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay":
+      "Nostra ipotesi per ogni paese senza una regola propria: la rata del mutuo al massimo il 35% dello stipendio netto",
+    "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much":
+      "Nostra ipotesi per ogni paese senza una regola propria: oltre il 40% dello stipendio netto è troppo",
+    "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs":
+      "Nostra ipotesi per ogni paese senza una regola propria: capitale proprio del 20% del prezzo, più le spese d’acquisto",
+    "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts":
+      "Nostra ipotesi per ogni paese senza una regola propria: un mutuo di 25 anni, rimborsato in rate mensili uguali",
+    "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years":
+      "Nostra ipotesi per ogni paese senza una regola propria: il tasso resta uguale per i primi 5 anni",
+    "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home":
+      "Nostra ipotesi per ogni paese senza una regola propria: imposte e spese d’acquisto di circa il 5% del prezzo; la cifra vera dipende dalla regione e dalla casa",
+    "Assumption: agent and legal fees of about 3% of the price when selling":
+      "Ipotesi: spese di agenzia e legali di circa il 3% del prezzo alla vendita",
+    "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)":
+      "Ipotesi: prezzi e affitti salgono con l’obiettivo d’inflazione della banca centrale (Banca centrale europea, Riksbank, Banca del Canada e Banca del Giappone 2%, Narodowy Bank Polski 2,5%, Banco Central do Brasil 3%; Cina: l’obiettivo di prezzo del governo, circa 2%)",
+    "new real-estate loans to households, market and regulated rates, without the inflation or reference-rate adjustment added to the balance":
+      "nuovi mutui immobiliari alle famiglie, tassi di mercato e regolati, senza l’adeguamento all’inflazione o al tasso di riferimento aggiunto al debito",
+    "people aged 25 to 39 with work, average usual monthly earnings from the main job, times 12":
+      "persone di 25-39 anni che lavorano, reddito mensile abituale medio dal lavoro principale, per 12",
+    "new uninsured mortgage, rate fixed for 5 years or more":
+      "nuovo mutuo non assicurato, tasso fisso per 5 anni o più",
+    "new personal housing loans (weighted average, quarter's last month)":
+      "nuovi mutui alle persone (media ponderata, ultimo mese del trimestre)",
+    "average wage in urban non-private units (state and large firms in towns), all ages":
+      "salario medio nelle unità urbane non private (Stato e grandi imprese in città), tutte le età",
+    "employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings":
+      "dipendenti di 25-34 anni, part-time e parte dell’anno inclusi, retribuzione annua lorda media",
+    "High Council for Financial Stability (HCSF), decision D-HCSF-2021-7, binding since January 2022: loan payments, insurance included, at most 35% of net income":
+      "Alto Consiglio per la stabilità finanziaria (HCSF), decisione D-HCSF-2021-7, vincolante da gennaio 2022: rate del mutuo, assicurazione inclusa, al massimo il 35% del reddito netto",
+    "HCSF decision D-HCSF-2021-7: banks may go above 35% for only 20% of their new loans, mostly first homes; we count 35% as the limit":
+      "Decisione D-HCSF-2021-7 dell’HCSF: le banche possono superare il 35% solo per il 20% dei nuovi mutui, soprattutto prime case; contiamo il 35% come limite",
+    "Our assumption: French banks usually ask for about 10% of the price as own funds, enough to pay the notary fees":
+      "Nostra ipotesi: le banche francesi chiedono di solito circa il 10% del prezzo come capitale proprio, quanto basta per le spese notarili",
+    "HCSF decision D-HCSF-2021-7: at most 25 years (27 for a new home)":
+      "Decisione D-HCSF-2021-7 dell’HCSF: al massimo 25 anni (27 per una casa nuova)",
+    "Most French home loans have a rate fixed for the whole loan (Banque de France)":
+      "Quasi tutti i mutui francesi hanno un tasso fisso per tutta la durata (Banque de France)",
+    "Notaires de France: buying an older home costs about 7% to 8% of the price in transfer taxes and notary fees (about 2% to 3% for a new home)":
+      "Notaires de France: comprare una casa usata costa circa il 7-8% del prezzo tra imposte di trasferimento e notaio (circa il 2-3% per una casa nuova)",
+    "Our assumption: an agent's fee of about 5% of the price when selling":
+      "Nostra ipotesi: una provvigione d’agenzia di circa il 5% del prezzo alla vendita",
+    "Central Bank of Ireland mortgage measures: first-time buyers may borrow up to 90% of the price":
+      "Regole sui mutui della Banca centrale d’Irlanda: chi compra la prima casa può chiedere fino al 90% del prezzo",
+    "Our assumption: a 30-year loan, common for first-time buyers in Ireland":
+      "Nostra ipotesi: un mutuo di 30 anni, comune per chi compra la prima casa in Irlanda",
+    "Our assumption: the rate is fixed for 4 years":
+      "Nostra ipotesi: il tasso è fisso per 4 anni",
+    "Our assumption: legal, valuation and survey fees of about 1% of the price":
+      "Nostra ipotesi: spese legali, di perizia e di ispezione di circa l’1% del prezzo",
+    "Our assumption: agent and legal fees of about 2% of the price when selling":
+      "Nostra ipotesi: spese di agenzia e legali di circa il 2% del prezzo alla vendita",
+    "Central Bank of Ireland mortgage measures (since January 2023): first-time buyers may borrow up to 4 times their yearly pay before tax; banks may go higher for some loans":
+      "Regole sui mutui della Banca centrale d’Irlanda (da gennaio 2023): chi compra la prima casa può chiedere fino a 4 volte lo stipendio annuo lordo; per alcuni mutui le banche possono andare oltre",
+    "Irish stamp duty on homes (Revenue): 1% up to €1 million":
+      "Imposta di bollo irlandese sulle case (Revenue): 1% fino a 1 milione di €",
+    "full-time employees aged 25 to 34, private firms of 10 or more: mean June pay times 12 plus bonuses":
+      "dipendenti a tempo pieno di 25-34 anni, imprese private con 10 o più addetti: paga media di giugno per 12 più bonus",
+    "people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage":
+      "persone di 25-34 anni con uno stipendio, part-time e parte dell’anno inclusi, stipendio annuo mediano",
+    "Our assumption: the loan payment at most 35% of take-home pay. Dutch lenders follow tables set each year by the government (Nibud housing-cost ratios) by income and rate; they are not modelled here":
+      "Nostra ipotesi: la rata al massimo il 35% dello stipendio netto. Le banche olandesi seguono tabelle fissate ogni anno dal governo per reddito e tasso (rapporti di costo abitativo del Nibud); qui non sono riprodotte",
+    "Dutch mortgage rules (Tijdelijke regeling hypothecair krediet): a loan of up to 100% of the home's value; the buying costs come from savings":
+      "Regole olandesi sui mutui (Tijdelijke regeling hypothecair krediet): un mutuo fino al 100% del valore della casa; le spese d’acquisto vengono dai risparmi",
+    "Dutch tax law (Wet IB 2001, art. 3.119c): mortgage interest is deductible only on a loan repaid in full within 30 years. The deduction itself is not counted here":
+      "Legge fiscale olandese (Wet IB 2001, art. 3.119c): gli interessi sono deducibili solo per un mutuo rimborsato per intero entro 30 anni. La deduzione in sé qui non è contata",
+    "Our assumption: the rate is fixed for 10 years, the most common Dutch choice":
+      "Nostra ipotesi: il tasso è fisso per 10 anni, la scelta più comune nei Paesi Bassi",
+    "Our assumption: notary, valuation and advice fees of about 1% of the price":
+      "Nostra ipotesi: spese di notaio, perizia e consulenza di circa l’1% del prezzo",
+    "Our assumption: agent fees of about 1.5% of the price when selling":
+      "Nostra ipotesi: spese d’agenzia di circa l’1,5% del prezzo alla vendita",
+    "Dutch transfer tax (Wet op belastingen van rechtsverkeer, art. 14): 2% on a home the buyer will live in":
+      "Imposta di trasferimento olandese (Wet op belastingen van rechtsverkeer, art. 14): 2% su una casa in cui l’acquirente vivrà",
+    "Dutch transfer tax, starters' exemption 2026 (art. 15, first paragraph, under p): a buyer under 35 pays none on a first home worth up to €555,000":
+      "Imposta di trasferimento olandese, esenzione per chi inizia 2026 (art. 15, comma 1, lettera p): chi ha meno di 35 anni non paga nulla su una prima casa fino a 555.000 €",
+    "employees aged 25 to 34, mean monthly salary at full time, times 12":
+      "dipendenti di 25-34 anni, stipendio mensile medio a tempo pieno, per 12",
     "Assumption: prices and rents rise with the central bank's inflation goal (euro area, US and UK 2%, India 4%, Switzerland under 2%, taken as 1%)":
       "Ipotesi: prezzi e affitti crescono con l’obiettivo d’inflazione della banca centrale (area euro, USA e Regno Unito 2%, India 4%, Svizzera sotto il 2%, preso come 1%)",
     "Assumption: savings left in the bank earn one point more than prices rise":

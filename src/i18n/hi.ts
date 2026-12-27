@@ -323,6 +323,7 @@ export const hi: Dictionary = {
   unPopulation: "संयुक्त राष्ट्र के आबादी के आँकड़े",
   unPopulationFull: "संयुक्त राष्ट्र, विश्व आबादी रिपोर्ट (World Population Prospects)",
   publishers: {
+    oecd_taxing_wages: "OECD", br_tax_law_2026: "ब्राज़ील का टैक्स कानून", cn_tax_law: "चीन का टैक्स कानून", ibge_sidra_5437: "ब्राज़ील का सांख्यिकी कार्यालय", cbs_prices: "नीदरलैंड्स का सांख्यिकी कार्यालय", cbs_housing_costs: "नीदरलैंड्स का सांख्यिकी कार्यालय", dvf_stats: "फ़्रांस का संपत्ति बिक्री रजिस्टर", carte_loyers: "फ़्रांस का पारिस्थितिकी मंत्रालय", cso_rppr: "आयरलैंड का सांख्यिकी कार्यालय", cso_rtb_rents: "Residential Tenancies Board", ecb_deposits_eu_west: "यूरोपीय सेंट्रल बैंक",
     ilostat: "संयुक्त राष्ट्र का श्रम संगठन", statcan: "कनाडा का सांख्यिकी कार्यालय", statcan_jvws: "कनाडा का सांख्यिकी कार्यालय", estat_japan: "जापान का सांख्यिकी ब्यूरो", japan_cpi: "जापान का सांख्यिकी ब्यूरो",
     eurostat: "यूरोस्टैट", eurostat_jvs: "यूरोस्टैट", eurostat_lci: "यूरोस्टैट", destatis_wage_index: "जर्मनी का सांख्यिकी कार्यालय", bls_jolts: "अमेरिका का श्रम सांख्यिकी ब्यूरो", bls_cpi: "अमेरिका का श्रम सांख्यिकी ब्यूरो", ons_vacancies: "ब्रिटेन का सांख्यिकी कार्यालय", ons_lfs: "ब्रिटेन का सांख्यिकी कार्यालय", ons_cpi: "ब्रिटेन का सांख्यिकी कार्यालय",
     oecd_wages: "OECD", oecd_cpi: "OECD", nbs_wages: "चीन का राष्ट्रीय सांख्यिकी ब्यूरो", worldbank: "विश्व बैंक", bis_rpp: "अंतरराष्ट्रीय निपटान बैंक (BIS)",
@@ -356,6 +357,9 @@ export const hi: Dictionary = {
     POL: { name: "पोलैंड", subject: "पोलैंड", object: "पोलैंड", in: "पोलैंड में" },
   },
   cities: {
+    // A country without open city prices is its own one place; the page names it as the country.
+    Austria: "ऑस्ट्रिया", Brazil: "ब्राज़ील", Canada: "कनाडा", China: "चीन", Spain: "स्पेन", Italy: "इटली", Japan: "जापान", Poland: "पोलैंड", Portugal: "पुर्तगाल", Sweden: "स्वीडन",
+    Paris: "पेरिस", Lyon: "ल्योन", Marseille: "मार्सेय", Toulouse: "तूलूज़", Bordeaux: "बोर्दो", Lille: "लील", Amsterdam: "एम्स्टर्डम", Rotterdam: "रॉटरडैम", "The Hague": "द हेग", Utrecht: "यूट्रेक्ट", Eindhoven: "आइंडहोवन", Dublin: "डबलिन", Cork: "कॉर्क", Galway: "गॉलवे", Limerick: "लिमरिक",
     Berlin: "बर्लिन", Bochum: "बोखुम", Bonn: "बॉन", Chemnitz: "केमनित्ज़", Cologne: "कोलोन", Dortmund: "डॉर्टमुंड", Dresden: "ड्रेसडेन", Duisburg: "डुइसबर्ग", "Düsseldorf": "डसेलडोर्फ़", Erfurt: "एरफ़र्ट", Frankfurt: "फ़्रैंकफ़र्ट", Hamburg: "हैम्बर्ग", Karlsruhe: "कार्ल्सरूहे", Leipzig: "लाइपज़िग", "Lübeck": "ल्यूबेक", Munich: "म्यूनिख", "Münster": "म्यूंस्टर", Potsdam: "पॉट्सडैम", Stuttgart: "श्टुटगार्ट", Wiesbaden: "वीसबाडेन",
     London: "लंदन", Birmingham: "बर्मिंघम", Leeds: "लीड्स", Glasgow: "ग्लासगो", Sheffield: "शेफ़ील्ड", Manchester: "मैनचेस्टर", Edinburgh: "एडिनबरा", Liverpool: "लिवरपूल", Bristol: "ब्रिस्टल", Cardiff: "कार्डिफ़", Leicester: "लेस्टर", Coventry: "कोवेंट्री", "Newcastle upon Tyne": "न्यूकैसल", Brighton: "ब्राइटन", Plymouth: "प्लिमथ", Southampton: "साउथैम्पटन", Portsmouth: "पोर्ट्समथ", Reading: "रेडिंग", Hull: "हल", Swansea: "स्वॉन्ज़ी", Oxford: "ऑक्सफ़ोर्ड", Cambridge: "कैम्ब्रिज", York: "यॉर्क", Norwich: "नॉरिच",
     Charlotte: "शार्लट", Austin: "ऑस्टिन", Orlando: "ऑरलैंडो", "San Antonio": "सैन एंटोनियो", Portland: "पोर्टलैंड", Sacramento: "सैक्रामेंटो", "Las Vegas": "लास वेगस", Pittsburgh: "पिट्सबर्ग", Nashville: "नैशविल", Raleigh: "रॉली", Essen: "एसेन", "Mönchengladbach": "मोंशेनग्लाडबाख", Wuppertal: "वुपरटाल",
@@ -661,7 +665,7 @@ export const hi: Dictionary = {
 
   buy: {
     heading: "क्या आप यह घर खरीद सकते हैं?",
-    home: { eur_per_sqm: "75 m² का फ़्लैट", chf_per_sqm: "75 m² का फ़्लैट", inr_per_sqft_carpet: "600 वर्ग फ़ुट का फ़्लैट", usd_typical_home: "आम घर", gbp_first_home: "पहली खरीद का आम घर" },
+    home: { eur_per_sqm: "75 m² का फ़्लैट", chf_per_sqm: "75 m² का फ़्लैट", inr_per_sqft_carpet: "600 वर्ग फ़ुट का फ़्लैट", usd_typical_home: "आम घर", gbp_first_home: "पहली खरीद का आम घर", eur_first_home: "आम पहला घर", eur_average_home: "औसत घर", own_typed: "घर" },
     costsAbout: (home, city, price, period) => `${city} में ${oblique(home)} की कीमत लगभग ${price} है (${period})।`,
     ownersSay: (city, price, period) => `${city} के आसपास के घर के मालिक एक आम घर की कीमत लगभग ${price} मानते हैं (${period})।`,
     lendersSay: (home, city, price, period) => `लोन देने वालों ने ${city} में ${oblique(home)} (दीवारों के अंदर का माप) की कीमत लगभग ${price} आँकी (${period})।`,
@@ -673,6 +677,7 @@ export const hi: Dictionary = {
     whoseCity: (p) => `${p.city} ${p.usa ? "के आसपास" : "में"} पूरे समय की नौकरी का वेतन, सभी उम्र (${p.year})`,
     whoseNation: (p) => `${p.where} पूरे समय की नौकरी का वेतन, ${p.from ? `उम्र ${p.from}–${p.to} साल` : `${p.to} साल तक की उम्र`} (${p.year})`,
     whoseIndia: (year) => `बड़े शहरों में नौकरीपेशा लोगों का औसत वेतन, सभी उम्र (${year})`,
+    whoseAll: (p) => `${p.where} पूरे समय की नौकरी का औसत वेतन, सभी उम्र (${p.year})`,
     payStart: "उदाहरण का वेतन",
     startCity: (city, year) => `${city}, सभी उम्र, ${year}`,
     startYoung: (p) => `${p.nation}, उम्र ${p.ages}, ${p.year}`,
@@ -682,6 +687,9 @@ export const hi: Dictionary = {
     pendingDetail: (source) => `शहरों के सरकारी घर दाम (${source}) दिखाने के लिए लिखित अनुमति का इंतज़ार है।`,
     typeHere: "कीमत लिखें",
     typePrice: "घर की कीमत लिखें",
+    typeRate: "अपने लोन की ब्याज दर लिखें",
+    ownRate: "लोन की सालाना ब्याज दर",
+    noRate: (country) => `${country} में नए होम लोन की कोई आधिकारिक औसत दर हम यहाँ नहीं दिखा सकते, इसलिए अपने बैंक की बताई दर लिखें।`,
     reach: (most, city) => `इस वेतन और बचत से आज ${city} में लगभग ${most} तक का घर लिया जा सकता है।`,
     reachNone: "अभी कोई घर बजट में नहीं आता: डाउन पेमेंट और फ़ीस बचत से ही देनी होती है।",
     clearPrice: "हटाएँ",
@@ -696,6 +704,7 @@ export const hi: Dictionary = {
     },
     isYear: (month) => `क्या यह सालाना रकम है? = ${month} प्रति माह`,
     writeLike: (like) => `पूरी रकम लिखें, जैसे ${like}`,
+    rateLike: (like) => `30% से कम सालाना दर लिखें, जैसे ${like}`,
     more: "मासिक बचत, दूसरी आमदनी, दूसरे लोन या होम लोन बदलें",
     rate: "लोन की ब्याज दर",
     rateNow: (rate) => `लोन की ब्याज दर *${rate}* सालाना`,
@@ -762,6 +771,9 @@ export const hi: Dictionary = {
     },
     typeRent: "खरीदने और किराये की तुलना के लिए किराया लिखें",
     averageRent: (own, rent) => `यह घर खरीदें तो महीने के ${own} लगेंगे; दो बेडरूम वाले घर का किराया ${rent} है`,
+    /** The Dutch and Irish rent: a city's average, the same whatever the price. */
+    cityAverageRent: (own, rent, city, renters) =>
+      renters ? `यह घर खरीदें तो महीने के ${own} लगेंगे; ${city} में किराये पर रहने वाले परिवार बीच के आंकड़े के हिसाब से ${rent} महीना देते हैं` : `यह घर खरीदें तो महीने के ${own} लगेंगे; ${city} में नए किरायेनामे का औसत मासिक किराया ${rent} है`,
     sameRent: "हर महीने किराये पर भी उतना ही खर्च, जितना खरीदने पर",
     rentDiff: (diff, less) => `किराये पर रहना खरीदने से हर महीने ${diff} ${less ? "सस्ता" : "महँगा"} है`,
     rentLine: (p) => {
@@ -772,6 +784,8 @@ export const hi: Dictionary = {
         asking_same_size: "उतने ही बड़े फ़्लैट के लिए माँगा जा रहा औसत किराया",
         three_bed_bills: "तीन बेडरूम वाले घर का बीच का किराया (बिल समेत), जो किरायेदार अभी देते हैं",
         three_rooms: "3 कमरों का किराया",
+        renters_pay: "शहर में किराये पर रहने वाले परिवार जो देते हैं, आवास सहायता के बाद बीच का आंकड़ा",
+        new_tenancies: "नए किरायानामों का औसत किराया",
       }[p.against];
       return `${p.city} में महीने का खर्च, ${p.currency} में। एक तरफ़ ${costs}, दूसरी तरफ़ ${against}${p.scaled ? "। किराया आपकी कीमत के हिसाब से घटाया-बढ़ाया गया है" : ""}।`;
     },
@@ -781,6 +795,7 @@ export const hi: Dictionary = {
     buyKey: (loan) => (loan ? "खरीदने पर: लोन और घर का खर्च" : "खरीदने पर: घर का खर्च"),
     rentKey: "किराये पर: किराया",
     differentHomes: "पहला घर अक्सर दो बेडरूम वाले फ़्लैट से बड़ा होता है। लंबे समय में क्या सस्ता पड़ेगा, यह देखने के लिए ऐसे ही घर का किराया लिखें।",
+    otherHomes: "यह किराया शहर के किरायेदार आम तौर पर देते हैं, ऐसे घर का किराया नहीं। लंबे समय में क्या सस्ता पड़ेगा, यह देखने के लिए ऐसे ही घर का किराया लिखें।",
     rateSaid: {
       yours: (rate) => `लोन की ब्याज दर: ${rate} सालाना, जो आपने खुद रखी है।`,
       usa: (rate, period) => `लोन की ब्याज दर: ${rate} सालाना। यह घर खरीदने के नए सामान्य लोन का अमेरिकी औसत है (${period}), जो हर अमेरिकी शहर पर लगाया गया है।`,
@@ -790,6 +805,7 @@ export const hi: Dictionary = {
     earnLabel: "किराये पर रहें, तो बचत कहाँ लगेगी",
     earnName: { fund: "शेयर फ़ंड", provident: "प्रोविडेंट फ़ंड (PF)", account: "बचत खाता" },
     earnSaid: (p) => `${p.name}: टैक्स से पहले ${p.rate} सालाना, ${p.from} (${p.period})।`,
+    earnFromOwn: { fund: "नई सावधि जमा का औसत", account: "नई सावधि जमा का औसत" },
     earnFrom: {
       DEU: { fund: "वित्त मंत्रालय के फ़ंड वाले उदाहरण से", account: "नई फ़िक्स्ड डिपॉज़िट (FD) का औसत" },
       GBR: { fund: "वित्तीय नियामक का टैक्स-मुक्त खातों के लिए बीच का अनुमान", account: "एक साल के फ़िक्स्ड बॉन्ड का औसत" },
@@ -851,6 +867,8 @@ export const hi: Dictionary = {
       USA: (city) => `30 साल के लोन की किस्त, साथ में ${city} का प्रॉपर्टी टैक्स और बीमा। बैंक रखरखाव नहीं गिनता।`,
       CHE: (_, rate) => `स्विस बैंक आज की दर से जाँच नहीं करते। वे ${rate} ब्याज (या आपकी दर ज़्यादा हो तो वह), रखरखाव और लोन का कुछ हिस्सा चुकाना जोड़ते हैं।`,
       IND: () => "लोन की किस्त।",
+      IRL: () => "आयरलैंड के बैंक लोन की रकम को टैक्स से पहले की सालाना कमाई से मिलाते हैं: पहली बार खरीदने वाले आम तौर पर उसकी 4 गुना तक रकम उधार ले सकते हैं।",
+      own: () => "लोन की किस्त, हर महीने बराबर किस्तों में चुकाई गई।",
     },
     timesLimit: (times, afterDebts, limit) => `आम सीमा आपके सालाना वेतन का ${times} गुना है${afterDebts ? " (दूसरे लोन घटाकर)" : ""}: ${limit}।`,
     beforeTax: "टैक्स से पहले के वेतन",
@@ -911,6 +929,10 @@ export const hi: Dictionary = {
     rateUsa: "यह औसत घर खरीदने के नए सामान्य लोन (बिना सरकारी बीमा वाले) का है। यह हर तिमाही छपता है, इसलिए कुछ महीने पुराना है। आपकी दर अलग हो सकती है।",
     rateSwiss: (test) => `बैंक आपको लगभग ${test} की दर पर परखते हैं। इससे नीचे स्लाइडर खिसकाने पर आपका खर्च बदलता है, बैंक का जवाब नहीं। यह औसत बैंकों की घोषित दरों का है; आपकी तय दर इससे कम हो सकती है।`,
     rateIndia: "भारत में ज़्यादातर होम लोन की दर बदलती रहती है, यानी घर खरीदने के बाद भी बदल सकती है। आपका बैंक इस औसत से कम या ज़्यादा दर बता सकता है। इस औसत में हाउसिंग फ़ाइनेंस कंपनियाँ शामिल नहीं हैं।",
+    rateNote: {
+      BRA: "ब्राज़ील के औसत में महंगाई या संदर्भ दर का वह समायोजन शामिल नहीं है जो ज़्यादातर लोन बकाया रकम में जोड़ते हैं, इसलिए असली लागत ज़्यादा है।",
+      CHN: "चीन का आंकड़ा हर तिमाही के आख़िरी महीने में नए निजी होम लोन का औसत है।",
+    },
     scoreTitle: (germany) => (germany ? "क्या मेरा क्रेडिट स्कोर (SCHUFA) मायने रखता है?" : "क्या क्रेडिट स्कोर मायने रखता है?"),
     schufa: "लोन देने से पहले बैंक इसे देख सकते हैं। SCHUFA का स्कोर 100 से 999 तक होता है:",
     schufaBands: {
@@ -930,6 +952,9 @@ export const hi: Dictionary = {
     assume: (rise, earn, sell) => `हमने माना है कि कीमतें और किराया हर साल ${rise} बढ़ते हैं, बचत पर ${earn} कमाई होती है और घर बेचने में ${sell} खर्च होता है। ये अनुमान हैं।`,
     flat: (years, text) => `अगर घर की कीमतें बिल्कुल न बढ़ें: ${years === null ? "किरायेदार ही आगे रहेगा" : `${text} साल बाद खरीदने वाला आगे होगा`}।`,
     cityRent: {
+      NLD: "शहर का किराया: किराये पर रहने वाले परिवार हर महीने जो देते हैं, आवास सहायता के बाद बीच का आंकड़ा। ज़्यादातर सरकारी सामाजिक घरों में रहते हैं; नया निजी किराया आम तौर पर ज़्यादा होता है।",
+      FRA: "शहर का किराया: किराये पर दिए जा रहे फ़्लैटों का प्रति m² किराया, शुल्क सहित (किराया नक्शा 2025)।",
+      IRL: "शहर का किराया: Residential Tenancies Board में दर्ज नए किरायानामों का औसत मासिक किराया।",
       DEU: "शहर का किराया: किराये के लिए खाली घरों का प्रति m² औसत माँगा गया किराया, हीटिंग और दूसरे बिल छोड़कर।",
       GBR: "शहर का किराया: दो बेडरूम वाले घर का औसत किराया। आम तौर पर पहला घर इससे बड़ा होता है।",
       USA: "शहर का किराया: तीन बेडरूम वाले घर का बीच का किराया (बिल समेत), जो किरायेदार अभी देते हैं।",
@@ -968,6 +993,7 @@ export const hi: Dictionary = {
       times: (n) => `${n} गुना`,
     },
     rules: {
+      buying_cost_share: "खरीदते समय टैक्स और फ़ीस, कीमत का हिस्सा", starter_price_limit: "35 साल से कम उम्र के खरीदार पहले घर पर इस कीमत तक ट्रांसफ़र टैक्स नहीं देते",
       max_payment_share_net: "हाथ में आने वाले वेतन से लोन पर अधिकतम खर्च", max_payment_share_gross: "टैक्स से पहले के वेतन से घर पर अधिकतम खर्च",
       max_debt_share_gross: "टैक्स से पहले के वेतन से घर और सभी लोन पर अधिकतम खर्च", max_loan_income_multiple: "सबसे बड़ा लोन, टैक्स से पहले के कितने साल के वेतन जितना",
       deposit_share: "डाउन पेमेंट, कीमत का हिस्सा", loan_years: "लोन की अवधि", fix_years: "कितने साल ब्याज दर वही रहती है", initial_repayment_share: "पहले साल में चुकाया जाने वाला लोन का हिस्सा",
@@ -1068,7 +1094,7 @@ export const hiPages: PagesDictionary = {
     same: { label: "लगभग उतना ही", text: "किराये और घर के चार्ट पर: बदलाव करीब 1% या उससे कम। वहाँ की छोटी पट्टियाँ दिखाती हैं कि बदलाव किस तरफ़ हुआ।" },
     canIBuy: (pending) => ({
       label: "घर खरीद पाएँगे?",
-      text: `डाउन पेमेंट जुड़ जाने के बाद लोन की रकम होती है: घर की कीमत, उस पर टैक्स और फ़ीस, और उसमें से आपकी बचत घटाकर। हम मानते हैं कि जब तक आप बचत करते हैं, तब तक कीमत और लोन की ब्याज दर वही रहती हैं। हाथ में आने वाला वेतन बिना बच्चों वाले अकेले व्यक्ति का है। ब्रिटेन और भारत में इसे टैक्स के स्लैब से निकाला गया है। जर्मनी, अमेरिका और स्विट्ज़रलैंड में इसे हर देश के टैक्स नियमों से कुछ वेतनों के लिए निकाला गया है, और बीच के वेतनों के लिए उन्हीं से अंदाज़ा लगाया गया है। इंग्लैंड और स्कॉटलैंड में खरीद पर लगने वाले टैक्स पहली बार घर खरीदने वालों के हिसाब से हैं। वेल्स में उन्हें कोई छूट नहीं मिलती। स्कॉटलैंड के वेतन पर स्कॉटलैंड के स्लैब से टैक्स लगाया गया है। ब्रिटेन का स्टूडेंट लोन तभी काटा जाता है जब आप उसे चुनें। स्विट्ज़रलैंड में 15 साल के अंदर लोन घटाकर कीमत के दो-तिहाई तक लाना होता है, बाकी बना रह सकता है। अमेरिका में प्रॉपर्टी टैक्स और बीमा की रकम वह है जो हर शहर के इलाके के घर के मालिकों ने 2025 में आम तौर पर चुकाई। अमेरिका में घर की कीमत वह बीच की कीमत है जो मालिक अपने घर की बताते हैं, उपनगरों समेत शहर के लिए (2025)। जर्मनी की कीमतें सरकारी मूल्यांकन बोर्डों से ली गई औसत बिक्री कीमतें हैं। ${pending ? "भारत के शहरों में घर की कीमतों के आँकड़े अभी तैयार किए जा रहे हैं: राष्ट्रीय आवास बैंक (NHB) को पुष्टि करनी है कि हम उसके सरकारी आँकड़े दिखा सकते हैं। तब तक कीमत आप खुद लिखते हैं; राज्य की स्टांप ड्यूटी और रजिस्ट्रेशन फ़ीस जोड़ी जाती है, जिनमें से कुछ अनुमान हैं।" : "भारत के शहरों की कीमतें राष्ट्रीय आवास बैंक (NHB) के ऋणदाताओं के प्रति वर्ग फ़ुट कारपेट एरिया मूल्यांकन हैं; राज्य की स्टांप ड्यूटी और रजिस्ट्रेशन फ़ीस जोड़ी जाती है, जिनमें से कुछ अनुमान हैं।"} कनाडा की लोन की ब्याज दरें भी जुटाई गई हैं, पर कनाडा यहाँ नहीं दिया गया है, क्योंकि उसके शहरों की कीमतें अभी हमारे पास नहीं हैं।`,
+      text: `डाउन पेमेंट जुड़ जाने के बाद लोन की रकम होती है: घर की कीमत, उस पर टैक्स और फ़ीस, और उसमें से आपकी बचत घटाकर। हम मानते हैं कि जब तक आप बचत करते हैं, तब तक कीमत और लोन की ब्याज दर वही रहती हैं। हाथ में आने वाला वेतन बिना बच्चों वाले अकेले व्यक्ति का है। ब्रिटेन और भारत में इसे टैक्स के स्लैब से निकाला गया है। जर्मनी, अमेरिका और स्विट्ज़रलैंड में इसे हर देश के टैक्स नियमों से कुछ वेतनों के लिए निकाला गया है, और बीच के वेतनों के लिए उन्हीं से अंदाज़ा लगाया गया है। इंग्लैंड और स्कॉटलैंड में खरीद पर लगने वाले टैक्स पहली बार घर खरीदने वालों के हिसाब से हैं। वेल्स में उन्हें कोई छूट नहीं मिलती। स्कॉटलैंड के वेतन पर स्कॉटलैंड के स्लैब से टैक्स लगाया गया है। ब्रिटेन का स्टूडेंट लोन तभी काटा जाता है जब आप उसे चुनें। स्विट्ज़रलैंड में 15 साल के अंदर लोन घटाकर कीमत के दो-तिहाई तक लाना होता है, बाकी बना रह सकता है। अमेरिका में प्रॉपर्टी टैक्स और बीमा की रकम वह है जो हर शहर के इलाके के घर के मालिकों ने 2025 में आम तौर पर चुकाई। अमेरिका में घर की कीमत वह बीच की कीमत है जो मालिक अपने घर की बताते हैं, उपनगरों समेत शहर के लिए (2025)। जर्मनी की कीमतें सरकारी मूल्यांकन बोर्डों से ली गई औसत बिक्री कीमतें हैं। ${pending ? "भारत के शहरों में घर की कीमतों के आँकड़े अभी तैयार किए जा रहे हैं: राष्ट्रीय आवास बैंक (NHB) को पुष्टि करनी है कि हम उसके सरकारी आँकड़े दिखा सकते हैं। तब तक कीमत आप खुद लिखते हैं; राज्य की स्टांप ड्यूटी और रजिस्ट्रेशन फ़ीस जोड़ी जाती है, जिनमें से कुछ अनुमान हैं।" : "भारत के शहरों की कीमतें राष्ट्रीय आवास बैंक (NHB) के ऋणदाताओं के प्रति वर्ग फ़ुट कारपेट एरिया मूल्यांकन हैं; राज्य की स्टांप ड्यूटी और रजिस्ट्रेशन फ़ीस जोड़ी जाती है, जिनमें से कुछ अनुमान हैं।"} नीदरलैंड्स, फ़्रांस और आयरलैंड के शहरों की कीमतें उनके सांख्यिकी दफ़्तरों और फ़्रांस में घरों की बिक्री के खुले रजिस्टर से आती हैं। जहाँ शहर की कोई खुली सरकारी कीमत नहीं है, वहाँ कीमत आप लिखते हैं; वेतन, टैक्स और, जापान को छोड़कर, लोन की दर फिर भी उसी देश के होते हैं, जबकि लोन की सीमाएँ और खरीद का खर्च हमारी अपनी धारणा है, जिसे ऐसा ही बताया गया है।`,
     }),
     rateUp: { label: "अगर ब्याज दर बढ़े तो", text: "तय दर वाले साल खत्म होने पर जो लोन बाकी रहता है, उसे बचे हुए सालों में दो अंक ऊँची दर पर चुकाने का हिसाब। यह एक परख है, भविष्यवाणी नहीं।" },
     rentOrBuy: { label: "किराया या खरीद", text: "इसमें ये शामिल नहीं हैं: दोनों तरफ़ का इनकम टैक्स, मकान के प्रबंधन की फ़ीस और घर बदलने का खर्च। कीमतों का बढ़ना और बचत पर कमाई अनुमान के तौर पर मानी गई हैं, ये भविष्यवाणी नहीं हैं। इनमें छोटा-सा बदलाव भी जवाब को कई साल आगे-पीछे कर देता है।" },
@@ -2186,6 +2212,88 @@ Wrangler (MIT या Apache 2.0)।
       "हमारा अनुमान: कीमत का 20% आपका अपना पैसा, और ऊपर से खरीद का सारा खर्च। जर्मनी का केंद्रीय बैंक (Deutsche Bundesbank), वित्तीय स्थिरता रिपोर्ट 2025: खरीदार औसतन पाँचवें हिस्से से थोड़ा ज़्यादा खुद लगाते हैं",
     "Our assumption: above 40% of take-home pay is too much. No law sets a limit; the regulator BaFin (notice 12/2026) counts 41% of new loans above 40% of income":
       "हमारा अनुमान: हाथ में आने वाले वेतन का 40% से ज़्यादा जाए तो यह बहुत है। कोई कानून सीमा तय नहीं करता। नियामक BaFin (सूचना 12/2026) के मुताबिक 41% नए लोन में किस्त आमदनी के 40% से ऊपर है",
+    "new home loans to households, all fixation periods (annualised agreed rate)":
+      "परिवारों को नए होम लोन, ब्याज दर तय रहने की सभी अवधियाँ (सालाना तय दर)",
+    "average full-time wage, all ages":
+      "पूरे समय की नौकरी का औसत वेतन, सभी उम्र",
+    "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay":
+      "हमारी धारणा, हर उस देश के लिए जिसका अपना नियम नहीं है: लोन की किस्त हाथ में आने वाले वेतन के 35% से ज़्यादा नहीं",
+    "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much":
+      "हमारी धारणा, हर उस देश के लिए जिसका अपना नियम नहीं है: हाथ में आने वाले वेतन के 40% से ज़्यादा बहुत है",
+    "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs":
+      "हमारी धारणा, हर उस देश के लिए जिसका अपना नियम नहीं है: कीमत का 20% अपना पैसा, साथ में खरीद का खर्च",
+    "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts":
+      "हमारी धारणा, हर उस देश के लिए जिसका अपना नियम नहीं है: 25 साल का लोन, हर महीने बराबर किस्तों में चुकाया गया",
+    "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years":
+      "हमारी धारणा, हर उस देश के लिए जिसका अपना नियम नहीं है: पहले 5 साल ब्याज दर वही रहती है",
+    "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home":
+      "हमारी धारणा, हर उस देश के लिए जिसका अपना नियम नहीं है: खरीदते समय टैक्स और फ़ीस कीमत का लगभग 5%; असली रकम इलाके और घर पर निर्भर है",
+    "Assumption: agent and legal fees of about 3% of the price when selling":
+      "धारणा: बेचते समय एजेंट और कानूनी फ़ीस कीमत का लगभग 3%",
+    "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)":
+      "धारणा: कीमतें और किराये केंद्रीय बैंक के महंगाई लक्ष्य के साथ बढ़ते हैं (यूरोपीय सेंट्रल बैंक, रिक्सबैंक, बैंक ऑफ़ कनाडा और बैंक ऑफ़ जापान 2%, पोलैंड का नेशनल बैंक 2.5%, ब्राज़ील का सेंट्रल बैंक 3%; चीन: सरकार का लगभग 2% का कीमत लक्ष्य)",
+    "new real-estate loans to households, market and regulated rates, without the inflation or reference-rate adjustment added to the balance":
+      "परिवारों को नए रियल एस्टेट लोन, बाज़ार और नियंत्रित दरें, बकाया में जुड़ने वाले महंगाई या संदर्भ दर के समायोजन के बिना",
+    "people aged 25 to 39 with work, average usual monthly earnings from the main job, times 12":
+      "25 से 39 साल के काम करने वाले लोग, मुख्य काम से आम मासिक कमाई का औसत, गुणा 12",
+    "new uninsured mortgage, rate fixed for 5 years or more":
+      "नया बिना बीमा वाला होम लोन, दर 5 साल या ज़्यादा के लिए तय",
+    "new personal housing loans (weighted average, quarter's last month)":
+      "नए निजी होम लोन (भारित औसत, तिमाही का आख़िरी महीना)",
+    "average wage in urban non-private units (state and large firms in towns), all ages":
+      "शहरी ग़ैर-निजी इकाइयों में औसत वेतन (शहरों में सरकारी और बड़ी कंपनियाँ), सभी उम्र",
+    "employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings":
+      "25 से 34 साल के कर्मचारी, अंशकालिक और साल के कुछ हिस्से वाले शामिल, सालाना कुल कमाई का औसत",
+    "High Council for Financial Stability (HCSF), decision D-HCSF-2021-7, binding since January 2022: loan payments, insurance included, at most 35% of net income":
+      "वित्तीय स्थिरता की उच्च परिषद (HCSF), निर्णय D-HCSF-2021-7, जनवरी 2022 से बाध्यकारी: बीमा सहित लोन की किस्तें शुद्ध आय के 35% से ज़्यादा नहीं",
+    "HCSF decision D-HCSF-2021-7: banks may go above 35% for only 20% of their new loans, mostly first homes; we count 35% as the limit":
+      "HCSF निर्णय D-HCSF-2021-7: बैंक अपने नए लोन में से सिर्फ़ 20% में 35% से ऊपर जा सकते हैं, ज़्यादातर पहले घर के लिए; हम 35% को सीमा मानते हैं",
+    "Our assumption: French banks usually ask for about 10% of the price as own funds, enough to pay the notary fees":
+      "हमारी धारणा: फ़्रांस के बैंक आम तौर पर कीमत का लगभग 10% अपना पैसा माँगते हैं, जो नोटरी फ़ीस के लिए काफ़ी है",
+    "HCSF decision D-HCSF-2021-7: at most 25 years (27 for a new home)":
+      "HCSF निर्णय D-HCSF-2021-7: ज़्यादा से ज़्यादा 25 साल (नए घर के लिए 27)",
+    "Most French home loans have a rate fixed for the whole loan (Banque de France)":
+      "फ़्रांस के ज़्यादातर होम लोन की दर पूरे लोन के लिए तय रहती है (बैंक ऑफ़ फ़्रांस)",
+    "Notaires de France: buying an older home costs about 7% to 8% of the price in transfer taxes and notary fees (about 2% to 3% for a new home)":
+      "नोटेयर्स दे फ़्रांस: पुराना घर खरीदने पर ट्रांसफ़र टैक्स और नोटरी फ़ीस में कीमत का लगभग 7% से 8% लगता है (नए घर पर लगभग 2% से 3%)",
+    "Our assumption: an agent's fee of about 5% of the price when selling":
+      "हमारी धारणा: बेचते समय एजेंट की फ़ीस कीमत का लगभग 5%",
+    "Central Bank of Ireland mortgage measures: first-time buyers may borrow up to 90% of the price":
+      "सेंट्रल बैंक ऑफ़ आयरलैंड के होम लोन नियम: पहली बार खरीदने वाले कीमत का 90% तक उधार ले सकते हैं",
+    "Our assumption: a 30-year loan, common for first-time buyers in Ireland":
+      "हमारी धारणा: 30 साल का लोन, जो आयरलैंड में पहली बार खरीदने वालों में आम है",
+    "Our assumption: the rate is fixed for 4 years":
+      "हमारी धारणा: दर 4 साल के लिए तय है",
+    "Our assumption: legal, valuation and survey fees of about 1% of the price":
+      "हमारी धारणा: कानूनी, मूल्यांकन और जाँच फ़ीस कीमत का लगभग 1%",
+    "Our assumption: agent and legal fees of about 2% of the price when selling":
+      "हमारी धारणा: बेचते समय एजेंट और कानूनी फ़ीस कीमत का लगभग 2%",
+    "Central Bank of Ireland mortgage measures (since January 2023): first-time buyers may borrow up to 4 times their yearly pay before tax; banks may go higher for some loans":
+      "सेंट्रल बैंक ऑफ़ आयरलैंड के होम लोन नियम (जनवरी 2023 से): पहली बार खरीदने वाले टैक्स से पहले की सालाना कमाई का 4 गुना तक उधार ले सकते हैं; कुछ लोन में बैंक ज़्यादा दे सकते हैं",
+    "Irish stamp duty on homes (Revenue): 1% up to €1 million":
+      "घरों पर आयरलैंड का स्टांप शुल्क (रेवेन्यू): 10 लाख यूरो तक 1%",
+    "full-time employees aged 25 to 34, private firms of 10 or more: mean June pay times 12 plus bonuses":
+      "25 से 34 साल के पूरे समय के कर्मचारी, 10 या ज़्यादा लोगों वाली निजी कंपनियाँ: जून का औसत वेतन गुणा 12, साथ में बोनस",
+    "people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage":
+      "25 से 34 साल के वेतन पाने वाले लोग, अंशकालिक और साल के कुछ हिस्से वाले शामिल, सालाना वेतन का बीच का आंकड़ा",
+    "Our assumption: the loan payment at most 35% of take-home pay. Dutch lenders follow tables set each year by the government (Nibud housing-cost ratios) by income and rate; they are not modelled here":
+      "हमारी धारणा: लोन की किस्त हाथ में आने वाले वेतन के 35% से ज़्यादा नहीं। नीदरलैंड्स के बैंक सरकार की हर साल तय तालिकाओं (Nibud आवास खर्च अनुपात) को आय और दर के हिसाब से मानते हैं; वे यहाँ नहीं जोड़ी गई हैं",
+    "Dutch mortgage rules (Tijdelijke regeling hypothecair krediet): a loan of up to 100% of the home's value; the buying costs come from savings":
+      "नीदरलैंड्स के होम लोन नियम (Tijdelijke regeling hypothecair krediet): घर की कीमत के 100% तक लोन; खरीद का खर्च बचत से आता है",
+    "Dutch tax law (Wet IB 2001, art. 3.119c): mortgage interest is deductible only on a loan repaid in full within 30 years. The deduction itself is not counted here":
+      "नीदरलैंड्स का टैक्स कानून (Wet IB 2001, धारा 3.119c): ब्याज की छूट सिर्फ़ उस लोन पर है जो 30 साल में पूरा चुकाया जाए। यह छूट यहाँ नहीं गिनी गई है",
+    "Our assumption: the rate is fixed for 10 years, the most common Dutch choice":
+      "हमारी धारणा: दर 10 साल के लिए तय है, नीदरलैंड्स में सबसे आम चुनाव",
+    "Our assumption: notary, valuation and advice fees of about 1% of the price":
+      "हमारी धारणा: नोटरी, मूल्यांकन और सलाह फ़ीस कीमत का लगभग 1%",
+    "Our assumption: agent fees of about 1.5% of the price when selling":
+      "हमारी धारणा: बेचते समय एजेंट फ़ीस कीमत का लगभग 1.5%",
+    "Dutch transfer tax (Wet op belastingen van rechtsverkeer, art. 14): 2% on a home the buyer will live in":
+      "नीदरलैंड्स का ट्रांसफ़र टैक्स (Wet op belastingen van rechtsverkeer, धारा 14): जिस घर में खरीदार खुद रहेगा उस पर 2%",
+    "Dutch transfer tax, starters' exemption 2026 (art. 15, first paragraph, under p): a buyer under 35 pays none on a first home worth up to €555,000":
+      "नीदरलैंड्स का ट्रांसफ़र टैक्स, नए खरीदारों की छूट 2026 (धारा 15, पहला पैरा, p): 35 साल से कम उम्र का खरीदार 5,55,000 यूरो तक के पहले घर पर कुछ नहीं देता",
+    "employees aged 25 to 34, mean monthly salary at full time, times 12":
+      "25 से 34 साल के कर्मचारी, पूरे समय पर औसत मासिक वेतन, गुणा 12",
     "Assumption: prices and rents rise with the central bank's inflation goal (euro area, US and UK 2%, India 4%, Switzerland under 2%, taken as 1%)":
       "हमारा अनुमान: कीमतें और किराया केंद्रीय बैंक के महँगाई लक्ष्य जितना बढ़ेंगे (यूरो क्षेत्र, अमेरिका और ब्रिटेन 2%, भारत 4%, स्विट्ज़रलैंड का लक्ष्य 2% से कम है, उसे 1% माना गया)",
     "Assumption: savings left in the bank earn one point more than prices rise":

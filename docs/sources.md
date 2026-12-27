@@ -22,9 +22,10 @@ Rebuild: `python3 pipeline/build.py` (downloads into `data/raw/`), or `--offline
 
 ## Home-affordability tool
 
-"Can I buy?" data covers Germany, the United Kingdom, the United States, Switzerland and India. India has no city price
-while the National Housing Bank switch is off (`ENABLE_NHB_RESIDEX`), so the calculator does not offer it. Canada's loan rates are
-collected, but Canada is not offered: there is no sourced city price. The Netherlands is not in the tool.
+"Can I buy?" covers all 18 countries, each in its own currency (27 Dec 2026). City prices: Germany, the United Kingdom,
+the United States, Switzerland, India (with `ENABLE_NHB_RESIDEX`), the Netherlands, France and Ireland. Every other country
+opens as the whole country: the reader types a price, and the verdict uses that country's pay, tax, loan rate and rules
+(`pipeline/own_currency.py`). Japan has no official home-loan rate that may be reproduced, so the reader types the rate too.
 Only official statistics, central banks, public registers and open data are used (25 Dec 2026). Licences, one entry per
 source: `data/manual/source_licences.json`. Definitions, examples and routes tested: `docs/comparability/home.md`.
 
@@ -42,7 +43,12 @@ source: `data/manual/source_licences.json`. Definitions, examples and routes tes
 | Income tax, National Insurance, purchase tax | GOV.UK (income tax, National Insurance, stamp duty), gov.wales (Land Transaction Tax), Scottish Budget 2026 to 2027 (LBTT), Scottish income tax and student loan repayment; Income Tax Department of India, new regime 2025-26 (read by a person, in `pipeline/sources/india_tax.py`) | `home_tax_bands.csv` | GBR, IND | Each tax year; India by hand |
 | US property tax and home insurance | US Census Bureau, ACS 1-year table files `B25103`, `B25077`, `B25141` | `home_us_costs.csv` | USA, 30 metros, 2025. Insurance is an estimate; property tax stops at $10,000 ("or more") | Yearly (`YEAR` in `census_homes.py`) |
 | City coordinates | GeoNames `cities15000` (CC BY 4.0) | `home_places.csv` | Every city of the tool | Downloaded once; delete the saved file to refresh |
-| Lending rules and buying costs | Named per row in `pipeline/home.py` | `home_rules.csv` | DEU, GBR, USA, IND, CHE | When a law or guideline changes |
+| Lending rules and buying costs | Named per row in `pipeline/home.py` | `home_rules.csv` | DEU, GBR, USA, IND, CHE; NLD, FRA, IRL and a labelled assumption for the rest (`pipeline/own_currency.py`) | When a law or guideline changes |
+| Own-currency countries: loan rate | ECB MIR `M.{CC}.B.A2C.A.R.A.2250.{currency}.N` new home loans to households, all fixation periods (AUT, ESP, FRA, IRL, ITA, NLD, POL, PRT, SWE); Banco Central do Brasil SGS (BRA, without the TR or IPCA indexation); People's Bank of China monetary policy report (CHN); Bank of Canada uninsured, fixed 5 years and over (CAN); none for JPN | `home_rates.csv` | Latest month or quarter | Monthly |
+| Own-currency countries: pay and take-home | OECD Taxing Wages 2025, gross and net at 50% to 250% of the average wage, single, no children (11 OECD countries, CC BY 4.0); computed from the 2026 law for BRA (INSS, IRPF, Lei 15.270) and CHN (social contributions, individual income tax), labelled estimates. Pay: OECD average wage, all ages, unless a young-adult series exists; IBGE SIDRA 5437, 25–39 (BRA); NBS urban non-private units (CHN) | `home_take_home.csv`, `home_pay.csv` | 2025 or newest | Yearly |
+| Netherlands city prices and rents | CBS StatLine 83625NED average sale price by municipality (Amsterdam, Rotterdam, The Hague, Utrecht, Eindhoven); 85950NED median net housing cost of renting households (all landlords, most are social tenants), CC BY 4.0 | `home_prices.csv`, `home_rents.csv` | 2019 to 2025 | Yearly |
+| France city prices and rents | DVF open sales register statistics (`stats_dvf.csv`, Licence Ouverte 2.0): median apartment € per m², last 24 months with data in every city; Marseille is the sales-weighted mean of its arrondissements (estimate). Carte des loyers 2025 (ecology ministry, ANIL, DHUP), modelled rent € per m² of a flat | `home_prices.csv`, `home_rents.csv` | Prices 2021 to 2026 (DVF keeps 5 years, so no 2019); rents 2025 | Twice a year; rent map yearly |
+| Ireland city prices and rents | CSO HPM07, rolling 12-month median price paid by first-time buyers (Dublin, Cork City, Galway City, Limerick City); CSO RIQ02, Residential Tenancies Board average rent of new tenancies, CC BY 4.0. RIQ02 lags: newest quarter Oct–Dec 2025 in Dec 2026 | `home_prices.csv`, `home_rents.csv` | 2019 to latest month or quarter | Monthly; rents quarterly |
 
 **Limits of the US and German figures.**
 - The US rate is for conventional loans, published by quarter and 6 to 9 months old.

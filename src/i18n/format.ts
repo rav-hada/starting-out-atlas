@@ -133,6 +133,15 @@ export function makeFormat(locale: string, t: Dictionary) {
      * twelve hundred, so it is refused; "1.234" is one thousand two hundred and thirty-four in every language.
      * Zero is an answer only where `zero` says so: no savings is a fact, no pay is a blank.
      */
+    /**
+     * A loan rate as typed: "2.75", "2,75", "0.5", ".5", "3" or "3.25 %", with either mark for the decimals, since a rate is never
+     * grouped. Up to three decimals; anything else ("2.7.5", "1e1", "abc") is refused.
+     */
+    readRate: (text: string): number | null => {
+      const bare = text.trim().replace(/\s*%$/, "");
+      if (!/^(?:\d{1,2}(?:[.,]\d{1,3})?|[.,]\d{1,3})$/.test(bare)) return null;
+      return Number(bare.replace(",", "."));
+    },
     read: (text: string, zero = false): number | null => {
       const bare = text.trim().replace(sides, "");
       if (decimal === "," && /^\d+,\d{3}$/.test(bare)) return null;

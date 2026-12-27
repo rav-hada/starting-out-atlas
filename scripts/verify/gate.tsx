@@ -38,8 +38,9 @@ const YEAR_TO: Record<Code, string> = { en: "year to", de: "Jahr bis", es: "año
 const FIELDS = { period_type: "string", period_label: "string", is_estimate: "boolean", is_provisional: "boolean", unit: "string", axis_baseline: "number" } as const;
 /** A change this small, in percent, may take at most this share of the trend chart's height. */
 export const SMALL = 4;
-/** Bytes an island is sent for each country, with about a tenth to spare. */
-const ISLAND_BUDGET = { job: 3300, paid: 8300 };
+/** Bytes an island is sent for each country, with about a tenth to spare. "Can I buy?" grew from five countries to
+ * eighteen in their own currency (take-home pay, rules and rates for each): about 8,800 a country. */
+const ISLAND_BUDGET = { job: 3300, paid: 9700 };
 const BROKEN = /NaN|undefined|Infinity|∞|\[object/;
 export const CLIFF = 0.14;
 
@@ -133,11 +134,11 @@ export function verify(input: Input): { errors: string[]; table: string[][]; dra
     if (x.metric && (row?.provisional === "1") !== x.metric.is_provisional) fail(`${c.iso3} second pay count: "provisional" is ${x.metric.is_provisional} on the site and ${row?.provisional} in pay_checks.csv`);
   }
   for (const c of home.countries) {
-    homeFigure(`${c.iso3} loan rate`, c.rate);
+    if (c.rate) homeFigure(`${c.iso3} loan rate`, c.rate);
     homeFigure(`${c.iso3} typical pay`, c.typical_pay);
     const newest = clean.home_rates.filter((r) => r.iso3 === c.iso3).map((r) => r.date).sort().at(-1);
     const early = clean.home_rates.some((r) => r.iso3 === c.iso3 && r.date === newest && r.provisional === "1");
-    if (c.rate.metric && early !== c.rate.metric.is_provisional) fail(`${c.iso3} loan rate: "provisional" is ${c.rate.metric.is_provisional} on the site and ${early} in home_rates.csv`);
+    if (c.rate?.metric && early !== c.rate.metric.is_provisional) fail(`${c.iso3} loan rate: "provisional" is ${c.rate.metric.is_provisional} on the site and ${early} in home_rates.csv`);
     for (const x of c.cities as (FullHomeFile["countries"][number]["cities"][number] & { metric?: Metric })[]) {
       if (x.value != null) homeFigure(`${c.iso3} ${x.name} price`, x);
       for (const [name, part] of [["rent", x.rent], ["pay", x.pay], ["costs", x.costs]] as const) if (part) homeFigure(`${c.iso3} ${x.name} ${name}`, part as { period_label: string; metric?: Metric });
@@ -561,7 +562,7 @@ export function verify(input: Input): { errors: string[]; table: string[][]; dra
     const said = sayPaid(L)({ data: paid, home: slimHome(home), checks: slimChecks(checks), about, passport: pass }).home;
     home.countries.forEach((c, i) => {
       const now = said.countries[i];
-      const pairs: [string, { period_label: string; metric: Metric }, string][] = [["loan rate", c.rate, now.rate.period_label], ["typical pay", c.typical_pay, now.typical_pay.period_label],
+      const pairs: [string, { period_label: string; metric: Metric }, string][] = [...(c.rate && now.rate ? [["loan rate", c.rate, now.rate.period_label] as [string, { period_label: string; metric: Metric }, string]] : []), ["typical pay", c.typical_pay, now.typical_pay.period_label],
         ...c.cities.flatMap((x, j) => (x.pay ? [[`${x.name} pay`, x.pay, now.cities[j].pay!.period_label] as [string, { period_label: string; metric: Metric }, string]] : []))];
       for (const [name, raw, label] of pairs) {
         const where = `${code} can I buy, ${c.iso3} ${name}`;
@@ -597,11 +598,11 @@ function audit({ job, home, checks }: Input, of: (iso: string, measure: string) 
     const check = checks.countries.find((c) => c.iso3 === iso)!.pay_check;
     const periods = grouped([
       ["Looking for work", label("jobless_per_1000")], ["new survey", fresh?.metric.period_label], ["Open jobs", label("seekers_per_100_openings")], ["Pay", label("real_pay_index_2019")],
-      ["Renting", label("rent_squeeze_index_2019")], ["Buying", loan?.metric.period_label], ["second pay count", check.metric.period_label], ["Can I buy: loan rate", homes?.rate.period_label], ["Can I buy: pay", homes?.typical_pay.period_label],
+      ["Renting", label("rent_squeeze_index_2019")], ["Buying", loan?.metric.period_label], ["second pay count", check.metric.period_label], ["Can I buy: loan rate", homes?.rate?.period_label], ["Can I buy: pay", homes?.typical_pay.period_label],
     ]);
     const all: [string, Metric | undefined][] = [
       ["job seekers", of(iso, "jobless_per_1000")?.metric], ["new survey", fresh?.metric], ["open jobs", of(iso, "seekers_per_100_openings")?.metric], ["pay", of(iso, "nominal_pay_index_2019")?.metric],
-      ["living costs", of(iso, "cpi_index_2019")?.metric], ["rents", of(iso, "rent_index_2019")?.metric], ["second pay count", check.metric], ["loan rate", homes?.rate.metric], ["typical pay", homes?.typical_pay.metric],
+      ["living costs", of(iso, "cpi_index_2019")?.metric], ["rents", of(iso, "rent_index_2019")?.metric], ["second pay count", check.metric], ["loan rate", homes?.rate?.metric], ["typical pay", homes?.typical_pay.metric],
     ];
     const having = (flag: "is_estimate" | "is_provisional") => all.filter(([, m]) => m?.[flag]).map(([what]) => what).join(", ");
     const flags = [`estimate: ${[having("is_estimate"), "renting, buying"].filter(Boolean).join(", ")}`, ...(having("is_provisional") ? [`provisional: ${having("is_provisional")}`] : [])].join("<br>");

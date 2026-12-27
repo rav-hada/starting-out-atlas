@@ -1,4 +1,31 @@
 iso3,rule,region,value,unit,estimate,source
+AUT,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+AUT,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+AUT,fix_years,,5,years,1,"Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+AUT,loan_years,,25,years,1,"Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+AUT,max_payment_share_net,,35,percent,1,"Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+AUT,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+AUT,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
+AUT,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+AUT,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
+BRA,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+BRA,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+BRA,fix_years,,5,years,1,"Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+BRA,loan_years,,25,years,1,"Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+BRA,max_payment_share_net,,35,percent,1,"Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+BRA,price_rent_growth,,3,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+BRA,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
+BRA,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+BRA,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
+CAN,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+CAN,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+CAN,fix_years,,5,years,1,"Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+CAN,loan_years,,25,years,1,"Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+CAN,max_payment_share_net,,35,percent,1,"Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+CAN,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+CAN,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
+CAN,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+CAN,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
 CHE,deposit_share,,20,percent,1,"Typical Swiss bank expectation: own funds of 20% of the price, as banks lend up to 80%"
 CHE,fix_years,,10,years,0,The rate shown is for a mortgage fixed for 10 years
 CHE,land_tax_share,GE,3,percent,0,Canton of Geneva registration duty (LDE art. 33): 3%; a rebate for lower-priced main homes (Casatax) is not counted
@@ -12,6 +39,15 @@ CHE,repay_down_years,,15,years,0,Swiss Bankers Association minimum requirements:
 CHE,selling_cost_share,,3,percent,1,"Typical Swiss agent fee paid by the seller, 2-3% of the price"
 CHE,test_rate,,5,percent,1,"Federal Office for Housing, on Swiss banks' usual test: whether you could still pay at a rate of about 5%"
 CHE,upkeep_share,,1,percent,1,"Federal Office for Housing, on Swiss banks' usual allowance for upkeep and running costs: 1% of the price a year"
+CHN,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+CHN,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+CHN,fix_years,,5,years,1,"Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+CHN,loan_years,,25,years,1,"Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+CHN,max_payment_share_net,,35,percent,1,"Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+CHN,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+CHN,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
+CHN,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+CHN,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
 DEU,agent_share,,3.57,percent,1,"Agent fee: by law (BGB sections 656c-656d) a buyer of a flat or house pays at most half; usually 3.57% of the price, VAT included, lower in some states (about 2.98% in Bremen and Hesse)"
 DEU,deposit_share,,20,percent,1,"Our assumption: own funds of 20% of the price, plus all buying costs. Deutsche Bundesbank, Financial Stability Report 2025: buyers put in a little more than a fifth on average"
 DEU,fix_years,,10,years,1,Our assumption: fixed for 10 years. The rate shown is for loans fixed for over 10 years; the borrower may leave after 10 years (BGB section 489)
@@ -38,6 +74,24 @@ DEU,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the c
 DEU,selling_cost_share,,3.57,percent,1,Assumption: the seller pays the same agent fee as the buyer
 DEU,stretched_payment_share_net,,40,percent,1,Our assumption: above 40% of take-home pay is too much. No law sets a limit; the regulator BaFin (notice 12/2026) counts 41% of new loans above 40% of income
 DEU,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
+ESP,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+ESP,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+ESP,fix_years,,5,years,1,"Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+ESP,loan_years,,25,years,1,"Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+ESP,max_payment_share_net,,35,percent,1,"Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+ESP,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+ESP,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
+ESP,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+ESP,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
+FRA,buying_cost_share,,7.5,percent,1,Notaires de France: buying an older home costs about 7% to 8% of the price in transfer taxes and notary fees (about 2% to 3% for a new home)
+FRA,deposit_share,,10,percent,1,"Our assumption: French banks usually ask for about 10% of the price as own funds, enough to pay the notary fees"
+FRA,fix_years,,25,years,1,Most French home loans have a rate fixed for the whole loan (Banque de France)
+FRA,loan_years,,25,years,0,HCSF decision D-HCSF-2021-7: at most 25 years (27 for a new home)
+FRA,max_payment_share_net,,35,percent,0,"High Council for Financial Stability (HCSF), decision D-HCSF-2021-7, binding since January 2022: loan payments, insurance included, at most 35% of net income"
+FRA,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+FRA,selling_cost_share,,5,percent,1,Our assumption: an agent's fee of about 5% of the price when selling
+FRA,stretched_payment_share_net,,35,percent,0,"HCSF decision D-HCSF-2021-7: banks may go above 35% for only 20% of their new loans, mostly first homes; we count 35% as the limit"
+FRA,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
 GBR,buying_fees,,1540,gbp,1,"Legal work, about £1,540 for a buyer (UK government, home buying and selling reform consultation). A survey and lender fees are not included"
 GBR,deposit_share,,10,percent,1,A 10% deposit. English Housing Survey 2025-26: 63% of first-time buyers put down less than 20%. 5% is possible at a higher rate
 GBR,fix_years,,5,years,0,The Bank of England rate shown is for loans fixed for 5 years
@@ -59,6 +113,71 @@ IND,tax_deduction,,75000,inr,0,"Income tax, new regime, tax year 2025-26: standa
 IND,tax_free_limit,,1200000,inr,0,"Income tax, new regime, tax year 2025-26: no tax up to Rs 12 lakh of taxable income; just above it, never more tax than the income over the limit"
 IND,typical_pay_month,,28808,inr,0,"Average monthly earnings of regular salaried employees in cities of over a million people, 2025 (statistics ministry MoSPI, labour force survey PLFS)"
 IND,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
+IRL,buying_cost_share,,1,percent,1,"Our assumption: legal, valuation and survey fees of about 1% of the price"
+IRL,deposit_share,,10,percent,0,Central Bank of Ireland mortgage measures: first-time buyers may borrow up to 90% of the price
+IRL,fix_years,,4,years,1,Our assumption: the rate is fixed for 4 years
+IRL,land_tax_share,,1,percent,0,Irish stamp duty on homes (Revenue): 1% up to €1 million
+IRL,loan_years,,30,years,1,"Our assumption: a 30-year loan, common for first-time buyers in Ireland"
+IRL,max_loan_income_multiple,,4,times,0,Central Bank of Ireland mortgage measures (since January 2023): first-time buyers may borrow up to 4 times their yearly pay before tax; banks may go higher for some loans
+IRL,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+IRL,selling_cost_share,,2,percent,1,Our assumption: agent and legal fees of about 2% of the price when selling
+IRL,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
+ITA,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+ITA,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+ITA,fix_years,,5,years,1,"Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+ITA,loan_years,,25,years,1,"Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+ITA,max_payment_share_net,,35,percent,1,"Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+ITA,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+ITA,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
+ITA,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+ITA,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
+JPN,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+JPN,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+JPN,fix_years,,5,years,1,"Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+JPN,loan_years,,25,years,1,"Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+JPN,max_payment_share_net,,35,percent,1,"Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+JPN,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+JPN,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
+JPN,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+JPN,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
+NLD,buying_cost_share,,1,percent,1,"Our assumption: notary, valuation and advice fees of about 1% of the price"
+NLD,deposit_share,,0,percent,0,Dutch mortgage rules (Tijdelijke regeling hypothecair krediet): a loan of up to 100% of the home's value; the buying costs come from savings
+NLD,fix_years,,10,years,1,"Our assumption: the rate is fixed for 10 years, the most common Dutch choice"
+NLD,land_tax_share,,2,percent,0,"Dutch transfer tax (Wet op belastingen van rechtsverkeer, art. 14): 2% on a home the buyer will live in"
+NLD,loan_years,,30,years,0,"Dutch tax law (Wet IB 2001, art. 3.119c): mortgage interest is deductible only on a loan repaid in full within 30 years. The deduction itself is not counted here"
+NLD,max_payment_share_net,,35,percent,1,Our assumption: the loan payment at most 35% of take-home pay. Dutch lenders follow tables set each year by the government (Nibud housing-cost ratios) by income and rate; they are not modelled here
+NLD,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+NLD,selling_cost_share,,1.5,percent,1,Our assumption: agent fees of about 1.5% of the price when selling
+NLD,starter_price_limit,,555000,eur,0,"Dutch transfer tax, starters' exemption 2026 (art. 15, first paragraph, under p): a buyer under 35 pays none on a first home worth up to €555,000"
+NLD,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+NLD,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
+POL,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+POL,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+POL,fix_years,,5,years,1,"Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+POL,loan_years,,25,years,1,"Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+POL,max_payment_share_net,,35,percent,1,"Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+POL,price_rent_growth,,2.5,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+POL,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
+POL,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+POL,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
+PRT,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+PRT,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+PRT,fix_years,,5,years,1,"Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+PRT,loan_years,,25,years,1,"Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+PRT,max_payment_share_net,,35,percent,1,"Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+PRT,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+PRT,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
+PRT,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+PRT,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
+SWE,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+SWE,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+SWE,fix_years,,5,years,1,"Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+SWE,loan_years,,25,years,1,"Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+SWE,max_payment_share_net,,35,percent,1,"Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+SWE,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+SWE,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
+SWE,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+SWE,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
 USA,closing_cost_share,,3,percent,1,US consumer regulator CFPB: closing costs are usually 2-5% of the price; we use 3%
 USA,deposit_share,,20,percent,1,"US consumer regulator CFPB: with 20% down, a conventional loan needs no private mortgage insurance"
 USA,fix_years,,30,years,1,The rate of the 30-year fixed mortgage never changes

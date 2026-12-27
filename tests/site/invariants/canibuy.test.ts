@@ -10,6 +10,9 @@ import { half } from "./oracle";
 import { broken } from "./strings";
 
 const data = loadHome();
+// Japan shows no average loan rate: the reader types one, here 2% a year.
+const shown = data.countries.find((x) => x.rate)?.rate;
+for (const c of data.countries) if (!c.rate && shown) c.rate = { ...shown, value: 2, steps: [] };
 const PLANS = ["plan2", "plan4", "plan5"] as const;
 const BETTER = { over: 0, tight: 1, ok: 2 } as const;
 const typed: Record<string, number[]> = { IND: [8_000_000, 25_000_000, 1_000_000_000] };
@@ -31,7 +34,8 @@ const cities = (c: home.Country) => {
   return [...picked.values()];
 };
 const typicalPrice = (city: home.City) => home.cityStart(city).price;
-const prices = (c: home.Country, city: home.City) => typed[c.iso3] ?? [typicalPrice(city)];
+// A country without open city prices is tested at a price a reader might type there.
+const prices = (c: home.Country, city: home.City) => typed[c.iso3] ?? [city.whole_country ? home.profileOf(c.iso3).priceErrorFallback : typicalPrice(city)];
 const basePay = (c: home.Country, city: any) => Math.round(city.pay ? city.pay.value / 12 : c.typical_pay.value);
 
 describe.each(data.countries)("$iso3", (c) => {
@@ -123,7 +127,7 @@ describe.each(data.countries)("$iso3", (c) => {
 
   it("names a dearest home that passes, and a slightly dearer one does not", () => {
     const faults: string[] = [];
-    const step = c.iso3 === "IND" ? 10_000 : 1_000;
+    const step = home.profileOf(c.iso3).priceStep;
     for (const city of cities(c)) {
       const pay0 = basePay(c, city);
       for (const [k, saved] of [[1, 6], [1, 40], [2, 20], [4, 200]]) {
@@ -157,7 +161,7 @@ describe.each(LANGS)("formatted outputs in %s", (code) => {
     const faults: string[] = [];
     for (const c of data.countries) {
       for (const city of cities(c)) {
-        for (const price of typed[c.iso3] ?? [typicalPrice(city), 1]) {
+        for (const price of [...prices(c, city), 1]) {
           const input = { city, price, pay: basePay(c, city), savings: half(price * 0.1), monthly: 1, debts: 0 };
           const a = home.assess(c, input);
           const said = [home.cash(L, c.iso3, a.payment), home.cash(L, c.iso3, a.short), home.cash(L, c.iso3, price), home.cash(L, c.iso3, 999_999_999.9), home.roughly(L, c.iso3, a.loan), home.verdict(L, c.iso3, a, true).title, home.verdict(L, c.iso3, a).title, home.waiting(L, a.months ?? 0), home.sizeFor(L, city, price) ?? "", home.homePublishers(L, c, [city])];

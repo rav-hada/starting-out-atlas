@@ -236,7 +236,7 @@ def build(raw_dir: Path = RAW, clean_dir: Path = CLEAN, public_dir: Path = PUBLI
         doc = schemas.HomeAffordability.model_validate(home.make(t, built, home.SOURCES)).model_dump(
             mode="json", exclude_none=True)
         write_public(public_dir / "home-affordability.json", doc)
-        print("home-affordability: " + "; ".join(f"{c['name']} {len(c['cities'])} cities, rate {c['rate']['value']}%"
+        print("home-affordability: " + "; ".join(f"{c['name']} {len(c['cities'])} cities, rate {c['rate']['value'] if 'rate' in c else 'typed'}%"
                                                  for c in doc["countries"]))
     if all(n in t for n in price_checks.TABLES):
         unread = [iso for iso in COUNTRIES if iso not in {r["iso3"] for r in t["inflation_methods"]}]

@@ -242,7 +242,10 @@ HOME = ROOT / "public" / "data" / "home-affordability.json"
 PRICE = {"USA": ("$", "each city with its suburbs, median value of owned homes as their owners report it, whole home"), "DEU": ("€", "average sale price of flats, per m²"),
          "CHE": ("CHF ", "the middle sale price of flats, per m²"),
          "GBR": ("£", "average price first-time buyers paid, whole home"),
-         "IND": ("₹", "average bank valuation of flats, per sq ft of floor area inside the walls")}
+         "IND": ("₹", "average bank valuation of flats, per sq ft of floor area inside the walls"),
+         "NLD": ("€", "average sale price of existing homes, whole home"),
+         "FRA": ("€", "median sale price of flats, per m² (Marseille: our sales-weighted mean of its districts)"),
+         "IRL": ("€", "median price first-time buyers paid, rolling 12 months, whole home")}
 RATE_NOTE = {"GBR": "A smaller deposit costs more: the tool uses the bank's own figure for each size of deposit.",
              "CHE": "This is the average of the rates banks advertise; the agreed rate can be lower.",
              "IND": "Specialist housing lenders are not included; the figure is provisional."}

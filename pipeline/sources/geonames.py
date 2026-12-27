@@ -9,7 +9,7 @@ from .archive import archive
 
 SOURCE = {"id": "geonames", "name": "GeoNames, city coordinates (CC BY 4.0)", "url": "https://www.geonames.org/"}
 URL = "https://download.geonames.org/export/dump/cities15000.zip"
-ISO2 = {"USA": "US", "DEU": "DE", "CHE": "CH", "IND": "IN", "GBR": "GB"}
+ISO2 = {"USA": "US", "DEU": "DE", "CHE": "CH", "IND": "IN", "GBR": "GB", "NLD": "NL", "FRA": "FR", "IRL": "IE"}
 # Names the price sources use -> GeoNames' own. Suburbs of Kolkata are not listed there apart from it.
 NAMES = {("DEU", "Frankfurt"): "Frankfurt am Main", ("IND", "Bidhan Nagar"): "Kolkata", ("IND", "New Town Kolkata"): "Kolkata",
          ("IND", "Kalyan Dombivali"): "Kalyan", ("IND", "Vasai Virar"): "Virar", ("IND", "Mira Bhayander"): "Bhayandar",

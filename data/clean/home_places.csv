@@ -8,6 +8,12 @@ DEU,Lübeck,53.87,10.69,geonames
 DEU,Münster,51.96,7.63,geonames
 DEU,Potsdam,52.4,13.07,geonames
 DEU,Wuppertal,51.26,7.15,geonames
+FRA,Bordeaux,44.84,-0.58,geonames
+FRA,Lille,50.63,3.06,geonames
+FRA,Lyon,45.75,4.85,geonames
+FRA,Marseille,43.3,5.38,geonames
+FRA,Paris,48.85,2.35,geonames
+FRA,Toulouse,43.6,1.44,geonames
 GBR,Birmingham,52.48,-1.9,geonames
 GBR,Brighton,50.83,-0.14,geonames
 GBR,Bristol,51.46,-2.6,geonames
@@ -82,6 +88,15 @@ IND,Vadodara,22.3,73.21,geonames
 IND,Vasai Virar,19.46,72.81,geonames
 IND,Vijayawada,16.51,80.65,geonames
 IND,Visakhapatnam,17.68,83.2,geonames
+IRL,Cork,51.9,-8.47,geonames
+IRL,Dublin,53.33,-6.25,geonames
+IRL,Galway,53.27,-9.05,geonames
+IRL,Limerick,52.66,-8.62,geonames
+NLD,Amsterdam,52.37,4.89,geonames
+NLD,Eindhoven,51.44,5.48,geonames
+NLD,Rotterdam,51.92,4.48,geonames
+NLD,The Hague,52.08,4.3,geonames
+NLD,Utrecht,52.09,5.12,geonames
 USA,Atlanta,33.75,-84.39,geonames
 USA,Austin,30.27,-97.74,geonames
 USA,Baltimore,39.29,-76.61,geonames

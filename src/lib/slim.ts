@@ -117,7 +117,7 @@ function only<T extends object, K extends keyof T>(from: T, ...keys: K[]): Pick<
 export function slimHome(home: HomeFile): WireHomeFile {
   const used = new Set(
     home.countries.flatMap((c) => [
-      c.rate.source_id, c.typical_pay.source_id, ...c.tax_bands.map((b) => b.source_id), ...c.take_home.map((h) => h.source_id),
+      c.rate?.source_id, c.typical_pay.source_id, ...c.tax_bands.map((b) => b.source_id), ...c.take_home.map((h) => h.source_id),
       ...c.savings_returns.map((r) => r.source_id), ...c.cities.flatMap((x) => [x.source_id, x.rent?.source_id, x.costs?.source_id, x.pay?.source_id]),
     ]),
   );
@@ -128,7 +128,7 @@ export function slimHome(home: HomeFile): WireHomeFile {
       return {
         ...only(c, "iso3", "name", "currency", "rules_checked"),
         ...(cov ? { coverage: cov } : {}),
-        rate: { ...only(c.rate, "value", "period_label", "product", "value_2019", "source_id", "metric"), steps: c.rate.steps.map((x) => only(x, "loan_share", "value")) },
+        rate: c.rate && { ...only(c.rate, "value", "period_label", "product", "value_2019", "source_id", "metric"), steps: c.rate.steps.map((x) => only(x, "loan_share", "value")) },
         typical_pay: only(c.typical_pay, "value", "age", "who", "period_label", "source_id", "metric"),
         savings_returns: c.savings_returns.map((r) => only(r, "kind", "rate", "period_label", "source_id")),
         tax_bands: c.tax_bands.map((b) => only(b, "kind", "region", "over", "rate", "cap", "estimate", "period_label", "source_id")),
@@ -136,8 +136,8 @@ export function slimHome(home: HomeFile): WireHomeFile {
         take_home: c.take_home.map((h, i) => (c.take_home.findIndex((x) => x.region === h.region) === i ? only(h, "region", "gross", "net", "period_label", "source_id") : only(h, "region", "gross", "net"))),
         rules: c.rules.map((r) => only(r, "rule", "region", "value", "unit", "estimate")),
         cities: c.cities.map((x) => ({
-          ...only(x, "name", "region", "unit", "value", "value_2019", "typical_size_sqm", "estimate", "period_label", "source_id", "lat", "lon"),
-          rent: x.rent && only(x.rent, "value", "unit", "period_label", "source_id"),
+          ...only(x, "name", "region", "unit", "whole_country", "value", "value_2019", "typical_size_sqm", "estimate", "period_label", "source_id", "lat", "lon"),
+          rent: x.rent && only(x.rent, "value", "unit", "period_label", "source_id", "metric", "estimate"),
           costs: x.costs && only(x.costs, "property_tax_share", "property_tax_at_least", "insurance_year", "period_label", "source_id"),
           pay: x.pay && only(x.pay, "value", "period_label", "source_id", "metric"),
         })),

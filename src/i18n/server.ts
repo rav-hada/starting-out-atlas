@@ -34,7 +34,7 @@ export function dataTexts(): string[] {
   const [paid, home, checks] = [loadStep("getting-paid"), loadHome(), loadPriceChecks()];
   return [...new Set([
     ...paid.comparison.filter((s) => (METHOD as readonly string[]).includes(s.measure)).flatMap((s) => [s.national_definition, s.adjustment]),
-    ...home.countries.flatMap((c) => [c.rate.product, c.typical_pay.who, ...c.rules.map((r) => r.source)]),
+    ...home.countries.flatMap((c) => [...(c.rate ? [c.rate.product] : []), c.typical_pay.who, ...c.rules.map((r) => r.source)]),
     ...checks.countries.flatMap((c) => [
       c.office, c.pay_check.who, ...(c.note ? [c.note] : []),
       ...[...c.counts, ...c.leaves_out].flatMap((f) => [f.label, ...(f.means ? [f.means] : [])]),
@@ -80,12 +80,12 @@ export const sayPaid = (L: PageLang) => ({ data, home, checks, ...rest }: WirePa
       countries: countries(L, home.countries).map((c) => ({
         ...c,
         rules_checked: L.f.period(c.rules_checked),
-        rate: when({ ...c.rate, metric: lock(c.rate.metric, `${c.iso3} loan rate`), product: d(c.rate.product) }),
+        rate: c.rate && when({ ...c.rate, metric: lock(c.rate.metric, `${c.iso3} loan rate`), product: d(c.rate.product) }),
         typical_pay: when({ ...c.typical_pay, metric: lock(c.typical_pay.metric, `${c.iso3} typical pay`), who: d(c.typical_pay.who) }),
         tax_bands: c.tax_bands.map(when),
         take_home: c.take_home.map(when),
         savings_returns: c.savings_returns.map(when),
-        cities: c.cities.map((x) => ({ ...when(x), rent: x.rent && when(x.rent), costs: x.costs && when(x.costs), pay: x.pay && when(x.pay) })),
+        cities: c.cities.map((x) => ({ ...when(x), rent: x.rent && { ...when(x.rent), estimate: !!x.rent.metric?.is_estimate }, costs: x.costs && when(x.costs), pay: x.pay && when(x.pay) })),
       })),
     },
     checks: {
