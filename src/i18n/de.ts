@@ -674,6 +674,7 @@ export const de: Dictionary = {
       price: "Kaufpreis", pay: "Bruttogehalt im Monat", savings: "Erspartes", monthly: "Du sparst im Monat", rent: "Deine Miete im Monat",
       second: "Brutto der zweiten Person im Monat", debts: "Andere Kreditraten im Monat", running: "Kosten der Immobilie im Monat",
     },
+    isYear: (month) => `Ist das ein Jahresgehalt? = ${month} im Monat`,
     writeLike: (like) => `Schreib den vollen Betrag, z. B. ${like}`,
     more: "Sparrate, Zweitgehalt, Schulden oder Kredit ändern",
     rate: "Kreditzins",

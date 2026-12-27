@@ -2,7 +2,7 @@
  * "Can I buy this home?": one row of questions, one verdict, three numbers, and one of three views. Every explanation is in
  * the drawer behind the footer's "Details". Where a city has no official price, the reader types one first.
  */
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 import { AlertIcon, CELL, ChartSection, Controls, FIELD, Footer, Heading, LINED, LINK, Piece, Plot, Segmented, Select, Scale, Subtitle, marksTo, fitted } from "@/components/Chart";
 import { FILL, TEXT, WRONG } from "@/lib/tones";
@@ -47,8 +47,8 @@ function tidy(L: Lang, iso: HomeIso, text: string | undefined): string | undefin
 }
 
 /** An amount box: an example or a sourced figure in grey, until the reader types over it. */
-function Amount({ iso, id, label, text, start, bad, put, className, grouped, slider }: {
-  iso: HomeIso; id: Field; label: string; text: string | undefined; start: string; bad: boolean; put: (v: string | undefined) => void; className?: string; grouped?: boolean; slider?: ReactNode;
+function Amount({ iso, id, label, text, start, bad, put, className, grouped, slider, nudge }: {
+  iso: HomeIso; id: Field; label: string; text: string | undefined; start: string; bad: boolean; put: (v: string | undefined) => void; className?: string; grouped?: boolean; slider?: ReactNode; nudge?: ReactNode;
 }) {
   const L = useLang();
   const profile = profileOf(iso);
@@ -71,13 +71,14 @@ function Amount({ iso, id, label, text, start, bad, put, className, grouped, sli
           maxLength={14}
           style={fitted(text, widePrefix ? 66 : 42, "var(--text-row)")}
           aria-invalid={bad}
-          aria-describedby={bad ? `${id}-help` : undefined}
+          aria-describedby={bad || nudge ? `${id}-help` : undefined}
           className={cn(grouped ? "sheet-input" : FIELD, widePrefix ? "pl-[52px]" : "pl-[28px]", "placeholder:text-ink-subtle placeholder:opacity-100")}
         />
       </span>
       {/* Under the box and as wide, and above a message, so two sliders side by side stay level. */}
       {slider}
       {bad && <p id={`${id}-help`} role="alert" className={cn("mt-1 self-start text-note", WRONG)}><AlertIcon /><span>{L.t.buy.writeLike(like)}</span></p>}
+      {!bad && nudge && <p id={`${id}-help`} role="status" className="mt-1 self-start text-note text-ink-muted">{nudge}</p>}
     </div>
   );
 }
@@ -385,13 +386,6 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   const [view, setView] = useKept<View>("buy-view", "rent");
   const [earn, setEarn] = useKept<Earn>("buy-earn", "fund");
   const [shared, setShared] = useState(false);
-  // Each press of the link to a cheaper city, also when that view is already open.
-  const [jumps, setJumps] = useState(0);
-  const viewed = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    // The switch above the view comes along, so the reader sees which of the three this is.
-    if (jumps) viewed.current?.previousElementSibling?.scrollIntoView({ block: "start", behavior: lessMotion() ? "auto" : "smooth" });
-  }, [jumps]);
   // Kept per country: the money differs, and coming back should lose nothing.
   const [typed, setTyped] = useKept<Partial<Record<HomeIso, Mine>>>("buy-typed", {}, (all) =>
     Object.fromEntries(Object.entries(all).map(([at, mine]) => [at, { ...mine, ...Object.fromEntries(AMOUNTS.filter((id) => mine[id] !== undefined).map((id) => [id, asDigits(L.f.read, mine[id])])) }])));
@@ -434,11 +428,20 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   const start: Record<Field, string> = { ...example, price: priced ? plain(typical.price) : "", rent: cityRent === null ? "" : plain(cityRent), second: "0", debts: "0", running: plain(estimate) };
   const value: Record<Field, number | null> = { price, pay, savings, monthly, rent, second, debts, running };
   const wrong = (id: Field) => value[id] === null && !((id === "rent" || id === "price") && mine[id] === undefined);
+  const exPayNum = L.f.read(example.pay, true) ?? 1e3;
+  // A pay far above a month's example is most likely a year's pay typed in the monthly box: offer a twelfth of it.
+  const yearly = mine.pay !== undefined && pay !== null && pay > 4 * exPayNum ? Math.round(pay / 12) : null;
+  const nudges: Partial<Record<Field, ReactNode>> = yearly === null ? {} : {
+    pay: (
+      <button type="button" data-yearly-pay className="text-left underline decoration-1 underline-offset-4 hover:text-ink" onClick={() => put({ pay: plain(yearly) })}>
+        {words.isYear(money(yearly))}
+      </button>
+    ),
+  };
   const amount = (id: Field, label: string, className?: string, grouped?: boolean, slider?: ReactNode) => (
-    <Amount iso={iso} id={id} label={label} text={mine[id]} start={start[id]} bad={wrong(id)} put={(v) => put({ [id]: v })} className={className} grouped={grouped} slider={slider} />
+    <Amount iso={iso} id={id} label={label} text={mine[id]} start={start[id]} bad={wrong(id)} put={(v) => put({ [id]: v })} className={className} grouped={grouped} slider={slider} nudge={nudges[id]} />
   );
   const tilt = useMetallicTilt(2);
-  const exPayNum = L.f.read(example.pay, true) ?? 1e3;
   const exSavNum = L.f.read(example.savings, true) ?? 1e4;
   // Each slider's end comes from where this city starts, never from what is typed or dragged, so it holds still under a finger.
   // A typed amount beyond it puts the thumb at the end and stays as typed.
@@ -792,7 +795,7 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
       {a && price && v && (
         <div className="verdict-actions">
           {v.tone === "worse" && near && near.cities.length > 0 && (
-            <button type="button" className="verdict-jump" data-jump-near onClick={() => swap("view", () => { setView("near"); setJumps((n) => n + 1); })}>
+            <button type="button" className="verdict-jump" data-jump-near onClick={() => goTo(near.cities[0].name, near.cities[0].price)}>
               <span aria-hidden className="verdict-jump-dot" />
               <span>{(near.now ? words.flipsBlue : words.loanFitsCity)(cityName(L, near.cities[0].name), money(near.cities[0].price))}</span>
               <span aria-hidden>→</span>
@@ -813,7 +816,7 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
         <>
           <Segmented label={words.lookAt} options={views.map((id) => ({ id, label: words.views[id] }))} value={shown} pick={(v) => swap("view", () => setView(v))} className="mt-g1 scroll-mt-g2 sm:w-[520px]" />
 
-          <div ref={viewed} className="mt-g3" data-view={shown} data-view-body>
+          <div className="mt-g3" data-view={shown} data-view-body>
             {shown === "rent" && <RentView c={c} iso={iso} city={city} price={price} a={a} rent={rent} cityRent={cityRent} typed={mine.rent !== undefined} priced={mine.price !== undefined} ownRate={mine.rate !== undefined} earn={earn} setEarn={setEarn} field={amount("rent", words.field.rent, "mt-g2 w-full sm:w-[232px]")} />}
             {shown === "time" && <TimeView c={c} iso={iso} price={price} a={a} sure={v!.tone === "better"} />}
             {shown === "near" && near && <NearView iso={iso} city={city} c={c} price={price} priced={typedPrice !== undefined} near={near} already={v!.tone === "better"} loanFits={a.payOk && a.left >= 0} untouched={untouched} goTo={goTo} />}

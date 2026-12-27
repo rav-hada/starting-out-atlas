@@ -1,5 +1,4 @@
-// Cloudflare Workers static assets and one function, POST /api/feedback (docs/feedback.md). Present for later;
-// nothing is deployed (AGENTS.md rule 7).
+// Cloudflare Workers static assets and one function, POST /api/feedback (docs/feedback.md), served at atlas.gauravhada.com.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "starting-out-atlas",
@@ -15,5 +14,7 @@
   "ratelimits": [{ "name": "FEEDBACK_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }],
   // Off so that no request, and so no reader's address, is kept. Leave them off.
   "observability": { "enabled": false },
-  "logpush": false
+  "logpush": false,
+  "workers_dev": false,
+  "routes": [{ "pattern": "atlas.gauravhada.com", "custom_domain": true }]
 }

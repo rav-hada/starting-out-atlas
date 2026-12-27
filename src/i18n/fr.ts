@@ -701,6 +701,7 @@ export const fr: Dictionary = {
       price: "Prix du logement", pay: "Salaire mensuel brut", savings: "Épargne", monthly: "Tu épargnes par mois", rent: "Ton loyer par mois",
       second: "Salaire mensuel brut de l’autre personne", debts: "Autres prêts remboursés par mois", running: "Frais du logement par mois",
     },
+    isYear: (month) => `C’est un salaire annuel ? = ${month} par mois`,
     writeLike: (like) => `Écris-le en entier, comme ${like}`,
     more: "Changer épargne, second salaire, dettes ou prêt",
     rate: "Taux du prêt",

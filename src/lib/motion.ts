@@ -36,11 +36,20 @@ export function swap(part: Part, change: () => void) {
   }
   if (document.startViewTransition) {
     root.dataset.swap = part;
-    const mine = document.startViewTransition(() => flushSync(update));
+    let mine: ViewTransition;
+    try {
+      mine = document.startViewTransition(() => flushSync(update));
+    } catch {
+      // The browser could not start one (a hidden tab, say): change the page without it.
+      delete root.dataset.swap;
+      return flushSync(update);
+    }
     latest = mine;
-    // A newer change cuts this one short; the page itself is already right.
-    mine.ready.catch(() => {});
-    void mine.finished.finally(() => {
+    // A newer change cuts this one short (Chromium rejects with InvalidStateError); the page itself is already right.
+    const quiet = () => {};
+    mine.ready.catch(quiet);
+    mine.updateCallbackDone.catch(quiet);
+    mine.finished.catch(quiet).finally(() => {
       if (latest === mine) delete root.dataset.swap;
     });
     return;

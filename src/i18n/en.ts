@@ -796,6 +796,7 @@ export const en = {
       price: "Home price", pay: "Monthly pay before tax", savings: "Savings", monthly: "You save each month", rent: "Your rent a month",
       second: "Second person’s monthly pay before tax", debts: "Other loans you repay each month", running: "Cost of the home each month",
     },
+    isYear: (month: string) => `Is this a year? = ${month} a month`,
     writeLike: (like: string) => `Write it in full, like ${like}`,
     more: "Change monthly saving, second income, debts or loan",
     rate: "Loan rate",

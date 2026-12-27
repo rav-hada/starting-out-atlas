@@ -702,6 +702,7 @@ export const it: Dictionary = {
       price: "Prezzo della casa", pay: "Stipendio lordo al mese", savings: "Risparmi", monthly: "Risparmi ogni mese", rent: "Il tuo affitto al mese",
       second: "Stipendio lordo mensile di una seconda persona", debts: "Rate di altri prestiti ogni mese", running: "Spese per la casa ogni mese",
     },
+    isYear: (month: string) => `È lo stipendio annuo? = ${month} al mese`,
     writeLike: (like: string) => `Scrivi la cifra intera, tipo ${like}`,
     more: "Cambia risparmio mensile, secondo reddito, debiti o mutuo",
     rate: "Tasso del mutuo",
