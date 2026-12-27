@@ -60,5 +60,6 @@ def stamp_duty(path: Path = STAMP_DUTY) -> list[dict]:
 def residex_prices(cache) -> list[dict]:
     """The current series only (from April 2025): the older one, which holds 2019, is not linked to it."""
     return [{"iso3": "IND", "city": r["city"], "state": r["state"], "date": r["date"], "value": r["value"],
-             "unit": "inr_per_sqft_carpet", "avg_size_sqm": "", "sales": "", "source_id": r["source_id"], "estimate": 0}
+             "unit": "inr_per_sqft_carpet", "avg_size_sqm": "", "sales": "", "source_id": r["source_id"], "estimate": 0,
+             "provisional": 0}
             for r in home_prices.fetch_in(cache)]

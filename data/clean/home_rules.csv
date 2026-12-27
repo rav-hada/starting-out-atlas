@@ -135,22 +135,22 @@ IRL,max_loan_income_multiple,,4,times,0,Central Bank of Ireland mortgage measure
 IRL,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
 IRL,selling_cost_share,,2,percent,1,Our assumption: agent and legal fees of about 2% of the price when selling
 IRL,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
-ITA,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
-ITA,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+ITA,buying_cost_share,,6,percent,1,"Our estimate: about 6% of the price. A first home bought from a private seller pays 2% registration tax on its land-registry value, usually far below the price, plus €50 mortgage and €50 cadastral tax (Revenue Agency); notary fees of about 1.5% to 2.5%; and an agent's fee of about 3% plus VAT, which in Italy the buyer pays too. A second home pays 9%; a new first home bought from a builder pays VAT of 4% instead"
+ITA,deposit_share,,20,percent,1,"Revenue Agency property market observatory (Rapporto Immobiliare 2026): in 2025 loans covered about 79% of the value of the homes bought with one, so buyers brought about a fifth themselves"
 ITA,fix_years,,5,years,1,"Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
-ITA,loan_years,,25,years,1,"Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
-ITA,max_payment_share_net,,35,percent,1,"Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+ITA,loan_years,,25,years,1,Revenue Agency property market observatory (Rapporto Immobiliare 2026): new home loans ran 25.6 years on average in 2025
+ITA,max_payment_share_net,,30,percent,1,Revenue Agency property market observatory and Italian Banking Association (Rapporto Immobiliare 2026): a home counts as affordable when the loan payment takes at most 30% of a household's disposable income. No law sets a limit
 ITA,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
-ITA,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
-ITA,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+ITA,selling_cost_share,,3.7,percent,1,Our assumption: an agent's fee of about 3% plus 22% VAT when selling
+ITA,stretched_payment_share_net,,35,percent,1,Our assumption: above 35% of take-home pay is too much; Italian banks usually stop at about a third of income
 ITA,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
-JPN,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+JPN,buying_cost_share,,7,percent,1,"Our estimate: about 7% of the price for a pre-owned flat. The agent's fee is at most 3% of the price plus ¥60,000 plus consumption tax (Ministry of Land, Infrastructure, Transport and Tourism ceiling); registration and licence tax, real estate acquisition tax and stamp duty are charged on the assessed value, below the price (National Tax Agency); loan fees and insurance come on top"
 JPN,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
 JPN,fix_years,,5,years,1,"Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
-JPN,loan_years,,25,years,1,"Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
-JPN,max_payment_share_net,,35,percent,1,"Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+JPN,loan_years,,35,years,1,"Japan Housing Finance Agency, Flat 35: a home loan of up to 35 years, the usual length in Japan"
+JPN,max_payment_share_net,,35,percent,1,"Our assumption: the loan payment at most 35% of take-home pay. Japan Housing Finance Agency, Flat 35: all loan payments at most 35% of yearly pay before tax (30% below ¥4 million); private banks set their own tests"
 JPN,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
-JPN,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
+JPN,selling_cost_share,,3.5,percent,1,"Our assumption: the agent's fee when selling, at most 3% plus ¥60,000 plus consumption tax"
 JPN,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
 JPN,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
 NLD,buying_cost_share,,1,percent,1,"Our assumption: notary, valuation and advice fees of about 1% of the price"

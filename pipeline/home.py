@@ -26,7 +26,7 @@ from collections import defaultdict
 from . import own_currency as own
 from .metric import metric, period as metric_period
 from .sources import (census_homes, deutschlandatlas, eu_west, geonames, german_boards, home_prices, home_rates, home_rents,
-                      housing_aut_pol, housing_can, housing_esp, housing_prt, housing_stretch,
+                      housing_aut_pol, housing_can, housing_esp, housing_ita, housing_jpn, housing_prt, housing_stretch,
                       india_property, india_tax, mortgage_rates, nbs_wages, oecd_wages, ons_rents, savings_returns,
                       take_home, uk_home, uk_more_tax, uk_pay, youth_pay)
 from .sources import own_currency as own_sources
@@ -304,7 +304,7 @@ def make(t: dict[str, list[dict]], built: str, sources: list[dict]) -> dict:
                  "period": last["date"], "period_label": label,
                  "source_id": last["source_id"], "clean_table": "data/clean/home_prices.csv",
                  "metric": metric(unit=last["unit"], through=last["date"], since=since,
-                                  estimate=estimate, provisional=False)}
+                                  estimate=estimate, provisional=str(last.get("provisional")) == "1")}
             if estimate:
                 c["estimate"] = True
             b = _year_avg(ps, 2019)
@@ -441,6 +441,8 @@ RULE_SOURCES = [
      "url": "https://www.niti.gov.in/sites/default/files/2026-01/A_Comprehensive_Framework_to_Promote_Affordable_Housing.pdf"},
     {"id": "schufa", "name": "SCHUFA, the new score and its classes",
      "url": "https://www.schufa.de/en/scoring-data/new-score/"},
+    *housing_ita.RULE_SOURCES,
+    *housing_jpn.RULE_SOURCES,
     *housing_esp.RULE_SOURCES,
     *housing_prt.RULE_SOURCES,
     *housing_can.RULE_SOURCES,
@@ -449,6 +451,7 @@ RULE_SOURCES = [
 ]
 _ALL = (home_rates.SOURCES + home_prices.SOURCES + home_rents.SOURCES + uk_home.SOURCES + RULE_SOURCES
         + german_boards.SOURCES + take_home.SOURCES + list(own_sources.SOURCES.values()) + list(eu_west.SOURCES.values())
+        + housing_ita.SOURCES + housing_jpn.SOURCES
         + [mortgage_rates.SOURCES[k] for k in ("bcb_sgs", "pboc_mpr")] + [nbs_wages.SOURCE] + uk_more_tax.SOURCES + savings_returns.SOURCES
         + housing_esp.SOURCES + housing_prt.SOURCES + housing_can.SOURCES + housing_aut_pol.SOURCES
         + housing_stretch.SOURCES

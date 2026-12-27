@@ -177,6 +177,36 @@
     "kind": "market"
    },
    {
+    "id": "omi_report_rules",
+    "name": "Revenue Agency property market observatory and Italian Banking Association, Rapporto Immobiliare 2026: home loans, their length and the affordability test",
+    "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/263076/RI2026_Residenziale20260521.pdf/892125df-86a3-c21a-f8a1-86323f45ae93",
+    "kind": "official"
+   },
+   {
+    "id": "it_purchase_taxes",
+    "name": "Revenue Agency (Agenzia delle Entrate), guide to buying a home: taxes and first-home relief",
+    "url": "https://www.agenziaentrate.gov.it/portale/l-acquisto-della-casa-le-imposte-e-le-agevolazioni-fiscali",
+    "kind": "official"
+   },
+   {
+    "id": "jhf_flat35_rules",
+    "name": "Japan Housing Finance Agency, Flat 35 loan conditions: repayment ratio and term",
+    "url": "https://www.flat35.com/loan/flat35/conditions.html",
+    "kind": "official"
+   },
+   {
+    "id": "mlit_agent_fees",
+    "name": "Ministry of Land, Infrastructure, Transport and Tourism, ceiling on real estate agents' fees (Building Lots and Buildings Transaction Business Act, article 46)",
+    "url": "https://www.mlit.go.jp/totikensangyo/const/sosei_const_tk3_000127.html",
+    "kind": "official"
+   },
+   {
+    "id": "nta_registration_tax",
+    "name": "National Tax Agency, registration and licence tax on homes (reduced rates)",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7191.htm",
+    "kind": "official"
+   },
+   {
     "id": "bde_hipotecas",
     "name": "Banco de España, Client Portal: mortgages and prudent debt-service guideline",
     "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/",
@@ -418,8 +448,32 @@
    },
    {
     "id": "ecb_deposits_eu_west",
-    "name": "European Central Bank, bank interest rates on household term deposits, Netherlands, France and Ireland",
+    "name": "European Central Bank, bank interest rates on household term deposits, Netherlands, France, Ireland and Italy",
     "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "kind": "official"
+   },
+   {
+    "id": "omi_report",
+    "name": "Revenue Agency property market observatory (Agenzia delle Entrate, OMI), yearly residential report: value and floor area of homes sold in the biggest cities",
+    "url": "https://www.agenziaentrate.gov.it/portale/web/guest/schede/fabbricatiterreni/omi/pubblicazioni/rapporti-immobiliari-residenziali",
+    "kind": "official"
+   },
+   {
+    "id": "omi_rents",
+    "name": "Revenue Agency property market observatory (Agenzia delle Entrate, OMI), open data: new home leases registered by city (CC BY 4.0)",
+    "url": "https://www.agenziaentrate.gov.it/portale/catalogo-dati-omi",
+    "kind": "official"
+   },
+   {
+    "id": "mlit_reinfolib",
+    "name": "Ministry of Land, Infrastructure, Transport and Tourism, Real Estate Information Library: pre-owned condominium sales (Public Data License 1.0; medians worked out by us)",
+    "url": "https://www.reinfolib.mlit.go.jp/realEstatePrices/",
+    "kind": "official"
+   },
+   {
+    "id": "estat_retail_rent",
+    "name": "Statistics Bureau of Japan, Retail Price Survey: private rent by city (e-Stat, Public Data License 1.0)",
+    "url": "https://www.stat.go.jp/english/data/kouri/index.html",
     "kind": "official"
    },
    {
@@ -14306,8 +14360,7 @@
    "name": "Italy",
    "currency": "EUR",
    "coverage": {
-    "state": "unavailable",
-    "reason": "no_open_city_prices"
+    "state": "live"
    },
    "rate": {
     "value": 3.7,
@@ -14405,35 +14458,43 @@
      "source_id": "oecd_taxing_wages"
     }
    ],
-   "savings_returns": [],
+   "savings_returns": [
+    {
+     "kind": "account",
+     "rate": 3.14,
+     "label": "new term deposits of households, average",
+     "period_label": "October 2026",
+     "source_id": "ecb_deposits_eu_west"
+    }
+   ],
    "rules": [
     {
      "rule": "max_payment_share_net",
-     "value": 35.0,
+     "value": 30.0,
      "unit": "percent",
      "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+     "source": "Revenue Agency property market observatory and Italian Banking Association (Rapporto Immobiliare 2026): a home counts as affordable when the loan payment takes at most 30% of a household's disposable income. No law sets a limit"
     },
     {
      "rule": "stretched_payment_share_net",
-     "value": 40.0,
+     "value": 35.0,
      "unit": "percent",
      "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+     "source": "Our assumption: above 35% of take-home pay is too much; Italian banks usually stop at about a third of income"
     },
     {
      "rule": "deposit_share",
      "value": 20.0,
      "unit": "percent",
      "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+     "source": "Revenue Agency property market observatory (Rapporto Immobiliare 2026): in 2025 loans covered about 79% of the value of the homes bought with one, so buyers brought about a fifth themselves"
     },
     {
      "rule": "loan_years",
      "value": 25.0,
      "unit": "years",
      "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+     "source": "Revenue Agency property market observatory (Rapporto Immobiliare 2026): new home loans ran 25.6 years on average in 2025"
     },
     {
      "rule": "fix_years",
@@ -14444,10 +14505,10 @@
     },
     {
      "rule": "buying_cost_share",
-     "value": 5.0,
+     "value": 6.0,
      "unit": "percent",
      "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+     "source": "Our estimate: about 6% of the price. A first home bought from a private seller pays 2% registration tax on its land-registry value, usually far below the price, plus €50 mortgage and €50 cadastral tax (Revenue Agency); notary fees of about 1.5% to 2.5%; and an agent's fee of about 3% plus VAT, which in Italy the buyer pays too. A second home pays 9%; a new first home bought from a builder pays VAT of 4% instead"
     },
     {
      "rule": "upkeep_share",
@@ -14458,10 +14519,10 @@
     },
     {
      "rule": "selling_cost_share",
-     "value": 3.0,
+     "value": 3.7,
      "unit": "percent",
      "estimate": true,
-     "source": "Assumption: agent and legal fees of about 3% of the price when selling"
+     "source": "Our assumption: an agent's fee of about 3% plus 22% VAT when selling"
     },
     {
      "rule": "price_rent_growth",
@@ -14474,11 +14535,316 @@
    "rules_checked": "December 2026",
    "cities": [
     {
-     "name": "Italy",
-     "region": "",
-     "unit": "own_typed",
-     "whole_country": true,
-     "estimate": false
+     "name": "Bologna",
+     "region": "45",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 3067.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": true,
+     "value_2019": 2809.0,
+     "typical_size_sqm": 87.0,
+     "rent": {
+      "value": 13.02,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "omi_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2025",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 44.49,
+     "lon": 11.34,
+     "source_id": "omi_report",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": true,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Florence",
+     "region": "52",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 2872.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": true,
+     "value_2019": 2787.0,
+     "typical_size_sqm": 99.0,
+     "rent": {
+      "value": 13.92,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "omi_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2025",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 43.78,
+     "lon": 11.25,
+     "source_id": "omi_report",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": true,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Genoa",
+     "region": "42",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 1924.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": true,
+     "value_2019": 2009.0,
+     "typical_size_sqm": 94.0,
+     "rent": {
+      "value": 7.26,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "omi_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2025",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 44.4,
+     "lon": 8.94,
+     "source_id": "omi_report",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": true,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Milan",
+     "region": "25",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 5461.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": true,
+     "value_2019": 3860.0,
+     "typical_size_sqm": 80.0,
+     "rent": {
+      "value": 17.17,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "omi_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2025",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 45.46,
+     "lon": 9.19,
+     "source_id": "omi_report",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": true,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Naples",
+     "region": "72",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 2109.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": true,
+     "value_2019": 2200.0,
+     "typical_size_sqm": 95.0,
+     "rent": {
+      "value": 7.65,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "omi_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2025",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 40.85,
+     "lon": 14.27,
+     "source_id": "omi_report",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": true,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Palermo",
+     "region": "82",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 1232.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": true,
+     "value_2019": 1204.0,
+     "typical_size_sqm": 108.0,
+     "rent": {
+      "value": 5.71,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "omi_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2025",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 38.12,
+     "lon": 13.36,
+     "source_id": "omi_report",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": true,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Rome",
+     "region": "62",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 2886.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": true,
+     "value_2019": 2756.0,
+     "typical_size_sqm": 94.0,
+     "rent": {
+      "value": 13.51,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "omi_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2025",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 41.89,
+     "lon": 12.51,
+     "source_id": "omi_report",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": true,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Turin",
+     "region": "21",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 2240.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": true,
+     "value_2019": 2128.0,
+     "typical_size_sqm": 83.0,
+     "rent": {
+      "value": 9.44,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "omi_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2025",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 45.07,
+     "lon": 7.69,
+     "source_id": "omi_report",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": true,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
     }
    ]
   },
@@ -14487,8 +14853,7 @@
    "name": "Japan",
    "currency": "JPY",
    "coverage": {
-    "state": "unavailable",
-    "reason": "no_open_city_prices"
+    "state": "live"
    },
    "typical_pay": {
     "value": 397084.0,
@@ -14575,7 +14940,7 @@
      "value": 35.0,
      "unit": "percent",
      "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
+     "source": "Our assumption: the loan payment at most 35% of take-home pay. Japan Housing Finance Agency, Flat 35: all loan payments at most 35% of yearly pay before tax (30% below ¥4 million); private banks set their own tests"
     },
     {
      "rule": "stretched_payment_share_net",
@@ -14593,10 +14958,10 @@
     },
     {
      "rule": "loan_years",
-     "value": 25.0,
+     "value": 35.0,
      "unit": "years",
      "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+     "source": "Japan Housing Finance Agency, Flat 35: a home loan of up to 35 years, the usual length in Japan"
     },
     {
      "rule": "fix_years",
@@ -14607,10 +14972,10 @@
     },
     {
      "rule": "buying_cost_share",
-     "value": 5.0,
+     "value": 7.0,
      "unit": "percent",
      "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+     "source": "Our estimate: about 7% of the price for a pre-owned flat. The agent's fee is at most 3% of the price plus ¥60,000 plus consumption tax (Ministry of Land, Infrastructure, Transport and Tourism ceiling); registration and licence tax, real estate acquisition tax and stamp duty are charged on the assessed value, below the price (National Tax Agency); loan fees and insurance come on top"
     },
     {
      "rule": "upkeep_share",
@@ -14621,10 +14986,10 @@
     },
     {
      "rule": "selling_cost_share",
-     "value": 3.0,
+     "value": 3.5,
      "unit": "percent",
      "estimate": true,
-     "source": "Assumption: agent and legal fees of about 3% of the price when selling"
+     "source": "Our assumption: the agent's fee when selling, at most 3% plus ¥60,000 plus consumption tax"
     },
     {
      "rule": "price_rent_growth",
@@ -14637,11 +15002,355 @@
    "rules_checked": "December 2026",
    "cities": [
     {
-     "name": "Japan",
-     "region": "",
-     "unit": "own_typed",
-     "whole_country": true,
-     "estimate": false
+     "name": "Fukuoka",
+     "region": "40",
+     "unit": "jpy_per_sqm",
+     "whole_country": false,
+     "value": 492500.0,
+     "period": "2026-Q2",
+     "period_label": "April to June 2026",
+     "estimate": false,
+     "value_2019": 342116.0,
+     "typical_size_sqm": 60.0,
+     "rent": {
+      "value": 1513.0,
+      "unit": "jpy_per_sqm",
+      "period_label": "November 2026",
+      "source_id": "estat_retail_rent",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "month",
+       "period_label": "November 2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "jpy_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 33.6,
+     "lon": 130.42,
+     "source_id": "mlit_reinfolib",
+     "metric": {
+      "period_type": "quarter",
+      "period_label": "Apr–Jun 2026",
+      "is_estimate": false,
+      "is_provisional": true,
+      "unit": "jpy_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Kawasaki",
+     "region": "14",
+     "unit": "jpy_per_sqm",
+     "whole_country": false,
+     "value": 741429.0,
+     "period": "2026-Q2",
+     "period_label": "April to June 2026",
+     "estimate": false,
+     "value_2019": 551586.0,
+     "typical_size_sqm": 60.0,
+     "rent": {
+      "value": 2269.0,
+      "unit": "jpy_per_sqm",
+      "period_label": "November 2026",
+      "source_id": "estat_retail_rent",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "month",
+       "period_label": "November 2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "jpy_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 35.52,
+     "lon": 139.72,
+     "source_id": "mlit_reinfolib",
+     "metric": {
+      "period_type": "quarter",
+      "period_label": "Apr–Jun 2026",
+      "is_estimate": false,
+      "is_provisional": true,
+      "unit": "jpy_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Kobe",
+     "region": "28",
+     "unit": "jpy_per_sqm",
+     "whole_country": false,
+     "value": 509091.0,
+     "period": "2026-Q2",
+     "period_label": "April to June 2026",
+     "estimate": false,
+     "value_2019": 311250.0,
+     "typical_size_sqm": 60.0,
+     "rent": {
+      "value": 1676.0,
+      "unit": "jpy_per_sqm",
+      "period_label": "November 2026",
+      "source_id": "estat_retail_rent",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "month",
+       "period_label": "November 2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "jpy_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 34.69,
+     "lon": 135.18,
+     "source_id": "mlit_reinfolib",
+     "metric": {
+      "period_type": "quarter",
+      "period_label": "Apr–Jun 2026",
+      "is_estimate": false,
+      "is_provisional": true,
+      "unit": "jpy_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Kyoto",
+     "region": "26",
+     "unit": "jpy_per_sqm",
+     "whole_country": false,
+     "value": 630952.0,
+     "period": "2026-Q2",
+     "period_label": "April to June 2026",
+     "estimate": false,
+     "value_2019": 430852.0,
+     "typical_size_sqm": 52.0,
+     "rent": {
+      "value": 1823.0,
+      "unit": "jpy_per_sqm",
+      "period_label": "November 2026",
+      "source_id": "estat_retail_rent",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "month",
+       "period_label": "November 2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "jpy_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 35.02,
+     "lon": 135.75,
+     "source_id": "mlit_reinfolib",
+     "metric": {
+      "period_type": "quarter",
+      "period_label": "Apr–Jun 2026",
+      "is_estimate": false,
+      "is_provisional": true,
+      "unit": "jpy_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Nagoya",
+     "region": "23",
+     "unit": "jpy_per_sqm",
+     "whole_country": false,
+     "value": 428571.0,
+     "period": "2026-Q2",
+     "period_label": "April to June 2026",
+     "estimate": false,
+     "value_2019": 321936.0,
+     "typical_size_sqm": 65.0,
+     "rent": {
+      "value": 1577.0,
+      "unit": "jpy_per_sqm",
+      "period_label": "November 2026",
+      "source_id": "estat_retail_rent",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "month",
+       "period_label": "November 2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "jpy_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 35.18,
+     "lon": 136.91,
+     "source_id": "mlit_reinfolib",
+     "metric": {
+      "period_type": "quarter",
+      "period_label": "Apr–Jun 2026",
+      "is_estimate": false,
+      "is_provisional": true,
+      "unit": "jpy_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Osaka",
+     "region": "27",
+     "unit": "jpy_per_sqm",
+     "whole_country": false,
+     "value": 688889.0,
+     "period": "2026-Q2",
+     "period_label": "April to June 2026",
+     "estimate": false,
+     "value_2019": 450186.0,
+     "typical_size_sqm": 50.0,
+     "rent": {
+      "value": 1932.0,
+      "unit": "jpy_per_sqm",
+      "period_label": "November 2026",
+      "source_id": "estat_retail_rent",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "month",
+       "period_label": "November 2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "jpy_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 34.69,
+     "lon": 135.5,
+     "source_id": "mlit_reinfolib",
+     "metric": {
+      "period_type": "quarter",
+      "period_label": "Apr–Jun 2026",
+      "is_estimate": false,
+      "is_provisional": true,
+      "unit": "jpy_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Sapporo",
+     "region": "01",
+     "unit": "jpy_per_sqm",
+     "whole_country": false,
+     "value": 234314.0,
+     "period": "2026-Q2",
+     "period_label": "April to June 2026",
+     "estimate": false,
+     "value_2019": 214620.0,
+     "typical_size_sqm": 70.0,
+     "rent": {
+      "value": 1282.0,
+      "unit": "jpy_per_sqm",
+      "period_label": "November 2026",
+      "source_id": "estat_retail_rent",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "month",
+       "period_label": "November 2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "jpy_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 43.07,
+     "lon": 141.35,
+     "source_id": "mlit_reinfolib",
+     "metric": {
+      "period_type": "quarter",
+      "period_label": "Apr–Jun 2026",
+      "is_estimate": false,
+      "is_provisional": true,
+      "unit": "jpy_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Tokyo",
+     "region": "13",
+     "unit": "jpy_per_sqm",
+     "whole_country": false,
+     "value": 1200000.0,
+     "period": "2026-Q2",
+     "period_label": "April to June 2026",
+     "estimate": false,
+     "value_2019": 880556.0,
+     "typical_size_sqm": 35.0,
+     "rent": {
+      "value": 3060.0,
+      "unit": "jpy_per_sqm",
+      "period_label": "November 2026",
+      "source_id": "estat_retail_rent",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "month",
+       "period_label": "November 2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "jpy_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 35.69,
+     "lon": 139.69,
+     "source_id": "mlit_reinfolib",
+     "metric": {
+      "period_type": "quarter",
+      "period_label": "Apr–Jun 2026",
+      "is_estimate": false,
+      "is_provisional": true,
+      "unit": "jpy_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Yokohama",
+     "region": "14",
+     "unit": "jpy_per_sqm",
+     "whole_country": false,
+     "value": 615385.0,
+     "period": "2026-Q2",
+     "period_label": "April to June 2026",
+     "estimate": false,
+     "value_2019": 463571.0,
+     "typical_size_sqm": 55.0,
+     "rent": {
+      "value": 2127.0,
+      "unit": "jpy_per_sqm",
+      "period_label": "November 2026",
+      "source_id": "estat_retail_rent",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "month",
+       "period_label": "November 2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "jpy_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 35.43,
+     "lon": 139.65,
+     "source_id": "mlit_reinfolib",
+     "metric": {
+      "period_type": "quarter",
+      "period_label": "Apr–Jun 2026",
+      "is_estimate": false,
+      "is_provisional": true,
+      "unit": "jpy_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
     }
    ]
   },

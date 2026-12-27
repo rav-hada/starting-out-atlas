@@ -945,15 +945,15 @@ def the_schedule_covers_every_source(data: Data) -> list[str]:
 
 
 def the_refresh_workflow_keeps_its_promises(data: Data) -> list[str]:
-    """Policy of .github/workflows/refresh-data.yml, read as text: no secret beyond two free keys, nothing reaches main,
+    """Policy of .github/workflows/refresh-data.yml, read as text: no secret beyond three free keys, nothing reaches main,
     writing rights only where a branch is pushed."""
     path = data.root / ".github" / "workflows" / "refresh-data.yml"
     if not path.exists():
         return []
     text = path.read_text()
     out = []
-    if set(re.findall(r"secrets\.(\w+)", text)) - {"BLS_API_KEY", "FRED_API_KEY"}:
-        out.append("refresh-data.yml needs a secret beyond the two free API keys")
+    if set(re.findall(r"secrets\.(\w+)", text)) - {"BLS_API_KEY", "FRED_API_KEY", "REINFOLIB_KEY"}:
+        out.append("refresh-data.yml needs a secret beyond the three free API keys")
     if "HEAD:main" in text or "REFRESH_PUBLISH" in text or [ln.strip() for ln in text.splitlines() if "git push" in ln] != ['git push origin "HEAD:refs/heads/$branch"']:
         out.append("refresh-data.yml can push somewhere other than its own data-refresh branch")
     jobs = text[text.index("\njobs:\n"):]

@@ -5,17 +5,20 @@ A country without its own home-price adapter still opens in its own country and 
 statistics, and lending rules. Where no city price is open and official, the country is one place without a price:
 the tool shows the dearest home the reader's pay and savings carry and answers any price they type.
 
-The Netherlands, France and Ireland also have city prices and rents (pipeline/sources/eu_west.py).
+The Netherlands, France and Ireland also have city prices and rents (pipeline/sources/eu_west.py), and so do Italy
+and Japan (pipeline/sources/housing_ita.py, housing_jpn.py).
 
 Rules are policy settings, not statistics. Each row says where it is set down. Where a country sets no rule we use one
 assumption for all such countries, marked as an estimate (estimate = 1) and named "Our assumption".
 """
 from __future__ import annotations
 
+from .sources import housing_ita, housing_jpn
+
 # The countries this mode adds to the tool, beside home.SHOWN. Spain, Portugal, Canada, Austria, Poland and Sweden have
 # their own price, tax and rule adapters, so they are in home.SHOWN instead.
 OWN = ("BRA", "CHN", "FRA", "IRL", "ITA", "JPN", "NLD")
-PRICED = ("NLD", "FRA", "IRL")
+PRICED = ("NLD", "FRA", "IRL", "ITA", "JPN")  # Italy and Japan: pipeline/sources/housing_ita.py, housing_jpn.py
 NAMES = {"AUT": "Austria", "BRA": "Brazil", "CAN": "Canada", "CHN": "China", "ESP": "Spain", "FRA": "France",
          "IRL": "Ireland", "ITA": "Italy", "JPN": "Japan", "NLD": "Netherlands", "POL": "Poland", "PRT": "Portugal",
          "SWE": "Sweden"}
@@ -86,6 +89,8 @@ OWN_RULES = {
         ("buying_cost_share", 1, "percent", 1, "Our assumption: legal, valuation and survey fees of about 1% of the price"),
         ("selling_cost_share", 2, "percent", 1, "Our assumption: agent and legal fees of about 2% of the price when selling"),
     ],
+    "ITA": housing_ita.RULES,
+    "JPN": housing_jpn.RULES,
 }
 
 

@@ -344,6 +344,22 @@ Openings per job seeker. Source: MHLW, e-Stat table, calculations by this projec
 [monthly labour survey](<https://www.e-stat.go.jp/stat-search/files?toukei=00450071&tstat=000001011791>)\
 [Terms: free use with credit (Public Data License 1.0)](https://www.mhlw.go.jp/chosakuken/index.html)
 
+**[Ministry of Land, Infrastructure, Transport and Tourism, Real Estate Information Library](<https://www.reinfolib.mlit.go.jp/realEstatePrices/>)**\
+Prices and floor areas of pre-owned flats sold in nine big cities, for "Can I buy?". Source: Ministry of Land,
+Infrastructure, Transport and Tourism, Real Estate Information Library (不動産情報ライブラリ); medians per city and
+quarter worked out by this project.\
+[Terms: Public Data License 1.0, credit and a note of any reworking](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)
+
+**[Statistics Bureau of Japan, Retail Price Survey](<https://www.stat.go.jp/english/data/kouri/index.html>)**\
+Monthly private rent per 3.3 m² in the same cities, for "Can I buy?". Source: Statistics Bureau of Japan, Retail
+Price Survey (e-Stat), converted to yen per m² by this project.\
+[Terms: e-Stat terms of use, compatible with CC BY 4.0](https://www.e-stat.go.jp/en/terms-of-use)
+
+Japan's buying and lending rules, linked and not copied: Japan Housing Finance Agency,
+[Flat 35 loan conditions](<https://www.flat35.com/loan/flat35/conditions.html>); Ministry of Land, Infrastructure,
+Transport and Tourism, [ceiling on agents' fees](<https://www.mlit.go.jp/totikensangyo/const/sosei_const_tk3_000127.html>);
+National Tax Agency, [registration and licence tax](<https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7191.htm>).
+
 </details>
 
 <details>
@@ -362,6 +378,16 @@ Source : Insee.\
 **Istat**: [how inflation is made](<https://www.istat.it/wp-content/uploads/2026/02/NOTA_INFORMATIVA_PANIERE_2026-1.pdf>),
 [real contract pay](<https://www.istat.it/wp-content/uploads/2026/05/Sintesi-Rapporto-Annuale-2026.pdf>)\
 [Terms: CC BY 4.0 unless stated](https://www.istat.it/en/legal-notice/)
+
+**[Revenue Agency property market observatory (Agenzia delle Entrate, OMI)](<https://www.agenziaentrate.gov.it/portale/web/guest/schede/fabbricatiterreni/omi/pubblicazioni/rapporti-immobiliari-residenziali>)**\
+For "Can I buy?": the value and floor area of homes sold in the eight biggest cities, from the yearly residential
+report written with the Italian Banking Association, and the rents of new leases registered in each city, from the
+observatory's [open data](<https://www.agenziaentrate.gov.it/portale/catalogo-dati-omi>). Fonte: Agenzia delle
+Entrate – OMI; price per m² and rent per m² worked out by this project.\
+[Terms: open data CC BY 4.0; the report may be used and reworked with the source named, not sold](https://creativecommons.org/licenses/by/4.0/)
+Italy's buying and lending rules come from the same [2026 report](<https://www.agenziaentrate.gov.it/portale/documents/20143/263076/RI2026_Residenziale20260521.pdf/892125df-86a3-c21a-f8a1-86323f45ae93>)
+and the Revenue Agency's [guide to buying a home](<https://www.agenziaentrate.gov.it/portale/l-acquisto-della-casa-le-imposte-e-le-agevolazioni-fiscali>);
+linked, nothing copied.
 
 **IBGE**: [census](<https://sidra.ibge.gov.br/pesquisa/censo-demografico/series-temporais>),
 [PNAD Contínua](<https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html>),

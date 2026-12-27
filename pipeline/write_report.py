@@ -251,7 +251,9 @@ PRICE = {"USA": ("$", "each city with its suburbs, median value of owned homes a
          "CAN": ("C$", "middle value of owned homes as their owners report it, whole home (2021 census)"),
          "AUT": ("€", "middle sale price of flats from the land register, per m²"),
          "POL": ("zł ", "average transaction price of resale flats, per m²"),
-         "SWE": ("SEK ", "middle sale price of tenant-owned flats, whole home")}
+         "SWE": ("SEK ", "middle sale price of tenant-owned flats, whole home"),
+         "ITA": ("€", "value of all homes sold in a year divided by their floor area, per m² (estimate)"),
+         "JPN": ("¥", "middle sale price of second-hand flats, per m²")}
 RATE_NOTE = {"GBR": "A smaller deposit costs more: the tool uses the bank's own figure for each size of deposit.",
              "CHE": "This is the average of the rates banks advertise; the agreed rate can be lower.",
              "IND": "Specialist housing lenders are not included; the figure is provisional."}
@@ -284,12 +286,14 @@ def home_section():
         same = lo["period"] == hi["period"]
         when = lambda x, same=same: "" if same else ", " + x["period_label"]  # noqa: E731
         ids = dict.fromkeys(x["source_id"] for x in c["cities"])
-        rate = c["rate"]
-        was = f"; 2019 average {rate['value_2019']:.2f}%" if rate.get("value_2019") else "; no 2019 figure in this source"
+        rate = c.get("rate")
+        was = "" if not rate else f"; 2019 average {rate['value_2019']:.2f}%" if rate.get("value_2019") else "; no 2019 figure in this source"
+        said = ("No official average rate may be shown; the reader types one." if not rate else
+                f'<strong>{rate["value"]:.2f}%</strong> a year in {rate["period_label"]}{was}. '
+                f'{html.escape(rate["product"].capitalize())}. {RATE_NOTE.get(c["iso3"], "")} {link(src[rate["source_id"]]["url"], src[rate["source_id"]]["name"])}')
         rows.append(
             f'<tr><td data-label="Country">{html.escape(c["name"])}</td>'
-            f'<td data-label="New home-loan rate"><strong>{rate["value"]:.2f}%</strong> a year in {rate["period_label"]}{was}. '
-            f'{html.escape(rate["product"].capitalize())}. {RATE_NOTE.get(c["iso3"], "")} {link(src[rate["source_id"]]["url"], src[rate["source_id"]]["name"])}</td>'
+            f'<td data-label="New home-loan rate">{said}</td>'
             f'<td data-label="Home prices">{len(c["cities"])} cities, {what}: from {sign}{lo["value"]:,.0f} ({html.escape(lo["name"] + when(lo))}) '
             f'to {sign}{hi["value"]:,.0f} ({html.escape(hi["name"] + when(hi))}). Period: {html.escape(periods(c["cities"]))}. '
             f'{"; ".join(link(src[i]["url"], src[i]["name"]) for i in ids)}</td></tr>')

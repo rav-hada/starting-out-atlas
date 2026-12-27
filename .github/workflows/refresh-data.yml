@@ -95,6 +95,7 @@ jobs:
         env:
           BLS_API_KEY: ${{ secrets.BLS_API_KEY }}   # optional and free; without it the keyless limit applies
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # optional and free; second route when BLS refuses
+          REINFOLIB_KEY: ${{ secrets.REINFOLIB_KEY }}   # optional and free; empty keeps Japan's saved city prices
         run: npm run --silent refresh-data -- --data-only --summary-out "$RUNNER_TEMP/summary.md"
 
       - name: Keep the downloads

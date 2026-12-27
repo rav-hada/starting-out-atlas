@@ -677,7 +677,7 @@
       "fetch": "manual_code",
       "published": "when a law or guideline changes",
       "watch": [],
-      "hand": "Read the linked law, regulator and ministry pages again, then edit RULES in pipeline/home.py.",
+      "hand": "Read the linked law, regulator and ministry pages again, then edit RULES in pipeline/home.py (Italy and Japan: RULES in pipeline/sources/housing_ita.py and housing_jpn.py).",
       "covers": [
         "pra_high_lti",
         "ehs_first_buyers",
@@ -693,6 +693,11 @@
         "bwo_rules",
         "niti_housing",
         "schufa",
+        "omi_report_rules",
+        "it_purchase_taxes",
+        "jhf_flat35_rules",
+        "mlit_agent_fees",
+        "nta_registration_tax",
         "bde_hipotecas",
         "es_rd_716_2009",
         "es_ley_5_2019",
@@ -1713,6 +1718,77 @@
           "time": "date",
           "where": {
             "source_id": "ibge_sidra_5437"
+          }
+        }
+      ]
+    },
+    {
+      "id": "omi_report",
+      "name": "Revenue Agency property market observatory (OMI), yearly residential report: value and floor area of homes sold in Italy's eight biggest cities",
+      "cadence": "annual",
+      "fetch": "file",
+      "published": "May of the year after",
+      "due_months": 18,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "date",
+          "where": {
+            "source_id": "omi_report"
+          }
+        }
+      ],
+      "note": "The newest report is found on the observatory's page; pipeline/sources/housing_ita.py lists the known ones."
+    },
+    {
+      "id": "omi_rents",
+      "name": "Revenue Agency property market observatory (OMI) open data, table 013: new home leases registered by city",
+      "cadence": "annual",
+      "fetch": "api",
+      "published": "autumn of the year after",
+      "due_months": 22,
+      "watch": [
+        {
+          "table": "home_rents.csv",
+          "time": "date",
+          "where": {
+            "source_id": "omi_rents"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mlit_reinfolib",
+      "name": "Ministry of Land, Infrastructure, Transport and Tourism, Real Estate Information Library: pre-owned condominium sales",
+      "cadence": "quarterly",
+      "fetch": "api",
+      "published": "about three months after the quarter",
+      "due_months": 9,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "date",
+          "where": {
+            "source_id": "mlit_reinfolib"
+          }
+        }
+      ],
+      "note": "Needs REINFOLIB_KEY (a free personal key for the official API). Without it the saved files in data/raw/ are read and nothing new arrives.",
+      "hand": "Until REINFOLIB_KEY is set: run MLIT_SITE_DOWNLOAD=1 npm run data on a machine with the saved files, after each new quarter."
+    },
+    {
+      "id": "estat_retail_rent",
+      "name": "Statistics Bureau of Japan, Retail Price Survey: private rent by city",
+      "cadence": "monthly",
+      "fetch": "file",
+      "published": "late in the month after",
+      "due_months": 3,
+      "watch": [
+        {
+          "table": "home_rents.csv",
+          "time": "date",
+          "where": {
+            "source_id": "estat_retail_rent"
           }
         }
       ]

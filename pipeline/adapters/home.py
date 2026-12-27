@@ -16,7 +16,7 @@ RATES = Table("home_rates", ("iso3", "date", "rate_pct", "product", "source_id",
 RATE_STEPS = Table("home_rate_steps", ("iso3", "date", "loan_share", "rate_pct", "product", "source_id"),
                    ("iso3", "date", "loan_share"), ranges={"loan_share": (1, 100), "rate_pct": (0, 40)})
 PRICES = Table("home_prices", ("iso3", "city", "state", "date", "value", "unit", "avg_size_sqm", "sales", "source_id",
-                               "estimate"), ("iso3", "city", "date"),
+                               "estimate", "provisional"), ("iso3", "city", "date"),
                ranges={"value": (500, 20_000_000), "avg_size_sqm": (10, 1000), "sales": (0, 1_000_000)})
 RENTS = Table("home_rents", ("iso3", "city", "date", "value", "unit", "source_id", "estimate", "provisional"),
               ("iso3", "city", "date"),
@@ -93,7 +93,8 @@ def _ca_steps(cache, done):
 
 def _price(iso, r, unit, source_id, size="", sales=""):
     return {"iso3": iso, "city": r["city"], "state": r["state"], "date": r["date"], "value": r["value"], "unit": unit,
-            "avg_size_sqm": size, "sales": sales, "source_id": source_id, "estimate": 0}
+            "avg_size_sqm": size, "sales": sales, "source_id": source_id, "estimate": 0,
+            "provisional": 0}
 
 
 def _us_prices(cache, done):

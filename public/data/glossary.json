@@ -1282,7 +1282,7 @@
    },
    {
     "id": "ecb_deposits_eu_west",
-    "name": "European Central Bank, bank interest rates on household term deposits, Netherlands, France and Ireland",
+    "name": "European Central Bank, bank interest rates on household term deposits, Netherlands, France, Ireland and Italy",
     "publisher": "European Central Bank",
     "url": "https://data.ecb.europa.eu/data/datasets/MIR",
     "datasets": [
@@ -1294,6 +1294,70 @@
     "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
     "status": "open",
     "latest_period": "October 2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "omi_report",
+    "name": "Revenue Agency property market observatory (Agenzia delle Entrate, OMI), yearly residential report: value and floor area of homes sold in the biggest cities",
+    "publisher": "Agenzia delle Entrate, Osservatorio del Mercato Immobiliare (Revenue Agency property market observatory), Italy, with the Italian Banking Association",
+    "url": "https://www.agenziaentrate.gov.it/portale/web/guest/schede/fabbricatiterreni/omi/pubblicazioni/rapporti-immobiliari-residenziali",
+    "datasets": [
+     "Rapporto Immobiliare residenziale 2020 and 2026: value and floor area of homes sold in the eight biggest cities"
+    ],
+    "licence": "The report's notice: its information may be used, also reworked, with the source named when published; selling or transferring the data is not allowed",
+    "licence_url": "https://www.agenziaentrate.gov.it/portale/web/guest/schede/fabbricatiterreni/omi/pubblicazioni/rapporti-immobiliari-residenziali",
+    "status": "quoted_with_credit",
+    "latest_period": "2025",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "omi_rents",
+    "name": "Revenue Agency property market observatory (Agenzia delle Entrate, OMI), open data: new home leases registered by city (CC BY 4.0)",
+    "publisher": "Agenzia delle Entrate, Osservatorio del Mercato Immobiliare (Revenue Agency property market observatory), Italy",
+    "url": "https://www.agenziaentrate.gov.it/portale/catalogo-dati-omi",
+    "datasets": [
+     "Catalogo dati OMI, dataset 013 Locazioni di abitazioni per comune (D229)"
+    ],
+    "licence": "CC BY 4.0, credit «Agenzia delle entrate – OMI»",
+    "licence_url": "https://www.agenziaentrate.gov.it/portale/catalogo-dati-omi",
+    "status": "open",
+    "latest_period": "2025",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "mlit_reinfolib",
+    "name": "Ministry of Land, Infrastructure, Transport and Tourism, Real Estate Information Library: pre-owned condominium sales (Public Data License 1.0; medians worked out by us)",
+    "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT), Japan",
+    "url": "https://www.reinfolib.mlit.go.jp/realEstatePrices/",
+    "datasets": [
+     "Real Estate Information Library (不動産情報ライブラリ), real estate transaction prices, pre-owned condominiums, CSV download"
+    ],
+    "licence": "Public Data License 1.0 (PDL1.0): free use with credit; reworked figures must say so and must not appear to be the government's own",
+    "licence_url": "https://www.reinfolib.mlit.go.jp/help/termsOfUse/",
+    "status": "open",
+    "latest_period": "2026-Q2",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "estat_retail_rent",
+    "name": "Statistics Bureau of Japan, Retail Price Survey: private rent by city (e-Stat, Public Data License 1.0)",
+    "publisher": "Statistics Bureau of Japan, Ministry of Internal Affairs and Communications",
+    "url": "https://www.stat.go.jp/english/data/kouri/index.html",
+    "datasets": [
+     "Retail Price Survey (小売物価統計調査, 動向編), table 1, item 3001 民営家賃, monthly, e-Stat file download"
+    ],
+    "licence": "e-Stat terms of use (compatible with CC BY 4.0)",
+    "licence_url": "https://www.e-stat.go.jp/en/terms-of-use",
+    "status": "open",
+    "latest_period": "November 2026",
     "used_in": [
      "home-affordability.json"
     ]
@@ -10323,6 +10387,21 @@
      ],
      "latest": "October 2026",
      "estimate": false,
+     "iso3": "ITA",
+     "comparable": true,
+     "national_definition": "new term deposits of households, average"
+    },
+    {
+     "source_ids": [
+      "ecb_deposits_eu_west"
+     ],
+     "datasets": [
+      "MIR.M.NL.B.L22.A.R.A.2250.EUR.N",
+      "MIR.M.FR.B.L22.A.R.A.2250.EUR.N",
+      "MIR.M.IE.B.L22.A.R.A.2250.EUR.N"
+     ],
+     "latest": "October 2026",
+     "estimate": false,
      "iso3": "NLD",
      "comparable": true,
      "national_definition": "new term deposits of households, average"
@@ -13891,13 +13970,428 @@
   },
   {
    "iso3": "ITA",
-   "name": "Italy",
-   "region": ""
+   "name": "Bologna",
+   "region": "45",
+   "price": {
+    "source_ids": [
+     "omi_report"
+    ],
+    "datasets": [
+     "Rapporto Immobiliare residenziale 2020 and 2026: value and floor area of homes sold in the eight biggest cities"
+    ],
+    "latest": "2025",
+    "estimate": true
+   },
+   "rent": {
+    "source_ids": [
+     "omi_rents"
+    ],
+    "datasets": [
+     "Catalogo dati OMI, dataset 013 Locazioni di abitazioni per comune (D229)"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "ITA",
+   "name": "Florence",
+   "region": "52",
+   "price": {
+    "source_ids": [
+     "omi_report"
+    ],
+    "datasets": [
+     "Rapporto Immobiliare residenziale 2020 and 2026: value and floor area of homes sold in the eight biggest cities"
+    ],
+    "latest": "2025",
+    "estimate": true
+   },
+   "rent": {
+    "source_ids": [
+     "omi_rents"
+    ],
+    "datasets": [
+     "Catalogo dati OMI, dataset 013 Locazioni di abitazioni per comune (D229)"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "ITA",
+   "name": "Genoa",
+   "region": "42",
+   "price": {
+    "source_ids": [
+     "omi_report"
+    ],
+    "datasets": [
+     "Rapporto Immobiliare residenziale 2020 and 2026: value and floor area of homes sold in the eight biggest cities"
+    ],
+    "latest": "2025",
+    "estimate": true
+   },
+   "rent": {
+    "source_ids": [
+     "omi_rents"
+    ],
+    "datasets": [
+     "Catalogo dati OMI, dataset 013 Locazioni di abitazioni per comune (D229)"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "ITA",
+   "name": "Milan",
+   "region": "25",
+   "price": {
+    "source_ids": [
+     "omi_report"
+    ],
+    "datasets": [
+     "Rapporto Immobiliare residenziale 2020 and 2026: value and floor area of homes sold in the eight biggest cities"
+    ],
+    "latest": "2025",
+    "estimate": true
+   },
+   "rent": {
+    "source_ids": [
+     "omi_rents"
+    ],
+    "datasets": [
+     "Catalogo dati OMI, dataset 013 Locazioni di abitazioni per comune (D229)"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "ITA",
+   "name": "Naples",
+   "region": "72",
+   "price": {
+    "source_ids": [
+     "omi_report"
+    ],
+    "datasets": [
+     "Rapporto Immobiliare residenziale 2020 and 2026: value and floor area of homes sold in the eight biggest cities"
+    ],
+    "latest": "2025",
+    "estimate": true
+   },
+   "rent": {
+    "source_ids": [
+     "omi_rents"
+    ],
+    "datasets": [
+     "Catalogo dati OMI, dataset 013 Locazioni di abitazioni per comune (D229)"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "ITA",
+   "name": "Palermo",
+   "region": "82",
+   "price": {
+    "source_ids": [
+     "omi_report"
+    ],
+    "datasets": [
+     "Rapporto Immobiliare residenziale 2020 and 2026: value and floor area of homes sold in the eight biggest cities"
+    ],
+    "latest": "2025",
+    "estimate": true
+   },
+   "rent": {
+    "source_ids": [
+     "omi_rents"
+    ],
+    "datasets": [
+     "Catalogo dati OMI, dataset 013 Locazioni di abitazioni per comune (D229)"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "ITA",
+   "name": "Rome",
+   "region": "62",
+   "price": {
+    "source_ids": [
+     "omi_report"
+    ],
+    "datasets": [
+     "Rapporto Immobiliare residenziale 2020 and 2026: value and floor area of homes sold in the eight biggest cities"
+    ],
+    "latest": "2025",
+    "estimate": true
+   },
+   "rent": {
+    "source_ids": [
+     "omi_rents"
+    ],
+    "datasets": [
+     "Catalogo dati OMI, dataset 013 Locazioni di abitazioni per comune (D229)"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "ITA",
+   "name": "Turin",
+   "region": "21",
+   "price": {
+    "source_ids": [
+     "omi_report"
+    ],
+    "datasets": [
+     "Rapporto Immobiliare residenziale 2020 and 2026: value and floor area of homes sold in the eight biggest cities"
+    ],
+    "latest": "2025",
+    "estimate": true
+   },
+   "rent": {
+    "source_ids": [
+     "omi_rents"
+    ],
+    "datasets": [
+     "Catalogo dati OMI, dataset 013 Locazioni di abitazioni per comune (D229)"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
   },
   {
    "iso3": "JPN",
-   "name": "Japan",
-   "region": ""
+   "name": "Fukuoka",
+   "region": "40",
+   "price": {
+    "source_ids": [
+     "mlit_reinfolib"
+    ],
+    "datasets": [
+     "Real Estate Information Library (不動産情報ライブラリ), real estate transaction prices, pre-owned condominiums, CSV download"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "estat_retail_rent"
+    ],
+    "datasets": [
+     "Retail Price Survey (小売物価統計調査, 動向編), table 1, item 3001 民営家賃, monthly, e-Stat file download"
+    ],
+    "latest": "November 2026",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "JPN",
+   "name": "Kawasaki",
+   "region": "14",
+   "price": {
+    "source_ids": [
+     "mlit_reinfolib"
+    ],
+    "datasets": [
+     "Real Estate Information Library (不動産情報ライブラリ), real estate transaction prices, pre-owned condominiums, CSV download"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "estat_retail_rent"
+    ],
+    "datasets": [
+     "Retail Price Survey (小売物価統計調査, 動向編), table 1, item 3001 民営家賃, monthly, e-Stat file download"
+    ],
+    "latest": "November 2026",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "JPN",
+   "name": "Kobe",
+   "region": "28",
+   "price": {
+    "source_ids": [
+     "mlit_reinfolib"
+    ],
+    "datasets": [
+     "Real Estate Information Library (不動産情報ライブラリ), real estate transaction prices, pre-owned condominiums, CSV download"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "estat_retail_rent"
+    ],
+    "datasets": [
+     "Retail Price Survey (小売物価統計調査, 動向編), table 1, item 3001 民営家賃, monthly, e-Stat file download"
+    ],
+    "latest": "November 2026",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "JPN",
+   "name": "Kyoto",
+   "region": "26",
+   "price": {
+    "source_ids": [
+     "mlit_reinfolib"
+    ],
+    "datasets": [
+     "Real Estate Information Library (不動産情報ライブラリ), real estate transaction prices, pre-owned condominiums, CSV download"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "estat_retail_rent"
+    ],
+    "datasets": [
+     "Retail Price Survey (小売物価統計調査, 動向編), table 1, item 3001 民営家賃, monthly, e-Stat file download"
+    ],
+    "latest": "November 2026",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "JPN",
+   "name": "Nagoya",
+   "region": "23",
+   "price": {
+    "source_ids": [
+     "mlit_reinfolib"
+    ],
+    "datasets": [
+     "Real Estate Information Library (不動産情報ライブラリ), real estate transaction prices, pre-owned condominiums, CSV download"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "estat_retail_rent"
+    ],
+    "datasets": [
+     "Retail Price Survey (小売物価統計調査, 動向編), table 1, item 3001 民営家賃, monthly, e-Stat file download"
+    ],
+    "latest": "November 2026",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "JPN",
+   "name": "Osaka",
+   "region": "27",
+   "price": {
+    "source_ids": [
+     "mlit_reinfolib"
+    ],
+    "datasets": [
+     "Real Estate Information Library (不動産情報ライブラリ), real estate transaction prices, pre-owned condominiums, CSV download"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "estat_retail_rent"
+    ],
+    "datasets": [
+     "Retail Price Survey (小売物価統計調査, 動向編), table 1, item 3001 民営家賃, monthly, e-Stat file download"
+    ],
+    "latest": "November 2026",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "JPN",
+   "name": "Sapporo",
+   "region": "01",
+   "price": {
+    "source_ids": [
+     "mlit_reinfolib"
+    ],
+    "datasets": [
+     "Real Estate Information Library (不動産情報ライブラリ), real estate transaction prices, pre-owned condominiums, CSV download"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "estat_retail_rent"
+    ],
+    "datasets": [
+     "Retail Price Survey (小売物価統計調査, 動向編), table 1, item 3001 民営家賃, monthly, e-Stat file download"
+    ],
+    "latest": "November 2026",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "JPN",
+   "name": "Tokyo",
+   "region": "13",
+   "price": {
+    "source_ids": [
+     "mlit_reinfolib"
+    ],
+    "datasets": [
+     "Real Estate Information Library (不動産情報ライブラリ), real estate transaction prices, pre-owned condominiums, CSV download"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "estat_retail_rent"
+    ],
+    "datasets": [
+     "Retail Price Survey (小売物価統計調査, 動向編), table 1, item 3001 民営家賃, monthly, e-Stat file download"
+    ],
+    "latest": "November 2026",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "JPN",
+   "name": "Yokohama",
+   "region": "14",
+   "price": {
+    "source_ids": [
+     "mlit_reinfolib"
+    ],
+    "datasets": [
+     "Real Estate Information Library (不動産情報ライブラリ), real estate transaction prices, pre-owned condominiums, CSV download"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "estat_retail_rent"
+    ],
+    "datasets": [
+     "Retail Price Survey (小売物価統計調査, 動向編), table 1, item 3001 民営家賃, monthly, e-Stat file download"
+    ],
+    "latest": "November 2026",
+    "estimate": false
+   }
   },
   {
    "iso3": "NLD",

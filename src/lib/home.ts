@@ -575,6 +575,7 @@ export function takeHome(c: Country, month: number, at: { city?: City; plan?: Pl
 const START_SIZE: Record<keyof Lang["t"]["buy"]["home"], number> = {
   eur_per_sqm: 75,
   chf_per_sqm: 75,
+  jpy_per_sqm: 60, // Japan: pre-owned flats sold in the big cities have a median of 50 to 75 m², 35 to 40 m² in Tokyo
   pln_per_sqm: 75,
   inr_per_sqft_carpet: 600,
   usd_typical_home: 1,
@@ -586,6 +587,8 @@ const START_SIZE: Record<keyof Lang["t"]["buy"]["home"], number> = {
   own_typed: 1,
 };
 const sizeOf = (city: City) => START_SIZE[city.unit as keyof typeof START_SIZE];
+/** What a typical price is rounded to: ₹10,000 in India, ¥100,000 in Japan, 1,000 of the currency elsewhere. */
+const priceStepOf = (city: City) => (city.unit === "inr_per_sqft_carpet" ? 10_000 : city.unit.startsWith("jpy_") ? 100_000 : 1_000);
 /** False where there is no official price we may show. */
 export const hasPrice = (city: City) => city.value != null;
 /** True where the data prices a whole home, so there is no size to pick. */
@@ -594,7 +597,7 @@ export const wholeHome = (city: City) => sizeOf(city) === 1;
 /** What the city sets: the typical price and rent of one home. The price is 0 and the rent null where no source was found. */
 export function cityStart(city: City) {
   const size = sizeOf(city);
-  const step = city.unit === "inr_per_sqft_carpet" ? 10_000 : 1_000;
+  const step = priceStepOf(city);
   const rent = city.rent ? city.rent.value * (city.rent.unit.endsWith("_per_sqm") || city.rent.unit.endsWith("_per_sqft") ? size : 1) : null;
   return { price: hasPrice(city) ? round((city.value! * size) / step) * step : 0, rent };
 }
@@ -616,7 +619,7 @@ export function typicalRent(city: City, price: number): number | null {
  */
 export function scaledPrice(price: number, from: City, to: City): number {
   const v = (price * cityStart(to).price) / cityStart(from).price;
-  const usual = to.unit === "inr_per_sqft_carpet" ? 10_000 : 1_000;
+  const usual = priceStepOf(to);
   const step = Math.max(1, Math.min(usual, 10 ** (Math.floor(Math.log10(v)) - 2)));
   return Math.max(1, round(v / step) * step);
 }

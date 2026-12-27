@@ -2458,6 +2458,96 @@
    "licence_url": "https://www.podatki.gov.pl/pcc-sd/abc-pcc/zwolnienia-pcc/",
    "status": "open",
    "checked": "2026-12-27"
+  },
+  "omi_report": {
+   "publisher": "Agenzia delle Entrate, Osservatorio del Mercato Immobiliare (Revenue Agency property market observatory), Italy, with the Italian Banking Association",
+   "datasets": [
+    "Rapporto Immobiliare residenziale 2020 and 2026: value and floor area of homes sold in the eight biggest cities"
+   ],
+   "licence": "The report's notice: its information may be used, also reworked, with the source named when published; selling or transferring the data is not allowed",
+   "licence_url": "https://www.agenziaentrate.gov.it/portale/web/guest/schede/fabbricatiterreni/omi/pubblicazioni/rapporti-immobiliari-residenziali",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "omi_rents": {
+   "publisher": "Agenzia delle Entrate, Osservatorio del Mercato Immobiliare (Revenue Agency property market observatory), Italy",
+   "datasets": [
+    "Catalogo dati OMI, dataset 013 Locazioni di abitazioni per comune (D229)"
+   ],
+   "licence": "CC BY 4.0, credit «Agenzia delle entrate – OMI»",
+   "licence_url": "https://www.agenziaentrate.gov.it/portale/catalogo-dati-omi",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "omi_report_rules": {
+   "publisher": "Agenzia delle Entrate, OMI, and the Italian Banking Association (ABI)",
+   "datasets": [
+    "Rapporto Immobiliare residenziale 2026: loan length, loan-to-value and the 30% affordability test"
+   ],
+   "licence": "The report's notice: use with the source named, not for sale",
+   "licence_url": "https://www.agenziaentrate.gov.it/portale/web/guest/schede/fabbricatiterreni/omi/pubblicazioni/rapporti-immobiliari-residenziali",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "it_purchase_taxes": {
+   "publisher": "Agenzia delle Entrate, Italy",
+   "datasets": [
+    "Guide to first-home tax relief and purchase taxes"
+   ],
+   "licence": "Linked for the tax rules; no data republished",
+   "licence_url": "https://www.agenziaentrate.gov.it/portale/l-acquisto-della-casa-le-imposte-e-le-agevolazioni-fiscali",
+   "status": "reference_only",
+   "checked": "2026-12-27"
+  },
+  "mlit_reinfolib": {
+   "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT), Japan",
+   "datasets": [
+    "Real Estate Information Library (不動産情報ライブラリ), real estate transaction prices, pre-owned condominiums, CSV download"
+   ],
+   "licence": "Public Data License 1.0 (PDL1.0): free use with credit; reworked figures must say so and must not appear to be the government's own",
+   "licence_url": "https://www.reinfolib.mlit.go.jp/help/termsOfUse/",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "estat_retail_rent": {
+   "publisher": "Statistics Bureau of Japan, Ministry of Internal Affairs and Communications",
+   "datasets": [
+    "Retail Price Survey (小売物価統計調査, 動向編), table 1, item 3001 民営家賃, monthly, e-Stat file download"
+   ],
+   "licence": "e-Stat terms of use (compatible with CC BY 4.0)",
+   "licence_url": "https://www.e-stat.go.jp/en/terms-of-use",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "jhf_flat35_rules": {
+   "publisher": "Japan Housing Finance Agency",
+   "datasets": [
+    "Flat 35 loan conditions: repayment ratio and term (linked for the rule only)"
+   ],
+   "licence": "Terms forbid reproducing the agency's content without permission; only the rule is stated, nothing is copied",
+   "licence_url": "https://www.jhf.go.jp/terms/index.html",
+   "status": "reference_only",
+   "checked": "2026-12-27"
+  },
+  "mlit_agent_fees": {
+   "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT), Japan",
+   "datasets": [
+    "Ceiling on real estate agents' fees"
+   ],
+   "licence": "Linked for the rule; no data republished",
+   "licence_url": "https://www.mlit.go.jp/totikensangyo/const/sosei_const_tk3_000127.html",
+   "status": "reference_only",
+   "checked": "2026-12-27"
+  },
+  "nta_registration_tax": {
+   "publisher": "National Tax Agency, Japan",
+   "datasets": [
+    "Registration and licence tax on homes"
+   ],
+   "licence": "Linked for the rule; no data republished",
+   "licence_url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7191.htm",
+   "status": "reference_only",
+   "checked": "2026-12-27"
   }
  }
 }

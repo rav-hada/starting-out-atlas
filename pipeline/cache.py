@@ -187,7 +187,7 @@ class Cache:
         return self.get(url, name, **kw).decode("utf-8-sig")
 
     def file(self, url: str, name: str, *, post_json: object | None = None, post_form: dict | None = None,
-             check=None, saved_ok: bool = True) -> Path:
+             check=None, saved_ok: bool = True, headers: dict | None = None) -> Path:
         """Where the file for this source is on disk. `saved_ok=False` raises instead of using the saved copy,
         for a source with a second live route. `check(body)` may raise to reject a reply that arrived with
         HTTP 200 but is not data; a saved copy is then used, as for a failed download."""
@@ -198,18 +198,18 @@ class Cache:
             with self._lock:
                 path = self.seen.get(name)
             if path is None:
-                path = self._fetch(url, name, post_json, post_form, check, saved_ok)
+                path = self._fetch(url, name, post_json, post_form, check, saved_ok, headers)
                 with self._lock:
                     self.seen[name] = path
             return path
 
-    def _fetch(self, url, name, post_json, post_form, check, saved_ok) -> Path:
+    def _fetch(self, url, name, post_json, post_form, check, saved_ok, extra_headers=None) -> Path:
         saved = self.raw_dir / name
         if self.offline:
             if not saved.exists():
                 raise MissingRaw(f"{name} is not in {self.raw_dir}; run once without --offline")
             return saved
-        headers = {"User-Agent": LIBRARY_AGENT.get(urllib.parse.urlsplit(url).hostname, USER_AGENT)}
+        headers = {"User-Agent": LIBRARY_AGENT.get(urllib.parse.urlsplit(url).hostname, USER_AGENT), **(extra_headers or {})}
         data = None
         if post_json is not None:
             data = json.dumps(post_json).encode()

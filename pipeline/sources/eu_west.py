@@ -44,7 +44,7 @@ SOURCES = {
     "cso_rtb_rents": {"id": "cso_rtb_rents", "name": "Residential Tenancies Board and CSO Ireland, average monthly rent of "
                       "new tenancies, table RIQ02 (CC BY 4.0)", "url": "https://data.cso.ie/table/RIQ02"},
     "ecb_deposits_eu_west": {"id": "ecb_deposits_eu_west", "name": "European Central Bank, bank interest rates on "
-                             "household term deposits, Netherlands, France and Ireland",
+                             "household term deposits, Netherlands, France, Ireland and Italy",
                              "url": "https://data.ecb.europa.eu/data/datasets/MIR"},
 }
 FIRST_YEAR = 2019
@@ -255,7 +255,7 @@ def irl_rents(cache) -> list[dict]:
 
 ECB_DEPOSIT = ("https://data-api.ecb.europa.eu/service/data/MIR/M.{cc}.B.L22.A.R.A.2250.EUR.N"
                "?format=csvdata&lastNObservations=1")
-DEPOSIT_AREAS = {"NLD": "NL", "FRA": "FR", "IRL": "IE"}
+DEPOSIT_AREAS = {"NLD": "NL", "FRA": "FR", "IRL": "IE", "ITA": "IT"}
 
 
 def parse_deposit(text: str, iso: str) -> dict:

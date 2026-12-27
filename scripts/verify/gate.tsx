@@ -39,8 +39,8 @@ const FIELDS = { period_type: "string", period_label: "string", is_estimate: "bo
 /** A change this small, in percent, may take at most this share of the trend chart's height. */
 export const SMALL = 4;
 /** Bytes an island is sent for each country, with about a tenth to spare. "Can I buy?" grew from five countries to
- * eighteen in their own currency (take-home pay, rules and rates for each): about 8,800 a country. */
-const ISLAND_BUDGET = { job: 3300, paid: 9700 };
+ * eighteen, fifteen of them with city prices (take-home pay, rules, rates and cities for each): about 9,900 a country. */
+const ISLAND_BUDGET = { job: 3300, paid: 10500 };
 const BROKEN = /NaN|undefined|Infinity|∞|\[object/;
 export const CLIFF = 0.14;
 

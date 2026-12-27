@@ -319,6 +319,7 @@ const START_UNIT: Record<string, "perSquareMetre" | "perSquareFoot" | null> = {
   eur_per_sqm: "perSquareMetre",
   chf_per_sqm: "perSquareMetre",
   pln_per_sqm: "perSquareMetre",
+  jpy_per_sqm: "perSquareMetre",
   inr_per_sqft_carpet: "perSquareFoot",
   usd_typical_home: null,
   gbp_first_home: null,
@@ -348,7 +349,7 @@ function Sources({ c, city, iso, sources, plan }: { c: Country; city: City; iso:
     ? c.tax_bands.find((b) => b.kind === "stamp_duty" && (b.region || undefined) === (profile.buyingCostsMode === "can_ltt" ? city.region : undefined))
     : undefined;
   const rent = (v: number, u: string) =>
-    u === "chf_3_rooms" ? text.threeRooms(cash(L, iso, v)) : text.aMonth(u.endsWith("_per_sqm") ? text.perSquareMetre(L.f.withSign(currencyPrefix(iso).prefix, L.f.fixed(v, 2))) : u === "inr_per_sqft" ? text.perSquareFoot(cash(L, iso, v)) : cash(L, iso, v));
+    u === "chf_3_rooms" ? text.threeRooms(cash(L, iso, v)) : text.aMonth(u.endsWith("_per_sqm") ? text.perSquareMetre(iso === "JPN" ? cash(L, iso, v) : L.f.withSign(currencyPrefix(iso).prefix, L.f.fixed(v, 2))) : u === "inr_per_sqft" ? text.perSquareFoot(cash(L, iso, v)) : cash(L, iso, v));
   const bands = c.tax_bands.find((b) => b.kind === "income_tax" && (b.region || undefined) === taxRegion(c, city));
   const region = takeHomeRegion(c, city);
   const points = c.take_home.find((h) => (h.region || "") === region);
@@ -543,7 +544,7 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   const near = a && buyer && listed ? nearbyCities(L, c, { ...buyer, price: typedPrice }, 3, there) : null;
   // Rent or buy needs what savings earn; the own-currency countries without that source leave it out.
   const views = (["rent", "time", "near"] as const).filter((id) => (id !== "near" || listed) && (id !== "rent" || c.savings_returns.length > 0));
-  const shown: View = views.includes(view) ? view : "rent";
+  const shown: View = views.includes(view) ? view : views[0];
   const nearCities = (near?.cities ?? []).map((x) => c.cities.find((y) => y.name === x.name)!);
   const nationalTone = passport?.countries.find((x) => x.iso === iso)?.buy?.tone;
   const trendNote = v && nationalTone && nationalTone !== "same" && nationalTone !== v.tone

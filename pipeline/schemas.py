@@ -445,7 +445,7 @@ class HomeRule(Strict):
 
 class HomeCityRent(Strict):
     value: float = Field(gt=0)
-    unit: Literal["usd_per_month", "gbp_per_month", "eur_per_month", "eur_per_sqm", "cad_per_month", "sek_per_sqm",
+    unit: Literal["usd_per_month", "gbp_per_month", "eur_per_month", "eur_per_sqm", "jpy_per_sqm", "cad_per_month", "sek_per_sqm",
                   "chf_3_rooms", "inr_per_sqft"] = Field(description="A month: whole home, per m2 or sq ft, or a 3-room flat")
     period_label: str
     source_id: str
@@ -520,7 +520,7 @@ class HomeCity(Strict):
     name: str
     region: str
     unit: Literal["usd_typical_home", "gbp_first_home", "eur_first_home", "eur_average_home", "eur_per_sqm",
-                  "cad_median_home", "pln_per_sqm", "sek_typical_home", "inr_per_sqft_carpet", "chf_per_sqm",
+                  "jpy_per_sqm", "cad_median_home", "pln_per_sqm", "sek_typical_home", "inr_per_sqft_carpet", "chf_per_sqm",
                   "own_typed"] = Field(description="own_typed: no open city price, the reader types one")
     whole_country: bool = Field(default=False, description="The whole country as one place: no open city price exists")
     value: float | None = Field(default=None, gt=0, description="Missing where no official price may be shown")

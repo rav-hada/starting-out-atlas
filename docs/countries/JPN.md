@@ -64,7 +64,7 @@ flowchart LR
   C4 --> J4
 ```
 
-*`sources.json` records licence terms and dataset metadata for every source ID above. Japan has no open home-loan rate or city prices, so it is absent from `mortgage_rates.csv` and `home_rates.csv`; "Can I buy?" opens it as the whole country in yen (`pipeline/own_currency.py`).*
+*`sources.json` records licence terms and dataset metadata for every source ID above. Japan has no open home-loan rate, so it is absent from `mortgage_rates.csv` and `home_rates.csv`; its city prices and rents for "Can I buy?" are in `home_prices.csv` and `home_rents.csv`.*
 
 ## Metric-by-metric methodology & source rationale
 
@@ -110,8 +110,8 @@ flowchart LR
 
 - **House price index (`house_price_index_2019`):** Bank for International Settlements (`bis_rpp`), `WS_SPP Q.N.628` (from Japan's Ministry of Land, Infrastructure, Transport and Tourism, national, all dwellings, quality-adjusted; `estimate=1`). Full year 2025: `127.04`; year to June 2025 (`2025-Q2`, matched to BSWS): `124.97`; latest four quarters to June 2026 (`2026-Q2`): **`129.26`** (about 29% above 2019).
 - **Housing-price-to-pay squeeze (`housing_squeeze_index_2019`):** Year to June 2025 (`2025-Q2`): **`112.14`** (about 12% higher house price relative to 25–34 pay than in the year to June 2019, `estimate=1`, `comparable=1`).
-- **Home-loan rate, payment squeeze, city prices & lending rules:** **Not covered.** Bank of Japan average loan rates have no home-loan series (`IR04`: 66 series, none for housing), and the Japan Housing Finance Agency's Flat 35 terms forbid reproduction without permission. City prices were deferred on 27 Dec 2026: the land ministry's Reinfolib API needs a personal key (HTTP 401) and the e-Stat API needs an application ID; the 2023 Housing and Land Survey is five-yearly only.
-- **"Can I buy?" inclusion:** **Whole country only.** The reader types the price and the loan rate; take-home pay comes from OECD Taxing Wages and the lending rules are our labelled assumption (`pipeline/own_currency.py`).
+- **Home-loan rate and payment squeeze:** **Not covered.** Bank of Japan average loan rates have no home-loan series (`IR04`: 66 series, none for housing), and the Japan Housing Finance Agency's Flat 35 terms forbid reproduction without permission. City prices: Ministry of Land, Infrastructure, Transport and Tourism, Real Estate Information Library, pre-owned condominium sales; median price per m² and median floor area per city and quarter, 2019 and the newest four quarters (Tokyo's 23 wards ¥880,000 per m² on average over 2019's quarters, ¥1,200,000 in April to June 2026). City rents: Statistics Bureau Retail Price Survey, private rent per 3.3 m² a month, ÷ 3.3 (Tokyo's wards ¥3,060 per m² in November 2026). Nine cities: Tokyo (23 wards), Yokohama, Osaka, Nagoya, Sapporo, Fukuoka, Kawasaki, Kobe, Kyoto (`pipeline/sources/housing_jpn.py`, routes tried in its header). The newest quarter is MLIT's first release and is filled in later as more buyers answer.
+- **"Can I buy?" inclusion:** city prices and rents for nine cities; the reader types the loan rate, since none may be shown. Lending rules (`housing_jpn.RULES`): Japan Housing Finance Agency Flat 35 repayment test (all loans at most 35% of yearly pay before tax, 30% below ¥4 million; we count 35% of take-home pay, an estimate), 35-year loans, buying costs of about 7% (estimate).
 - **Why chosen over alternatives:** No alternative source comparison is recorded in the repository for BIS house prices or Japanese city house prices.
 
 ### 6. Tax & take-home pay / Data-only steps
@@ -145,7 +145,7 @@ A scheduled GitHub workflow checks sources **every Monday** and opens a pull req
 - **10,000-person rounding in LFS:** Statistics Bureau counts are published in units of 10,000, so a move of 10,000 (especially on `long_jobless_people` at `50,000`) may be rounding.
 - **NEET is an estimate (`estimate=1`):** Derived from `I-2` / `I-5` without separating non-school vocational training.
 - **2018 LFS search-window break:** Pre-2018 `ILOSTAT` rows use past-week search (`comparable=0`), incompatible with the post-2018 past-month ILO basis.
-- **Missing open loan rate & city housing data:** No mortgage-rate series, `payment_squeeze_index_2019`, city rent, city price, lending rules, or take-home tax calculation exists.
+- **Missing open loan rate:** No mortgage-rate series or `payment_squeeze_index_2019` exists; city prices and rents exist for nine cities only.
 - **Non-two-person CPI basket:** Consumer prices cover households of two or more people (leaving out young people living alone) and include imputed rent. Rent and house price indexes carry `estimate=1`.
 - **Large annual bonuses omitted from hourly youth ratio:** Including bonuses lowers the 2025 under-25 ratio from ~`67` yen to ~`60` yen per 100 yen (`docs/comparability/step3_paid.md`).
 - **Age bands differ:** Jobs use 15–24 and 25–34; BSWS hourly ratio uses under 25 vs 25+; OECD full-time gap uses 15–24 vs 25–54.

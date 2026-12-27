@@ -4,7 +4,7 @@ Netherlands, France and Ireland."""
 from __future__ import annotations
 
 from .. import own_currency as own
-from ..sources import eu_west, mortgage_rates, nbs_wages
+from ..sources import eu_west, housing_ita, housing_jpn, mortgage_rates, nbs_wages
 from ..sources import own_currency as src
 from . import Adapter
 from .home import PRICES, RATES, RENTS, RULES
@@ -13,7 +13,8 @@ from .take_home import SAVINGS, TAKE_HOME
 
 ECB = ("FRA", "IRL", "ITA", "NLD")
 AW_PAY = ("FRA", "IRL", "ITA")  # no national young-adult series in home_pay.csv
-S = {**src.SOURCES, **eu_west.SOURCES, **mortgage_rates.SOURCES, "nbs_wages": nbs_wages.SOURCE}
+S = {**src.SOURCES, **eu_west.SOURCES, **mortgage_rates.SOURCES, "nbs_wages": nbs_wages.SOURCE,
+     **{x["id"]: x for x in housing_ita.SOURCES + housing_jpn.SOURCES}}
 
 
 def _rates(iso: str):
@@ -28,7 +29,8 @@ def _rates(iso: str):
 
 def _price(iso, unit, source_id, r):
     return {"iso3": iso, "city": r["city"], "state": r["state"], "date": r["date"], "value": r["value"], "unit": unit,
-            "avg_size_sqm": "", "sales": r.get("sales", ""), "source_id": source_id, "estimate": r.get("estimate", 0)}
+            "avg_size_sqm": "", "sales": r.get("sales", ""), "source_id": source_id, "estimate": r.get("estimate", 0),
+            "provisional": r.get("provisional", 0)}
 
 
 def _rent(iso, unit, source_id, r):
@@ -61,7 +63,13 @@ ADAPTERS = (
     Adapter("cso_rtb_rents", RENTS, ("IRL",), (S["cso_rtb_rents"],),
             # RIQ02 lags: in December 2026 its newest quarter was still October to December 2025 (table updated May 2026).
             lambda cache, done: [_rent("IRL", "eur_per_month", "cso_rtb_rents", r) for r in eu_west.irl_rents(cache)], 15),
-    Adapter("ecb_deposits_eu_west:savings_account", SAVINGS, own.PRICED, (S["ecb_deposits_eu_west"],),
+    # Italy and Japan: the source modules give whole rows (price per m2 with the typical size, rent per m2 a month).
+    Adapter("omi_report", PRICES, ("ITA",), (S["omi_report"],), lambda cache, done: housing_ita.fetch_prices(cache), 20),
+    Adapter("omi_rents", RENTS, ("ITA",), (S["omi_rents"],), lambda cache, done: housing_ita.fetch_rents(cache), 20),
+    Adapter("mlit_reinfolib", PRICES, ("JPN",), (S["mlit_reinfolib"],), lambda cache, done: housing_jpn.fetch_prices(cache), 9,
+            local=housing_jpn.available),
+    Adapter("estat_retail_rent", RENTS, ("JPN",), (S["estat_retail_rent"],), lambda cache, done: housing_jpn.fetch_rents(cache), 3),
+    Adapter("ecb_deposits_eu_west:savings_account", SAVINGS, tuple(eu_west.DEPOSIT_AREAS), (S["ecb_deposits_eu_west"],),
             lambda cache, done: eu_west.deposits(cache), 6),
     Adapter("own_currency_rules", RULES, own.OWN, (), lambda cache, done: own.rules_rows()),
 )

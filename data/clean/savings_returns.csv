@@ -15,6 +15,7 @@ GBR,share_fund,5.0,2018,"Financial regulator's highest middle assumption for tax
 IND,savings_account,5.82,2026-10,"new term deposits, average",rbi_deposit_rates
 IND,share_fund,8.25,2025-26,"Employees' Provident Fund rate (mostly bonds, not a share fund)",epfo_interest_rate
 IRL,savings_account,1.96,2026-10,"new term deposits of households, average",ecb_deposits_eu_west
+ITA,savings_account,3.14,2026-10,"new term deposits of households, average",ecb_deposits_eu_west
 NLD,savings_account,2.77,2026-10,"new term deposits of households, average",ecb_deposits_eu_west
 POL,savings_account,2.98,2026-10,"new term deposits of households (up to 1 year), average",ecb_deposit_rates_pol
 POL,share_fund,7.6,2024,"European Union retail equity funds, 10-year average yearly return after ongoing costs (2015-2024)",esma_costs_perf_2025
