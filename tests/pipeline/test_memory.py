@@ -1,7 +1,8 @@
 """MEMORY.md: short, well formed, in step with state/episodes.jsonl, and able to answer the cold-start questions.
 
 The format and question tests need nothing outside the repo. The drift gate and the idempotency test use the
-tool that MEMORY_DREAM_BIN names and skip where it is unset, as on CI.
+tool that MEMORY_DREAM_BIN names and skip where it is unset, as on CI. The whole file skips in the public copy,
+which leaves the memory files out.
 """
 import importlib.util
 import json
@@ -15,6 +16,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 MEMORY = ROOT / "MEMORY.md"
+if not (MEMORY.is_file() and (ROOT / "state" / "memory.json").is_file()):
+    pytest.skip("the memory files are private and left out of the public copy", allow_module_level=True)
 CONFIG = json.loads((ROOT / "state" / "memory.json").read_text())
 TOOL = Path(os.environ.get("MEMORY_DREAM_BIN", ""))
 FACT = re.compile(r"^- \[([a-z0-9_]+)\] .+ \{E\d{3,} \d{4}-\d{2}-\d{2}( until \d{4}-\d{2}-\d{2})?\}$")

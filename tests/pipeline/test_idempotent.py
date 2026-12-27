@@ -64,5 +64,6 @@ def test_the_build_date_moves_when_the_data_does(tmp_path):
 def test_a_refresh_tells_the_build_to_leave_the_memory_file_alone(monkeypatch, tmp_path):
     monkeypatch.delenv("MEMORY_DREAM_BIN", raising=False)
     monkeypatch.setattr(build.subprocess, "run", lambda *a, **k: pytest.fail("the memory tool was started"))
+    had_memory = (ROOT / "MEMORY.md").exists()  # the public copy has no memory file
     build.dream_memory()
-    assert (ROOT / "MEMORY.md").exists()
+    assert (ROOT / "MEMORY.md").exists() == had_memory

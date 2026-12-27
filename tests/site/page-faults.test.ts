@@ -125,7 +125,7 @@ describe("Can I buy?", () => {
       const pass = passport(L, job, paid, checks, rated);
       const sent = unpackPaid(packPaid({ data: paid, home: rawHome, checks, about, passport: pass }, sayPaid(L)));
       const pendingHtml = page.draw(L, "CanIBuy", { home: sent.home, countries: sent.data.countries, about, passport: pass }, "IND");
-      expect(inside(pendingHtml, "data-soon"), `${L.code} pending pill`).toBe(L.t.flip.pills.pendingSource("NHB"));
+      expect(inside(pendingHtml, "data-soon"), `${L.code} pending pill`).toBe(L.t.flip.pills.pendingSource(L.t.publishers.nhb_residex));
 
       const liveHome = {
         ...sent.home,

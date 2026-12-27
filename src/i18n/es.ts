@@ -664,7 +664,7 @@ export const es: Dictionary = {
     startYoung: (p) => `${p.nation}, ${p.ages} años, ${p.year}`,
     shortNation: { GBR: "R. Unido", USA: "EE. UU." },
     noPriceYet: (city) => `No tenemos un precio oficial de vivienda en ${city}, así que escríbelo tú.`,
-    pendingPrices: (_source, city) => `Precios oficiales de la ciudad aún sin autorizar · Escribe un precio para ${city}`,
+    pendingPrices: (_source, city) => `Precios oficiales por ciudad aún sin autorizar · Escribe un precio para ${city}`,
     pendingDetail: (source) => `Los precios oficiales por ciudad (${source}) esperan permiso escrito antes de publicarse.`,
     typeHere: "Escribe un precio",
     typePrice: "Escribe el precio de la casa",
