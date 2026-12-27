@@ -1,0 +1,60 @@
+iso3,year,age,value,unit,statistic,source_id
+CHE,2018,under 30,5158.0,chf_per_month,median,bfs_lse
+CHE,2020,under 30,5253.0,chf_per_month,median,bfs_lse
+CHE,2022,under 30,5399.0,chf_per_month,median,bfs_lse
+CHE,2024,under 30,5570.0,chf_per_month,median,bfs_lse
+DEU,2019,25-54,3450.4,eur_per_month,median,ba_entgelt
+DEU,2019,under 25,2493.8,eur_per_month,median,ba_entgelt
+DEU,2020,25-54,3473.8,eur_per_month,median,ba_entgelt
+DEU,2020,under 25,2523.9,eur_per_month,median,ba_entgelt
+DEU,2021,25-54,3566.1,eur_per_month,median,ba_entgelt
+DEU,2021,under 25,2610.4,eur_per_month,median,ba_entgelt
+DEU,2022,25-54,3703.2,eur_per_month,median,ba_entgelt
+DEU,2022,under 25,2752.3,eur_per_month,median,ba_entgelt
+DEU,2023,25-54,3859.9,eur_per_month,median,ba_entgelt
+DEU,2023,under 25,2897.4,eur_per_month,median,ba_entgelt
+DEU,2024,25-54,4079.4,eur_per_month,median,ba_entgelt
+DEU,2024,under 25,3060.6,eur_per_month,median,ba_entgelt
+DEU,2025,25-54,4285.6,eur_per_month,median,ba_entgelt
+DEU,2025,under 25,3201.5,eur_per_month,median,ba_entgelt
+ESP,2019,25-34,19563.0,eur_per_year,mean,ine_eaes
+ESP,2020,25-34,20090.9,eur_per_year,mean,ine_eaes
+ESP,2021,25-34,20848.1,eur_per_year,mean,ine_eaes
+ESP,2022,25-34,22484.9,eur_per_year,mean,ine_eaes
+ESP,2023,25-34,23376.2,eur_per_year,mean,ine_eaes
+ESP,2024,25-34,25103.3,eur_per_year,mean,ine_eaes
+GBR,2019,22-29,25078.0,gbp_per_year,median,ons_ashe6
+GBR,2020,22-29,26021.0,gbp_per_year,median,ons_ashe6
+GBR,2021,22-29,26000.0,gbp_per_year,median,ons_ashe6
+GBR,2022,22-29,27538.0,gbp_per_year,median,ons_ashe6
+GBR,2023,22-29,29217.0,gbp_per_year,median,ons_ashe6
+GBR,2024,22-29,31177.0,gbp_per_year,median,ons_ashe6
+GBR,2025,22-29,32363.9,gbp_per_year,median,ons_ashe6
+GBR,2026,22-29,33677.6,gbp_per_year,"median, provisional",ons_ashe6
+JPN,2019,25-34,4275827.0,jpy_per_year,mean,estat_bsws
+JPN,2020,25-34,4148370.6,jpy_per_year,mean,estat_bsws
+JPN,2021,25-34,4220663.6,jpy_per_year,mean,estat_bsws
+JPN,2022,25-34,4293186.2,jpy_per_year,mean,estat_bsws
+JPN,2023,25-34,4376095.5,jpy_per_year,mean,estat_bsws
+JPN,2024,25-34,4548273.3,jpy_per_year,mean,estat_bsws
+JPN,2025,25-34,4765002.9,jpy_per_year,mean,estat_bsws
+NLD,2019,25-34,31500.0,eur_per_year,median,cbs_income
+NLD,2020,25-34,33100.0,eur_per_year,median,cbs_income
+NLD,2021,25-34,34200.0,eur_per_year,median,cbs_income
+NLD,2022,25-34,36500.0,eur_per_year,median,cbs_income
+NLD,2023,25-34,39200.0,eur_per_year,median,cbs_income
+NLD,2024,25-34,41900.0,eur_per_year,"median, provisional",cbs_income
+SWE,2019,25-34,31600.0,sek_per_month,mean,scb_salary
+SWE,2020,25-34,32400.0,sek_per_month,mean,scb_salary
+SWE,2021,25-34,33200.0,sek_per_month,mean,scb_salary
+SWE,2022,25-34,34500.0,sek_per_month,mean,scb_salary
+SWE,2023,25-34,36100.0,sek_per_month,mean,scb_salary
+SWE,2024,25-34,37500.0,sek_per_month,mean,scb_salary
+SWE,2025,25-34,38700.0,sek_per_month,mean,scb_salary
+USA,2019,25-34,846.0,usd_per_week,median,bls_cps_earnings
+USA,2020,25-34,904.0,usd_per_week,median,bls_cps_earnings
+USA,2021,25-34,931.0,usd_per_week,median,bls_cps_earnings
+USA,2022,25-34,992.0,usd_per_week,median,bls_cps_earnings
+USA,2023,25-34,1045.0,usd_per_week,median,bls_cps_earnings
+USA,2024,25-34,1101.0,usd_per_week,median,bls_cps_earnings
+USA,2025,25-34,1143.0,usd_per_week,median,bls_cps_earnings

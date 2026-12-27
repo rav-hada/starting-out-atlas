@@ -1,0 +1,169 @@
+iso3,city,date,age,value,unit,who,source_id,provisional
+CHE,,2018,under 30,61896,chf_per_year,"employees aged up to 29, median gross monthly pay at full time, times 12",bfs_lse,0
+CHE,,2020,under 30,63036,chf_per_year,"employees aged up to 29, median gross monthly pay at full time, times 12",bfs_lse,0
+CHE,,2022,under 30,64788,chf_per_year,"employees aged up to 29, median gross monthly pay at full time, times 12",bfs_lse,0
+CHE,,2024,under 30,66840,chf_per_year,"employees aged up to 29, median gross monthly pay at full time, times 12",bfs_lse,0
+DEU,,2019-12,25-54,41405,eur_per_year,"full-time employees in social insurance, trainees left out, median gross monthly pay times 12",ba_entgelt,0
+DEU,,2019-12,under 25,29926,eur_per_year,"full-time employees in social insurance, trainees left out, median gross monthly pay times 12",ba_entgelt,0
+DEU,,2020-12,25-54,41686,eur_per_year,"full-time employees in social insurance, trainees left out, median gross monthly pay times 12",ba_entgelt,0
+DEU,,2020-12,under 25,30287,eur_per_year,"full-time employees in social insurance, trainees left out, median gross monthly pay times 12",ba_entgelt,0
+DEU,,2021-12,25-54,42793,eur_per_year,"full-time employees in social insurance, trainees left out, median gross monthly pay times 12",ba_entgelt,0
+DEU,,2021-12,under 25,31325,eur_per_year,"full-time employees in social insurance, trainees left out, median gross monthly pay times 12",ba_entgelt,0
+DEU,,2022-12,25-54,44438,eur_per_year,"full-time employees in social insurance, trainees left out, median gross monthly pay times 12",ba_entgelt,0
+DEU,,2022-12,under 25,33028,eur_per_year,"full-time employees in social insurance, trainees left out, median gross monthly pay times 12",ba_entgelt,0
+DEU,,2023-12,25-54,46319,eur_per_year,"full-time employees in social insurance, trainees left out, median gross monthly pay times 12",ba_entgelt,0
+DEU,,2023-12,under 25,34769,eur_per_year,"full-time employees in social insurance, trainees left out, median gross monthly pay times 12",ba_entgelt,0
+DEU,,2024-12,25-54,48953,eur_per_year,"full-time employees in social insurance, trainees left out, median gross monthly pay times 12",ba_entgelt,0
+DEU,,2024-12,under 25,36727,eur_per_year,"full-time employees in social insurance, trainees left out, median gross monthly pay times 12",ba_entgelt,0
+DEU,,2025-12,25-54,51427,eur_per_year,"full-time employees in social insurance, trainees left out, median gross monthly pay times 12",ba_entgelt,0
+DEU,,2025-12,under 25,38418,eur_per_year,"full-time employees in social insurance, trainees left out, median gross monthly pay times 12",ba_entgelt,0
+ESP,,2019,25-34,19563,eur_per_year,"employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings",ine_eaes,0
+ESP,,2020,25-34,20091,eur_per_year,"employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings",ine_eaes,0
+ESP,,2021,25-34,20848,eur_per_year,"employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings",ine_eaes,0
+ESP,,2022,25-34,22485,eur_per_year,"employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings",ine_eaes,0
+ESP,,2023,25-34,23376,eur_per_year,"employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings",ine_eaes,0
+ESP,,2024,25-34,25103,eur_per_year,"employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings",ine_eaes,0
+GBR,,2019-04,22-29,25078,gbp_per_year,"full-time employees aged 22 to 29, median gross annual pay (same job over a year)",ons_ashe6,0
+GBR,,2020-04,22-29,26021,gbp_per_year,"full-time employees aged 22 to 29, median gross annual pay (same job over a year)",ons_ashe6,0
+GBR,,2021-04,22-29,26000,gbp_per_year,"full-time employees aged 22 to 29, median gross annual pay (same job over a year)",ons_ashe6,0
+GBR,,2022-04,22-29,27538,gbp_per_year,"full-time employees aged 22 to 29, median gross annual pay (same job over a year)",ons_ashe6,0
+GBR,,2023-04,22-29,29217,gbp_per_year,"full-time employees aged 22 to 29, median gross annual pay (same job over a year)",ons_ashe6,0
+GBR,,2024-04,22-29,31177,gbp_per_year,"full-time employees aged 22 to 29, median gross annual pay (same job over a year)",ons_ashe6,0
+GBR,,2025-04,22-29,32364,gbp_per_year,"full-time employees aged 22 to 29, median gross annual pay (same job over a year)",ons_ashe6,0
+GBR,,2026-04,22-29,33678,gbp_per_year,"full-time employees aged 22 to 29, median gross annual pay (same job over a year)",ons_ashe6,1
+GBR,Birmingham,2019-04,all,27501,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Birmingham,2025-04,all,35699,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Brighton,2019-04,all,31988,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Brighton,2025-04,all,39852,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Bristol,2019-04,all,30395,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Bristol,2025-04,all,39785,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Cambridge,2019-04,all,34275,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Cambridge,2025-04,all,43548,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Cardiff,2019-04,all,30468,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Cardiff,2025-04,all,36960,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Coventry,2019-04,all,28747,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Coventry,2025-04,all,37540,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Edinburgh,2019-04,all,32098,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Edinburgh,2025-04,all,43472,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Glasgow,2019-04,all,29542,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Glasgow,2025-04,all,37982,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Hull,2019-04,all,25461,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Hull,2025-04,all,31417,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Leeds,2019-04,all,28908,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Leeds,2025-04,all,36725,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Leicester,2019-04,all,23748,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Leicester,2025-04,all,31515,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Liverpool,2019-04,all,28800,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Liverpool,2025-04,all,37200,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,London,2019-04,all,36851,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,London,2025-04,all,47000,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Manchester,2019-04,all,26629,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Manchester,2025-04,all,36060,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Newcastle upon Tyne,2019-04,all,28024,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Newcastle upon Tyne,2025-04,all,35734,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Norwich,2019-04,all,26812,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Norwich,2025-04,all,35187,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Oxford,2019-04,all,31558,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Oxford,2025-04,all,43211,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Plymouth,2019-04,all,25837,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Plymouth,2025-04,all,35070,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Portsmouth,2019-04,all,28569,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Portsmouth,2025-04,all,35818,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Reading,2019-04,all,32812,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Reading,2025-04,all,40438,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Sheffield,2019-04,all,28438,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Sheffield,2025-04,all,37865,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Southampton,2019-04,all,28665,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Southampton,2025-04,all,36906,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Swansea,2019-04,all,28121,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,Swansea,2025-04,all,36879,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,York,2019-04,all,28555,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+GBR,York,2025-04,all,40437,gbp_per_year,"full-time employees living in the city, all ages, median gross annual pay",ons_ashe8,0
+JPN,,2019,25-34,4275827,jpy_per_year,"full-time employees aged 25 to 34, private firms of 10 or more: mean June pay times 12 plus bonuses",estat_bsws,0
+JPN,,2020,25-34,4148371,jpy_per_year,"full-time employees aged 25 to 34, private firms of 10 or more: mean June pay times 12 plus bonuses",estat_bsws,0
+JPN,,2021,25-34,4220664,jpy_per_year,"full-time employees aged 25 to 34, private firms of 10 or more: mean June pay times 12 plus bonuses",estat_bsws,0
+JPN,,2022,25-34,4293186,jpy_per_year,"full-time employees aged 25 to 34, private firms of 10 or more: mean June pay times 12 plus bonuses",estat_bsws,0
+JPN,,2023,25-34,4376096,jpy_per_year,"full-time employees aged 25 to 34, private firms of 10 or more: mean June pay times 12 plus bonuses",estat_bsws,0
+JPN,,2024,25-34,4548273,jpy_per_year,"full-time employees aged 25 to 34, private firms of 10 or more: mean June pay times 12 plus bonuses",estat_bsws,0
+JPN,,2025,25-34,4765003,jpy_per_year,"full-time employees aged 25 to 34, private firms of 10 or more: mean June pay times 12 plus bonuses",estat_bsws,0
+NLD,,2019,25-34,31500,eur_per_year,"people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage",cbs_income,0
+NLD,,2020,25-34,33100,eur_per_year,"people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage",cbs_income,0
+NLD,,2021,25-34,34200,eur_per_year,"people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage",cbs_income,0
+NLD,,2022,25-34,36500,eur_per_year,"people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage",cbs_income,0
+NLD,,2023,25-34,39200,eur_per_year,"people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage",cbs_income,0
+NLD,,2024,25-34,41900,eur_per_year,"people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage",cbs_income,1
+SWE,,2019,25-34,379200,sek_per_year,"employees aged 25 to 34, mean monthly salary at full time, times 12",scb_salary,0
+SWE,,2020,25-34,388800,sek_per_year,"employees aged 25 to 34, mean monthly salary at full time, times 12",scb_salary,0
+SWE,,2021,25-34,398400,sek_per_year,"employees aged 25 to 34, mean monthly salary at full time, times 12",scb_salary,0
+SWE,,2022,25-34,414000,sek_per_year,"employees aged 25 to 34, mean monthly salary at full time, times 12",scb_salary,0
+SWE,,2023,25-34,433200,sek_per_year,"employees aged 25 to 34, mean monthly salary at full time, times 12",scb_salary,0
+SWE,,2024,25-34,450000,sek_per_year,"employees aged 25 to 34, mean monthly salary at full time, times 12",scb_salary,0
+SWE,,2025,25-34,464400,sek_per_year,"employees aged 25 to 34, mean monthly salary at full time, times 12",scb_salary,0
+USA,,2019,25-34,43992,usd_per_year,"full-time wage and salary workers aged 25 to 34, median usual weekly pay times 52",bls_cps_earnings,0
+USA,,2020,25-34,47008,usd_per_year,"full-time wage and salary workers aged 25 to 34, median usual weekly pay times 52",bls_cps_earnings,0
+USA,,2021,25-34,48412,usd_per_year,"full-time wage and salary workers aged 25 to 34, median usual weekly pay times 52",bls_cps_earnings,0
+USA,,2022,25-34,51584,usd_per_year,"full-time wage and salary workers aged 25 to 34, median usual weekly pay times 52",bls_cps_earnings,0
+USA,,2023,25-34,54340,usd_per_year,"full-time wage and salary workers aged 25 to 34, median usual weekly pay times 52",bls_cps_earnings,0
+USA,,2024,25-34,57252,usd_per_year,"full-time wage and salary workers aged 25 to 34, median usual weekly pay times 52",bls_cps_earnings,0
+USA,,2025,25-34,59436,usd_per_year,"full-time wage and salary workers aged 25 to 34, median usual weekly pay times 52",bls_cps_earnings,0
+USA,,2026-Q3,25-34,60996,usd_per_year,"full-time wage and salary workers aged 25 to 34, median usual weekly pay times 52",bls_cps_earnings,0
+USA,Atlanta,2019,all,50464,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Atlanta,2025,all,66228,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Austin,2019,all,52453,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Austin,2025,all,74098,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Baltimore,2019,all,61432,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Baltimore,2025,all,80027,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Boston,2019,all,67430,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Boston,2025,all,87045,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Charlotte,2019,all,49710,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Charlotte,2025,all,64869,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Chicago,2019,all,55192,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Chicago,2025,all,71244,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Dallas,2019,all,50733,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Dallas,2025,all,65106,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Denver,2019,all,58633,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Denver,2025,all,78430,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Detroit,2019,all,51912,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Detroit,2025,all,66657,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Houston,2019,all,50519,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Houston,2025,all,62050,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Las Vegas,2019,all,41869,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Las Vegas,2025,all,55419,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Los Angeles,2019,all,50394,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Los Angeles,2025,all,68462,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Miami,2019,all,40790,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Miami,2025,all,55283,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Minneapolis,2019,all,60033,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Minneapolis,2025,all,75662,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Nashville,2019,all,48749,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Nashville,2025,all,64253,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,New York,2019,all,61392,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,New York,2025,all,77285,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Orlando,2019,all,40823,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Orlando,2025,all,55951,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Philadelphia,2019,all,56956,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Philadelphia,2025,all,72793,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Phoenix,2019,all,47365,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Phoenix,2025,all,62973,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Pittsburgh,2019,all,51948,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Pittsburgh,2025,all,65480,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Portland,2019,all,56999,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Portland,2025,all,74562,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Raleigh,2019,all,54998,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Raleigh,2025,all,75209,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Riverside,2019,all,46260,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Riverside,2025,all,61124,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Sacramento,2019,all,55665,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Sacramento,2025,all,72809,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,San Antonio,2019,all,42110,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,San Antonio,2025,all,55262,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,San Diego,2019,all,54584,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,San Diego,2025,all,78577,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,San Francisco,2019,all,76764,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,San Francisco,2025,all,100555,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Seattle,2019,all,66129,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Seattle,2025,all,90061,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Tampa,2019,all,45007,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Tampa,2025,all,61037,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Washington,2019,all,70672,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0
+USA,Washington,2025,all,90624,usd_per_year,"full-time, year-round workers aged 16 and over, median yearly earnings",census_acs_homes,0

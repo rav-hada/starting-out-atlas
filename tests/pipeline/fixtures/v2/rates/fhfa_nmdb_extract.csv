@@ -1,0 +1,9 @@
+SOURCE,FREQUENCY,GEOLEVEL,GEOID,GEONAME,MARKET,PERIOD,YEAR,QUARTER,MONTH,SUPPRESSED,SERIESID,VALUE1,VALUE2
+NMDB,Quarterly,National,USA,United States,All Mortgages,2018Q4,2018,4,12,0,AVE_INTRATE,5,4.9
+NMDB,Quarterly,National,USA,United States,All Mortgages,2019Q1,2019,1,3,0,AVE_INTRATE,4.8,4.6
+NMDB,Quarterly,National,USA,United States,All Mortgages,2019Q2,2019,2,6,0,AVE_INTRATE,4.4,4.3
+NMDB,Quarterly,National,USA,United States,All Mortgages,2026Q1,2026,1,3,0,AVE_INTRATE,5.9,5.9
+NMDB,Quarterly,National,USA,United States,Conventional Market (Home Purchase),2018Q4,2018,4,12,0,AVE_INTRATE,5.1,4.9
+NMDB,Quarterly,National,USA,United States,Conventional Market (Home Purchase),2019Q1,2019,1,3,0,AVE_INTRATE,4.8,4.6
+NMDB,Quarterly,National,USA,United States,Conventional Market (Home Purchase),2019Q2,2019,2,6,0,AVE_INTRATE,4.4,4.3
+NMDB,Quarterly,National,USA,United States,Conventional Market (Home Purchase),2026Q1,2026,1,3,0,AVE_INTRATE,6,6

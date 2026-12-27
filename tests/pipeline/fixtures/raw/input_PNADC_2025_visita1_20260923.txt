@@ -1,0 +1,6 @@
+@0001 Ano   $4.   /* Ano de referência */
+@0058 V1032   15.   /* Peso COM calibração */
+@0103 V2009   3.   /* Idade na data de referência */
+@0142 V4010   $4.   /* Ocupação no trab. principal */
+@0529 VD3004   $1.   /* Nível de instrução mais elevado alcançado (5 anos ou mais de idade) */
+@0534 VD4002   $1.   /* Condição de ocupação */

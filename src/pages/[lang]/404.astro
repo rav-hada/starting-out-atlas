@@ -1,0 +1,7 @@
+---
+import { langPaths } from "../../i18n/paths";
+import NotFoundPage from "../../views/NotFoundPage.astro";
+
+export const getStaticPaths = () => langPaths().filter((p) => p.params.lang);
+---
+<NotFoundPage code={Astro.props.code} />

@@ -1,0 +1,1795 @@
+{
+ "about": "Licence of every data source the project uses, by source id (pipeline registry, home tool and price checks). status: open = free reuse, also with attribution; non_commercial; share_alike; quoted_with_credit = use with credit is permitted or unclear but it is not an open licence; reference_only = linked, no data republished. checked = the date the licence page was read, or false where it could not be confirmed on the publisher's own page.",
+ "sources": {
+  "ba_entgelt": {
+   "publisher": "Statistics of the Federal Employment Agency, Germany",
+   "datasets": [
+    "Gross monthly pay (yearly figures), entgelt-dwolk"
+   ],
+   "licence": "Free use and redistribution with the source named; contents not altered, own calculations marked",
+   "licence_url": "https://statistik.arbeitsagentur.de/DE/Home/Service/Impressum/impressum_node.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "bafin_homes": {
+   "publisher": "Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin)",
+   "datasets": [
+    "Supervisory notice 12/2026"
+   ],
+   "licence": "BaFin terms of use: may be stored, shared and reproduced with the source cited",
+   "licence_url": "https://www.bafin.de/EN/service/nutzungsbedingungen/nutzungsbedingungen_node_en.html",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "bcb_sgs": {
+   "publisher": "Banco Central do Brasil",
+   "datasets": [
+    "SGS 20774"
+   ],
+   "licence": "Open Data Commons Open Database License (ODbL)",
+   "licence_url": "http://www.opendefinition.org/licenses/odc-odbl",
+   "status": "share_alike",
+   "checked": "2026-12-25"
+  },
+  "berlin_gaa": {
+   "publisher": "Gutachterausschuss für Grundstückswerte in Berlin",
+   "datasets": [
+    "Immobilienmarktbericht (summary page)"
+   ],
+   "licence": "Datenlizenz Deutschland Zero 2.0",
+   "licence_url": "https://www.berlin.de/gutachterausschuss/_assets/amarktinformationen/amarktanalyse/04-03-010-2500.pdf",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "bfs_lse": {
+   "publisher": "Federal Statistical Office (FSO), Switzerland",
+   "datasets": [
+    "px-x-0304010000_205"
+   ],
+   "licence": "OPEN-BY: free use, source must be given",
+   "licence_url": "https://opendata.swiss/en/terms-of-use",
+   "status": "open",
+   "checked": false
+  },
+  "bfs_rents": {
+   "publisher": "Federal Statistical Office (FSO), Switzerland",
+   "datasets": [
+    "T 09.03.03.67 (je-d-09.03.03.67)"
+   ],
+   "licence": "OPEN-BY: free use, source must be given",
+   "licence_url": "https://statistik.admin.ch/de/asset/36398555",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "bis_rpp": {
+   "publisher": "Bank for International Settlements",
+   "datasets": [
+    "WS_SPP"
+   ],
+   "licence": "BIS terms: statistics may be used with the BIS cited",
+   "licence_url": "https://data.bis.org/help/legal",
+   "status": "open",
+   "note": "A commercial product may not charge extra for them.",
+   "checked": "2026-12-25"
+  },
+  "bls_cpi": {
+   "publisher": "US Bureau of Labor Statistics",
+   "datasets": [
+    "CUUR0000SA0",
+    "CUUR0000SEHA"
+   ],
+   "licence": "Public domain (US federal government)",
+   "licence_url": "https://www.bls.gov/opub/copyright-information.htm",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "bls_cps_earnings": {
+   "publisher": "US Bureau of Labor Statistics",
+   "datasets": [
+    "LEU0252888500"
+   ],
+   "licence": "Public domain (US federal government)",
+   "licence_url": "https://www.bls.gov/opub/copyright-information.htm",
+   "status": "open",
+   "checked": false
+  },
+  "bls_jolts": {
+   "publisher": "US Bureau of Labor Statistics",
+   "datasets": [
+    "JTS000000000000000JOL"
+   ],
+   "licence": "Public domain (US federal government)",
+   "licence_url": "https://www.bls.gov/opub/copyright-information.htm",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "bmf_fund_example": {
+   "publisher": "German Federal Ministry of Finance",
+   "datasets": [
+    "Monatsbericht December 2026"
+   ],
+   "licence": "One figure quoted with credit",
+   "licence_url": "https://www.bundesfinanzministerium.de/Web/DE/Meta/Impressum/impressum.html",
+   "status": "quoted_with_credit",
+   "checked": false
+  },
+  "boc_rates": {
+   "publisher": "Bank of Canada",
+   "datasets": [
+    "A4_RATES_MORTGAGES: V122667780, V122667786",
+    "A4_RATES_MORTGAGES: V122667780, V122667781, V122667786"
+   ],
+   "licence": "Bank of Canada terms: free use and distribution with attribution",
+   "licence_url": "https://www.bankofcanada.ca/terms/",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "boe_deposit_rates": {
+   "publisher": "Bank of England",
+   "datasets": [
+    "IUMWTFA"
+   ],
+   "licence": "Open Government Licence (Bank of England Database)",
+   "licence_url": "https://www.bankofengland.co.uk/legal",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "boe_rates": {
+   "publisher": "Bank of England",
+   "datasets": [
+    "IUMZO27",
+    "IUMBV42",
+    "IUMZO28",
+    "IUM5WTL"
+   ],
+   "licence": "Open Government Licence (Bank of England Database)",
+   "licence_url": "https://www.bankofengland.co.uk/legal",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "brandenburg_board": {
+   "publisher": "Oberer Gutachterausschuss für Grundstückswerte im Land Brandenburg",
+   "datasets": [
+    "GMB_Land.pdf"
+   ],
+   "licence": "Datenlizenz Deutschland Namensnennung 2.0",
+   "licence_url": "https://gutachterausschuss.brandenburg.de/sixcms/media.php/9/GMB_Land.pdf",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "bundesbank": {
+   "publisher": "Deutsche Bundesbank",
+   "datasets": [
+    "BBIM1.M.DE.B.A2C.P.R.A.2250.EUR.N"
+   ],
+   "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+   "licence_url": "https://www.bundesbank.de/en/homepage/user-information/terms-of-use-regarding-the-reuse-of-escb-statistics-621188",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "bundesbank_fsr": {
+   "publisher": "Deutsche Bundesbank",
+   "datasets": [
+    "Financial Stability Report 2025"
+   ],
+   "licence": "Bundesbank publications: reproduction permitted only if the source is stated",
+   "licence_url": "https://www.bundesbank.de/en/homepage/imprint",
+   "status": "quoted_with_credit",
+   "note": "The notice was seen on other Bundesbank publications in a search, not on this page or this report.",
+   "checked": false
+  },
+  "bwo_rules": {
+   "publisher": "Bundesamt für Wohnungswesen (BWO)",
+   "datasets": [
+    "Sicherung Wohnraum im Alter, final report"
+   ],
+   "licence": "Swiss federal site terms: reproduction needs prior written consent",
+   "licence_url": "https://www.admin.ch/gov/de/start/rechtliches.html",
+   "status": "quoted_with_credit",
+   "note": "Only single figures of banks' usual limits are quoted, with a link.",
+   "checked": "2026-12-25"
+  },
+  "cbs_income": {
+   "publisher": "Statistics Netherlands (CBS)",
+   "datasets": [
+    "84494NED"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://www.cbs.nl/en-gb/about-us/website/copyright",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "census_acs_homes": {
+   "publisher": "US Census Bureau",
+   "datasets": [
+    "B25077",
+    "B25031",
+    "B24021",
+    "B25103",
+    "B25141"
+   ],
+   "licence": "US Census Bureau open data: free for use and re-use by the public",
+   "licence_url": "https://www.census.gov/about/policies/open-gov.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "census_ad1": {
+   "publisher": "US Census Bureau",
+   "datasets": [
+    "Table AD-1"
+   ],
+   "licence": "US Census Bureau open data: free for use and re-use by the public",
+   "licence_url": "https://www.census.gov/about/policies/open-gov.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "census_cps": {
+   "publisher": "US Census Bureau and US Bureau of Labor Statistics",
+   "datasets": [
+    "CPS basic monthly public-use files"
+   ],
+   "licence": "US Census Bureau open data: free for use and re-use by the public",
+   "licence_url": "https://www.census.gov/about/policies/open-gov.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "census_hvs": {
+   "publisher": "US Census Bureau",
+   "datasets": [
+    "histtab11.xlsx Table 11A"
+   ],
+   "licence": "US Census Bureau open data: free for use and re-use by the public",
+   "licence_url": "https://www.census.gov/about/policies/open-gov.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "cfpb": {
+   "publisher": "Consumer Financial Protection Bureau",
+   "datasets": [
+    "Debt-to-income calculator tool"
+   ],
+   "licence": "Public domain (US federal government)",
+   "licence_url": "https://www.consumerfinance.gov/privacy/website-privacy-policy/",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "cfpb_costs": {
+   "publisher": "Consumer Financial Protection Bureau",
+   "datasets": [
+    "Owning a home: how much to spend"
+   ],
+   "licence": "Public domain (US federal government)",
+   "licence_url": "https://www.consumerfinance.gov/privacy/website-privacy-policy/",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "cfpb_pmi": {
+   "publisher": "Consumer Financial Protection Bureau",
+   "datasets": [
+    "Ask CFPB: private mortgage insurance"
+   ],
+   "licence": "Public domain (US federal government)",
+   "licence_url": "https://www.consumerfinance.gov/privacy/website-privacy-policy/",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "cfpb_toolkit": {
+   "publisher": "Consumer Financial Protection Bureau",
+   "datasets": [
+    "Your home loan toolkit"
+   ],
+   "licence": "Public domain (US federal government)",
+   "licence_url": "https://www.consumerfinance.gov/privacy/website-privacy-policy/",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "cpi_aut": {
+   "publisher": "STATISTIK AUSTRIA",
+   "datasets": [
+    "std_v_vpi_hvpi.pdf"
+   ],
+   "licence": "Statistics Austria terms: commercial and non-commercial reuse with STATISTIK AUSTRIA cited",
+   "licence_url": "https://www.statistik.at/en/about-us/responsibilities-and-principles/legal-basis/website-information",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "cpi_bra": {
+   "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+   "datasets": [
+    "IPCA product page 9256"
+   ],
+   "licence": "IBGE's own terms: selected data from its publications may be used, citing IBGE",
+   "licence_url": "https://web.archive.org/web/20261210115136/https://biblioteca.ibge.gov.br/biblioteca-servicos.html",
+   "status": "quoted_with_credit",
+   "note": "Not a named open licence, and the statement speaks of publications (Internet Archive copy).",
+   "checked": "2026-12-25"
+  },
+  "cpi_can": {
+   "publisher": "Statistics Canada",
+   "datasets": [
+    "catalogue 62F0014M2026005"
+   ],
+   "licence": "Statistics Canada Open Licence",
+   "licence_url": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "cpi_che": {
+   "publisher": "Federal Statistical Office (FSO), Switzerland",
+   "datasets": [
+    "FSO asset 36894291"
+   ],
+   "licence": "OPEN-BY: free use, source must be given",
+   "licence_url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36894291",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "cpi_chn": {
+   "publisher": "National Bureau of Statistics of China",
+   "datasets": [
+    "English press release t20261015_1965500"
+   ],
+   "licence": "NBS website terms: reprint or quote with the stated source line",
+   "licence_url": "https://www.stats.gov.cn/english/nbs/200701/t20070104_59236.html",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "cpi_deu": {
+   "publisher": "Statistisches Bundesamt (Destatis)",
+   "datasets": [
+    "Qualitaetsbericht Verbraucherpreisindex (verbraucherpreis.pdf)"
+   ],
+   "licence": "Destatis terms: reproduction and distribution permitted with the source named",
+   "licence_url": "https://www.destatis.de/EN/Service/Legal-Notice/_node.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "cpi_esp": {
+   "publisher": "Instituto Nacional de Estadística (INE)",
+   "datasets": [
+    "metodologia_IPC_base_2025.pdf"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://www.ine.es/dyngs/AYU/es/index.htm?cid=125",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "cpi_fra": {
+   "publisher": "Institut national de la statistique et des études économiques (Insee)",
+   "datasets": [
+    "BDM series 011815651"
+   ],
+   "licence": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "licence_url": "https://www.insee.fr/fr/information/2008466",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "cpi_gbr": {
+   "publisher": "Office for National Statistics",
+   "datasets": [
+    "Consumer price inflation updating weights 2026"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.ons.gov.uk/help/terms-conditions",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "cpi_ind": {
+   "publisher": "Press Information Bureau, Government of India",
+   "datasets": [
+    "PIB release PRID 2227012"
+   ],
+   "licence": "PIB copyright policy: free reproduction, accurate and with the source credited",
+   "licence_url": "https://www.pib.gov.in/content/102_2_Copyright-Policy.aspx?reg=3&lang=1",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "cpi_irl": {
+   "publisher": "Central Statistics Office",
+   "datasets": [
+    "CPI methodology document"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://cso.ie/en/aboutus/whoweare/copyrightpolicy",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "cpi_ita": {
+   "publisher": "Istituto nazionale di statistica (Istat)",
+   "datasets": [
+    "NOTA_INFORMATIVA_PANIERE_2026-1.pdf"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://www.istat.it/en/legal-notice/",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "cpi_jpn": {
+   "publisher": "Statistics Bureau, Ministry of Internal Affairs and Communications, Japan",
+   "datasets": [
+    "CPI methodology page 1585"
+   ],
+   "licence": "Public Data License 1.0 (compatible with CC BY 4.0)",
+   "licence_url": "https://www.stat.go.jp/english/info/riyou.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "cpi_nld": {
+   "publisher": "Statistics Netherlands (CBS)",
+   "datasets": [
+    "CPI long research description 2026, part 1"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://www.cbs.nl/en-gb/about-us/website/copyright",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "cpi_pol": {
+   "publisher": "Statistics Poland (GUS)",
+   "datasets": [
+    "Consumer price index indicator description"
+   ],
+   "licence": "Statistics Poland terms: reuse with the source given",
+   "licence_url": "https://stat.gov.pl/en/copyright/",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "cpi_prt": {
+   "publisher": "Instituto Nacional de Estatística (Statistics Portugal)",
+   "datasets": [
+    "DOCMET_PDF_246_1_0.pdf"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_cont_inst&INST=3585857&xlang=pt",
+   "status": "open",
+   "note": "Read on the Internet Archive copy, because the live site did not answer.",
+   "checked": "2026-12-25"
+  },
+  "cpi_swe": {
+   "publisher": "Statistics Sweden (SCB)",
+   "datasets": [
+    "pr0101_staf_2025.pdf"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://www.scb.se/en/About-us/about-the-website-and-terms-of-use/",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "cpi_usa": {
+   "publisher": "US Bureau of Labor Statistics",
+   "datasets": [
+    "CPI programme page"
+   ],
+   "licence": "Public domain (US federal government)",
+   "licence_url": "https://www.bls.gov/opub/copyright-information.htm",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "de_tax_law_2026": {
+   "publisher": "Federal Republic of Germany (Federal Ministry of Justice, Federal Government)",
+   "datasets": [
+    "EStG sections 9a, 10c, 32a, 39b",
+    "SolzG 1995 sections 3 and 4",
+    "SGB IV section 20",
+    "Contribution ceilings 2026"
+   ],
+   "licence": "Laws and official notices are free of copyright (section 5 UrhG)",
+   "licence_url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+   "status": "open",
+   "checked": false
+  },
+  "destatis_earnings": {
+   "publisher": "Statistisches Bundesamt (Destatis)",
+   "datasets": [
+    "Earnings Survey",
+    "Structure of Earnings Survey"
+   ],
+   "licence": "Destatis terms: reproduction and distribution permitted with the source named",
+   "licence_url": "https://www.destatis.de/EN/Service/Legal-Notice/_node.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "deutschlandatlas_rents": {
+   "publisher": "Bundesministerium für Wohnen, Stadtentwicklung und Bauwesen (Deutschlandatlas); data table published by Statistisches Bundesamt",
+   "datasets": [
+    "Deutschlandatlas_KRS1224_HA26.csv, field preis_miet"
+   ],
+   "licence": "Data file's own terms: copying and distribution permitted with the source named",
+   "licence_url": "https://deutschlandatlas.bund.de/service/daten-herunterladen/aktuelle-downloaddaten/aktuelle-downloaddateien",
+   "status": "open",
+   "note": "The sentence is printed in the edition's Excel workbook (Deutschlandatlas-Daten_HA26.xlsx) offered on this page, not on the page itself.",
+   "checked": "2026-12-25"
+  },
+  "dfe_glms": {
+   "publisher": "Department for Education",
+   "datasets": [
+    "Graduate labour market statistics"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://explore-education-statistics.service.gov.uk/find-statistics/graduate-labour-market-statistics",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "doj_agents": {
+   "publisher": "US Department of Justice",
+   "datasets": [
+    "Statement on agent commissions"
+   ],
+   "licence": "Public domain (US federal government)",
+   "licence_url": "https://www.justice.gov/legalpolicies",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "ecb_deposit_rates": {
+   "publisher": "European Central Bank",
+   "datasets": [
+    "MIR.M.DE.B.L22.A.R.A.2250.EUR.N"
+   ],
+   "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+   "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "ecb_mir": {
+   "publisher": "European Central Bank",
+   "datasets": [
+    "MIR.M.DE.B.A2C.P.R.A.2250.EUR.N",
+    "MIR.M.DE.B.A2C.A.R.A.2250.EUR.N",
+    "MIR.M.FR.B.A2C.A.R.A.2250.EUR.N",
+    "MIR.M.IT.B.A2C.A.R.A.2250.EUR.N",
+    "MIR.M.IE.B.A2C.A.R.A.2250.EUR.N",
+    "MIR.M.AT.B.A2C.A.R.A.2250.EUR.N",
+    "MIR.M.NL.B.A2C.A.R.A.2250.EUR.N",
+    "MIR.M.ES.B.A2C.A.R.A.2250.EUR.N",
+    "MIR.M.PT.B.A2C.A.R.A.2250.EUR.N",
+    "MIR.M.SE.B.A2C.A.R.A.2250.SEK.N",
+    "MIR.M.PL.B.A2C.A.R.A.2250.PLN.N"
+   ],
+   "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+   "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "ehs_first_buyers": {
+   "publisher": "Ministry of Housing, Communities and Local Government",
+   "datasets": [
+    "English Housing Survey 2025 to 2026, chapter 2"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.gov.uk/help/terms-conditions",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "epfo_interest_rate": {
+   "publisher": "Press Information Bureau, Government of India",
+   "datasets": [
+    "Release 2234502"
+   ],
+   "licence": "One figure quoted with credit",
+   "licence_url": "https://www.pib.gov.in/",
+   "status": "quoted_with_credit",
+   "checked": false
+  },
+  "estat_bsws": {
+   "publisher": "Ministry of Health, Labour and Welfare, Japan",
+   "datasets": [
+    "00450091 Basic Survey on Wage Structure"
+   ],
+   "licence": "e-Stat terms of use (compatible with CC BY 4.0)",
+   "licence_url": "https://www.e-stat.go.jp/en/terms-of-use",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "estat_census": {
+   "publisher": "Statistics Bureau, Ministry of Internal Affairs and Communications, Japan",
+   "datasets": [
+    "00200521: 2010 table 14-2",
+    "2015 table 14-2",
+    "2020 table 13-2"
+   ],
+   "licence": "e-Stat terms of use (compatible with CC BY 4.0)",
+   "licence_url": "https://www.e-stat.go.jp/en/terms-of-use",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "mospi_plfs": {
+   "publisher": "Ministry of Statistics and Programme Implementation, Government of India",
+   "datasets": [
+    "PLFS Quarterly Bulletin, July-September 2026"
+   ],
+   "licence": "MoSPI copyright policy: Category A data may be reused, commercially or not, with attribution",
+   "licence_url": "https://www.mospi.gov.in/CopyrightPolicy",
+   "status": "open",
+   "note": "The page is in Hindi and only its Category A datasets are covered.",
+   "checked": "2026-12-25"
+  },
+  "estat_japan": {
+   "publisher": "Statistics Bureau, Ministry of Internal Affairs and Communications, Japan",
+   "datasets": [
+    "Labour Force Survey (through ILOSTAT and stat.go.jp)"
+   ],
+   "licence": "Public Data License 1.0 (compatible with CC BY 4.0)",
+   "licence_url": "https://www.stat.go.jp/english/info/riyou.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "estat_jp": {
+   "publisher": "Statistics Bureau, Ministry of Internal Affairs and Communications, Japan",
+   "datasets": [
+    "Employment Status Survey 2017 table 15",
+    "Employment Status Survey 2022 table 15"
+   ],
+   "licence": "Public Data License 1.0 (compatible with CC BY 4.0)",
+   "licence_url": "https://www.stat.go.jp/english/info/riyou.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "estv_return_estimate": {
+   "publisher": "Swiss Federal Tax Administration",
+   "datasets": [
+    "Report of the Federal Council, 22 November 2023"
+   ],
+   "licence": "One figure quoted with credit",
+   "licence_url": "https://www.admin.ch/gov/en/start/terms-and-conditions.html",
+   "status": "quoted_with_credit",
+   "checked": false
+  },
+  "estv_tax_calculator": {
+   "publisher": "Swiss Federal Tax Administration",
+   "datasets": [
+    "Tax calculator, 2026, Zurich and Geneva"
+   ],
+   "licence": "No open licence found; results quoted with the source",
+   "licence_url": "https://www.admin.ch/gov/en/start/terms-and-conditions.html",
+   "status": "quoted_with_credit",
+   "checked": false,
+   "note": "The calculator's JSON service is what its own web page uses; it is not a documented public API."
+  },
+  "eurostat": {
+   "publisher": "Eurostat",
+   "datasets": [
+    "demo_pjangroup",
+    "earn_ses10_28",
+    "earn_ses14_28",
+    "earn_ses18_28",
+    "earn_ses22_28",
+    "edat_lfse_20",
+    "ilc_lvho07a",
+    "ilc_lvps08",
+    "prc_hicp_ainr",
+    "prc_hicp_minr"
+   ],
+   "licence": "Eurostat reuse policy: free reuse, commercial or not, with the source acknowledged",
+   "licence_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "status": "open",
+   "note": "Data for countries outside the EU, EFTA and candidates may not be reused commercially.",
+   "checked": "2026-12-25"
+  },
+  "eurostat_jvs": {
+   "publisher": "Eurostat",
+   "datasets": [
+    "jvs_q_nace2"
+   ],
+   "licence": "Eurostat reuse policy: free reuse, commercial or not, with the source acknowledged",
+   "licence_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "status": "open",
+   "note": "Data for countries outside the EU, EFTA and candidates may not be reused commercially.",
+   "checked": "2026-12-25"
+  },
+  "eurostat_oq": {
+   "publisher": "Eurostat",
+   "datasets": [
+    "lfsa_eoqgan",
+    "lfsa_egaed"
+   ],
+   "licence": "Eurostat reuse policy: free reuse, commercial or not, with the source acknowledged",
+   "licence_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "status": "open",
+   "note": "Data for countries outside the EU, EFTA and candidates may not be reused commercially.",
+   "checked": "2026-12-25"
+  },
+  "fca_projection_rate": {
+   "publisher": "Financial Conduct Authority",
+   "datasets": [
+    "Handbook Notice 51 (January 2018)"
+   ],
+   "licence": "One figure quoted with credit",
+   "licence_url": "https://www.fca.org.uk/legal",
+   "status": "quoted_with_credit",
+   "checked": false
+  },
+  "fdic_national_rates": {
+   "publisher": "US Federal Deposit Insurance Corporation",
+   "datasets": [
+    "National rates and rate caps"
+   ],
+   "licence": "Public domain (US federal government)",
+   "licence_url": "https://www.fdic.gov/policies",
+   "status": "open",
+   "checked": false
+  },
+  "fhfa_nmdb": {
+   "publisher": "US Federal Housing Finance Agency",
+   "datasets": [
+    "National Mortgage Database aggregate statistics: new mortgages, national, quarterly, AVE_INTRATE"
+   ],
+   "licence": "Public domain (US federal government)",
+   "licence_url": "https://www.fhfa.gov/about/fhfa-policies/website-privacy-policy",
+   "status": "open",
+   "checked": false
+  },
+  "fred_federal": {
+   "publisher": "US Bureau of Labor Statistics, via FRED (Federal Reserve Bank of St. Louis)",
+   "datasets": [
+    "CPIAUCNS",
+    "CUUR0000SEHA",
+    "JTSJOL"
+   ],
+   "licence": "Public domain (US federal government); FRED terms of use apply to the access",
+   "licence_url": "https://fred.stlouisfed.org/legal/",
+   "status": "open",
+   "checked": false
+  },
+  "geneva_ocstat": {
+   "publisher": "Office cantonal de la statistique (OCSTAT), Genève",
+   "datasets": [
+    "T 05.05.1.4.04"
+   ],
+   "licence": "Geneva law rsGE B 4 40 art. 21: free use with the source indicated",
+   "licence_url": "https://silgeneve.ch/legis/data/rsg_b4_40.htm",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "geonames": {
+   "publisher": "GeoNames",
+   "datasets": [
+    "cities15000"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://www.geonames.org/about.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "hamburg_board": {
+   "publisher": "Gutachterausschuss für Grundstückswerte in Hamburg",
+   "datasets": [
+    "Immobilienmarktbericht Hamburg 2026, table 3.3"
+   ],
+   "licence": "Datenlizenz Deutschland Namensnennung 2.0",
+   "licence_url": "https://metaver.de/trefferanzeige?docuuid=FEA2B2AF-AA2C-482E-85A9-AB948A29C6C0",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "ibge_census": {
+   "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+   "datasets": [
+    "SIDRA 1378",
+    "SIDRA 10186"
+   ],
+   "licence": "IBGE's own terms: selected data from its publications may be used, citing IBGE",
+   "licence_url": "https://web.archive.org/web/20261210115136/https://biblioteca.ibge.gov.br/biblioteca-servicos.html",
+   "status": "quoted_with_credit",
+   "note": "Not a named open licence, and the statement speaks of publications (Internet Archive copy).",
+   "checked": "2026-12-25"
+  },
+  "ibge_ipca": {
+   "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+   "datasets": [
+    "SIDRA 7060, item 2101001"
+   ],
+   "licence": "IBGE's own terms: selected data from its publications may be used, citing IBGE",
+   "licence_url": "https://web.archive.org/web/20261210115136/https://biblioteca.ibge.gov.br/biblioteca-servicos.html",
+   "status": "quoted_with_credit",
+   "note": "Not a named open licence, and the statement speaks of publications (Internet Archive copy).",
+   "checked": "2026-12-25"
+  },
+  "ibge_pnadc": {
+   "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+   "datasets": [
+    "PNAD Contínua annual microdata, visit 1"
+   ],
+   "licence": "IBGE's own terms: selected data from its publications may be used, citing IBGE",
+   "licence_url": "https://web.archive.org/web/20261210115136/https://biblioteca.ibge.gov.br/biblioteca-servicos.html",
+   "status": "quoted_with_credit",
+   "note": "Not a named open licence, and the statement speaks of publications (Internet Archive copy).",
+   "checked": "2026-12-25"
+  },
+  "ilostat": {
+   "publisher": "International Labour Organization",
+   "datasets": [
+    "UNE_TUNE_SEX_AGE_NB_A",
+    "UNE_TUNE_SEX_AGE_DUR_NB_A",
+    "UNE_2UNE_SEX_AGE_NB_A",
+    "EIP_NEET_SEX_NB_A",
+    "EIP_2EET_SEX_NB_A",
+    "POP_XWAP_SEX_AGE_NB_A",
+    "POP_2WAP_SEX_AGE_NB_A",
+    "UNE_DEAP_SEX_AGE_EDU_RT_A",
+    "EMP_TEMP_SEX_OCU_EDU_NB_A",
+    "EAR_EMTA_SEX_AGE_NB_A",
+    "EAR_EHRA_SEX_AGE_NB_A",
+    "EAR_EHRM_SEX_AGE_NB_A"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://www.ilo.org/rights-and-permissions",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "imf_aut": {
+   "publisher": "International Monetary Fund",
+   "datasets": [
+    "Article IV country report 1autea2026002.pdf"
+   ],
+   "licence": "IMF terms: reuse with credit; publications are restricted and commercial reuse needs permission",
+   "licence_url": "https://www.imf.org/en/about/copyright-and-terms",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "imf_bra": {
+   "publisher": "International Monetary Fund",
+   "datasets": [
+    "Article IV country report 1braea2026001.pdf"
+   ],
+   "licence": "IMF terms: reuse with credit; publications are restricted and commercial reuse needs permission",
+   "licence_url": "https://www.imf.org/en/about/copyright-and-terms",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "imf_can": {
+   "publisher": "International Monetary Fund",
+   "datasets": [
+    "Article IV country report 1canea2026001.pdf"
+   ],
+   "licence": "IMF terms: reuse with credit; publications are restricted and commercial reuse needs permission",
+   "licence_url": "https://www.imf.org/en/about/copyright-and-terms",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "imf_che": {
+   "publisher": "International Monetary Fund",
+   "datasets": [
+    "Article IV country report 1cheea2026001.pdf"
+   ],
+   "licence": "IMF terms: reuse with credit; publications are restricted and commercial reuse needs permission",
+   "licence_url": "https://www.imf.org/en/about/copyright-and-terms",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "imf_chn": {
+   "publisher": "International Monetary Fund",
+   "datasets": [
+    "Article IV country report 1chnea2026001-source-pdf.pdf"
+   ],
+   "licence": "IMF terms: reuse with credit; publications are restricted and commercial reuse needs permission",
+   "licence_url": "https://www.imf.org/en/about/copyright-and-terms",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "imf_deu": {
+   "publisher": "International Monetary Fund",
+   "datasets": [
+    "Article IV country report 1deuea2026001.pdf"
+   ],
+   "licence": "IMF terms: reuse with credit; publications are restricted and commercial reuse needs permission",
+   "licence_url": "https://www.imf.org/en/about/copyright-and-terms",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "imf_esp": {
+   "publisher": "International Monetary Fund",
+   "datasets": [
+    "Article IV country report 1espea2026001.pdf"
+   ],
+   "licence": "IMF terms: reuse with credit; publications are restricted and commercial reuse needs permission",
+   "licence_url": "https://www.imf.org/en/about/copyright-and-terms",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "imf_fra": {
+   "publisher": "International Monetary Fund",
+   "datasets": [
+    "Article IV country report 1fraea2026001.pdf"
+   ],
+   "licence": "IMF terms: reuse with credit; publications are restricted and commercial reuse needs permission",
+   "licence_url": "https://www.imf.org/en/about/copyright-and-terms",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "imf_gbr": {
+   "publisher": "International Monetary Fund",
+   "datasets": [
+    "Article IV country report 1gbrea2026001.pdf"
+   ],
+   "licence": "IMF terms: reuse with credit; publications are restricted and commercial reuse needs permission",
+   "licence_url": "https://www.imf.org/en/about/copyright-and-terms",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "imf_ind": {
+   "publisher": "International Monetary Fund",
+   "datasets": [
+    "Article IV country report 1indea2025003-source-pdf.pdf"
+   ],
+   "licence": "IMF terms: reuse with credit; publications are restricted and commercial reuse needs permission",
+   "licence_url": "https://www.imf.org/en/about/copyright-and-terms",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "imf_irl": {
+   "publisher": "International Monetary Fund",
+   "datasets": [
+    "Article IV country report 1irlea2026001.pdf"
+   ],
+   "licence": "IMF terms: reuse with credit; publications are restricted and commercial reuse needs permission",
+   "licence_url": "https://www.imf.org/en/about/copyright-and-terms",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "imf_ita": {
+   "publisher": "International Monetary Fund",
+   "datasets": [
+    "Article IV country report 1itaea2026001.pdf"
+   ],
+   "licence": "IMF terms: reuse with credit; publications are restricted and commercial reuse needs permission",
+   "licence_url": "https://www.imf.org/en/about/copyright-and-terms",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "imf_jpn": {
+   "publisher": "International Monetary Fund",
+   "datasets": [
+    "Article IV country report 1jpnea2026001.pdf"
+   ],
+   "licence": "IMF terms: reuse with credit; publications are restricted and commercial reuse needs permission",
+   "licence_url": "https://www.imf.org/en/about/copyright-and-terms",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "imf_nld": {
+   "publisher": "International Monetary Fund",
+   "datasets": [
+    "Article IV country report 1nldea2026001.pdf"
+   ],
+   "licence": "IMF terms: reuse with credit; publications are restricted and commercial reuse needs permission",
+   "licence_url": "https://www.imf.org/en/about/copyright-and-terms",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "imf_pol": {
+   "publisher": "International Monetary Fund",
+   "datasets": [
+    "Article IV country report 1polea2026001-source-pdf.pdf"
+   ],
+   "licence": "IMF terms: reuse with credit; publications are restricted and commercial reuse needs permission",
+   "licence_url": "https://www.imf.org/en/about/copyright-and-terms",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "imf_prt": {
+   "publisher": "International Monetary Fund",
+   "datasets": [
+    "Article IV country report 1prtea2026001.pdf"
+   ],
+   "licence": "IMF terms: reuse with credit; publications are restricted and commercial reuse needs permission",
+   "licence_url": "https://www.imf.org/en/about/copyright-and-terms",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "imf_swe": {
+   "publisher": "International Monetary Fund",
+   "datasets": [
+    "Article IV country report 1sweea2026001.pdf"
+   ],
+   "licence": "IMF terms: reuse with credit; publications are restricted and commercial reuse needs permission",
+   "licence_url": "https://www.imf.org/en/about/copyright-and-terms",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "imf_usa": {
+   "publisher": "International Monetary Fund",
+   "datasets": [
+    "Article IV country report 1usaea2026001.pdf"
+   ],
+   "licence": "IMF terms: reuse with credit; publications are restricted and commercial reuse needs permission",
+   "licence_url": "https://www.imf.org/en/about/copyright-and-terms",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "india_cities": {
+   "publisher": "GeoNames",
+   "datasets": [
+    "cities15000 (coordinates)"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "status": "open",
+   "checked": false
+  },
+  "india_income_tax": {
+   "publisher": "Income Tax Department, Government of India",
+   "datasets": [
+    "New tax regime 2025-26 (assessment year 2026-27), help page for salaried individuals"
+   ],
+   "licence": "Website policy: free reproduction, accurate and with the source credited",
+   "licence_url": "https://www.incometax.gov.in/iec/foportal/using-the-portal/webSitePolicies",
+   "status": "quoted_with_credit",
+   "note": "The same site's footer says All Rights Reserved.",
+   "checked": "2026-12-25"
+  },
+  "india_stamp_duty": {
+   "publisher": "State governments of India (registration departments)",
+   "datasets": [
+    "Stamp duty and registration fee rates, 21 states, read by hand"
+   ],
+   "licence": "Rates set by law, quoted with a link; each site's own terms were not checked",
+   "licence_url": "https://registration.telangana.gov.in/",
+   "status": "quoted_with_credit",
+   "checked": false
+  },
+  "ine_eaes": {
+   "publisher": "Instituto Nacional de Estadística, Spain",
+   "datasets": [
+    "Annual Wage Structure Survey, series EAES1588"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://www.ine.es/dyngs/AYU/index.htm?cid=125",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "japan_cpi": {
+   "publisher": "Statistics Bureau, Ministry of Internal Affairs and Communications, Japan",
+   "datasets": [
+    "Consumer Price Index, rent"
+   ],
+   "licence": "Public Data License 1.0 (compatible with CC BY 4.0)",
+   "licence_url": "https://www.stat.go.jp/english/info/riyou.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "luebeck_board": {
+   "publisher": "Gutachterausschuss für Grundstückswerte in der Hansestadt Lübeck",
+   "datasets": [
+    "gaMUeb2025Luebeck.pdf",
+    "gaMUeb2020Luebeck.pdf"
+   ],
+   "licence": "Report's own terms: reproduction permitted with the source named",
+   "licence_url": "https://www.schleswig-holstein.de/gaa/DE/gaPdf/pdf_Luebeck/gaMUeb2025Luebeck.pdf?__blob=publicationFile&v=1",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "mhlw_openings": {
+   "publisher": "Ministry of Health, Labour and Welfare, Japan",
+   "datasets": [
+    "e-Stat 00450222, long time-series table 1"
+   ],
+   "licence": "e-Stat terms of use (compatible with CC BY 4.0)",
+   "licence_url": "https://www.e-stat.go.jp/en/terms-of-use",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "mospi_cpi": {
+   "publisher": "Ministry of Statistics and Programme Implementation, Government of India",
+   "datasets": [
+    "CPI 2012, Housing, Urban, All India",
+    "CPI 2024, general index and 04.1 actual rentals, All India"
+   ],
+   "licence": "MoSPI copyright policy: Category A data may be reused, commercially or not, with attribution",
+   "licence_url": "https://www.mospi.gov.in/CopyrightPolicy",
+   "status": "open",
+   "note": "The page is in Hindi and only its Category A datasets are covered.",
+   "checked": "2026-12-25"
+  },
+  "mospi_hces_2023": {
+   "publisher": "Ministry of Statistics and Programme Implementation, Government of India",
+   "datasets": [
+    "Household Consumption Expenditure Survey 2023-24, unit records (optional local layer)"
+   ],
+   "licence": "Microdata portal terms: statistical and scientific research only; records may not be passed on. Only the medians we work out are used, on the owner's machine",
+   "licence_url": "https://microdata.gov.in/",
+   "status": "quoted_with_credit",
+   "note": "Off by default and never used by the scheduled refresh. Read the terms before publishing a figure from it.",
+   "checked": false
+  },
+  "mospi_plfs_2024": {
+   "publisher": "Ministry of Statistics and Programme Implementation, Government of India",
+   "datasets": [
+    "Periodic Labour Force Survey 2024, unit records (optional local layer)"
+   ],
+   "licence": "Microdata portal terms: statistical and scientific research only; records may not be passed on. Only the medians we work out are used, on the owner's machine",
+   "licence_url": "https://microdata.gov.in/",
+   "status": "quoted_with_credit",
+   "note": "Off by default and never used by the scheduled refresh. Read the terms before publishing a figure from it.",
+   "checked": false
+  },
+  "mospi_plfs_2025": {
+   "publisher": "Ministry of Statistics and Programme Implementation, Government of India",
+   "datasets": [
+    "Periodic Labour Force Survey 2025, unit records (optional local layer)"
+   ],
+   "licence": "Microdata portal terms: statistical and scientific research only; records may not be passed on. Only the medians we work out are used, on the owner's machine",
+   "licence_url": "https://microdata.gov.in/",
+   "status": "quoted_with_credit",
+   "note": "Off by default and never used by the scheduled refresh. Read the terms before publishing a figure from it.",
+   "checked": false
+  },
+  "mospi_plfs_cities": {
+   "publisher": "Ministry of Statistics and Programme Implementation, Government of India",
+   "datasets": [
+    "Periodic Labour Force Survey 2025, press note on million-plus cities"
+   ],
+   "licence": "MoSPI copyright policy: reuse with attribution; a report's own terms apply to it",
+   "licence_url": "https://www.mospi.gov.in/CopyrightPolicy",
+   "status": "quoted_with_credit",
+   "note": "The page says publications and reports follow their own terms.",
+   "checked": "2026-12-25"
+  },
+  "nbs_wages": {
+   "publisher": "National Bureau of Statistics of China",
+   "datasets": [
+    "Average wage of employed persons in urban non-private units, yearly releases"
+   ],
+   "licence": "NBS website terms: reprint or quote with the stated source line",
+   "licence_url": "https://www.stats.gov.cn/english/nbs/200701/t20070104_59236.html",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "nhb_residex": {
+   "publisher": "National Housing Bank",
+   "datasets": [
+    "RESIDEX HPI@Assessment Prices, base 2024-25"
+   ],
+   "licence": "RESIDEX site notice: no reproduction without prior written permission",
+   "licence_url": "https://web.archive.org/web/20250208100358/https://residex.nhbonline.org.in/Disclaimer.aspx",
+   "status": "quoted_with_credit",
+   "note": "The parent site https://www.nhb.org.in/copyright-policy/ allows free reproduction with acknowledgement, but the RESIDEX site's own notice (Internet Archive copy) asks for prior written permission.",
+   "checked": "2026-12-25"
+  },
+  "niti_housing": {
+   "publisher": "NITI Aayog",
+   "datasets": [
+    "A Comprehensive Framework to Promote Affordable Housing, December 2025"
+   ],
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://www.niti.gov.in/sites/default/files/2026-01/A_Comprehensive_Framework_to_Promote_Affordable_Housing.pdf",
+   "status": "non_commercial",
+   "note": "It is also share-alike; one range is quoted.",
+   "checked": "2026-12-25"
+  },
+  "note_gbr": {
+   "publisher": "Office for National Statistics",
+   "datasets": [
+    "D7G7"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.ons.gov.uk/help/terms-conditions",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "note_usa": {
+   "publisher": "US Bureau of Labor Statistics",
+   "datasets": [
+    "2025 government shutdown CPI questions page"
+   ],
+   "licence": "Public domain (US federal government)",
+   "licence_url": "https://www.bls.gov/opub/copyright-information.htm",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "nrw_boards": {
+   "publisher": "Gutachterausschüsse für Grundstückswerte in Nordrhein-Westfalen",
+   "datasets": [
+    "GMB_11400_2026.pdf",
+    "GMB_11900_2026.pdf",
+    "GMB_12300_2026.pdf",
+    "GMB_12300_2020.pdf"
+   ],
+   "licence": "Datenlizenz Deutschland Zero 2.0",
+   "licence_url": "https://ckan.open.nrw.de/dataset/ad760913-eb7b-4843-b3b7-dc9100b788ca",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "nyfed": {
+   "publisher": "Federal Reserve Bank of New York",
+   "datasets": [
+    "college-labor-underemployment-data.csv",
+    "college-labor-unemployment-data.csv",
+    "college-labor-wages-data.csv"
+   ],
+   "licence": "New York Fed Terms of Use: reuse with attribution, under the same conditions",
+   "licence_url": "https://www.newyorkfed.org/privacy/termsofuse.html",
+   "status": "share_alike",
+   "checked": "2026-12-25"
+  },
+  "oecd_cpi": {
+   "publisher": "Organisation for Economic Co-operation and Development",
+   "datasets": [
+    "DSD_PRICES@DF_PRICES_ALL, CP00 and CP041, monthly",
+    "DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL, CP00 and CP041, monthly"
+   ],
+   "licence": "OECD terms: data may be used for any purpose with credit",
+   "licence_url": "https://www.oecd.org/en/about/terms-conditions.html",
+   "status": "open",
+   "note": "Read on the Internet Archive copy of 24 December 2026, because the live page refuses scripts.",
+   "checked": "2026-12-25"
+  },
+  "oecd_earnings": {
+   "publisher": "Organisation for Economic Co-operation and Development",
+   "datasets": [
+    "DSD_EARNINGS@AGE_WAGE_GAP"
+   ],
+   "licence": "OECD terms: data may be used for any purpose with credit",
+   "licence_url": "https://www.oecd.org/en/about/terms-conditions.html",
+   "status": "open",
+   "note": "Read on the Internet Archive copy of 24 December 2026, because the live page refuses scripts.",
+   "checked": "2026-12-25"
+  },
+  "oecd_wages": {
+   "publisher": "Organisation for Economic Co-operation and Development",
+   "datasets": [
+    "DSD_EARNINGS@AV_AN_WAGE"
+   ],
+   "licence": "OECD terms: data may be used for any purpose with credit",
+   "licence_url": "https://www.oecd.org/en/about/terms-conditions.html",
+   "status": "open",
+   "note": "Read on the Internet Archive copy of 24 December 2026, because the live page refuses scripts.",
+   "checked": "2026-12-25"
+  },
+  "ons_ashe6": {
+   "publisher": "Office for National Statistics",
+   "datasets": [
+    "Annual Survey of Hours and Earnings, table 6"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.ons.gov.uk/help/termsandconditions",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "ons_ashe8": {
+   "publisher": "Office for National Statistics",
+   "datasets": [
+    "Annual Survey of Hours and Earnings, table 8"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.ons.gov.uk/help/termsandconditions",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "ons_cpi": {
+   "publisher": "Office for National Statistics",
+   "datasets": [
+    "D7CE"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.ons.gov.uk/help/terms-conditions",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "ons_families": {
+   "publisher": "Office for National Statistics",
+   "datasets": [
+    "Young adults living with their parents"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.ons.gov.uk/help/terms-conditions",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "ons_pipr": {
+   "publisher": "Office for National Statistics",
+   "datasets": [
+    "Price Index of Private Rents, monthly price statistics"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.ons.gov.uk/help/terms-conditions",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "ons_lfs": {
+   "publisher": "Office for National Statistics",
+   "datasets": [
+    "LFS A05 NSA",
+    "LFS UNEM01 NSA",
+    "LFS NEET table 1",
+    "Nomis NM_2002_1"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.ons.gov.uk/help/terms-conditions",
+   "status": "open",
+   "checked": "2026-12-26"
+  },
+  "ons_vacancies": {
+   "publisher": "Office for National Statistics",
+   "datasets": [
+    "AP2Y"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.ons.gov.uk/help/terms-conditions",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "pay_aut": {
+   "publisher": "Organisation for Economic Co-operation and Development",
+   "datasets": [
+    "DSD_EARNINGS@AV_AN_WAGE"
+   ],
+   "licence": "OECD terms: data may be used for any purpose with credit",
+   "licence_url": "https://www.oecd.org/en/about/terms-conditions.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "pay_bra": {
+   "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+   "datasets": [
+    "liv102275_informativo.pdf"
+   ],
+   "licence": "IBGE's own terms: selected data from its publications may be used, citing IBGE",
+   "licence_url": "https://web.archive.org/web/20261210115136/https://biblioteca.ibge.gov.br/biblioteca-servicos.html",
+   "status": "quoted_with_credit",
+   "note": "Not a named open licence, and the statement speaks of publications (Internet Archive copy).",
+   "checked": "2026-12-25"
+  },
+  "pay_can": {
+   "publisher": "Statistics Canada",
+   "datasets": [
+    "14-10-0204-01"
+   ],
+   "licence": "Statistics Canada Open Licence",
+   "licence_url": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "pay_che": {
+   "publisher": "Federal Statistical Office (FSO), Switzerland",
+   "datasets": [
+    "FSO news release 2026-0493"
+   ],
+   "licence": "FSO terms of use (OPEN-BY on labelled items)",
+   "licence_url": "https://www.bfs.admin.ch/bfs/en/home/fso/swiss-federal-statistical-office/terms-of-use.html",
+   "status": "quoted_with_credit",
+   "note": "Whether this news release is covered could not be read on the page.",
+   "checked": false
+  },
+  "pay_chn": {
+   "publisher": "National Bureau of Statistics of China",
+   "datasets": [
+    "English press release t20260518_1963740"
+   ],
+   "licence": "NBS website terms: reprint or quote with the stated source line",
+   "licence_url": "https://www.stats.gov.cn/english/nbs/200701/t20070104_59236.html",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "pay_deu": {
+   "publisher": "Organisation for Economic Co-operation and Development",
+   "datasets": [
+    "DSD_EARNINGS@AV_AN_WAGE"
+   ],
+   "licence": "OECD terms: data may be used for any purpose with credit",
+   "licence_url": "https://www.oecd.org/en/about/terms-conditions.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "pay_esp": {
+   "publisher": "Organisation for Economic Co-operation and Development",
+   "datasets": [
+    "DSD_EARNINGS@AV_AN_WAGE"
+   ],
+   "licence": "OECD terms: data may be used for any purpose with credit",
+   "licence_url": "https://www.oecd.org/en/about/terms-conditions.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "pay_fra": {
+   "publisher": "Organisation for Economic Co-operation and Development",
+   "datasets": [
+    "DSD_EARNINGS@AV_AN_WAGE"
+   ],
+   "licence": "OECD terms: data may be used for any purpose with credit",
+   "licence_url": "https://www.oecd.org/en/about/terms-conditions.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "pay_gbr": {
+   "publisher": "Office for National Statistics",
+   "datasets": [
+    "KAB9"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.ons.gov.uk/help/terms-conditions",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "pay_ind": {
+   "publisher": "Ministry of Finance, Government of India",
+   "datasets": [
+    "Economic Survey 2024-25, chart XII.10"
+   ],
+   "licence": "Ministry website policy: no reproduction without permission; source to be acknowledged",
+   "licence_url": "https://www.indiabudget.gov.in/budget2024-25/website-policies.php",
+   "status": "quoted_with_credit",
+   "note": "The policy page found is in the 2024-25 section, not beside this Survey; a single comparison is quoted.",
+   "checked": false
+  },
+  "pay_irl": {
+   "publisher": "Organisation for Economic Co-operation and Development",
+   "datasets": [
+    "DSD_EARNINGS@AV_AN_WAGE"
+   ],
+   "licence": "OECD terms: data may be used for any purpose with credit",
+   "licence_url": "https://www.oecd.org/en/about/terms-conditions.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "pay_ita": {
+   "publisher": "Organisation for Economic Co-operation and Development",
+   "datasets": [
+    "DSD_EARNINGS@AV_AN_WAGE"
+   ],
+   "licence": "OECD terms: data may be used for any purpose with credit",
+   "licence_url": "https://www.oecd.org/en/about/terms-conditions.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "pay_jpn": {
+   "publisher": "Ministry of Health, Labour and Welfare, Japan",
+   "datasets": [
+    "Monthly labour survey, long series, statInfId 000032189777"
+   ],
+   "licence": "e-Stat terms of use (compatible with CC BY 4.0)",
+   "licence_url": "https://www.e-stat.go.jp/en/terms-of-use",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "pay_nld": {
+   "publisher": "Organisation for Economic Co-operation and Development",
+   "datasets": [
+    "DSD_EARNINGS@AV_AN_WAGE"
+   ],
+   "licence": "OECD terms: data may be used for any purpose with credit",
+   "licence_url": "https://www.oecd.org/en/about/terms-conditions.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "pay_pol": {
+   "publisher": "Organisation for Economic Co-operation and Development",
+   "datasets": [
+    "DSD_EARNINGS@AV_AN_WAGE"
+   ],
+   "licence": "OECD terms: data may be used for any purpose with credit",
+   "licence_url": "https://www.oecd.org/en/about/terms-conditions.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "pay_prt": {
+   "publisher": "Organisation for Economic Co-operation and Development",
+   "datasets": [
+    "DSD_EARNINGS@AV_AN_WAGE"
+   ],
+   "licence": "OECD terms: data may be used for any purpose with credit",
+   "licence_url": "https://www.oecd.org/en/about/terms-conditions.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "pay_swe": {
+   "publisher": "Eurostat",
+   "datasets": [
+    "lc_lci_r2_q"
+   ],
+   "licence": "Eurostat reuse policy: free reuse, commercial or not, with the source acknowledged",
+   "licence_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "status": "open",
+   "checked": false
+  },
+  "pay_usa": {
+   "publisher": "US Bureau of Labor Statistics",
+   "datasets": [
+    "CES0500000003"
+   ],
+   "licence": "Public domain (US federal government)",
+   "licence_url": "https://www.bls.gov/opub/copyright-information.htm",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "pboc_mpr": {
+   "publisher": "People's Bank of China",
+   "datasets": [
+    "China Monetary Policy Report: weighted average rate on new personal housing loans"
+   ],
+   "licence": "No open licence found; figures quoted with credit",
+   "licence_url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/index.html",
+   "status": "quoted_with_credit",
+   "checked": false
+  },
+  "philadelphia_fed_spf": {
+   "publisher": "Federal Reserve Bank of Philadelphia",
+   "datasets": [
+    "Survey of Professional Forecasters, first quarter 2026"
+   ],
+   "licence": "One figure quoted with credit",
+   "licence_url": "https://www.philadelphiafed.org/about-us/legal-notice",
+   "status": "quoted_with_credit",
+   "checked": false
+  },
+  "pra_high_lti": {
+   "publisher": "Bank of England and Financial Conduct Authority",
+   "datasets": [
+    "Policy statement PS19/26"
+   ],
+   "licence": "Bank website terms: personal or internal non-commercial use; other reuse needs permission",
+   "licence_url": "https://www.bankofengland.co.uk/legal",
+   "status": "quoted_with_credit",
+   "note": "Only one lending rule is quoted, with a link.",
+   "checked": "2026-12-25"
+  },
+  "rbi_deposit_rates": {
+   "publisher": "Reserve Bank of India",
+   "datasets": [
+    "Lending and Deposit Rates of Scheduled Commercial Banks, Table 4"
+   ],
+   "licence": "RBI terms: may be reproduced accurately, unmodified, with acknowledgement",
+   "licence_url": "https://www.rbi.org.in/Scripts/Disclaimer.aspx",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "rbi_walr": {
+   "publisher": "Reserve Bank of India",
+   "datasets": [
+    "Lending and Deposit Rates of Scheduled Commercial Banks, Table 9"
+   ],
+   "licence": "RBI terms: may be reproduced accurately, unmodified, with acknowledgement",
+   "licence_url": "https://www.rbi.org.in/Scripts/Disclaimer.aspx",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-25"
+  },
+  "scb_salary": {
+   "publisher": "Statistics Sweden",
+   "datasets": [
+    "AM0110 LonYrkeAlder4A, LonYrkeAlder4AN"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://www.scb.se/en/About-us/about-the-website-and-terms-of-use/open-data-api/",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "schufa": {
+   "publisher": "SCHUFA Holding AG",
+   "datasets": [
+    "Page on the new score and its classes"
+   ],
+   "licence": "All rights reserved: private, non-commercial copies only",
+   "licence_url": "https://www.schufa.de/global/impressum/",
+   "status": "reference_only",
+   "checked": "2026-12-25"
+  },
+  "scotland_lbtt": {
+   "publisher": "Scottish Government",
+   "datasets": [
+    "Scottish Budget 2026 to 2027: tax policy"
+   ],
+   "licence": "Open Government Licence",
+   "licence_url": "https://www.gov.scot/crown-copyright/",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "scottish_income_tax": {
+   "publisher": "GOV.UK (HM Revenue & Customs)",
+   "datasets": [
+    "Scottish Income Tax"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.gov.uk/help/terms-conditions",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "snb_deposit_rates": {
+   "publisher": "Swiss National Bank",
+   "datasets": [
+    "zikrepro D1_5_2"
+   ],
+   "licence": "SNB terms: use for non-commercial purposes, with reference to the source",
+   "licence_url": "https://www.snb.ch/en/srv/disclaimer_copyright",
+   "status": "non_commercial",
+   "checked": "2026-12-25"
+  },
+  "snb_rates": {
+   "publisher": "Swiss National Bank",
+   "datasets": [
+    "zikrepro"
+   ],
+   "licence": "SNB terms: use for non-commercial purposes, with reference to the source",
+   "licence_url": "https://www.snb.ch/en/srv/disclaimer_copyright",
+   "status": "non_commercial",
+   "checked": "2026-12-25"
+  },
+  "statcan": {
+   "publisher": "Statistics Canada",
+   "datasets": [
+    "14-10-0342-01",
+    "18-10-0004-01",
+    "46-10-0092-01",
+    "98-10-0137-01",
+    "98-10-0650-01"
+   ],
+   "licence": "Statistics Canada Open Licence",
+   "licence_url": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "statcan_jvws": {
+   "publisher": "Statistics Canada",
+   "datasets": [
+    "14-10-0441-01"
+   ],
+   "licence": "Statistics Canada Open Licence",
+   "licence_url": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "statcan_lfs": {
+   "publisher": "Statistics Canada",
+   "datasets": [
+    "71M0001X"
+   ],
+   "licence": "Statistics Canada Open Licence",
+   "licence_url": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "uk_buying_reform": {
+   "publisher": "UK Government (Ministry of Housing, Communities and Local Government)",
+   "datasets": [
+    "Home buying and selling reform consultation"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.gov.uk/help/terms-conditions",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "uk_hpi_ftb": {
+   "publisher": "HM Land Registry",
+   "datasets": [
+    "UK House Price Index, first-time buyer file"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.gov.uk/government/publications/about-the-uk-house-price-index/about-the-uk-house-price-index",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "uk_income_tax": {
+   "publisher": "GOV.UK (HM Revenue & Customs)",
+   "datasets": [
+    "Income Tax rates and Personal Allowances"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.gov.uk/help/terms-conditions",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "uk_national_insurance": {
+   "publisher": "GOV.UK (HM Revenue & Customs)",
+   "datasets": [
+    "National Insurance rates and categories"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.gov.uk/help/terms-conditions",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "uk_stamp_duty": {
+   "publisher": "GOV.UK (HM Revenue & Customs)",
+   "datasets": [
+    "Stamp Duty Land Tax residential rates"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.gov.uk/help/terms-conditions",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "uk_student_loans": {
+   "publisher": "GOV.UK (Student Loans Company)",
+   "datasets": [
+    "Repaying your student loan"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.gov.uk/help/terms-conditions",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "us_tax_2026": {
+   "publisher": "US Internal Revenue Service and state and city revenue departments",
+   "datasets": [
+    "Rev. Proc. 2025-32",
+    "Publication 15",
+    "data/manual/us_state_tax.json"
+   ],
+   "licence": "Federal: public domain. State and city pages: figures quoted with credit",
+   "licence_url": "https://www.irs.gov/",
+   "status": "quoted_with_credit",
+   "checked": false
+  },
+  "wales_ltt": {
+   "publisher": "Welsh Government",
+   "datasets": [
+    "Land Transaction Tax rates and bands"
+   ],
+   "licence": "Open Government Licence",
+   "licence_url": "https://www.gov.wales/copyright-statement",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "worldbank": {
+   "publisher": "World Bank",
+   "datasets": [
+    "FP.CPI.TOTL",
+    "SL.UEM.1524.ZS",
+    "SL.UEM.TOTL.ZS",
+    "SL.UEM.NEET.ZS",
+    "PA.NUS.PRVT.PP"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://datacatalog.worldbank.org/public-licenses",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "zurich_sales": {
+   "publisher": "Statistik Stadt Zürich",
+   "datasets": [
+    "od5157 (BAU515OD5157.csv)"
+   ],
+   "licence": "CC0 1.0",
+   "licence_url": "https://data.stadt-zuerich.ch/dataset/bau_hae_preis_stockwerkeigentum_stadtquartier_od5157",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "eurostat_lci": {
+   "publisher": "Eurostat",
+   "datasets": [
+    "lc_lci_r2_q, B-S, D11"
+   ],
+   "licence": "Eurostat reuse policy: free reuse, commercial or not, with the source acknowledged",
+   "licence_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "status": "open",
+   "checked": false
+  },
+  "statat_vpi": {
+   "publisher": "Statistics Austria",
+   "datasets": [
+    "OGD_vpi25c18_VPI_2025COICOP18_1"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "status": "open",
+   "checked": false
+  },
+  "gus_cpi": {
+   "publisher": "Statistics Poland (GUS)",
+   "datasets": [
+    "Monthly consumer price indices since 1982"
+   ],
+   "licence": "Public sector information: free reuse with the source named",
+   "licence_url": "https://stat.gov.pl/en/copyrights/",
+   "status": "open",
+   "checked": false
+  },
+  "destatis_wage_index": {
+   "publisher": "Statistisches Bundesamt (Destatis)",
+   "datasets": [
+    "62361 nominal wage index, Statistischer Bericht"
+   ],
+   "licence": "Destatis terms: reproduction and distribution permitted with the source named",
+   "licence_url": "https://www.destatis.de/EN/Service/Legal-Notice/_node.html",
+   "status": "open",
+   "checked": "2026-12-25"
+  },
+  "mhlw_wages": {
+   "publisher": "Ministry of Health, Labour and Welfare, Japan",
+   "datasets": [
+    "Monthly labour survey, long series, statInfId 000032189777"
+   ],
+   "licence": "e-Stat terms of use (compatible with CC BY 4.0)",
+   "licence_url": "https://www.e-stat.go.jp/en/terms-of-use",
+   "status": "open",
+   "checked": "2026-12-25"
+  }
+ }
+}

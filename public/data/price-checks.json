@@ -1,0 +1,1458 @@
+{
+ "meta": {
+  "built": "2026-12-27",
+  "sources": [
+   {
+    "id": "cpi_usa",
+    "name": "Bureau of Labor Statistics, how inflation is made",
+    "url": "https://www.bls.gov/cpi/"
+   },
+   {
+    "id": "cpi_can",
+    "name": "Statistics Canada, how inflation is made",
+    "url": "https://www150.statcan.gc.ca/n1/pub/62f0014m/62f0014m2026005-eng.htm"
+   },
+   {
+    "id": "cpi_chn",
+    "name": "National Bureau of Statistics, how inflation is made",
+    "url": "https://www.stats.gov.cn/english/PressRelease/202610/t20261015_1965500.html"
+   },
+   {
+    "id": "cpi_deu",
+    "name": "Destatis, how inflation is made",
+    "url": "https://www.destatis.de/DE/Methoden/Qualitaet/Qualitaetsberichte/Preise/verbraucherpreis.pdf?__blob=publicationFile&v=6"
+   },
+   {
+    "id": "cpi_jpn",
+    "name": "Statistics Bureau, how inflation is made",
+    "url": "https://www.stat.go.jp/english/data/cpi/1585.html"
+   },
+   {
+    "id": "cpi_ind",
+    "name": "Statistics ministry (MoSPI), how inflation is made",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227012&reg=3&lang=1"
+   },
+   {
+    "id": "cpi_gbr",
+    "name": "Office for National Statistics, how inflation is made",
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/articles/consumerpriceinflationupdatingweights/2026"
+   },
+   {
+    "id": "cpi_fra",
+    "name": "Insee, how inflation is made",
+    "url": "https://www.insee.fr/fr/statistiques/serie/011815651"
+   },
+   {
+    "id": "cpi_ita",
+    "name": "Istat, how inflation is made",
+    "url": "https://www.istat.it/wp-content/uploads/2026/02/NOTA_INFORMATIVA_PANIERE_2026-1.pdf"
+   },
+   {
+    "id": "cpi_bra",
+    "name": "IBGE, how inflation is made",
+    "url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
+   },
+   {
+    "id": "cpi_che",
+    "name": "Federal Statistical Office, how inflation is made",
+    "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36894291/master"
+   },
+   {
+    "id": "cpi_irl",
+    "name": "Central Statistics Office, how inflation is made",
+    "url": "https://www.cso.ie/en/methods/prices/consumerpriceindex/methodologydocuments/csoconsumerpriceindexmethodology/"
+   },
+   {
+    "id": "cpi_aut",
+    "name": "Statistics Austria, how inflation is made",
+    "url": "https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/VW/std_v_vpi_hvpi.pdf"
+   },
+   {
+    "id": "cpi_nld",
+    "name": "Statistics Netherlands, how inflation is made",
+    "url": "https://www.cbs.nl/nl-nl/longread/diversen/2026/cpi-lange-onderzoeksbeschrijving/1-wat-meet-de-cpi-"
+   },
+   {
+    "id": "cpi_esp",
+    "name": "Statistics Spain (INE), how inflation is made",
+    "url": "https://www.ine.es/metodologia/t25/metodologia_IPC_base_2025.pdf"
+   },
+   {
+    "id": "cpi_prt",
+    "name": "Statistics Portugal, how inflation is made",
+    "url": "https://www.ine.pt/publicacoes/DOCMET_PDF_246_1_0.pdf"
+   },
+   {
+    "id": "cpi_swe",
+    "name": "Statistics Sweden, how inflation is made",
+    "url": "https://www.scb.se/contentassets/a1e257bb3a574420b9d3f2ff59851c0a/pr0101_staf_2025.pdf"
+   },
+   {
+    "id": "cpi_pol",
+    "name": "Statistics Poland, how inflation is made",
+    "url": "https://stat.gov.pl/metainformacje/opis-wskaznikow-gus/wielkosci-i-wskazniki-oglaszane-gus/wskaznik-cen-towarow-i-uslug-konsumpcyjnych/"
+   },
+   {
+    "id": "imf_usa",
+    "name": "IMF report on United States, page 64: mark for price figures",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1usaea2026001.pdf"
+   },
+   {
+    "id": "imf_can",
+    "name": "IMF report on Canada, page 61: mark for price figures",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1canea2026001.pdf"
+   },
+   {
+    "id": "imf_chn",
+    "name": "IMF report on China, page 92: mark for price figures",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1chnea2026001-source-pdf.pdf"
+   },
+   {
+    "id": "imf_deu",
+    "name": "IMF report on Germany, page 81: mark for price figures",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1deuea2026001.pdf"
+   },
+   {
+    "id": "imf_jpn",
+    "name": "IMF report on Japan, page 73: mark for price figures",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1jpnea2026001.pdf"
+   },
+   {
+    "id": "imf_ind",
+    "name": "IMF report on India, page 66: mark for price figures",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2025/english/1indea2025003-source-pdf.pdf"
+   },
+   {
+    "id": "imf_gbr",
+    "name": "IMF report on United Kingdom, page 87: mark for price figures",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1gbrea2026001.pdf"
+   },
+   {
+    "id": "imf_fra",
+    "name": "IMF report on France, page 65: mark for price figures",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1fraea2026001.pdf"
+   },
+   {
+    "id": "imf_ita",
+    "name": "IMF report on Italy, page 67: mark for price figures",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1itaea2026001.pdf"
+   },
+   {
+    "id": "imf_bra",
+    "name": "IMF report on Brazil, page 86: mark for price figures",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1braea2026001.pdf"
+   },
+   {
+    "id": "imf_che",
+    "name": "IMF report on Switzerland, page 94: mark for price figures",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1cheea2026001.pdf"
+   },
+   {
+    "id": "imf_irl",
+    "name": "IMF report on Ireland, page 56: mark for price figures",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1irlea2026001.pdf"
+   },
+   {
+    "id": "imf_aut",
+    "name": "IMF report on Austria, page 57: mark for price figures",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1autea2026002.pdf"
+   },
+   {
+    "id": "imf_nld",
+    "name": "IMF report on Netherlands, page 75: mark for price figures",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1nldea2026001.pdf"
+   },
+   {
+    "id": "imf_esp",
+    "name": "IMF report on Spain, page 73: mark for price figures",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1espea2026001.pdf"
+   },
+   {
+    "id": "imf_prt",
+    "name": "IMF report on Portugal, page 64: mark for price figures",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1prtea2026001.pdf"
+   },
+   {
+    "id": "imf_swe",
+    "name": "IMF report on Sweden, page 78: mark for price figures",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1sweea2026001.pdf"
+   },
+   {
+    "id": "imf_pol",
+    "name": "IMF report on Poland, page 57: mark for price figures",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1polea2026001-source-pdf.pdf"
+   },
+   {
+    "id": "note_usa",
+    "name": "United States: No prices were collected in October 2025: government shutdown.",
+    "url": "https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm"
+   },
+   {
+    "id": "note_gbr",
+    "name": "United Kingdom: The news quotes a version without homeowners’ costs: 3.4% in 2025 alone.",
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23"
+   },
+   {
+    "id": "pay_usa",
+    "name": "US Bureau of Labor Statistics, average hourly pay in private firms",
+    "url": "https://data.bls.gov/timeseries/CES0500000003"
+   },
+   {
+    "id": "pay_can",
+    "name": "Statistics Canada, average weekly pay from employers",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410020301"
+   },
+   {
+    "id": "pay_chn",
+    "name": "National Bureau of Statistics, average pay in private firms in urban areas",
+    "url": "https://www.stats.gov.cn/english/PressRelease/202605/t20260518_1963740.html"
+   },
+   {
+    "id": "pay_deu",
+    "name": "OECD, average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE"
+   },
+   {
+    "id": "pay_jpn",
+    "name": "Japan's labour ministry, monthly labour survey, real wage index",
+    "url": "https://www.e-stat.go.jp/stat-search/files?toukei=00450071&tstat=000001011791"
+   },
+   {
+    "id": "pay_ind",
+    "name": "Economic Survey 2024-25, Government of India, chart XII.10",
+    "url": "https://www.indiabudget.gov.in/budget2025-26/economicsurvey/doc/eschapter/echap12.pdf"
+   },
+   {
+    "id": "pay_gbr",
+    "name": "Office for National Statistics, average weekly pay",
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kab9/emp"
+   },
+   {
+    "id": "pay_fra",
+    "name": "OECD, average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE"
+   },
+   {
+    "id": "pay_ita",
+    "name": "OECD, average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE"
+   },
+   {
+    "id": "pay_bra",
+    "name": "IBGE, usual nominal pay from all jobs",
+    "url": "https://sidra.ibge.gov.br/tabela/6390"
+   },
+   {
+    "id": "pay_che",
+    "name": "Swiss Federal Statistical Office, real pay index",
+    "url": "https://www.bfs.admin.ch/news/de/2026-0493"
+   },
+   {
+    "id": "pay_irl",
+    "name": "OECD, average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE"
+   },
+   {
+    "id": "pay_aut",
+    "name": "OECD, average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE"
+   },
+   {
+    "id": "pay_nld",
+    "name": "OECD, average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE"
+   },
+   {
+    "id": "pay_esp",
+    "name": "OECD, average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE"
+   },
+   {
+    "id": "pay_prt",
+    "name": "OECD, average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE"
+   },
+   {
+    "id": "pay_swe",
+    "name": "Eurostat, labour cost index, wages and salaries (lc_lci_r2_q)",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/lc_lci_r2_q/default/table"
+   },
+   {
+    "id": "pay_pol",
+    "name": "OECD, average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE"
+   }
+  ]
+ },
+ "countries": [
+  {
+   "iso3": "USA",
+   "name": "United States",
+   "office": "Bureau of Labor Statistics",
+   "office_url": "https://www.bls.gov/cpi/",
+   "own_home": "as_if_rented",
+   "imf_mark": "A",
+   "imf_date": "2026-04",
+   "imf_page": 64,
+   "imf_url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1usaea2026001.pdf",
+   "counts": [
+    {
+     "label": "Rent",
+     "topics": "rent",
+     "quote": "Most of the cost of shelter for renter-occupied housing is rent.",
+     "url": "https://www.bls.gov/cpi/factsheets/owners-equivalent-rent-and-rent.htm"
+    },
+    {
+     "label": "What owners’ homes would rent for",
+     "topics": "own",
+     "quote": "the implicit rent that owner occupants would have to pay if they were renting their homes",
+     "url": "https://www.bls.gov/cpi/factsheets/owners-equivalent-rent-and-rent.htm"
+    },
+    {
+     "label": "Health insurance you buy",
+     "topics": "health",
+     "means": "What you pay yourself is in. What your employer pays is not.",
+     "quote": "health insurance premiums paid for by the consumer",
+     "url": "https://www.bls.gov/cpi/factsheets/medical-care.htm"
+    }
+   ],
+   "leaves_out": [
+    {
+     "label": "Buying a home",
+     "topics": "buy",
+     "quote": "Spending to purchase and improve houses and other housing units is treated as investment and not consumption",
+     "url": "https://www.bls.gov/cpi/factsheets/owners-equivalent-rent-and-rent.htm"
+    },
+    {
+     "label": "Home-loan interest",
+     "topics": "loan",
+     "quote": "Interest costs (such as mortgage interest)",
+     "url": "https://www.bls.gov/cpi/factsheets/owners-equivalent-rent-and-rent.htm"
+    },
+    {
+     "label": "Rural areas",
+     "topics": "people",
+     "quote": "Not covered are people living in rural nonmetropolitan areas, in farm households",
+     "url": "https://www.bls.gov/cpi/questions-and-answers.htm"
+    }
+   ],
+   "note": "No prices were collected in October 2025: government shutdown.",
+   "note_url": "https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm",
+   "pay_check": {
+    "who": "Hourly pay in private firms",
+    "source": "US Bureau of Labor Statistics, average hourly pay in private firms",
+    "url": "https://data.bls.gov/timeseries/CES0500000003",
+    "from_year": "2019",
+    "to_year": "2026",
+    "real_pay_index": 103.27,
+    "through": "2026-Q3",
+    "since": "2026-Q1",
+    "names_pay": true,
+    "metric": {
+     "period_type": "quarters",
+     "period_label": "Jan–Sep 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "index_2019",
+     "axis_baseline": 100
+    }
+   }
+  },
+  {
+   "iso3": "CAN",
+   "name": "Canada",
+   "office": "Statistics Canada",
+   "office_url": "https://www150.statcan.gc.ca/n1/pub/62f0014m/62f0014m2026005-eng.htm",
+   "own_home": "owner_costs",
+   "imf_mark": "A",
+   "imf_date": "2026-01",
+   "imf_page": 61,
+   "imf_url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1canea2026001.pdf",
+   "counts": [
+    {
+     "label": "Rent",
+     "topics": "rent",
+     "quote": "Canadians spend a much larger share of their total budget on rent than milk",
+     "url": "https://www.statcan.gc.ca/en/subjects-start/prices_and_price_indexes/consumer_price_indexes/faq"
+    },
+    {
+     "label": "Owners’ real costs, with loan interest",
+     "topics": "own loan",
+     "quote": "the CPI does include the part of your mortgage payment that goes to pay the interest on the house",
+     "url": "https://www.statcan.gc.ca/en/statistical-programs/document/2301_D67_V1"
+    }
+   ],
+   "leaves_out": [
+    {
+     "label": "Buying a home",
+     "topics": "buy",
+     "quote": "the CPI does not include the purchase price of a property",
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/210616/dq210616a-eng.htm"
+    },
+    {
+     "label": "Health insurance",
+     "topics": "health",
+     "means": "Eye and dental care are in. Insurance is not.",
+     "quote": "The table of everything counted lists eye, dental and other health care, and no health insurance",
+     "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000701"
+    }
+   ],
+   "pay_check": {
+    "who": "Weekly pay, all ages",
+    "source": "Statistics Canada, average weekly pay from employers",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410020301",
+    "from_year": "2019",
+    "to_year": "2026",
+    "real_pay_index": 105.28,
+    "through": "2026-Q3",
+    "names_pay": true,
+    "metric": {
+     "period_type": "four_quarters",
+     "period_label": "year to Sep 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "index_2019",
+     "axis_baseline": 100
+    }
+   }
+  },
+  {
+   "iso3": "CHN",
+   "name": "China",
+   "office": "National Bureau of Statistics",
+   "office_url": "https://www.stats.gov.cn/english/PressRelease/202610/t20261015_1965500.html",
+   "own_home": "as_if_rented",
+   "imf_mark": "B",
+   "imf_date": "2026-02",
+   "imf_page": 92,
+   "imf_url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1chnea2026001-source-pdf.pdf",
+   "counts": [
+    {
+     "label": "Rent",
+     "topics": "rent",
+     "quote": "租赁房房租 (rent of rented homes)",
+     "url": "https://www.stats.gov.cn/sj/zxfbhjd/202602/t20260228_1962662.html"
+    },
+    {
+     "label": "A cost for owners’ homes",
+     "topics": "own",
+     "quote": "自有住房服务价格 (price of owner-occupied housing services)",
+     "url": "https://www.stats.gov.cn/sj/zxfbhjd/202602/t20260228_1962662.html"
+    }
+   ],
+   "leaves_out": [
+    {
+     "label": "Buying a home",
+     "topics": "buy",
+     "quote": "real estate prices are not directly included in CPI in China (2010 paper by a National Bureau of Statistics author)",
+     "url": "https://www.unece.org/fileadmin/DAM/stats/documents/ece/ces/ge.22/2010/zip.71.e.pdf#page=3"
+    }
+   ],
+   "note": "It does not publish how much each item counts, says the IMF, so nobody outside can check.",
+   "note_url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1chnea2026001-source-pdf.pdf",
+   "pay_check": {
+    "who": "Private firms",
+    "source": "National Bureau of Statistics, average pay in private firms in urban areas",
+    "url": "https://www.stats.gov.cn/english/PressRelease/202605/t20260518_1963740.html",
+    "from_year": "2019",
+    "to_year": "2025",
+    "real_pay_index": 125.98,
+    "through": "2025",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "index_2019",
+     "axis_baseline": 100
+    }
+   }
+  },
+  {
+   "iso3": "DEU",
+   "name": "Germany",
+   "office": "Destatis",
+   "office_url": "https://www.destatis.de/DE/Methoden/Qualitaet/Qualitaetsberichte/Preise/verbraucherpreis.pdf?__blob=publicationFile&v=6",
+   "own_home": "as_if_rented",
+   "imf_mark": "A",
+   "imf_date": "2026-02",
+   "imf_page": 81,
+   "imf_url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1deuea2026001.pdf",
+   "counts": [
+    {
+     "label": "Rent",
+     "topics": "rent",
+     "quote": "vom Apfel über den Kinobesuch bis zur Wohnungsmiete (from the apple to the cinema visit to the rent)",
+     "url": "https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Verbraucherpreisindex/Methoden/Downloads/Hintergrundpapier-VPI-Revision_2020.pdf?__blob=publicationFile"
+    },
+    {
+     "label": "What owners’ homes would rent for",
+     "topics": "own",
+     "quote": "unterstellte Mieten der privaten Haushalte für selbstgenutztes Wohneigentum berücksichtigt (imputed rents for owner-occupied homes are included)",
+     "url": "https://www.destatis.de/DE/Methoden/Qualitaet/Qualitaetsberichte/Preise/verbraucherpreis.pdf?__blob=publicationFile&v=6"
+    },
+    {
+     "label": "Private health insurance",
+     "topics": "health",
+     "means": "Private insurance is in. Public insurance is not.",
+     "quote": "Beiträge zu privaten Krankenversicherungen (nur mit dem Dienstleistungsanteil) einbezogen (private health premiums are included, service share only)",
+     "url": "https://www.destatis.de/DE/Methoden/Qualitaet/Qualitaetsberichte/Preise/verbraucherpreis.pdf?__blob=publicationFile&v=6"
+    }
+   ],
+   "leaves_out": [
+    {
+     "label": "Buying a home",
+     "topics": "buy",
+     "quote": "gehört der reine Erwerb von Wohnraum nicht zu den Konsumausgaben (buying a home is not consumption spending)",
+     "url": "https://www.destatis.de/DE/Methoden/WISTA-Wirtschaft-und-Statistik/2021/01/ansaetze-inflationsmessung-corona-pandemie-012021.pdf?__blob=publicationFile"
+    },
+    {
+     "label": "Home-loan interest",
+     "topics": "loan",
+     "quote": "weil bei diesen Methoden die Zinssätze für Hypotheken in die Preismessung eingingen (methods that bring in mortgage rates are rejected; article of 2004)",
+     "url": "https://www.destatis.de/DE/Methoden/WISTA-Wirtschaft-und-Statistik/2004/11/haeuserpreisindex-wohneigentum-112004.pdf?__blob=publicationFile"
+    },
+    {
+     "label": "Public health insurance",
+     "topics": "health",
+     "quote": "Nicht zur Grundgesamtheit gehören zum Beispiel Sozialbeiträge (social contributions, for example, are not covered)",
+     "url": "https://www.destatis.de/DE/Methoden/Qualitaet/Qualitaetsberichte/Preise/verbraucherpreis.pdf?__blob=publicationFile&v=6"
+    }
+   ],
+   "pay_check": {
+    "who": "Yearly pay per full-time job",
+    "source": "OECD, average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE",
+    "from_year": "2019",
+    "to_year": "2025",
+    "real_pay_index": 102.85,
+    "through": "2025",
+    "names_pay": true,
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "index_2019",
+     "axis_baseline": 100
+    }
+   }
+  },
+  {
+   "iso3": "JPN",
+   "name": "Japan",
+   "office": "Statistics Bureau",
+   "office_url": "https://www.stat.go.jp/english/data/cpi/1585.html",
+   "own_home": "as_if_rented",
+   "imf_mark": "A",
+   "imf_date": "2026-04",
+   "imf_page": 73,
+   "imf_url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1jpnea2026001.pdf",
+   "counts": [
+    {
+     "label": "Rent",
+     "topics": "rent",
+     "quote": "民営家賃の家賃額を代入している (rents of private tenants are used)",
+     "url": "https://www.stat.go.jp/data/cpi/2025/kaisetsu/pdf/0.pdf#page=13"
+    },
+    {
+     "label": "What owners’ homes would rent for",
+     "topics": "own",
+     "quote": "持家の住宅費用については、「帰属家賃方式」により指数に組み入れる (owners’ housing costs enter as imputed rent)",
+     "url": "https://www.stat.go.jp/data/cpi/2020/kaisetsu/pdf/0.pdf#page=9"
+    }
+   ],
+   "leaves_out": [
+    {
+     "label": "Buying a home",
+     "topics": "buy",
+     "quote": "土地・住宅の購入などの支出…は指数の対象に含めない (buying land and housing is not covered)",
+     "url": "https://www.stat.go.jp/data/cpi/2020/kaisetsu/pdf/0.pdf#page=9"
+    },
+    {
+     "label": "Home-loan interest",
+     "topics": "loan",
+     "quote": "土地家屋借金返済…は含まない (repayment of land and house loans is not included)",
+     "url": "https://www.stat.go.jp/data/cpi/2020/kaisetsu/pdf/0.pdf#page=31"
+    },
+    {
+     "label": "Public health insurance",
+     "topics": "health",
+     "means": "What you pay into public insurance does not show.",
+     "quote": "直接税や社会保険料などの支出…は指数の対象に含めない (direct taxes and social insurance premiums are not covered)",
+     "url": "https://www.stat.go.jp/data/cpi/2020/kaisetsu/pdf/0.pdf#page=9"
+    },
+    {
+     "label": "People who live alone",
+     "topics": "people",
+     "quote": "対象とする世帯は二人以上の世帯とする (the households covered have two or more people)",
+     "url": "https://www.stat.go.jp/data/cpi/2020/kaisetsu/pdf/0.pdf#page=32"
+    }
+   ],
+   "pay_check": {
+    "who": "Pay after prices, all ages",
+    "source": "Japan's labour ministry, monthly labour survey, real wage index",
+    "url": "https://www.e-stat.go.jp/stat-search/files?toukei=00450071&tstat=000001011791",
+    "from_year": "2019",
+    "to_year": "2026",
+    "real_pay_index": 97.95,
+    "through": "2026-Q3",
+    "names_pay": true,
+    "metric": {
+     "period_type": "four_quarters",
+     "period_label": "year to Sep 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "index_2019",
+     "axis_baseline": 100
+    }
+   }
+  },
+  {
+   "iso3": "IND",
+   "name": "India",
+   "office": "Statistics ministry (MoSPI)",
+   "office_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227012&reg=3&lang=1",
+   "own_home": "rents_in_towns",
+   "imf_mark": "B",
+   "imf_date": "2025-11",
+   "imf_page": 66,
+   "imf_url": "https://www.imf.org/-/media/files/publications/cr/2025/english/1indea2025003-source-pdf.pdf",
+   "counts": [
+    {
+     "label": "Rent, urban areas only",
+     "topics": "rent",
+     "quote": "House rent index is compiled only for CPI (Urban).",
+     "url": "https://web.archive.org/web/2024id_/https://cpi.mospi.gov.in/PDFile/CPI-Changes_in_the_Revised_Series.pdf#page=22"
+    },
+    {
+     "label": "What owners’ homes in urban areas would rent for",
+     "topics": "own",
+     "quote": "Rental Equivalent Approach is adopted to impute the rent of owner-occupied houses.",
+     "url": "https://web.archive.org/web/2024id_/https://cpi.mospi.gov.in/PDFile/CPI-Changes_in_the_Revised_Series.pdf#page=21"
+    }
+   ],
+   "leaves_out": [
+    {
+     "label": "Buying a home",
+     "topics": "buy",
+     "quote": "Not to be included in Consumer Expenditure: Cost of purchase & construction of land & building",
+     "url": "https://www.mospi.gov.in/sites/default/files/publication_reports/ins68_sch1.0.pdf#page=2"
+    },
+    {
+     "label": "Home-loan interest",
+     "topics": "loan",
+     "quote": "Not to be included in Consumer Expenditure: Payment of interest on loan taken",
+     "url": "https://www.mospi.gov.in/sites/default/files/publication_reports/ins68_sch1.0.pdf#page=2"
+    },
+    {
+     "label": "Health insurance",
+     "topics": "health",
+     "means": "A higher premium does not show.",
+     "quote": "no information on insurance premium of any kind paid by the household will be collected",
+     "url": "https://www.mospi.gov.in/sites/default/files/publication_reports/ins68_sch1.0.pdf#page=3"
+    },
+    {
+     "label": "Housing in villages",
+     "topics": "rent own",
+     "quote": "This index is not compiled for rural sector",
+     "url": "https://web.archive.org/web/2024id_/https://cpi.mospi.gov.in/PDFile/CPI-Changes_in_the_Revised_Series.pdf#page=22"
+    }
+   ],
+   "note": "Until February 2026 its shopping list dated from 2011–12.",
+   "note_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227012&reg=3&lang=1",
+   "pay_check": {
+    "who": "Salaried men, 2017–18 to 2023–24",
+    "source": "Economic Survey 2024-25, Government of India, chart XII.10",
+    "url": "https://www.indiabudget.gov.in/budget2025-26/economicsurvey/doc/eschapter/echap12.pdf",
+    "from_year": "2017-18",
+    "to_year": "2023-24",
+    "real_pay_index": 93.63,
+    "through": "2023-24",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2023-24",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "index_2019",
+     "axis_baseline": 100
+    }
+   }
+  },
+  {
+   "iso3": "GBR",
+   "name": "United Kingdom",
+   "office": "Office for National Statistics",
+   "office_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/articles/consumerpriceinflationupdatingweights/2026",
+   "own_home": "as_if_rented",
+   "imf_mark": "A",
+   "imf_date": "2026-07",
+   "imf_page": 87,
+   "imf_url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1gbrea2026001.pdf",
+   "counts": [
+    {
+     "label": "Rent",
+     "topics": "rent",
+     "quote": "we incorporated new approaches for measuring private rental prices",
+     "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/methodologies/consumerpricesindicestechnicalmanual2019"
+    },
+    {
+     "label": "What owners’ homes would rent for",
+     "topics": "own",
+     "quote": "how much would I have to pay in rent to live in a home like mine?",
+     "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/methodologies/consumerpriceinflationincludesall3indicescpihcpiandrpiqmi"
+    },
+    {
+     "label": "Council tax",
+     "topics": "other",
+     "quote": "The CPI is identical to CPIH but excludes OOH and council tax",
+     "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/methodologies/consumerpricesindicestechnicalmanual2019"
+    }
+   ],
+   "leaves_out": [
+    {
+     "label": "Buying a home",
+     "topics": "buy",
+     "quote": "the cost of the house, an investment, is excluded",
+     "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/methodologies/consumerpricesindicestechnicalmanual2019"
+    },
+    {
+     "label": "Home-loan interest",
+     "topics": "loan",
+     "quote": "mortgage interest payments (MIPs), house depreciation, buildings insurance... These are also not included in the CPIH",
+     "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/methodologies/consumerpricesindicestechnicalmanual2019"
+    },
+    {
+     "label": "National Insurance",
+     "topics": "other",
+     "quote": "most direct taxes, national insurance contributions, cash gifts, and gambling are excluded",
+     "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/methodologies/consumerpricesindicestechnicalmanual2019"
+    }
+   ],
+   "note": "The news quotes a version without homeowners’ costs: 3.4% in 2025 alone.",
+   "note_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23",
+   "pay_check": {
+    "who": "Average weekly pay",
+    "source": "Office for National Statistics, average weekly pay",
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kab9/emp",
+    "from_year": "2019",
+    "to_year": "2026",
+    "real_pay_index": 106.4,
+    "through": "2026-Q3",
+    "names_pay": true,
+    "metric": {
+     "period_type": "four_quarters",
+     "period_label": "year to Sep 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "index_2019",
+     "axis_baseline": 100
+    }
+   }
+  },
+  {
+   "iso3": "FRA",
+   "name": "France",
+   "office": "Insee",
+   "office_url": "https://www.insee.fr/fr/statistiques/serie/011815651",
+   "own_home": "not_counted",
+   "imf_mark": "A",
+   "imf_date": "2026-07",
+   "imf_page": 65,
+   "imf_url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1fraea2026001.pdf",
+   "counts": [
+    {
+     "label": "Rent",
+     "topics": "rent",
+     "quote": "les loyers et les charges (rents and service charges)",
+     "url": "https://www.insee.fr/fr/statistiques/4126450"
+    },
+    {
+     "label": "Top-up health insurance",
+     "topics": "health",
+     "means": "Top-up insurance is in. Public insurance is not.",
+     "quote": "principalement la santé prise en charge par les Mutuelles ou les compagnies d'Assurances (mainly health cover from mutuals and insurers)",
+     "url": "https://www.insee.fr/fr/metadonnees/source/fichier/indice_des_prix.pdf"
+    }
+   ],
+   "leaves_out": [
+    {
+     "label": "Buying a home",
+     "topics": "buy",
+     "quote": "il exclut en revanche l’investissement en logement (achat ou gros travaux) (it excludes buying a home and major works)",
+     "url": "https://www.insee.fr/fr/statistiques/4126450"
+    },
+    {
+     "label": "Owners’ homes",
+     "topics": "own",
+     "quote": "hors loyers imputés des propriétaires occupants (without imputed rents of owners)",
+     "url": "https://www.insee.fr/fr/statistiques/documentation/IPC_Note_methodologique_en_bref_2026.pdf"
+    },
+    {
+     "label": "Home-loan interest",
+     "topics": "loan",
+     "quote": "L’indice des prix ne retient pas les remboursements des emprunts liés à l’achat d’un logement (home-loan repayments are not included)",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/2830607/inseeenbref-ipc_pa.pdf"
+    },
+    {
+     "label": "Public health insurance",
+     "topics": "health",
+     "quote": "Les impôts directs, les cotisations sociales, les intérêts... ne sont pas des achats de consommation (direct taxes, social contributions and interest are not consumption)",
+     "url": "https://www.insee.fr/fr/metadonnees/source/fichier/indice_des_prix.pdf"
+    }
+   ],
+   "pay_check": {
+    "who": "Yearly pay per full-time job",
+    "source": "OECD, average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE",
+    "from_year": "2019",
+    "to_year": "2025",
+    "real_pay_index": 100.27,
+    "through": "2025",
+    "names_pay": true,
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "index_2019",
+     "axis_baseline": 100
+    }
+   }
+  },
+  {
+   "iso3": "ITA",
+   "name": "Italy",
+   "office": "Istat",
+   "office_url": "https://www.istat.it/wp-content/uploads/2026/02/NOTA_INFORMATIVA_PANIERE_2026-1.pdf",
+   "own_home": "not_counted",
+   "imf_mark": "A",
+   "imf_date": "2026-07",
+   "imf_page": 67,
+   "imf_url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1itaea2026001.pdf",
+   "counts": [
+    {
+     "label": "Rent",
+     "topics": "rent",
+     "quote": "Sono invece incluse quelle per gli affitti reali (rents really paid are included)",
+     "url": "https://www.istat.it/wp-content/uploads/2026/02/NOTA_INFORMATIVA_PANIERE_2026-1.pdf"
+    },
+    {
+     "label": "Accident insurance",
+     "topics": "health",
+     "means": "Accident insurance is in. We found nothing on the rest.",
+     "partial": true,
+     "quote": "si rilevano le Assicurazioni sugli infortuni (accident insurance is priced)",
+     "url": "https://www.istat.it/wp-content/uploads/2023/04/Ebook-Indici-prezzi-al-consumo-2022.pdf"
+    }
+   ],
+   "leaves_out": [
+    {
+     "label": "Buying a home",
+     "topics": "buy",
+     "quote": "escludono quelle per l’acquisto dell’abitazione (buying a home is excluded)",
+     "url": "https://www.istat.it/wp-content/uploads/2026/02/NOTA_INFORMATIVA_PANIERE_2026-1.pdf"
+    },
+    {
+     "label": "Owners’ homes",
+     "topics": "own",
+     "quote": "Sono pertanto escluse... i fitti figurativi (imputed rents are excluded)",
+     "url": "https://rivaluta.istat.it/Rivaluta/doc/Nota%20metodologica_prezzi_al_consumo.pdf"
+    }
+   ],
+   "pay_check": {
+    "who": "Yearly pay per full-time job",
+    "source": "OECD, average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE",
+    "from_year": "2019",
+    "to_year": "2025",
+    "real_pay_index": 95.71,
+    "through": "2025",
+    "names_pay": true,
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "index_2019",
+     "axis_baseline": 100
+    }
+   }
+  },
+  {
+   "iso3": "BRA",
+   "name": "Brazil",
+   "office": "IBGE",
+   "office_url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html",
+   "own_home": "not_counted",
+   "imf_mark": "A",
+   "imf_date": "2026-07",
+   "imf_page": 86,
+   "imf_url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1braea2026001.pdf",
+   "counts": [
+    {
+     "label": "Rent",
+     "topics": "rent",
+     "quote": "O preço registrado deve considerar apenas o valor do aluguel (the recorded price is the rent itself)",
+     "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv101767.pdf#page=94"
+    },
+    {
+     "label": "Private health plans",
+     "topics": "health",
+     "means": "Private health plans are in.",
+     "quote": "Plano de saúde (health plan, a listed item)",
+     "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv101767.pdf#page=75"
+    },
+    {
+     "label": "Yearly car tax",
+     "topics": "other",
+     "quote": "Exceto o Imposto sobre a Propriedade de Veículos Automotores - IPVA, cujo pagamento é considerado despesa de consumo (the car ownership tax is treated as consumption)",
+     "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv101711.pdf#page=20"
+    }
+   ],
+   "leaves_out": [
+    {
+     "label": "Buying a home",
+     "topics": "buy",
+     "quote": "Despesas excluídas: Aquisicao do imovel a vista; a prazo (excluded: buying a property, in cash or instalments)",
+     "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv101711.pdf#page=191"
+    },
+    {
+     "label": "Owners’ homes",
+     "topics": "own",
+     "quote": "transações imputadas... devem ser excluídas (imputed transactions must be excluded)",
+     "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv101711.pdf#page=20"
+    },
+    {
+     "label": "Home-loan interest",
+     "topics": "loan",
+     "quote": "Despesas excluídas: Prestacao do imovel; Juros de emprestimo (excluded: home instalment; loan interest)",
+     "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv101711.pdf#page=192"
+    },
+    {
+     "label": "Rural areas",
+     "topics": "people",
+     "quote": "Famílias residentes nas áreas urbanas (families living in urban areas)",
+     "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv101767.pdf#page=27"
+    }
+   ],
+   "pay_check": {
+    "who": "Pay from all jobs",
+    "source": "IBGE, usual nominal pay from all jobs",
+    "url": "https://sidra.ibge.gov.br/tabela/6390",
+    "from_year": "2019",
+    "to_year": "2026",
+    "real_pay_index": 112.5,
+    "through": "2026-Q3",
+    "names_pay": true,
+    "metric": {
+     "period_type": "four_quarters",
+     "period_label": "year to Sep 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "index_2019",
+     "axis_baseline": 100
+    }
+   }
+  },
+  {
+   "iso3": "CHE",
+   "name": "Switzerland",
+   "office": "Federal Statistical Office",
+   "office_url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36894291/master",
+   "own_home": "as_if_rented",
+   "imf_mark": "A",
+   "imf_date": "2026-09",
+   "imf_page": 94,
+   "imf_url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1cheea2026001.pdf",
+   "counts": [
+    {
+     "label": "Rent",
+     "topics": "rent",
+     "quote": "Wenn beispielsweise die Wohnungsmieten um 2% erhöht werden und ihr Gewicht 20,1% ausmacht (if rents rise 2% and weigh 20.1%)",
+     "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/20984927/master"
+    },
+    {
+     "label": "What owners’ homes would rent for",
+     "topics": "own",
+     "quote": "die Preisentwicklung des selbstgenutzten Wohneigentums derjenigen der Miete der gemieteten Wohnungen entspricht (owners’ homes are assumed to move like rents)",
+     "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/20984927/master"
+    },
+    {
+     "label": "Extra hospital insurance",
+     "topics": "health",
+     "means": "Extra hospital insurance is in. The compulsory one is not.",
+     "quote": "die Prämienentwicklungen der Spitalzusatzversicherungen... enthalten (supplementary hospital premiums are included)",
+     "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/20984927/master"
+    }
+   ],
+   "leaves_out": [
+    {
+     "label": "Buying a home",
+     "topics": "buy",
+     "quote": "Die Methode des Nettokaufs... entspricht nicht dem Grundsatz des Konsums (counting home purchases does not fit the consumption principle)",
+     "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/20984927/master"
+    },
+    {
+     "label": "Home-loan interest",
+     "topics": "loan",
+     "quote": "Ausgeschlossen sind hingegen Kreditkosten oder Zinsen (credit costs and interest are excluded)",
+     "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/20984927/master"
+    },
+    {
+     "label": "Compulsory health insurance",
+     "topics": "health",
+     "quote": "Ausgeschlossen: die obligatorische Krankenpflegeversicherung (excluded: compulsory health insurance)",
+     "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/20984927/master"
+    }
+   ],
+   "note": "Compulsory health insurance is left out.",
+   "pay_check": {
+    "who": "The same mix of jobs each year",
+    "source": "Swiss Federal Statistical Office, real pay index",
+    "url": "https://www.bfs.admin.ch/news/de/2026-0493",
+    "from_year": "2019",
+    "to_year": "2025",
+    "real_pay_index": 100.63,
+    "through": "2025",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "index_2019",
+     "axis_baseline": 100
+    }
+   }
+  },
+  {
+   "iso3": "IRL",
+   "name": "Ireland",
+   "office": "Central Statistics Office",
+   "office_url": "https://www.cso.ie/en/methods/prices/consumerpriceindex/methodologydocuments/csoconsumerpriceindexmethodology/",
+   "own_home": "owner_costs",
+   "imf_mark": "A",
+   "imf_date": "2026-06",
+   "imf_page": 56,
+   "imf_url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1irlea2026001.pdf",
+   "counts": [
+    {
+     "label": "Rent",
+     "topics": "rent",
+     "quote": "Services include the following: rents, mortgage interest",
+     "url": "https://www.cso.ie/en/methods/surveybackgroundnotes/consumerpriceindex/"
+    },
+    {
+     "label": "Owners’ real costs, with loan interest",
+     "topics": "own loan",
+     "quote": "Mortgage interest payments are included, since for most homeowners they are the best measure of the shelter cost of utilising their dwelling.",
+     "url": "https://www.cso.ie/en/methods/prices/consumerpriceindex/methodologydocuments/introductionofupdatedseriesbasedecember2023100/"
+    },
+    {
+     "label": "Private health plans",
+     "topics": "health",
+     "means": "Private health plans are in.",
+     "quote": "Gross insurance premiums paid by households are included in the following CPI weights: 5.2 Insurance connected with the dwelling 5.3 Insurance connected with health",
+     "url": "https://www.cso.ie/en/methods/prices/consumerpriceindex/methodologydocuments/comparisonbetweenthecpiandthehicp/"
+    }
+   ],
+   "leaves_out": [
+    {
+     "label": "Buying a home",
+     "topics": "buy",
+     "quote": "The capital cost of purchasing a house is excluded.",
+     "url": "https://www.cso.ie/en/methods/prices/consumerpriceindex/methodologydocuments/frequentlyaskedquestions/"
+    }
+   ],
+   "pay_check": {
+    "who": "Yearly pay per full-time job",
+    "source": "OECD, average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE",
+    "from_year": "2019",
+    "to_year": "2025",
+    "real_pay_index": 102.62,
+    "through": "2025",
+    "names_pay": true,
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "index_2019",
+     "axis_baseline": 100
+    }
+   }
+  },
+  {
+   "iso3": "AUT",
+   "name": "Austria",
+   "office": "Statistics Austria",
+   "office_url": "https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/VW/std_v_vpi_hvpi.pdf",
+   "own_home": "not_counted",
+   "imf_mark": "A",
+   "imf_date": "2026-07",
+   "imf_page": 57,
+   "imf_url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1autea2026002.pdf",
+   "counts": [
+    {
+     "label": "Rent",
+     "topics": "rent",
+     "quote": "Bei dem auf Wohnungsmieten entfallenden anteiligen Gewicht von 5,5 % handelt es sich um die reinen Mietkosten (the 5.5% weight of rents is the pure rent)",
+     "url": "https://www.statistik.at/fileadmin/pages/214/FAQs_zum_Verbraucherpreisindex_Factsheet.pdf"
+    },
+    {
+     "label": "A cost for owners’ homes",
+     "topics": "own",
+     "quote": "Das eigentümergenutzte Wohnen ist derzeit aus dem HVPI ausgeschlossen, im VPI jedoch teilweise enthalten (owner-occupied housing is left out of the EU index but partly included in the national one)",
+     "url": "https://www.statistik.at/fileadmin/pages/214/VPI_HVPI_Revision_2025_2026.pdf"
+    },
+    {
+     "label": "Private health plans",
+     "topics": "health",
+     "means": "Private health plans are in.",
+     "quote": "Private Krankenversicherung (private health insurance, an item in the table of the basket)",
+     "url": "https://www.statistik.at/fileadmin/pages/214/Tabellen_1-6_Pressemappe.pdf"
+    }
+   ],
+   "leaves_out": [
+    {
+     "label": "Owners’ homes",
+     "topics": "own",
+     "quote": "nicht den impliziten Wert einer Dienstleistung oder eines langlebigen Gutes (bspw. imputierte Mieten für Eigentumswohnungen) (not the implied value of a service or durable good, such as imputed rents for owned flats)",
+     "url": "https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/VW/std_v_vpi_hvpi.pdf"
+    },
+    {
+     "label": "Home-loan interest",
+     "topics": "loan",
+     "quote": "Zinsen und Kreditkosten bleiben unberücksichtigt, da sie als Finanzierungskosten bewertet und nicht als Konsumausgaben klassifiziert werden. (interest and credit costs are left out, as financing costs and not consumption; stated for the EU index, and not among the listed differences of the national one)",
+     "url": "https://www.statistik.at/fileadmin/shared/QM/Standarddokumentationen/VW/std_v_vpi_hvpi.pdf"
+    },
+    {
+     "label": "Buying a home",
+     "topics": "buy",
+     "quote": "Der Ankauf ist auch im VPI nicht enthalten. (the purchase is not in the national index either)",
+     "url": "https://www.statistik.at/fileadmin/pages/214/VPI_HVPI_Revision_2025_2026.pdf"
+    }
+   ],
+   "pay_check": {
+    "who": "Yearly pay per full-time job",
+    "source": "OECD, average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE",
+    "from_year": "2019",
+    "to_year": "2025",
+    "real_pay_index": 101.54,
+    "through": "2025",
+    "names_pay": true,
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "index_2019",
+     "axis_baseline": 100
+    }
+   }
+  },
+  {
+   "iso3": "NLD",
+   "name": "Netherlands",
+   "office": "Statistics Netherlands",
+   "office_url": "https://www.cbs.nl/nl-nl/longread/diversen/2026/cpi-lange-onderzoeksbeschrijving/1-wat-meet-de-cpi-",
+   "own_home": "as_if_rented",
+   "imf_mark": "A",
+   "imf_date": "2026-07",
+   "imf_page": 75,
+   "imf_url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1nldea2026001.pdf",
+   "counts": [
+    {
+     "label": "Rent",
+     "topics": "rent",
+     "quote": "Van huishoudens die in een huurwoning wonen wordt de ontwikkeling van woninghuren gemeten. (for households that rent, the change in rents is measured)",
+     "url": "https://www.cbs.nl/nl-nl/nieuws/2026/03/inflatie-3-3-procent-in-2025/prijsontwikkeling-van-huisvesting-in-de-cpi"
+    },
+    {
+     "label": "What owners’ homes would rent for",
+     "topics": "own",
+     "quote": "Voor huishoudens die in een eigen woning wonen wordt een toegerekende huur berekend aan de hand van de ontwikkeling van de woninghuren. (for households in their own home, an imputed rent is worked out from how rents change)",
+     "url": "https://www.cbs.nl/nl-nl/nieuws/2026/03/inflatie-3-3-procent-in-2025/prijsontwikkeling-van-huisvesting-in-de-cpi"
+    },
+    {
+     "label": "Top-up health insurance",
+     "topics": "health",
+     "means": "Top-up insurance is in. The compulsory one is not.",
+     "quote": "De eigen bijdrage hoort wel tot de CPI, net als de aanvullende verzekering. (what you pay yourself is in the CPI, as is top-up insurance)",
+     "url": "https://www.cbs.nl/nl-nl/longread/diversen/2026/cpi-lange-onderzoeksbeschrijving/4-speciale-gevallen-en-gebruik-van-de-cpi"
+    }
+   ],
+   "leaves_out": [
+    {
+     "label": "Compulsory health insurance",
+     "topics": "health",
+     "quote": "De uitgaven aan de basisziektekostenverzekering en het eigen risico horen niet tot het bereik van de CPI, en zijn daarom uitgesloten. (spending on the basic health insurance and the deductible is outside the CPI and so excluded)",
+     "url": "https://www.cbs.nl/nl-nl/longread/diversen/2026/cpi-lange-onderzoeksbeschrijving/4-speciale-gevallen-en-gebruik-van-de-cpi"
+    },
+    {
+     "label": "Buying a home",
+     "topics": "buy",
+     "quote": "Voorbeelden zijn loonbelasting en sociale premies, rente op leningen, aandelen, beleggingen, kunst en de aankoop van de eigen woning. (excluded examples include buying your own home)",
+     "url": "https://www.cbs.nl/nl-nl/longread/diversen/2026/cpi-lange-onderzoeksbeschrijving/1-wat-meet-de-cpi-"
+    },
+    {
+     "label": "Home-loan interest",
+     "topics": "loan",
+     "quote": "Voorbeelden zijn loonbelasting en sociale premies, rente op leningen, aandelen, beleggingen, kunst en de aankoop van de eigen woning. (excluded examples include interest on loans)",
+     "url": "https://www.cbs.nl/nl-nl/longread/diversen/2026/cpi-lange-onderzoeksbeschrijving/1-wat-meet-de-cpi-"
+    }
+   ],
+   "pay_check": {
+    "who": "Yearly pay per full-time job",
+    "source": "OECD, average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE",
+    "from_year": "2019",
+    "to_year": "2025",
+    "real_pay_index": 100.73,
+    "through": "2025",
+    "names_pay": true,
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "index_2019",
+     "axis_baseline": 100
+    }
+   }
+  },
+  {
+   "iso3": "ESP",
+   "name": "Spain",
+   "office": "Statistics Spain (INE)",
+   "office_url": "https://www.ine.es/metodologia/t25/metodologia_IPC_base_2025.pdf",
+   "own_home": "not_counted",
+   "imf_mark": "A",
+   "imf_date": "2026-05",
+   "imf_page": 73,
+   "imf_url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1espea2026001.pdf",
+   "counts": [
+    {
+     "label": "Rent",
+     "topics": "rent",
+     "quote": "Pagos realizados por el inquilino o realquilado para el disfrute de la vivienda principal (payments by the tenant for the main home)",
+     "url": "https://www.ine.es/metodologia/t25/contenido_subclases_base_2025.pdf"
+    },
+    {
+     "label": "Private health plans",
+     "topics": "health",
+     "means": "Private health plans are in.",
+     "quote": "Cuotas pagadas a los seguros médicos no obligatorios (premiums paid for non-compulsory medical insurance)",
+     "url": "https://www.ine.es/metodologia/t25/contenido_subclases_base_2025.pdf"
+    }
+   ],
+   "leaves_out": [
+    {
+     "label": "Buying a home",
+     "topics": "buy",
+     "quote": "no incluimos la compra de vivienda (we do not include home purchase)",
+     "url": "https://www.ine.es/podcast/transcripciones/episodio2.pdf"
+    },
+    {
+     "label": "Owners’ homes",
+     "topics": "own",
+     "quote": "ni los alquileres imputados (nor imputed rents)",
+     "url": "https://www.ine.es/metodologia/t25/metodologia_IPC_base_2025.pdf"
+    }
+   ],
+   "pay_check": {
+    "who": "Yearly pay per full-time job",
+    "source": "OECD, average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE",
+    "from_year": "2019",
+    "to_year": "2025",
+    "real_pay_index": 103.03,
+    "through": "2025",
+    "names_pay": true,
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "index_2019",
+     "axis_baseline": 100
+    }
+   }
+  },
+  {
+   "iso3": "PRT",
+   "name": "Portugal",
+   "office": "Statistics Portugal",
+   "office_url": "https://www.ine.pt/publicacoes/DOCMET_PDF_246_1_0.pdf",
+   "own_home": "not_counted",
+   "imf_mark": "A",
+   "imf_date": "2026-06",
+   "imf_page": 64,
+   "imf_url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1prtea2026001.pdf",
+   "counts": [
+    {
+     "label": "Rent",
+     "topics": "rent",
+     "quote": "o índice de rendas de habitação incluído no IPC é relativo a todo o stock de habitação arrendado (the rent index in the CPI covers all rented homes)",
+     "url": "https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=771617594&att_display=n&att_download=y"
+    },
+    {
+     "label": "Private health plans",
+     "topics": "health",
+     "means": "Private health plans are in.",
+     "quote": "Seguros relacionados com a saúde (health-related insurance, a category of the index)",
+     "url": "https://www.ine.pt/ine/json_indicador/pindicaMeta.jsp?varcd=0014647&lang=PT"
+    }
+   ],
+   "leaves_out": [
+    {
+     "label": "Owners’ homes",
+     "topics": "own",
+     "quote": "como por exemplo, o arrendamento fictício e o autoconsumo (flows with no money paid are left out, such as imputed rent and own consumption)",
+     "url": "https://www.ine.pt/publicacoes/DOCMET_PDF_246_1_0.pdf"
+    },
+    {
+     "label": "Home-loan interest",
+     "topics": "loan",
+     "quote": "exclui juros e outros custos associados à compra a crédito (excludes interest and other costs of buying on credit)",
+     "url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_faqs&FAQSfaq_boui=605136220&FAQSmodo=1&xlang=pt"
+    }
+   ],
+   "pay_check": {
+    "who": "Yearly pay per full-time job",
+    "source": "OECD, average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE",
+    "from_year": "2019",
+    "to_year": "2025",
+    "real_pay_index": 117.34,
+    "through": "2025",
+    "names_pay": true,
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "index_2019",
+     "axis_baseline": 100
+    }
+   }
+  },
+  {
+   "iso3": "SWE",
+   "name": "Sweden",
+   "office": "Statistics Sweden",
+   "office_url": "https://www.scb.se/contentassets/a1e257bb3a574420b9d3f2ff59851c0a/pr0101_staf_2025.pdf",
+   "own_home": "owner_costs",
+   "imf_mark": "A",
+   "imf_date": "2026-07",
+   "imf_page": 78,
+   "imf_url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1sweea2026001.pdf",
+   "counts": [
+    {
+     "label": "Rent",
+     "topics": "rent",
+     "quote": "Hyresundersökningen i KPI undersöker priser (hyror) för hyreslägenheter (the index surveys rents for rented flats)",
+     "url": "https://www.scb.se/contentassets/a1e257bb3a574420b9d3f2ff59851c0a/pr0101_staf_2025.pdf"
+    },
+    {
+     "label": "Owners’ real costs, with loan interest",
+     "topics": "own loan",
+     "quote": "De kostnader som ingår är alltså de som ägaren vill bli kompenserad för vid uthyrning, till exempel räntekostnader, kommunal fastighetsavgift, underhållskostnader och försäkringar. (the costs included are those an owner would want covered if letting the home, such as interest, the property fee, upkeep and insurance)",
+     "url": "https://www.scb.se/hitta-statistik/redaktionellt/sa-syns-bostadspriser-i-inflationsberakningarna/"
+    }
+   ],
+   "leaves_out": [
+    {
+     "label": "Buying a home",
+     "topics": "buy",
+     "quote": "Bostadspriset inkluderar nämligen mark, vilket är en tillgång. Och priset på tillgångar mäts inte i KPI (a home price includes land, an asset, and asset prices are not measured in the index)",
+     "url": "https://www.scb.se/hitta-statistik/redaktionellt/sa-syns-bostadspriser-i-inflationsberakningarna/"
+    }
+   ],
+   "pay_check": {
+    "who": "Hourly pay in industry and services",
+    "source": "Eurostat, labour cost index, wages and salaries (lc_lci_r2_q)",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/lc_lci_r2_q/default/table",
+    "from_year": "2019",
+    "to_year": "2026",
+    "real_pay_index": 98.98,
+    "through": "2026-Q3",
+    "names_pay": true,
+    "metric": {
+     "period_type": "four_quarters",
+     "period_label": "year to Sep 2026",
+     "is_estimate": false,
+     "is_provisional": true,
+     "unit": "index_2019",
+     "axis_baseline": 100
+    }
+   }
+  },
+  {
+   "iso3": "POL",
+   "name": "Poland",
+   "office": "Statistics Poland",
+   "office_url": "https://stat.gov.pl/metainformacje/opis-wskaznikow-gus/wielkosci-i-wskazniki-oglaszane-gus/wskaznik-cen-towarow-i-uslug-konsumpcyjnych/",
+   "own_home": "not_counted",
+   "imf_mark": "A",
+   "imf_date": "2026-01",
+   "imf_page": 57,
+   "imf_url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1polea2026001-source-pdf.pdf",
+   "counts": [
+    {
+     "label": "Rent",
+     "topics": "rent",
+     "quote": "Czynsze rzeczywiste za wynajem pierwszego domu (actual rents for a main home, an item in the index tables, November 2026)",
+     "url": "https://stat.gov.pl/download/gfx/portalinformacyjny/pl/defaultaktualnosci/5464/2/181/1/wskazniki_cen_towarow_i_uslug_konsumpcyjnych_w_listopadzie_2026_r_-_tablice.xlsx"
+    }
+   ],
+   "leaves_out": [
+    {
+     "label": "Buying a home",
+     "topics": "buy",
+     "quote": "wydatki na zakup nieruchomości (spending on buying property is not counted)",
+     "url": "https://bws.stat.gov.pl/BWS/gus_bws_70_nowoczesne_technologie_i_nowe_zrodla_danych_w_pomiarze_inflacji.pdf"
+    },
+    {
+     "label": "Owners’ homes",
+     "topics": "own",
+     "quote": "ceny mieszkań i domów zajmowanych przez ich właścicieli w Polsce nie są jeszcze włączone do wskaźnika cen konsumpcyjnych (prices of owner-occupied homes are not yet in the consumer price index)",
+     "url": "https://statlibr.stat.gov.pl/exlibris/aleph/a22_1/apache_media/QMD6IPSRRCVPB134AJ7QX95YI2NYR5.pdf"
+    },
+    {
+     "label": "Home-loan interest",
+     "topics": "loan",
+     "quote": "płatności odsetek lub spłat długów (interest payments and debt repayments are excluded)",
+     "url": "https://bws.stat.gov.pl/BWS/gus_bws_70_nowoczesne_technologie_i_nowe_zrodla_danych_w_pomiarze_inflacji.pdf"
+    },
+    {
+     "label": "Public health insurance",
+     "topics": "health",
+     "means": "What you pay into public insurance does not show.",
+     "quote": "płatności składek na ubezpieczenie społeczne (social insurance contributions are excluded)",
+     "url": "https://bws.stat.gov.pl/BWS/gus_bws_70_nowoczesne_technologie_i_nowe_zrodla_danych_w_pomiarze_inflacji.pdf"
+    }
+   ],
+   "pay_check": {
+    "who": "Yearly pay per full-time job",
+    "source": "OECD, average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE",
+    "from_year": "2019",
+    "to_year": "2025",
+    "real_pay_index": 115.69,
+    "through": "2025",
+    "names_pay": true,
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "index_2019",
+     "axis_baseline": 100
+    }
+   }
+  }
+ ]
+}

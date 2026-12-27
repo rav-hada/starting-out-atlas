@@ -1,0 +1,13 @@
+{
+  "name": "Starting Out Atlas",
+  "short_name": "Starting Out",
+  "description": "The Open Data Atlas of Starting Out: work, pay and housing for young people since 2019.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

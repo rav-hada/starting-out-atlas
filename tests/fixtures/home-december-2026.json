@@ -1,0 +1,3831 @@
+{
+ "meta": {
+  "built": "2026-12-25",
+  "sources": [
+   {
+    "id": "ecb_mir",
+    "name": "European Central Bank, MFI interest rate statistics",
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "kind": "official"
+   },
+   {
+    "id": "snb_rates",
+    "name": "Swiss National Bank, published interest rates for new business",
+    "url": "https://data.snb.ch/en/topics/ziredev/cube/zikrepro",
+    "kind": "official"
+   },
+   {
+    "id": "rbi_walr",
+    "name": "Reserve Bank of India, Lending and Deposit Rates of Scheduled Commercial Banks (Table 9)",
+    "url": "https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64080",
+    "kind": "official"
+   },
+   {
+    "id": "boe_rates",
+    "name": "Bank of England, quoted household interest rates",
+    "url": "https://www.bankofengland.co.uk/boeapps/database/",
+    "kind": "official"
+   },
+   {
+    "id": "berlin_gaa",
+    "name": "Gutachterausschuss für Grundstückswerte in Berlin, Immobilienmarktbericht",
+    "url": "https://www.berlin.de/gutachterausschuss/marktinformationen/marktanalyse/",
+    "kind": "official"
+   },
+   {
+    "id": "zurich_sales",
+    "name": "Statistik Stadt Zürich, median sale prices of flats (open data)",
+    "url": "https://data.stadt-zuerich.ch/dataset/bau_hae_preis_stockwerkeigentum_stadtquartier_od5157",
+    "kind": "official"
+   },
+   {
+    "id": "geneva_ocstat",
+    "name": "OCSTAT, Geneva statistics office, sale prices of flats (T 05.05.1.4.04)",
+    "url": "https://statistique.ge.ch/domaines/05/05_05/tableaux.asp",
+    "kind": "official"
+   },
+   {
+    "id": "nhb_residex",
+    "name": "National Housing Bank of India, RESIDEX, prices since 2025",
+    "url": "https://residex.nhbonline.org.in/DashboardBY2024/DashboardBY2024",
+    "kind": "official"
+   },
+   {
+    "id": "nhb_residex_2018",
+    "name": "National Housing Bank of India, RESIDEX, earlier series (2019 prices)",
+    "url": "https://residex.nhbonline.org.in/DashboardBY2018/DashboardBY2018",
+    "kind": "official"
+   },
+   {
+    "id": "bfs_rents",
+    "name": "Swiss Federal Statistical Office, rents by rooms and length of stay in the largest cities",
+    "url": "https://statistik.admin.ch/de/asset/36398555",
+    "kind": "official"
+   },
+   {
+    "id": "uk_hpi_ftb",
+    "name": "HM Land Registry, UK House Price Index: first-time buyers",
+    "url": "https://www.gov.uk/government/collections/uk-house-price-index-reports",
+    "kind": "official"
+   },
+   {
+    "id": "uk_income_tax",
+    "name": "GOV.UK, Income Tax rates and Personal Allowances",
+    "url": "https://www.gov.uk/income-tax-rates",
+    "kind": "official"
+   },
+   {
+    "id": "uk_national_insurance",
+    "name": "GOV.UK, National Insurance rates and categories",
+    "url": "https://www.gov.uk/national-insurance-rates-letters",
+    "kind": "official"
+   },
+   {
+    "id": "uk_stamp_duty",
+    "name": "GOV.UK, Stamp Duty Land Tax: residential rates",
+    "url": "https://www.gov.uk/stamp-duty-land-tax/residential-property-rates",
+    "kind": "official"
+   },
+   {
+    "id": "wales_ltt",
+    "name": "Welsh Government, Land Transaction Tax rates and bands",
+    "url": "https://www.gov.wales/land-transaction-tax-rates-and-bands",
+    "kind": "official"
+   },
+   {
+    "id": "scotland_lbtt",
+    "name": "Scottish Government, Scottish Budget 2026 to 2027: tax policy",
+    "url": "https://www.gov.scot/publications/scottish-budget-2026-2027/pages/4/",
+    "kind": "official"
+   },
+   {
+    "id": "pra_high_lti",
+    "name": "Bank of England and FCA, PS19/26: loans of 4.5 times pay or more, October 2026",
+    "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/october/high-loan-to-income-lending-policy-statement",
+    "kind": "official"
+   },
+   {
+    "id": "ehs_first_buyers",
+    "name": "English Housing Survey 2025 to 2026, housing costs and first-time buyers",
+    "url": "https://www.gov.uk/government/statistics/chapters-for-english-housing-survey-2025-to-2026-headline-findings-on-demographics-and-household-resilience/chapter-2-housing-costs-and-affordability",
+    "kind": "official"
+   },
+   {
+    "id": "uk_buying_reform",
+    "name": "UK government, home buying and selling reform: average legal costs",
+    "url": "https://www.gov.uk/government/consultations/home-buying-and-selling-reform/home-buying-and-selling-reform",
+    "kind": "official"
+   },
+   {
+    "id": "mospi_plfs_cities",
+    "name": "Indian statistics ministry MoSPI, labour force survey 2025, cities of over a million",
+    "url": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1782725204673_8c25a276-1b11-4737-b5b9-82061dad2ff8_Million_+cities-combined_Press_note.pdf",
+    "kind": "official"
+   },
+   {
+    "id": "bundesbank_fsr",
+    "name": "Deutsche Bundesbank, Financial Stability Report 2025",
+    "url": "https://publikationen.bundesbank.de/publikationen-de/berichte-studien/finanzstabilitaetsberichte/finanzstabilitaetsbericht-2025-968826",
+    "kind": "official"
+   },
+   {
+    "id": "bafin_homes",
+    "name": "BaFin, supervisory notice 12/2026 on the German housing market",
+    "url": "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Aufsichtsmitteilung/2026/aufsichtsmitteilung_12_2026_Deutscher_Wohnimmobilienmarkt.html",
+    "kind": "official"
+   },
+   {
+    "id": "cfpb",
+    "name": "US Consumer Financial Protection Bureau, debt-to-income tool",
+    "url": "https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_debt_income_calc_tool_2018-11_ADA.pdf",
+    "kind": "official"
+   },
+   {
+    "id": "cfpb_toolkit",
+    "name": "US Consumer Financial Protection Bureau, home loan toolkit",
+    "url": "https://files.consumerfinance.gov/f/documents/cfpb_your-home-loan-toolkit_print_2026-08.pdf",
+    "kind": "official"
+   },
+   {
+    "id": "cfpb_pmi",
+    "name": "US Consumer Financial Protection Bureau, private mortgage insurance",
+    "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/",
+    "kind": "official"
+   },
+   {
+    "id": "cfpb_costs",
+    "name": "US Consumer Financial Protection Bureau, closing costs",
+    "url": "https://www.consumerfinance.gov/owning-a-home/prepare/figure-out-how-much-you-want-to-spend/",
+    "kind": "official"
+   },
+   {
+    "id": "doj_agents",
+    "name": "US Department of Justice, statement on agent commissions",
+    "url": "https://www.justice.gov/atr/media/1421661/dl?inline=",
+    "kind": "official"
+   },
+   {
+    "id": "bwo_rules",
+    "name": "Swiss Federal Office for Housing, report on housing in old age: how banks test a home loan",
+    "url": "https://www.bwo.admin.ch/dam/fr/sd-web/VGHH8lAetJB1/Sicherung_Wohnraum_im_Alter_DE_Bericht_final.pdf",
+    "kind": "official"
+   },
+   {
+    "id": "niti_housing",
+    "name": "NITI Aayog, framework for affordable housing, December 2025",
+    "url": "https://www.niti.gov.in/sites/default/files/2026-01/A_Comprehensive_Framework_to_Promote_Affordable_Housing.pdf",
+    "kind": "official"
+   },
+   {
+    "id": "schufa",
+    "name": "SCHUFA, the new score and its classes",
+    "url": "https://www.schufa.de/en/scoring-data/new-score/",
+    "kind": "market"
+   },
+   {
+    "id": "nrw_boards",
+    "name": "Gutachterausschüsse NRW, Grundstücksmarktdaten",
+    "url": "https://www.opengeodata.nrw.de/produkte/infrastruktur_bauen_wohnen/boris/GMD/",
+    "kind": "official"
+   },
+   {
+    "id": "hamburg_board",
+    "name": "Gutachterausschuss Hamburg, Immobilienmarktbericht",
+    "url": "https://daten-hamburg.de/opendata/immobilienmarktberichte/IMB2026.pdf",
+    "kind": "official"
+   },
+   {
+    "id": "brandenburg_board",
+    "name": "Gutachterausschüsse Brandenburg, Grundstücksmarktbericht",
+    "url": "https://gutachterausschuss.brandenburg.de/sixcms/media.php/9/GMB_Land.pdf",
+    "kind": "official"
+   },
+   {
+    "id": "luebeck_board",
+    "name": "Gutachterausschuss Lübeck, Grundstücksmarktübersicht",
+    "url": "https://www.schleswig-holstein.de/gaa/DE/gaPdf/pdf_Luebeck/gaMUeb2025Luebeck.pdf?__blob=publicationFile&v=1",
+    "kind": "official"
+   },
+   {
+    "id": "fhfa_nmdb",
+    "name": "US Department of Housing and Urban Development, FHA Single Family Portfolio Snapshot",
+    "url": "https://www.hud.gov/stat/sfh/fha-sf-portfolio-snapshot",
+    "kind": "official"
+   },
+   {
+    "id": "deutschlandatlas_rents",
+    "name": "Deutschlandatlas, asking rents by district",
+    "url": "https://deutschlandatlas.bund.de/service/daten-herunterladen/aktuelle-downloaddaten/aktuelle-downloaddateien",
+    "kind": "official"
+   },
+   {
+    "id": "ons_pipr",
+    "name": "UK Office for National Statistics, Price Index of Private Rents",
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics",
+    "kind": "official"
+   },
+   {
+    "id": "india_income_tax",
+    "name": "Income Tax Department of India, tax for salaried people",
+    "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+    "kind": "official"
+   },
+   {
+    "id": "de_tax_law_2026",
+    "name": "OECD, Taxing Wages: pay before and after tax",
+    "url": "https://www.oecd.org/en/topics/sub-issues/taxing-wages.html",
+    "kind": "official"
+   },
+   {
+    "id": "census_acs_homes",
+    "name": "US Census Bureau, American Community Survey 2025 and earlier years: home value (B25077), rent (B25031), property tax (B25103) and insurance (B25141)",
+    "url": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
+    "kind": "official"
+   },
+   {
+    "id": "geonames",
+    "name": "GeoNames, city coordinates (CC BY 4.0)",
+    "url": "https://www.geonames.org/",
+    "kind": "market"
+   }
+  ]
+ },
+ "countries": [
+  {
+   "iso3": "DEU",
+   "name": "Germany",
+   "currency": "EUR",
+   "rate": {
+    "value": 4.3,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "new housing loan, rate fixed over 10 years",
+    "value_2019": 1.54,
+    "steps": [],
+    "source_id": "ecb_mir",
+    "clean_table": "data/clean/home_rates.csv"
+   },
+   "typical_pay": {
+    "value": 5558.0,
+    "who": "average full-time job in the whole country",
+    "period_label": "2025",
+    "source_id": "de_tax_law_2026",
+    "age": "all"
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 44689.0,
+     "net": 29434.0,
+     "period_label": "2025",
+     "source_id": "de_tax_law_2026"
+    },
+    {
+     "gross": 66700.0,
+     "net": 40902.0,
+     "period_label": "2025",
+     "source_id": "de_tax_law_2026"
+    },
+    {
+     "gross": 111389.0,
+     "net": 64255.0,
+     "period_label": "2025",
+     "source_id": "de_tax_law_2026"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "max_payment_share_net",
+     "value": 35.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption: the loan payment at most 35% of take-home pay. No law sets a limit. Deutsche Bundesbank, Financial Stability Report 2025: new loans take 31% of income on average"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 20.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption: own funds of 20% of the price, plus all buying costs. Deutsche Bundesbank, Financial Stability Report 2025: buyers put in a little more than a fifth on average"
+    },
+    {
+     "rule": "notary_registry_share",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Notary and land registry fees under the GNotKG fee law, about 1.5-2% of the price"
+    },
+    {
+     "rule": "agent_share",
+     "value": 3.57,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Agent fee: by law (BGB sections 656c-656d) a buyer of a flat or house pays at most half; usually 3.57% of the price, VAT included, lower in some states (about 2.98% in Bremen and Hesse)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "BW",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "BY",
+     "value": 3.5,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "BE",
+     "value": 6.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "BB",
+     "value": 6.5,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "HB",
+     "value": 5.5,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "HH",
+     "value": 5.5,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "HE",
+     "value": 6.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "MV",
+     "value": 6.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "NI",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "NW",
+     "value": 6.5,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "RP",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "SL",
+     "value": 6.5,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "SN",
+     "value": 5.5,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "ST",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "SH",
+     "value": 6.5,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "TH",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)"
+    },
+    {
+     "rule": "initial_repayment_share",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Typical German initial repayment (Tilgung): 2% of the loan a year, on top of interest"
+    },
+    {
+     "rule": "fix_years",
+     "value": 10.0,
+     "unit": "years",
+     "estimate": false,
+     "source": "The rate shown is for loans fixed for over 10 years; the borrower may leave after 10 years (BGB section 489)"
+    },
+    {
+     "rule": "stretched_payment_share_net",
+     "value": 40.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption: above 40% of take-home pay is too much. No law sets a limit; the regulator BaFin (notice 12/2026) counts 41% of new loans above 40% of income"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the central bank's inflation goal (euro area, US and UK 2%, India 4%, Switzerland under 2%, taken as 1%)"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 3.57,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: the seller pays the same agent fee as the buyer"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Berlin",
+     "region": "BE",
+     "unit": "eur_per_sqm",
+     "value": 5511.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "rent": {
+      "value": 14.09,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "deutschlandatlas_rents",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 52.52,
+     "lon": 13.41,
+     "source_id": "berlin_gaa",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Bochum",
+     "region": "NW",
+     "unit": "eur_per_sqm",
+     "value": 2068.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": true,
+     "rent": {
+      "value": 9.05,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "deutschlandatlas_rents",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 51.48,
+     "lon": 7.22,
+     "source_id": "nrw_boards",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Cologne",
+     "region": "NW",
+     "unit": "eur_per_sqm",
+     "value": 4709.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 3805.0,
+     "rent": {
+      "value": 13.79,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "deutschlandatlas_rents",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 50.93,
+     "lon": 6.95,
+     "source_id": "nrw_boards",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Dortmund",
+     "region": "NW",
+     "unit": "eur_per_sqm",
+     "value": 2830.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "rent": {
+      "value": 9.2,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "deutschlandatlas_rents",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 51.51,
+     "lon": 7.47,
+     "source_id": "nrw_boards",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Duisburg",
+     "region": "NW",
+     "unit": "eur_per_sqm",
+     "value": 1789.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": true,
+     "rent": {
+      "value": 7.94,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "deutschlandatlas_rents",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 51.43,
+     "lon": 6.77,
+     "source_id": "nrw_boards",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Düsseldorf",
+     "region": "NW",
+     "unit": "eur_per_sqm",
+     "value": 3959.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": true,
+     "value_2019": 3664.0,
+     "rent": {
+      "value": 13.77,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "deutschlandatlas_rents",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 51.22,
+     "lon": 6.78,
+     "source_id": "nrw_boards",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Essen",
+     "region": "NW",
+     "unit": "eur_per_sqm",
+     "value": 2330.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "rent": {
+      "value": 9.27,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "deutschlandatlas_rents",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 51.46,
+     "lon": 7.01,
+     "source_id": "nrw_boards",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Hamburg",
+     "region": "HH",
+     "unit": "eur_per_sqm",
+     "value": 6345.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 5310.0,
+     "rent": {
+      "value": 14.68,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "deutschlandatlas_rents",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 53.55,
+     "lon": 9.99,
+     "source_id": "hamburg_board",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Lübeck",
+     "region": "SH",
+     "unit": "eur_per_sqm",
+     "value": 3679.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 2666.0,
+     "rent": {
+      "value": 11.73,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "deutschlandatlas_rents",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 53.87,
+     "lon": 10.69,
+     "source_id": "luebeck_board",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Mönchengladbach",
+     "region": "NW",
+     "unit": "eur_per_sqm",
+     "value": 1976.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": true,
+     "value_2019": 1380.0,
+     "rent": {
+      "value": 9.43,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "deutschlandatlas_rents",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 51.19,
+     "lon": 6.44,
+     "source_id": "nrw_boards",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Münster",
+     "region": "NW",
+     "unit": "eur_per_sqm",
+     "value": 3980.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "rent": {
+      "value": 11.84,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "deutschlandatlas_rents",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 51.96,
+     "lon": 7.63,
+     "source_id": "nrw_boards",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Potsdam",
+     "region": "BB",
+     "unit": "eur_per_sqm",
+     "value": 4131.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 3036.0,
+     "rent": {
+      "value": 12.02,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "deutschlandatlas_rents",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 52.4,
+     "lon": 13.07,
+     "source_id": "brandenburg_board",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Wuppertal",
+     "region": "NW",
+     "unit": "eur_per_sqm",
+     "value": 1785.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 1340.0,
+     "rent": {
+      "value": 8.62,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "deutschlandatlas_rents",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 51.26,
+     "lon": 7.15,
+     "source_id": "nrw_boards",
+     "clean_table": "data/clean/home_prices.csv"
+    }
+   ],
+   "savings_returns": [
+    {
+     "kind": "fund",
+     "rate": 3.0,
+     "label": "Assumption: savings left in the bank earn one point more than prices rise",
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    }
+   ]
+  },
+  {
+   "iso3": "GBR",
+   "name": "United Kingdom",
+   "currency": "GBP",
+   "rate": {
+    "value": 5.17,
+    "period": "2026-11",
+    "period_label": "November 2026",
+    "product": "loan of up to 75% of the price, rate fixed for 5 years",
+    "value_2019": 1.9,
+    "steps": [
+     {
+      "loan_share": 60.0,
+      "value": 5.01
+     },
+     {
+      "loan_share": 75.0,
+      "value": 5.17
+     },
+     {
+      "loan_share": 90.0,
+      "value": 5.34
+     },
+     {
+      "loan_share": 95.0,
+      "value": 5.73
+     }
+    ],
+    "source_id": "boe_rates",
+    "clean_table": "data/clean/home_rates.csv"
+   },
+   "typical_pay": {
+    "value": 4665.0,
+    "who": "average full-time job in the whole country",
+    "period_label": "2025",
+    "source_id": "de_tax_law_2026",
+    "age": "all"
+   },
+   "tax_bands": [
+    {
+     "kind": "income_tax",
+     "over": 0.0,
+     "rate": 0.0,
+     "period_label": "2026-27",
+     "source_id": "uk_income_tax"
+    },
+    {
+     "kind": "income_tax",
+     "over": 12570.0,
+     "rate": 20.0,
+     "period_label": "2026-27",
+     "source_id": "uk_income_tax"
+    },
+    {
+     "kind": "income_tax",
+     "over": 50270.0,
+     "rate": 40.0,
+     "period_label": "2026-27",
+     "source_id": "uk_income_tax"
+    },
+    {
+     "kind": "income_tax",
+     "over": 100000.0,
+     "rate": 60.0,
+     "period_label": "2026-27",
+     "source_id": "uk_income_tax"
+    },
+    {
+     "kind": "income_tax",
+     "over": 125140.0,
+     "rate": 45.0,
+     "period_label": "2026-27",
+     "source_id": "uk_income_tax"
+    },
+    {
+     "kind": "national_insurance",
+     "over": 0.0,
+     "rate": 0.0,
+     "period_label": "2026-27",
+     "source_id": "uk_national_insurance"
+    },
+    {
+     "kind": "national_insurance",
+     "over": 12584.0,
+     "rate": 8.0,
+     "period_label": "2026-27",
+     "source_id": "uk_national_insurance"
+    },
+    {
+     "kind": "national_insurance",
+     "over": 50284.0,
+     "rate": 2.0,
+     "period_label": "2026-27",
+     "source_id": "uk_national_insurance"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ENG",
+     "over": 0.0,
+     "rate": 0.0,
+     "period_label": "November 2026",
+     "source_id": "uk_stamp_duty"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ENG",
+     "over": 125000.0,
+     "rate": 2.0,
+     "period_label": "November 2026",
+     "source_id": "uk_stamp_duty"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ENG",
+     "over": 250000.0,
+     "rate": 5.0,
+     "period_label": "November 2026",
+     "source_id": "uk_stamp_duty"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ENG",
+     "over": 925000.0,
+     "rate": 10.0,
+     "period_label": "November 2026",
+     "source_id": "uk_stamp_duty"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ENG",
+     "over": 1500000.0,
+     "rate": 12.0,
+     "period_label": "November 2026",
+     "source_id": "uk_stamp_duty"
+    },
+    {
+     "kind": "stamp_duty_first",
+     "region": "ENG",
+     "over": 0.0,
+     "rate": 0.0,
+     "period_label": "November 2026",
+     "source_id": "uk_stamp_duty"
+    },
+    {
+     "kind": "stamp_duty_first",
+     "region": "ENG",
+     "over": 300000.0,
+     "rate": 5.0,
+     "period_label": "November 2026",
+     "source_id": "uk_stamp_duty"
+    },
+    {
+     "kind": "stamp_first_limit",
+     "region": "ENG",
+     "over": 500000.0,
+     "rate": 0.0,
+     "period_label": "November 2026",
+     "source_id": "uk_stamp_duty"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "WAL",
+     "over": 0.0,
+     "rate": 0.0,
+     "period_label": "October 2022",
+     "source_id": "wales_ltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "WAL",
+     "over": 225000.0,
+     "rate": 6.0,
+     "period_label": "October 2022",
+     "source_id": "wales_ltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "WAL",
+     "over": 400000.0,
+     "rate": 7.5,
+     "period_label": "October 2022",
+     "source_id": "wales_ltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "WAL",
+     "over": 750000.0,
+     "rate": 10.0,
+     "period_label": "October 2022",
+     "source_id": "wales_ltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "WAL",
+     "over": 1500000.0,
+     "rate": 12.0,
+     "period_label": "October 2022",
+     "source_id": "wales_ltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "SCT",
+     "over": 0.0,
+     "rate": 0.0,
+     "period_label": "2026-27",
+     "source_id": "scotland_lbtt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "SCT",
+     "over": 145000.0,
+     "rate": 2.0,
+     "period_label": "2026-27",
+     "source_id": "scotland_lbtt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "SCT",
+     "over": 250000.0,
+     "rate": 5.0,
+     "period_label": "2026-27",
+     "source_id": "scotland_lbtt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "SCT",
+     "over": 325000.0,
+     "rate": 10.0,
+     "period_label": "2026-27",
+     "source_id": "scotland_lbtt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "SCT",
+     "over": 750000.0,
+     "rate": 12.0,
+     "period_label": "2026-27",
+     "source_id": "scotland_lbtt"
+    },
+    {
+     "kind": "stamp_duty_first",
+     "region": "SCT",
+     "over": 0.0,
+     "rate": 0.0,
+     "period_label": "2026-27",
+     "source_id": "scotland_lbtt"
+    },
+    {
+     "kind": "stamp_duty_first",
+     "region": "SCT",
+     "over": 175000.0,
+     "rate": 2.0,
+     "period_label": "2026-27",
+     "source_id": "scotland_lbtt"
+    },
+    {
+     "kind": "stamp_duty_first",
+     "region": "SCT",
+     "over": 250000.0,
+     "rate": 5.0,
+     "period_label": "2026-27",
+     "source_id": "scotland_lbtt"
+    },
+    {
+     "kind": "stamp_duty_first",
+     "region": "SCT",
+     "over": 325000.0,
+     "rate": 10.0,
+     "period_label": "2026-27",
+     "source_id": "scotland_lbtt"
+    },
+    {
+     "kind": "stamp_duty_first",
+     "region": "SCT",
+     "over": 750000.0,
+     "rate": 12.0,
+     "period_label": "2026-27",
+     "source_id": "scotland_lbtt"
+    }
+   ],
+   "take_home": [],
+   "rules": [
+    {
+     "rule": "max_loan_income_multiple",
+     "value": 4.5,
+     "unit": "times",
+     "estimate": true,
+     "source": "Bank of England and FCA, policy statement PS19/26, October 2026: a loan of 4.5 times yearly pay before tax or more counts as high, and such loans should stay within 15% of new lending. Some lenders go higher for some buyers"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 10.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "A 10% deposit. English Housing Survey 2025-26: 63% of first-time buyers put down less than 20%. 5% is possible at a higher rate"
+    },
+    {
+     "rule": "loan_years",
+     "value": 30.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "A 30-year loan. English Housing Survey 2025-26: 62% of first-time buyers with a mortgage took 30 years or more"
+    },
+    {
+     "rule": "fix_years",
+     "value": 5.0,
+     "unit": "years",
+     "estimate": false,
+     "source": "The Bank of England rate shown is for loans fixed for 5 years"
+    },
+    {
+     "rule": "buying_fees",
+     "value": 1540.0,
+     "unit": "gbp",
+     "estimate": true,
+     "source": "Legal work, about GBP 1,540 for a buyer (UK government, home buying and selling reform consultation). A survey and lender fees are not included: no official figure found"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the central bank's inflation goal (euro area, US and UK 2%, India 4%, Switzerland under 2%, taken as 1%)"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: agent and legal fees of about 2% of the price when selling"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "London",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 458859.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 437632.0,
+     "rent": {
+      "value": 2351.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 51.51,
+     "lon": -0.13,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Birmingham",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 212487.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 165078.0,
+     "rent": {
+      "value": 1117.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 52.48,
+     "lon": -1.9,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Leeds",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 216293.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 157799.0,
+     "rent": {
+      "value": 1154.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 53.8,
+     "lon": -1.55,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Glasgow",
+     "region": "SCT",
+     "unit": "gbp_first_home",
+     "value": 178280.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 120645.0,
+     "rent": {
+      "value": 1265.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 55.87,
+     "lon": -4.26,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Sheffield",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 196317.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 141950.0,
+     "rent": {
+      "value": 944.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 53.38,
+     "lon": -1.47,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Manchester",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 236752.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 163377.0,
+     "rent": {
+      "value": 1393.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 53.48,
+     "lon": -2.24,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Edinburgh",
+     "region": "SCT",
+     "unit": "gbp_first_home",
+     "value": 254706.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 197852.0,
+     "rent": {
+      "value": 1408.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 55.95,
+     "lon": -3.2,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Liverpool",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 174141.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 112459.0,
+     "rent": {
+      "value": 922.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 53.41,
+     "lon": -2.98,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Bristol",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 312467.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 250869.0,
+     "rent": {
+      "value": 1916.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 51.46,
+     "lon": -2.6,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Cardiff",
+     "region": "WAL",
+     "unit": "gbp_first_home",
+     "value": 241794.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 179415.0,
+     "rent": {
+      "value": 1178.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 51.48,
+     "lon": -3.18,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Leicester",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 214619.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 159245.0,
+     "rent": {
+      "value": 1019.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 52.64,
+     "lon": -1.13,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Coventry",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 207295.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 163886.0,
+     "rent": {
+      "value": 1024.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 52.41,
+     "lon": -1.51,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Newcastle upon Tyne",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 187293.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 137790.0,
+     "rent": {
+      "value": 1231.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 54.97,
+     "lon": -1.61,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Brighton",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 342013.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 305297.0,
+     "rent": {
+      "value": 1832.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 50.83,
+     "lon": -0.14,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Plymouth",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 196452.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 148268.0,
+     "rent": {
+      "value": 1021.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 50.37,
+     "lon": -4.14,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Southampton",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 207513.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 180729.0,
+     "rent": {
+      "value": 1287.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 50.9,
+     "lon": -1.4,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Portsmouth",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 222126.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 193018.0,
+     "rent": {
+      "value": 1399.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 50.8,
+     "lon": -1.09,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Reading",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 308656.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 268334.0,
+     "rent": {
+      "value": 1586.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 51.46,
+     "lon": -0.97,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Hull",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 126232.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 96967.0,
+     "rent": {
+      "value": 700.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 53.74,
+     "lon": -0.34,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Swansea",
+     "region": "WAL",
+     "unit": "gbp_first_home",
+     "value": 181205.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 125754.0,
+     "rent": {
+      "value": 853.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 51.62,
+     "lon": -3.94,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Oxford",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 414821.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 371385.0,
+     "rent": {
+      "value": 1965.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 51.75,
+     "lon": -1.26,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Cambridge",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 397308.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 378606.0,
+     "rent": {
+      "value": 1808.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 52.2,
+     "lon": 0.12,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "York",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 259691.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 213313.0,
+     "rent": {
+      "value": 1216.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 53.96,
+     "lon": -1.08,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Norwich",
+     "region": "ENG",
+     "unit": "gbp_first_home",
+     "value": 207508.0,
+     "period": "2026-10",
+     "period_label": "October 2026",
+     "estimate": false,
+     "value_2019": 177174.0,
+     "rent": {
+      "value": 1165.0,
+      "unit": "gbp_per_month",
+      "period_label": "November 2026",
+      "source_id": "ons_pipr",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 52.63,
+     "lon": 1.3,
+     "source_id": "uk_hpi_ftb",
+     "clean_table": "data/clean/home_prices.csv"
+    }
+   ],
+   "savings_returns": [
+    {
+     "kind": "fund",
+     "rate": 3.0,
+     "label": "Assumption: savings left in the bank earn one point more than prices rise",
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    }
+   ]
+  },
+  {
+   "iso3": "USA",
+   "name": "United States",
+   "currency": "USD",
+   "rate": {
+    "value": 6.38,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "fixed-rate loan to buy a home, insured by the government (FHA)",
+    "value_2019": 4.47,
+    "steps": [],
+    "source_id": "fhfa_nmdb",
+    "clean_table": "data/clean/home_rates.csv"
+   },
+   "typical_pay": {
+    "value": 6127.0,
+    "who": "average full-time job in the whole country",
+    "period_label": "2025",
+    "source_id": "de_tax_law_2026",
+    "age": "all"
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 49258.0,
+     "net": 38693.0,
+     "period_label": "2025",
+     "source_id": "de_tax_law_2026"
+    },
+    {
+     "gross": 73520.0,
+     "net": 55644.0,
+     "period_label": "2025",
+     "source_id": "de_tax_law_2026"
+    },
+    {
+     "gross": 122779.0,
+     "net": 86948.0,
+     "period_label": "2025",
+     "source_id": "de_tax_law_2026"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "max_payment_share_gross",
+     "value": 28.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "US consumer regulator CFPB, home loan toolkit: housing payment (loan, tax, insurance) at or below 28% of pay before tax"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 20.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "US consumer regulator CFPB: with 20% down, a conventional loan needs no private mortgage insurance"
+    },
+    {
+     "rule": "closing_cost_share",
+     "value": 3.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "US consumer regulator CFPB: closing costs are usually 2-5% of the price; we use 3%"
+    },
+    {
+     "rule": "loan_years",
+     "value": 30.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "A 30-year loan with a fixed rate, the most common US home loan"
+    },
+    {
+     "rule": "max_debt_share_gross",
+     "value": 36.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "US consumer regulator CFPB, debt-to-income tool: the housing payment and all other monthly debts together at most 36% of pay before tax"
+    },
+    {
+     "rule": "fix_years",
+     "value": 30.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "The rate of the 30-year fixed mortgage never changes"
+    },
+    {
+     "rule": "stretched_payment_share_gross",
+     "value": 35.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "US consumer regulator CFPB: consider keeping the mortgage at 28 to 35% of pay before tax"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the central bank's inflation goal (euro area, US and UK 2%, India 4%, Switzerland under 2%, taken as 1%)"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 6.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Agent commission when selling: 5-6% of the price up to 2024, says the US Department of Justice; we use 6%"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "New York",
+     "region": "NY",
+     "unit": "usd_typical_home",
+     "value": 691700.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 482900.0,
+     "rent": {
+      "value": 2270.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 1.45,
+      "insurance_year": 1735.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 40.71,
+     "lon": -74.01,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Los Angeles",
+     "region": "CA",
+     "unit": "usd_typical_home",
+     "value": 925900.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 666900.0,
+     "rent": {
+      "value": 2787.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.67,
+      "insurance_year": 1714.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 34.05,
+     "lon": -118.24,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Chicago",
+     "region": "IL",
+     "unit": "usd_typical_home",
+     "value": 347700.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 253800.0,
+     "rent": {
+      "value": 1875.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 1.92,
+      "insurance_year": 1484.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 41.85,
+     "lon": -87.65,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Dallas",
+     "region": "TX",
+     "unit": "usd_typical_home",
+     "value": 392000.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 253900.0,
+     "rent": {
+      "value": 2195.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 1.46,
+      "insurance_year": 3002.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 32.78,
+     "lon": -96.81,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Houston",
+     "region": "TX",
+     "unit": "usd_typical_home",
+     "value": 329000.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 219100.0,
+     "rent": {
+      "value": 1943.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 1.49,
+      "insurance_year": 2809.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 29.76,
+     "lon": -95.36,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Washington",
+     "region": "DC",
+     "unit": "usd_typical_home",
+     "value": 612500.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 446300.0,
+     "rent": {
+      "value": 2562.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.94,
+      "insurance_year": 1491.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 38.9,
+     "lon": -77.04,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Philadelphia",
+     "region": "PA",
+     "unit": "usd_typical_home",
+     "value": 395900.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 263700.0,
+     "rent": {
+      "value": 1810.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 1.28,
+      "insurance_year": 1427.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 39.95,
+     "lon": -75.16,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Miami",
+     "region": "FL",
+     "unit": "usd_typical_home",
+     "value": 525700.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 315400.0,
+     "rent": {
+      "value": 2645.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.86,
+      "insurance_year": 3751.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 25.77,
+     "lon": -80.19,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Atlanta",
+     "region": "GA",
+     "unit": "usd_typical_home",
+     "value": 407900.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 247200.0,
+     "rent": {
+      "value": 2086.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.84,
+      "insurance_year": 1848.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 33.75,
+     "lon": -84.39,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Boston",
+     "region": "MA",
+     "unit": "usd_typical_home",
+     "value": 713900.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 482700.0,
+     "rent": {
+      "value": 2475.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 1.0,
+      "insurance_year": 1819.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 42.36,
+     "lon": -71.06,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Phoenix",
+     "region": "AZ",
+     "unit": "usd_typical_home",
+     "value": 464400.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 283500.0,
+     "rent": {
+      "value": 2195.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.42,
+      "insurance_year": 1327.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 33.45,
+     "lon": -112.07,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "San Francisco",
+     "region": "CA",
+     "unit": "usd_typical_home",
+     "value": 1152400.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 940900.0,
+     "rent": {
+      "value": 3267.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.8,
+      "insurance_year": 1882.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 37.77,
+     "lon": -122.42,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Riverside",
+     "region": "CA",
+     "unit": "usd_typical_home",
+     "value": 587200.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 378500.0,
+     "rent": {
+      "value": 2337.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.75,
+      "insurance_year": 1772.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 33.95,
+     "lon": -117.4,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Detroit",
+     "region": "MI",
+     "unit": "usd_typical_home",
+     "value": 284200.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 191800.0,
+     "rent": {
+      "value": 1575.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 1.29,
+      "insurance_year": 1308.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 42.33,
+     "lon": -83.05,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Seattle",
+     "region": "WA",
+     "unit": "usd_typical_home",
+     "value": 771100.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 503000.0,
+     "rent": {
+      "value": 2666.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.84,
+      "insurance_year": 1517.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 47.61,
+     "lon": -122.33,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Minneapolis",
+     "region": "MN",
+     "unit": "usd_typical_home",
+     "value": 396700.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 284500.0,
+     "rent": {
+      "value": 1924.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 1.1,
+      "insurance_year": 2230.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 44.98,
+     "lon": -93.26,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "San Diego",
+     "region": "CA",
+     "unit": "usd_typical_home",
+     "value": 927700.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 619300.0,
+     "rent": {
+      "value": 3056.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.68,
+      "insurance_year": 1852.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 32.72,
+     "lon": -117.16,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Tampa",
+     "region": "FL",
+     "unit": "usd_typical_home",
+     "value": 382900.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 224300.0,
+     "rent": {
+      "value": 2240.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.78,
+      "insurance_year": 2463.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 27.95,
+     "lon": -82.46,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Denver",
+     "region": "CO",
+     "unit": "usd_typical_home",
+     "value": 626500.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 437800.0,
+     "rent": {
+      "value": 2603.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.58,
+      "insurance_year": 2649.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 39.74,
+     "lon": -104.98,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Baltimore",
+     "region": "MD",
+     "unit": "usd_typical_home",
+     "value": 419800.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 313200.0,
+     "rent": {
+      "value": 2036.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.98,
+      "insurance_year": 1480.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 39.29,
+     "lon": -76.61,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Charlotte",
+     "region": "NC",
+     "unit": "usd_typical_home",
+     "value": 415300.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 233900.0,
+     "rent": {
+      "value": 2008.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.65,
+      "insurance_year": 1487.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 35.23,
+     "lon": -80.84,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Austin",
+     "region": "TX",
+     "unit": "usd_typical_home",
+     "value": 459900.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 318400.0,
+     "rent": {
+      "value": 2121.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 1.52,
+      "insurance_year": 2078.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 30.27,
+     "lon": -97.74,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Orlando",
+     "region": "FL",
+     "unit": "usd_typical_home",
+     "value": 411400.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 255500.0,
+     "rent": {
+      "value": 2213.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.8,
+      "insurance_year": 2358.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 28.54,
+     "lon": -81.38,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "San Antonio",
+     "region": "TX",
+     "unit": "usd_typical_home",
+     "value": 309800.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 197600.0,
+     "rent": {
+      "value": 1679.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 1.38,
+      "insurance_year": 2009.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 29.42,
+     "lon": -98.49,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Portland",
+     "region": "OR",
+     "unit": "usd_typical_home",
+     "value": 575500.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 408600.0,
+     "rent": {
+      "value": 2283.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.89,
+      "insurance_year": 1303.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 45.52,
+     "lon": -122.68,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Sacramento",
+     "region": "CA",
+     "unit": "usd_typical_home",
+     "value": 594600.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 434400.0,
+     "rent": {
+      "value": 2349.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.79,
+      "insurance_year": 1619.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 38.58,
+     "lon": -121.49,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Las Vegas",
+     "region": "NV",
+     "unit": "usd_typical_home",
+     "value": 453500.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 313100.0,
+     "rent": {
+      "value": 2118.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.48,
+      "insurance_year": 1066.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 36.17,
+     "lon": -115.14,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Pittsburgh",
+     "region": "PA",
+     "unit": "usd_typical_home",
+     "value": 240000.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 165900.0,
+     "rent": {
+      "value": 1445.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 1.17,
+      "insurance_year": 1151.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 40.44,
+     "lon": -80.0,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Nashville",
+     "region": "TN",
+     "unit": "usd_typical_home",
+     "value": 461800.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 285100.0,
+     "rent": {
+      "value": 2016.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.49,
+      "insurance_year": 1660.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 36.17,
+     "lon": -86.78,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Raleigh",
+     "region": "NC",
+     "unit": "usd_typical_home",
+     "value": 465500.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 285600.0,
+     "rent": {
+      "value": 2015.0,
+      "unit": "usd_per_month",
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "costs": {
+      "property_tax_share": 0.73,
+      "insurance_year": 1601.0,
+      "period_label": "2025",
+      "source_id": "census_acs_homes",
+      "clean_table": "data/clean/home_us_costs.csv"
+     },
+     "lat": 35.77,
+     "lon": -78.64,
+     "source_id": "census_acs_homes",
+     "clean_table": "data/clean/home_prices.csv"
+    }
+   ],
+   "savings_returns": [
+    {
+     "kind": "fund",
+     "rate": 3.0,
+     "label": "Assumption: savings left in the bank earn one point more than prices rise",
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    }
+   ]
+  },
+  {
+   "iso3": "CHE",
+   "name": "Switzerland",
+   "currency": "CHF",
+   "rate": {
+    "value": 2.09,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "mortgage with the rate fixed for 10 years",
+    "value_2019": 1.34,
+    "steps": [],
+    "source_id": "snb_rates",
+    "clean_table": "data/clean/home_rates.csv"
+   },
+   "typical_pay": {
+    "value": 8393.0,
+    "who": "average full-time job in the whole country",
+    "period_label": "2025",
+    "source_id": "de_tax_law_2026",
+    "age": "all"
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 67479.0,
+     "net": 57386.0,
+     "period_label": "2025",
+     "source_id": "de_tax_law_2026"
+    },
+    {
+     "gross": 100715.0,
+     "net": 82536.0,
+     "period_label": "2025",
+     "source_id": "de_tax_law_2026"
+    },
+    {
+     "gross": 168193.0,
+     "net": 129682.0,
+     "period_label": "2025",
+     "source_id": "de_tax_law_2026"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "fix_years",
+     "value": 10.0,
+     "unit": "years",
+     "estimate": false,
+     "source": "The rate shown is for a mortgage fixed for 10 years"
+    },
+    {
+     "rule": "max_payment_share_gross",
+     "value": 33.3,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Federal Office for Housing, on Swiss banks' usual limit: housing costs, counted at the test rate below, at most a third of pay before tax"
+    },
+    {
+     "rule": "test_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Federal Office for Housing, on Swiss banks' usual test: can you still pay if the rate were about 5%?"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Federal Office for Housing, on Swiss banks' usual allowance for upkeep and running costs: 1% of the price a year"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 20.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Typical Swiss bank expectation: own funds of 20% of the price, as banks lend up to 80%"
+    },
+    {
+     "rule": "own_cash_share",
+     "value": 10.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Swiss Bankers Association minimum requirements for mortgages, recognised by the regulator FINMA: at least 10% own funds, measured on the value the bank accepts for the home; money from the workplace pension does not count towards it"
+    },
+    {
+     "rule": "repay_down_to_share",
+     "value": 66.7,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Swiss Bankers Association minimum requirements: the loan must fall to two thirds of the home's value"
+    },
+    {
+     "rule": "repay_down_years",
+     "value": 15.0,
+     "unit": "years",
+     "estimate": false,
+     "source": "Swiss Bankers Association minimum requirements: two thirds must be reached within 15 years"
+    },
+    {
+     "rule": "notary_registry_share",
+     "value": 0.5,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Typical notary and land registry fees, about 0.2% (Zurich) to 0.7% of the price; set by each canton"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "ZH",
+     "value": 0.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Canton of Zurich: no property transfer tax since 2005"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "GE",
+     "value": 3.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Canton of Geneva registration duty (LDE art. 33): 3%; a rebate for lower-priced main homes (Casatax) is not counted"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the central bank's inflation goal (euro area, US and UK 2%, India 4%, Switzerland under 2%, taken as 1%)"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 3.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Typical Swiss agent fee paid by the seller, 2-3% of the price"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Geneva",
+     "region": "GE",
+     "unit": "chf_per_sqm",
+     "value": 13446.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 11102.0,
+     "rent": {
+      "value": 1781.0,
+      "unit": "chf_3_rooms",
+      "period_label": "2024",
+      "source_id": "bfs_rents",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 46.2,
+     "lon": 6.15,
+     "source_id": "geneva_ocstat",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Zurich",
+     "region": "ZH",
+     "unit": "chf_per_sqm",
+     "value": 17646.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 12622.0,
+     "rent": {
+      "value": 2125.0,
+      "unit": "chf_3_rooms",
+      "period_label": "2024",
+      "source_id": "bfs_rents",
+      "clean_table": "data/clean/home_rents.csv"
+     },
+     "lat": 47.37,
+     "lon": 8.55,
+     "source_id": "zurich_sales",
+     "clean_table": "data/clean/home_prices.csv"
+    }
+   ],
+   "savings_returns": [
+    {
+     "kind": "fund",
+     "rate": 2.0,
+     "label": "Assumption: savings left in the bank earn one point more than prices rise",
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    }
+   ]
+  },
+  {
+   "iso3": "IND",
+   "name": "India",
+   "currency": "INR",
+   "rate": {
+    "value": 7.72,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "new housing loan, average across commercial banks",
+    "steps": [],
+    "source_id": "rbi_walr",
+    "clean_table": "data/clean/home_rates.csv"
+   },
+   "typical_pay": {
+    "value": 28808.0,
+    "who": "average salaried job in a city of over a million",
+    "period_label": "2025",
+    "source_id": "mospi_plfs_cities",
+    "age": "all"
+   },
+   "tax_bands": [
+    {
+     "kind": "income_tax",
+     "over": 0.0,
+     "rate": 0.0,
+     "period_label": "2026-27",
+     "source_id": "india_income_tax"
+    },
+    {
+     "kind": "income_tax",
+     "over": 400000.0,
+     "rate": 5.0,
+     "period_label": "2026-27",
+     "source_id": "india_income_tax"
+    },
+    {
+     "kind": "income_tax",
+     "over": 800000.0,
+     "rate": 10.0,
+     "period_label": "2026-27",
+     "source_id": "india_income_tax"
+    },
+    {
+     "kind": "income_tax",
+     "over": 1200000.0,
+     "rate": 15.0,
+     "period_label": "2026-27",
+     "source_id": "india_income_tax"
+    },
+    {
+     "kind": "income_tax",
+     "over": 1600000.0,
+     "rate": 20.0,
+     "period_label": "2026-27",
+     "source_id": "india_income_tax"
+    },
+    {
+     "kind": "income_tax",
+     "over": 2000000.0,
+     "rate": 25.0,
+     "period_label": "2026-27",
+     "source_id": "india_income_tax"
+    },
+    {
+     "kind": "income_tax",
+     "over": 2400000.0,
+     "rate": 30.0,
+     "period_label": "2026-27",
+     "source_id": "india_income_tax"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "AP",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "AS",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "BR",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "CG",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "CH",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "DL",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "GJ",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "HR",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "JH",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "KA",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "KL",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "MH",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "MP",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "OD",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "PB",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "RJ",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "TN",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "TS",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "UK",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "UP",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "WB",
+     "over": 0,
+     "rate": 7.0,
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    }
+   ],
+   "take_home": [],
+   "rules": [
+    {
+     "rule": "fix_years",
+     "value": 0.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Most Indian home loans have a floating rate, which can change at any time"
+    },
+    {
+     "rule": "max_payment_share_net",
+     "value": 50.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption: loan payments at most 50% of take-home pay. No official limit was found"
+    },
+    {
+     "rule": "max_loan_share_upto_30l",
+     "value": 90.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Reserve Bank of India loan-to-value cap: up to 90% of the price for loans up to Rs 30 lakh"
+    },
+    {
+     "rule": "max_loan_share_30l_75l",
+     "value": 80.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Reserve Bank of India loan-to-value cap: up to 80% for loans of Rs 30-75 lakh"
+    },
+    {
+     "rule": "max_loan_share_over_75l",
+     "value": 75.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Reserve Bank of India loan-to-value cap: up to 75% for loans above Rs 75 lakh"
+    },
+    {
+     "rule": "tax_deduction",
+     "value": 75000.0,
+     "unit": "inr",
+     "estimate": false,
+     "source": "Income tax, new regime, tax year 2026-27: standard deduction for employees, taken off yearly pay before the bands"
+    },
+    {
+     "rule": "tax_free_limit",
+     "value": 1200000.0,
+     "unit": "inr",
+     "estimate": false,
+     "source": "Income tax, new regime, tax year 2026-27: no tax up to Rs 12 lakh of taxable income; just above it, never more tax than the income over the limit"
+    },
+    {
+     "rule": "tax_cess",
+     "value": 4.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Health and education cess: 4% on top of the income tax"
+    },
+    {
+     "rule": "loan_years",
+     "value": 20.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Our assumption: a 20-year loan"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 4.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the central bank's inflation goal (euro area, US and UK 2%, India 4%, Switzerland under 2%, taken as 1%)"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: agent fee of 2% when selling; no official figure found"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Ahmedabad",
+     "region": "GJ",
+     "unit": "inr_per_sqft_carpet",
+     "value": 8320.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4370.0,
+     "lat": 23.03,
+     "lon": 72.59,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Bengaluru",
+     "region": "KA",
+     "unit": "inr_per_sqft_carpet",
+     "value": 13275.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 7343.0,
+     "lat": 12.97,
+     "lon": 77.59,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Bhiwadi",
+     "region": "RJ",
+     "unit": "inr_per_sqft_carpet",
+     "value": 3573.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 3374.0,
+     "lat": 28.21,
+     "lon": 76.86,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Bhopal",
+     "region": "MP",
+     "unit": "inr_per_sqft_carpet",
+     "value": 4938.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 3733.0,
+     "lat": 23.25,
+     "lon": 77.4,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Bhubaneswar",
+     "region": "OD",
+     "unit": "inr_per_sqft_carpet",
+     "value": 9558.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4532.0,
+     "lat": 20.27,
+     "lon": 85.83,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Bidhan Nagar",
+     "region": "WB",
+     "unit": "inr_per_sqft_carpet",
+     "value": 6852.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4850.0,
+     "lat": 22.56,
+     "lon": 88.36,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Chakan",
+     "region": "MH",
+     "unit": "inr_per_sqft_carpet",
+     "value": 5573.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4652.0,
+     "lat": 18.76,
+     "lon": 73.86,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Chandigarh",
+     "region": "CH",
+     "unit": "inr_per_sqft_carpet",
+     "value": 8092.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4313.0,
+     "lat": 30.74,
+     "lon": 76.79,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Chennai",
+     "region": "TN",
+     "unit": "inr_per_sqft_carpet",
+     "value": 10994.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 7126.0,
+     "lat": 13.09,
+     "lon": 80.28,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Coimbatore",
+     "region": "TN",
+     "unit": "inr_per_sqft_carpet",
+     "value": 7954.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 5574.0,
+     "lat": 11.01,
+     "lon": 76.97,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Dehradun",
+     "region": "UK",
+     "unit": "inr_per_sqft_carpet",
+     "value": 7905.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4682.0,
+     "lat": 30.32,
+     "lon": 78.03,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Delhi",
+     "region": "DL",
+     "unit": "inr_per_sqft_carpet",
+     "value": 9640.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 9486.0,
+     "lat": 28.65,
+     "lon": 77.23,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Faridabad",
+     "region": "HR",
+     "unit": "inr_per_sqft_carpet",
+     "value": 9711.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 5059.0,
+     "lat": 28.41,
+     "lon": 77.31,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Gandhinagar",
+     "region": "GJ",
+     "unit": "inr_per_sqft_carpet",
+     "value": 8056.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4155.0,
+     "lat": 23.22,
+     "lon": 72.68,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Ghaziabad",
+     "region": "UP",
+     "unit": "inr_per_sqft_carpet",
+     "value": 8286.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 5040.0,
+     "lat": 28.67,
+     "lon": 77.44,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Greater Noida",
+     "region": "UP",
+     "unit": "inr_per_sqft_carpet",
+     "value": 11315.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4843.0,
+     "lat": 28.58,
+     "lon": 77.33,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Gurugram",
+     "region": "HR",
+     "unit": "inr_per_sqft_carpet",
+     "value": 19402.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 7576.0,
+     "lat": 28.46,
+     "lon": 77.03,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Guwahati",
+     "region": "AS",
+     "unit": "inr_per_sqft_carpet",
+     "value": 6635.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4248.0,
+     "lat": 26.18,
+     "lon": 91.75,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Howrah",
+     "region": "WB",
+     "unit": "inr_per_sqft_carpet",
+     "value": 4695.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4886.0,
+     "lat": 22.58,
+     "lon": 88.32,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Hyderabad",
+     "region": "TS",
+     "unit": "inr_per_sqft_carpet",
+     "value": 8717.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 5130.0,
+     "lat": 17.38,
+     "lon": 78.46,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Indore",
+     "region": "MP",
+     "unit": "inr_per_sqft_carpet",
+     "value": 5172.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 3738.0,
+     "lat": 22.72,
+     "lon": 75.83,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Jaipur",
+     "region": "RJ",
+     "unit": "inr_per_sqft_carpet",
+     "value": 5626.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 3747.0,
+     "lat": 26.92,
+     "lon": 75.79,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Kalyan Dombivali",
+     "region": "MH",
+     "unit": "inr_per_sqft_carpet",
+     "value": 10043.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 8651.0,
+     "lat": 19.24,
+     "lon": 73.14,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Kanpur",
+     "region": "UP",
+     "unit": "inr_per_sqft_carpet",
+     "value": 6435.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4641.0,
+     "lat": 26.47,
+     "lon": 80.35,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Kochi",
+     "region": "KL",
+     "unit": "inr_per_sqft_carpet",
+     "value": 9680.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 6087.0,
+     "lat": 9.94,
+     "lon": 76.26,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Kolkata",
+     "region": "WB",
+     "unit": "inr_per_sqft_carpet",
+     "value": 9048.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 5958.0,
+     "lat": 22.56,
+     "lon": 88.36,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Lucknow",
+     "region": "UP",
+     "unit": "inr_per_sqft_carpet",
+     "value": 6821.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4606.0,
+     "lat": 26.84,
+     "lon": 80.92,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Ludhiana",
+     "region": "PB",
+     "unit": "inr_per_sqft_carpet",
+     "value": 5929.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4301.0,
+     "lat": 30.91,
+     "lon": 75.85,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Meerut",
+     "region": "UP",
+     "unit": "inr_per_sqft_carpet",
+     "value": 5367.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 3415.0,
+     "lat": 28.98,
+     "lon": 77.71,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Mira Bhayander",
+     "region": "MH",
+     "unit": "inr_per_sqft_carpet",
+     "value": 16132.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 11012.0,
+     "lat": 19.3,
+     "lon": 72.85,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Mumbai",
+     "region": "MH",
+     "unit": "inr_per_sqft_carpet",
+     "value": 29527.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 23904.0,
+     "lat": 19.07,
+     "lon": 72.88,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Nagpur",
+     "region": "MH",
+     "unit": "inr_per_sqft_carpet",
+     "value": 7542.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 5921.0,
+     "lat": 21.15,
+     "lon": 79.08,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Nashik",
+     "region": "MH",
+     "unit": "inr_per_sqft_carpet",
+     "value": 5124.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4043.0,
+     "lat": 20.0,
+     "lon": 73.79,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Navi Mumbai",
+     "region": "MH",
+     "unit": "inr_per_sqft_carpet",
+     "value": 21428.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 13634.0,
+     "lat": 19.04,
+     "lon": 73.02,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "New Town Kolkata",
+     "region": "WB",
+     "unit": "inr_per_sqft_carpet",
+     "value": 9114.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 6041.0,
+     "lat": 22.56,
+     "lon": 88.36,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Noida",
+     "region": "UP",
+     "unit": "inr_per_sqft_carpet",
+     "value": 11086.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 6493.0,
+     "lat": 28.58,
+     "lon": 77.33,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Panvel",
+     "region": "MH",
+     "unit": "inr_per_sqft_carpet",
+     "value": 13165.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 9216.0,
+     "lat": 18.99,
+     "lon": 73.11,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Patna",
+     "region": "BR",
+     "unit": "inr_per_sqft_carpet",
+     "value": 7389.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4339.0,
+     "lat": 25.59,
+     "lon": 85.14,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Pimpri Chinchwad",
+     "region": "MH",
+     "unit": "inr_per_sqft_carpet",
+     "value": 7408.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 5931.0,
+     "lat": 18.62,
+     "lon": 73.81,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Pune",
+     "region": "MH",
+     "unit": "inr_per_sqft_carpet",
+     "value": 10959.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 7944.0,
+     "lat": 18.52,
+     "lon": 73.86,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Raipur",
+     "region": "CG",
+     "unit": "inr_per_sqft_carpet",
+     "value": 4043.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 3450.0,
+     "lat": 21.23,
+     "lon": 81.63,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Rajkot",
+     "region": "GJ",
+     "unit": "inr_per_sqft_carpet",
+     "value": 6309.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 5438.0,
+     "lat": 22.29,
+     "lon": 70.79,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Ranchi",
+     "region": "JH",
+     "unit": "inr_per_sqft_carpet",
+     "value": 5975.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4206.0,
+     "lat": 23.34,
+     "lon": 85.31,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Surat",
+     "region": "GJ",
+     "unit": "inr_per_sqft_carpet",
+     "value": 6526.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4448.0,
+     "lat": 21.2,
+     "lon": 72.83,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Thane",
+     "region": "MH",
+     "unit": "inr_per_sqft_carpet",
+     "value": 19517.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 15756.0,
+     "lat": 19.2,
+     "lon": 72.96,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Thiruvananthapuram",
+     "region": "KL",
+     "unit": "inr_per_sqft_carpet",
+     "value": 8418.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 5910.0,
+     "lat": 8.49,
+     "lon": 76.95,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Vadodara",
+     "region": "GJ",
+     "unit": "inr_per_sqft_carpet",
+     "value": 5327.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 3471.0,
+     "lat": 22.3,
+     "lon": 73.21,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Vasai Virar",
+     "region": "MH",
+     "unit": "inr_per_sqft_carpet",
+     "value": 9112.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 6659.0,
+     "lat": 19.46,
+     "lon": 72.81,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Vijayawada",
+     "region": "AP",
+     "unit": "inr_per_sqft_carpet",
+     "value": 5492.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4590.0,
+     "lat": 16.51,
+     "lon": 80.65,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Visakhapatnam",
+     "region": "AP",
+     "unit": "inr_per_sqft_carpet",
+     "value": 6084.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 4212.0,
+     "lat": 17.68,
+     "lon": 83.2,
+     "source_id": "nhb_residex",
+     "clean_table": "data/clean/home_prices.csv"
+    }
+   ],
+   "savings_returns": [
+    {
+     "kind": "fund",
+     "rate": 5.0,
+     "label": "Assumption: savings left in the bank earn one point more than prices rise",
+     "period_label": "2026",
+     "source_id": "kept_copy"
+    }
+   ]
+  }
+ ]
+}

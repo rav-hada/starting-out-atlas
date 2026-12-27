@@ -1,0 +1,413 @@
+{
+  "$defs": {
+    "GlossaryCity": {
+      "additionalProperties": false,
+      "properties": {
+        "iso3": {
+          "enum": [
+            "USA",
+            "CAN",
+            "CHN",
+            "DEU",
+            "JPN",
+            "IND",
+            "GBR",
+            "FRA",
+            "ITA",
+            "BRA",
+            "CHE",
+            "IRL",
+            "AUT",
+            "NLD",
+            "ESP",
+            "PRT",
+            "SWE",
+            "POL"
+          ],
+          "title": "Iso3",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "region": {
+          "title": "Region",
+          "type": "string"
+        },
+        "price": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GlossaryUse"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GlossaryUse"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pay": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GlossaryUse"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "costs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GlossaryUse"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "iso3",
+        "name",
+        "region"
+      ],
+      "title": "GlossaryCity",
+      "type": "object"
+    },
+    "GlossaryCountry": {
+      "additionalProperties": false,
+      "properties": {
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "datasets": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Datasets",
+          "type": "array"
+        },
+        "latest": {
+          "title": "Latest",
+          "type": "string"
+        },
+        "estimate": {
+          "default": false,
+          "title": "Estimate",
+          "type": "boolean"
+        },
+        "iso3": {
+          "enum": [
+            "USA",
+            "CAN",
+            "CHN",
+            "DEU",
+            "JPN",
+            "IND",
+            "GBR",
+            "FRA",
+            "ITA",
+            "BRA",
+            "CHE",
+            "IRL",
+            "AUT",
+            "NLD",
+            "ESP",
+            "PRT",
+            "SWE",
+            "POL"
+          ],
+          "title": "Iso3",
+          "type": "string"
+        },
+        "comparable": {
+          "default": true,
+          "title": "Comparable",
+          "type": "boolean"
+        },
+        "national_definition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "National Definition"
+        }
+      },
+      "required": [
+        "source_ids",
+        "datasets",
+        "latest",
+        "iso3"
+      ],
+      "title": "GlossaryCountry",
+      "type": "object"
+    },
+    "GlossaryMetric": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "file": {
+          "description": "File in public/data that shows it",
+          "title": "File",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "definition": {
+          "minLength": 15,
+          "title": "Definition",
+          "type": "string"
+        },
+        "countries": {
+          "items": {
+            "$ref": "#/$defs/GlossaryCountry"
+          },
+          "minItems": 1,
+          "title": "Countries",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "file",
+        "unit",
+        "definition",
+        "countries"
+      ],
+      "title": "GlossaryMetric",
+      "type": "object"
+    },
+    "GlossaryUse": {
+      "additionalProperties": false,
+      "description": "Where one figure comes from. `source_ids` point to meta.sources in the same file.",
+      "properties": {
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "datasets": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Datasets",
+          "type": "array"
+        },
+        "latest": {
+          "title": "Latest",
+          "type": "string"
+        },
+        "estimate": {
+          "default": false,
+          "title": "Estimate",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source_ids",
+        "datasets",
+        "latest"
+      ],
+      "title": "GlossaryUse",
+      "type": "object"
+    },
+    "RegistryMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "built": {
+          "format": "date",
+          "title": "Built",
+          "type": "string"
+        },
+        "use": {
+          "description": "How this site and its compiled data may be used",
+          "title": "Use",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/RegistrySource"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "built",
+        "use",
+        "sources"
+      ],
+      "title": "RegistryMeta",
+      "type": "object"
+    },
+    "RegistrySource": {
+      "additionalProperties": false,
+      "description": "One source, and on what terms its figures are used here.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "publisher": {
+          "title": "Publisher",
+          "type": "string"
+        },
+        "url": {
+          "pattern": "^https?://",
+          "title": "Url",
+          "type": "string"
+        },
+        "datasets": {
+          "description": "Exact table, series or file ids",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Datasets",
+          "type": "array"
+        },
+        "licence": {
+          "minLength": 3,
+          "title": "Licence",
+          "type": "string"
+        },
+        "licence_url": {
+          "description": "Page that states the terms",
+          "pattern": "^https?://",
+          "title": "Licence Url",
+          "type": "string"
+        },
+        "status": {
+          "description": "open: free reuse with credit. quoted_with_credit: official figures, no open licence stated",
+          "enum": [
+            "open",
+            "share_alike",
+            "non_commercial",
+            "quoted_with_credit",
+            "reference_only"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "latest_period": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Newest period of this source on the site",
+          "title": "Latest Period"
+        },
+        "used_in": {
+          "description": "Files in public/data that show it",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Used In",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "publisher",
+        "url",
+        "datasets",
+        "licence",
+        "licence_url",
+        "status",
+        "used_in"
+      ],
+      "title": "RegistrySource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "public/data/glossary.json: what each measure and each city's figures mean and where they come from.",
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/RegistryMeta"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/GlossaryMetric"
+      },
+      "minItems": 1,
+      "title": "Metrics",
+      "type": "array"
+    },
+    "cities": {
+      "items": {
+        "$ref": "#/$defs/GlossaryCity"
+      },
+      "minItems": 1,
+      "title": "Cities",
+      "type": "array"
+    }
+  },
+  "required": [
+    "meta",
+    "metrics",
+    "cities"
+  ],
+  "title": "Glossary",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "glossary.schema.json"
+}

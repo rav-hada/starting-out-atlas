@@ -1,0 +1,22 @@
+---
+// Served for any address the site does not have.
+import Base from "../layouts/Base.astro";
+import PageFrame from "../components/PageFrame.astro";
+import { Heading } from "../components/Chart";
+import type { LangCode } from "../i18n/languages";
+import { pageLang } from "../i18n/server";
+
+interface Props {
+  code: LangCode;
+}
+const L = pageLang(Astro.props.code);
+const words = L.pages.notFound;
+---
+<Base L={L} title={L.pages.meta.notFound.title} description={L.pages.meta.notFound.description} found={false}>
+  <PageFrame L={L} found={false}>
+    <div class="pb-g8 pt-g4">
+      <Heading>{words.heading}</Heading>
+      <p class="mt-1 text-row text-ink-muted">{words.text}</p>
+    </div>
+  </PageFrame>
+</Base>

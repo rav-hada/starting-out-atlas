@@ -1,0 +1,333 @@
+name: Refresh data
+
+# Keeps the site's figures current with one deterministic program (scripts/auto_refresh.py): no AI model, no paid key,
+# no required secret. Weekly. It never writes to main: figures that pass every check arrive as a pull request (marked
+# "needs review" when some moved beyond the review limit), a failed check opens or updates one issue, and a week with
+# nothing new does nothing.
+#
+# data    download, build, build again (same bytes), check against the manifest, review every changed figure
+# gates   the data tests, the site checks and the browser checks, side by side, on those very files
+# publish only when every gate passed
+# report  only when something failed
+on:
+  schedule:
+    # Mondays, 06:17 UTC: a minute off the hour avoids GitHub's busiest moment for scheduled runs.
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print the plan only (no downloads, no changes)
+        type: boolean
+        default: false
+
+# Repository variables, both optional: SITE_URL (the public address, for the build) and ENABLE_NHB_RESIDEX (a source
+# switch). Secrets, both optional and free: BLS_API_KEY and FRED_API_KEY. The keys reach the download step only.
+
+permissions: {}
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+env:
+  DRY_RUN: ${{ inputs.dry_run || false }}
+  ENABLE_NHB_RESIDEX: ${{ vars.ENABLE_NHB_RESIDEX }}   # empty means the adapter's own default
+
+jobs:
+  data:
+    name: Download, build and review
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: read
+      actions: read          # read the failure counter left by the last run
+    outputs:
+      outcome: ${{ steps.refresh.outputs.outcome }}
+      attention: ${{ steps.refresh.outputs.attention }}
+      sha: ${{ steps.base.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Note the commit every later job checks
+        id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Print the plan
+        if: env.DRY_RUN == 'true'
+        shell: bash
+        run: npm run --silent refresh-data -- --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # The downloads of earlier weeks (about 1 GB). Every source is still asked again; a saved file only stands in
+      # when a download fails, and the run then names the source and counts the weeks in a row.
+      - name: Restore earlier downloads
+        if: env.DRY_RUN != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: raw-
+
+      # How many runs in a row each source has failed. A cache is deleted after 7 idle days, so it travels as a small
+      # artifact kept for 90 days.
+      - name: Fetch the failure counter of the last run
+        if: env.DRY_RUN != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=refresh-state&per_page=100" \
+            --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main")][0].workflow_run.id // empty' || true)
+          if [ -n "$last" ]; then
+            gh run download "$last" --name refresh-state --dir state || echo "No counter to read; starting from zero."
+          fi
+
+      - name: Refresh the data
+        id: refresh
+        if: env.DRY_RUN != 'true'
+        continue-on-error: true   # the steps below keep the report; the last one marks a failed run red
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}   # optional and free; without it the keyless limit applies
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # optional and free; second route when BLS refuses
+        run: npm run --silent refresh-data -- --data-only --summary-out "$RUNNER_TEMP/summary.md"
+
+      - name: Keep the downloads
+        if: always() && env.DRY_RUN != 'true' && hashFiles('data/raw/**') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Keep the failure counter
+        if: always() && env.DRY_RUN != 'true' && hashFiles('state/stale.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: refresh-state
+          path: state/stale.json
+          retention-days: 90
+
+      - name: Pack the refreshed files and the report
+        if: always() && env.DRY_RUN != 'true'
+        env:
+          OUTCOME: ${{ steps.refresh.outputs.outcome }}
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/result"
+          cp "$RUNNER_TEMP/summary.md" "$RUNNER_TEMP/result/" 2>/dev/null || true
+          if [ "$OUTCOME" = updated ] || [ "$OUTCOME" = held ]; then
+            tar -cf "$RUNNER_TEMP/result/refreshed.tar" data/clean public/data schemas docs/v2/freshness-table.md
+          fi
+
+      - name: Pass them on
+        if: always() && env.DRY_RUN != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: refresh-result
+          path: ${{ runner.temp }}/result
+          retention-days: 14
+          if-no-files-found: ignore
+          overwrite: true
+
+      - name: Mark a failed run red
+        if: >-
+          env.DRY_RUN != 'true' && steps.refresh.outputs.outcome != 'no_change'
+          && steps.refresh.outputs.outcome != 'updated' && steps.refresh.outputs.outcome != 'held'
+        run: |
+          echo "::error::Data refresh failed; no data changed."
+          exit 1
+
+  gates:
+    name: Gate (${{ matrix.gate }})
+    needs: data
+    if: needs.data.outputs.outcome == 'updated' || needs.data.outputs.outcome == 'held'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        gate: [data-tests, site, browser-1, browser-2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.data.outputs.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: refresh-result
+          path: ${{ runner.temp }}/result
+      - name: Put the refreshed files in place
+        shell: bash
+        run: |
+          rm -rf data/clean public/data schemas
+          tar -xf "$RUNNER_TEMP/result/refreshed.tar"
+
+      - uses: actions/setup-python@v5
+        if: matrix.gate == 'data-tests'
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Data lint, tests and invariants
+        if: matrix.gate == 'data-tests'
+        run: |
+          pip install -r requirements.txt
+          ruff check pipeline scripts tests
+          python pipeline/build.py --verify
+          python -m pytest -n auto tests/pipeline tests/invariants
+
+      - uses: actions/setup-node@v4
+        if: matrix.gate != 'data-tests'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+        if: matrix.gate != 'data-tests'
+      - name: Site tests, type check and build
+        if: matrix.gate == 'site'
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          npm run verify:data -- --no-manifest
+          npx vitest run
+          npm run check
+          npm run build
+      - name: Keep the country audit table of the new figures
+        if: matrix.gate == 'site'
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-table
+          path: reports/country-audit-table.md
+          overwrite: true
+      - name: Browser checks
+        if: startsWith(matrix.gate, 'browser-')
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          GATE: ${{ matrix.gate }}
+        shell: bash
+        run: |
+          npm run build
+          npx playwright install --with-deps chromium webkit
+          npx playwright test --shard="${GATE#browser-}/2"
+
+  publish:
+    name: Open the refresh pull request
+    needs: [data, gates]   # runs only when both succeeded: a failed or skipped gate skips this job
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write        # push the refresh branch; this job never pushes to main
+      pull-requests: write   # open the refresh pull request and close the one it replaces
+      issues: write          # carry the branch when Actions may not open pull requests
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OUTCOME: ${{ needs.data.outputs.outcome }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.data.outputs.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: refresh-result
+          path: ${{ runner.temp }}/result
+      - uses: actions/download-artifact@v4
+        with:
+          name: audit-table
+          path: reports
+      - name: Commit to a refresh branch and open the pull request
+        shell: bash
+        run: |
+          rm -rf data/clean public/data schemas
+          tar -xf "$RUNNER_TEMP/result/refreshed.tar"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/clean public/data schemas docs/v2/freshness-table.md reports/country-audit-table.md
+          if git diff --cached --quiet; then echo "Nothing to commit." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+
+          waiting=$(gh pr list --state open --limit 100 --json headRefName \
+            --jq '[.[] | select(.headRefName | startswith("data-refresh/"))][0].headRefName // empty')
+          if [ -n "$waiting" ] && git fetch --quiet --depth=1 origin "$waiting" \
+             && git diff --cached --quiet FETCH_HEAD -- data/clean ':(exclude)data/clean/manifest.json'; then
+            echo "The open pull request already holds these figures." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          today=$(date -u +%Y-%m-%d)
+          branch="data-refresh/$today-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT"
+          title="Data refresh $today"
+          if [ "$OUTCOME" = held ]; then title="$title: needs review"; fi
+          git commit -q -m "$title"
+          git push origin "HEAD:refs/heads/$branch"
+          { echo "Every check passed: two identical builds, the manifest, data tests and invariants, site tests,"
+            echo "type check, site build and browser checks."
+            echo
+            cat "$RUNNER_TEMP/result/summary.md"; } | head -c 60000 > "$RUNNER_TEMP/body.md"
+          if url=$(gh pr create --base main --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/body.md"); then
+            echo "Pull request: $url" >> "$GITHUB_STEP_SUMMARY"
+            # One open refresh at a time: the new one is built from main and holds everything newer.
+            gh pr list --state open --limit 100 --json url,headRefName \
+              --jq '.[] | select(.headRefName | startswith("data-refresh/")) | .url' |
+            while read -r old; do
+              if [ "$old" != "$url" ]; then gh pr close "$old" --comment "Replaced by $url"; fi
+            done
+          else
+            # Actions may not create pull requests here (a repository setting), so an issue carries the branch.
+            name="Data refresh: review the branch"
+            { echo "Branch: \`$branch\`"; echo; cat "$RUNNER_TEMP/body.md"; } | head -c 60000 > "$RUNNER_TEMP/issue.md"
+            open=$(gh issue list --state open --search "in:title \"$name\"" --json number --jq '.[0].number')
+            if [ -n "$open" ]; then gh issue comment "$open" --body-file "$RUNNER_TEMP/issue.md"
+            else gh issue create --title "$name" --body-file "$RUNNER_TEMP/issue.md"; fi
+          fi
+
+  # A failed run, a source that has failed week after week, or hand-entered rules past their yearly change open one issue
+  # (or comment on the open one).
+  report:
+    name: Tell the owner
+    needs: [data, gates, publish]
+    if: >-
+      always() && inputs.dry_run != true
+      && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+          || (needs.data.outputs.attention == 'true' && needs.data.outputs.outcome == 'no_change'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read      # name the job and step that failed
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true   # a run can fail before it has a report
+        with:
+          name: refresh-result
+          path: ${{ runner.temp }}/result
+      - name: Open or update the issue
+        env:
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        shell: bash
+        run: |
+          if [ "$FAILED" = true ]; then name="Data refresh failed"; else name="Data refresh: needs a person"; fi
+          {
+            echo "Run: $RUN_URL"
+            echo
+            if [ "$FAILED" = true ]; then
+              echo "No pull request was opened; the published figures are unchanged. What failed:"
+              echo
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" \
+                --jq '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out")
+                      | "- \(.name): \([.steps[] | select(.conclusion == "failure") | .name] | join(", "))"' \
+                || echo "- see the run log"
+              echo
+            fi
+            cat "$RUNNER_TEMP/result/summary.md" 2>/dev/null || echo "The run stopped before it wrote a report."
+          } | head -c 60000 > "$RUNNER_TEMP/alert.md"
+          open=$(gh issue list --state open --search "in:title \"$name\"" --json number --jq '.[0].number')
+          if [ -n "$open" ]; then gh issue comment "$open" --body-file "$RUNNER_TEMP/alert.md"
+          else gh issue create --title "$name" --body-file "$RUNNER_TEMP/alert.md"; fi

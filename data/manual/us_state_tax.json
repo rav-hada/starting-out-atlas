@@ -1,0 +1,955 @@
+{
+ "about": "State, city and compulsory employee payroll charges for a single person without children, tax year 2026, read by hand. verified=false: not confirmed on a page we could read in full. quote starting 'Reported:' is a summary from a search excerpt, not the publisher's words. brackets are [taxable income above, percent].",
+ "tax_year": 2026,
+ "checked": "2026-12-25",
+ "regions": {
+  "AZ": {
+   "name": "Arizona",
+   "verified": false,
+   "std_deduction": 15750,
+   "brackets": [
+    [
+     0,
+     2.5
+    ]
+   ],
+   "unverified": "2.5% read only through a search excerpt; the 2026 inflation-adjusted standard deduction is not published, 15,750 (statute, 2025) is used",
+   "sources": [
+    {
+     "url": "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140ESBooklet.pdf",
+     "quote": "Reported: the 2026 booklet says to use 2.5% when estimating this year's liability.",
+     "tax_year": 2026,
+     "read": "search excerpt of the official page; the publisher refused a scripted download",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://www.azleg.gov/ars/43/01041.htm",
+     "quote": "In the case of a single person or a married person filing separately, the standard deduction is $15,750, subject to subsection H of this section.",
+     "tax_year": 2025,
+     "read": "official page",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "CA": {
+   "name": "California",
+   "verified": true,
+   "std_deduction": 5900,
+   "credit": 158,
+   "brackets": [
+    [
+     0,
+     1
+    ],
+    [
+     11456,
+     2
+    ],
+    [
+     27157,
+     4
+    ],
+    [
+     42861,
+     6
+    ],
+    [
+     59498,
+     8
+    ],
+    [
+     75197,
+     9.3
+    ],
+    [
+     384109,
+     10.3
+    ],
+    [
+     460927,
+     11.3
+    ],
+    [
+     768213,
+     12.3
+    ]
+   ],
+   "payroll": [
+    {
+     "name": "SDI",
+     "rate_pct": 1.3
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html",
+     "quote": "Standard deduction for single or married filing separate taxpayers $5,900; Personal exemption credit amount for single ... $158; 2026 California tax rate schedules",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/",
+     "quote": "The SDI withholding rate for 2026 is 1.3 percent. Effective January 1, 2024, Senate Bill 951 removes the taxable wage limit",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "CO": {
+   "name": "Colorado",
+   "verified": false,
+   "std_deduction": 16100,
+   "brackets": [
+    [
+     0,
+     4.4
+    ]
+   ],
+   "payroll": [
+    {
+     "name": "FAMLI",
+     "rate_pct": 0.44,
+     "wage_cap": 184500
+    }
+   ],
+   "unverified": "rate and FAMLI share read only through search excerpts",
+   "sources": [
+    {
+     "url": "https://content.leg.colorado.gov/sites/default/files/2026-blue-book-en-accessible.pdf",
+     "quote": "Reported: Colorado's flat income tax rate is 4.4 percent.",
+     "tax_year": 2026,
+     "read": "search excerpt of the official page; the publisher refused a scripted download",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://famli.colorado.gov/news-article/update-your-employee-headcount-for-2026-premiums",
+     "quote": "Reported: 2026 premium 0.88% of wages; employers may withhold up to 0.44% from pay.",
+     "tax_year": 2026,
+     "read": "search excerpt of the official page; the publisher refused a scripted download",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "DC": {
+   "name": "District of Columbia",
+   "verified": true,
+   "std_deduction": 15000,
+   "brackets": [
+    [
+     0,
+     4
+    ],
+    [
+     10000,
+     6
+    ],
+    [
+     40000,
+     6.5
+    ],
+    [
+     60000,
+     8.5
+    ],
+    [
+     250000,
+     9.25
+    ],
+    [
+     500000,
+     9.75
+    ],
+    [
+     1000000,
+     10.75
+    ]
+   ],
+   "sources": [
+    {
+     "url": "https://otr.cfo.dc.gov/page/dc-individual-and-fiduciary-income-tax-rates",
+     "quote": "Over $60,000 but not over $250,000 $3,500, plus 8.5% of the excess over $60,000.",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes",
+     "quote": "For tax year 2026, the District basic standard deduction is: Single/Married Filing Separately/Registered Domestic Partner Filing Separately: $15,000",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "FL": {
+   "name": "Florida",
+   "verified": true,
+   "brackets": [],
+   "sources": [
+    {
+     "url": "https://floridarevenue.com/faq/pages/faqdetails.aspx?FAQID=1307",
+     "quote": "Florida does not have an income tax for individuals",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "GA": {
+   "name": "Georgia",
+   "verified": true,
+   "std_deduction": 15000,
+   "brackets": [
+    [
+     0,
+     4.99
+    ]
+   ],
+   "sources": [
+    {
+     "url": "https://gov.georgia.gov/document/2026-signed-legislation/hb-463/download",
+     "quote": "shall be 5.19 percent 4.99 percent for taxable years beginning on or [after January 1, 2026] ... $12,000.00 $15,000.00 (struck and new figures)",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "IL": {
+   "name": "Illinois",
+   "verified": true,
+   "exemption": [
+    [
+     0,
+     2925
+    ],
+    [
+     250000,
+     0
+    ]
+   ],
+   "brackets": [
+    [
+     0,
+     4.95
+    ]
+   ],
+   "sources": [
+    {
+     "url": "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/withholding/documents/2026/il-700-t.pdf",
+     "quote": "The income tax rate is 4.95 percent and the exemption allowance is $2,925.",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://tax.illinois.gov/questionsandanswers/answer.851.html",
+     "quote": "Reported: the exemption allowance is lost above federal AGI of $250,000 (single).",
+     "tax_year": 2026,
+     "read": "search excerpt of the official page; the publisher refused a scripted download",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "MA": {
+   "name": "Massachusetts",
+   "verified": false,
+   "exemption": [
+    [
+     0,
+     4400
+    ]
+   ],
+   "fica_deduction_max": 2000,
+   "no_tax_up_to": 8000,
+   "limited_income_up_to": 14000,
+   "limited_income_rate_pct": 10,
+   "brackets": [
+    [
+     0,
+     5
+    ],
+    [
+     1107750,
+     9
+    ]
+   ],
+   "payroll": [
+    {
+     "name": "PFML",
+     "rate_pct": 0.46,
+     "wage_cap": 184500
+    }
+   ],
+   "unverified": "mass.gov and the statute page refused scripted download; all values read through search excerpts; the no-tax and limited-income thresholds (8,000 and 14,000) were not re-read",
+   "sources": [
+    {
+     "url": "https://www.mass.gov/info-details/massachusetts-4-surtax-on-taxable-income",
+     "quote": "Reported: the extra 4% applies to taxable income above $1,107,750 (2026); base rate 5%.",
+     "tax_year": 2026,
+     "read": "search excerpt of the official page; the publisher refused a scripted download",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section3",
+     "quote": "Reported: deduction of social security and Medicare taxes paid, at most $2,000; personal exemption $4,400 (section 3B).",
+     "tax_year": 2026,
+     "read": "search excerpt of the official page; the publisher refused a scripted download",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://www.mass.gov/doc/2026-pfml-mandatory-workplace-poster-english/download",
+     "quote": "Reported: at most 0.46% may be taken from a worker's pay for paid family and medical leave in 2026.",
+     "tax_year": 2026,
+     "read": "search excerpt of the official page; the publisher refused a scripted download",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "MD": {
+   "name": "Maryland (with the 3.20% county or Baltimore City tax)",
+   "verified": true,
+   "std_deduction": 3400,
+   "exemption": [
+    [
+     0,
+     3200
+    ],
+    [
+     100000,
+     1600
+    ],
+    [
+     125000,
+     800
+    ],
+    [
+     150000,
+     0
+    ]
+   ],
+   "brackets": [
+    [
+     0,
+     2
+    ],
+    [
+     1000,
+     3
+    ],
+    [
+     2000,
+     4
+    ],
+    [
+     3000,
+     4.75
+    ],
+    [
+     100000,
+     5
+    ],
+    [
+     125000,
+     5.25
+    ],
+    [
+     150000,
+     5.5
+    ],
+    [
+     250000,
+     5.75
+    ],
+    [
+     500000,
+     6.25
+    ],
+    [
+     1000000,
+     6.5
+    ]
+   ],
+   "local_rate_pct": 3.2,
+   "sources": [
+    {
+     "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/facts/withholding-tax-facts-2026.pdf",
+     "quote": "$3,001 100,000 $90 plus 4.75% of the excess over $3,000 ... $500,001 1,000,000 $27,135.00 plus 6.25% ... Baltimore City 3.20%",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/withholding/2026/withholding-guide.pdf",
+     "quote": "Standard Deduction is $3,400. ... $3,200 as the value of an exemption",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://services.marylandcomptroller.gov/taxes/en/filing-information-for-individual-income-tax?id=kb_article_view&sysparm_article=KB0010130",
+     "quote": "Reported: exemption $3,200 up to $100,000 federal AGI, $1,600 to $125,000, $800 to $150,000, then none (single).",
+     "tax_year": 2026,
+     "read": "search excerpt of the official page; the publisher refused a scripted download",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "MI": {
+   "name": "Michigan",
+   "verified": false,
+   "exemption": [
+    [
+     0,
+     5900
+    ]
+   ],
+   "brackets": [
+    [
+     0,
+     4.25
+    ]
+   ],
+   "unverified": "michigan.gov refused scripted download; values read through search excerpts",
+   "sources": [
+    {
+     "url": "https://www.michigan.gov/treasury/news/2026/04/15/state-individual-income-tax-rate-for-2026-tax-year-determined",
+     "quote": "Reported: the 2026 rate stays at 4.25%.",
+     "tax_year": 2026,
+     "read": "search excerpt of the official page; the publisher refused a scripted download",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/SUW/TY2026/446_Withholding-Guide_2026.pdf",
+     "quote": "Reported: personal exemption $5,900 for 2026.",
+     "tax_year": 2026,
+     "read": "search excerpt of the official page; the publisher refused a scripted download",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "MN": {
+   "name": "Minnesota",
+   "verified": true,
+   "std_deduction": 15300,
+   "deduction_limit": {
+    "over": 244400,
+    "rate_pct": 3,
+    "second_over": 337800,
+    "second_rate_pct": 10,
+    "most_share_pct": 80
+   },
+   "brackets": [
+    [
+     0,
+     5.35
+    ],
+    [
+     33310,
+     6.8
+    ],
+    [
+     109430,
+     7.85
+    ],
+    [
+     203150,
+     9.85
+    ]
+   ],
+   "payroll": [
+    {
+     "name": "Paid Leave",
+     "rate_pct": 0.44,
+     "wage_cap": 185000
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.revenue.state.mn.us/minnesota-income-tax-rates-and-brackets",
+     "quote": "Income Tax Rates for 2026, single: 5.35% to $33,310; 6.80% to $109,430; 7.85% to $203,150; 9.85% above",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_1.pdf",
+     "quote": "$15,300 for Single ... The standard deduction is reduced by up to 80% if your adjusted gross income exceeds $244,400",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://pl.mn.gov/resources/calculators/premium-rate-and-contributions",
+     "quote": "Reported: 2026 premium 0.88%, at most 0.44% from the worker, up to $185,000.",
+     "tax_year": 2026,
+     "read": "search excerpt of the official page; the publisher refused a scripted download",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "NC": {
+   "name": "North Carolina",
+   "verified": true,
+   "std_deduction": 12750,
+   "brackets": [
+    [
+     0,
+     3.99
+    ]
+   ],
+   "sources": [
+    {
+     "url": "https://www.ncdor.gov/taxes-forms/tax-rate-schedules",
+     "quote": "For Taxable Years after 2025, the North Carolina individual income tax rate is 3.99% (0.0399).",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://www.ncdor.gov/taxes-forms/individual-income-tax/north-carolina-standard-deduction-or-north-carolina-itemized-deductions",
+     "quote": "Single $12,750",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "NV": {
+   "name": "Nevada",
+   "verified": true,
+   "brackets": [],
+   "sources": [
+    {
+     "url": "https://tax.nv.gov/about-nevada-department-of-taxation/income-tax-in-nevada/",
+     "quote": "Nevada residents do not pay state tax on income earned from salaries, wages, or similar compensation.",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "NY": {
+   "name": "New York State",
+   "verified": true,
+   "std_deduction": 8000,
+   "brackets": [
+    [
+     0,
+     3.9
+    ],
+    [
+     8500,
+     4.4
+    ],
+    [
+     11700,
+     5.15
+    ],
+    [
+     13900,
+     5.4
+    ],
+    [
+     80650,
+     5.9
+    ],
+    [
+     215400,
+     6.85
+    ],
+    [
+     1077550,
+     9.65
+    ]
+   ],
+   "recapture": {
+    "start": 107650,
+    "phase": 50000,
+    "flat_rate_pct": 5.9,
+    "flat_to_taxable": 215400,
+    "base": 567,
+    "benefit": 2047
+   },
+   "payroll": [
+    {
+     "name": "PFL",
+     "rate_pct": 0.432,
+     "max": 411.91
+    },
+    {
+     "name": "DBL",
+     "rate_pct": 0.5,
+     "max": 31.2
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.tax.ny.gov/pdf/current_forms/it/it2105i.pdf",
+     "quote": "Single: $0 $8,500 3.90% ... 13,900 80,650 586 plus 5.40% ... If your NYAGI is more than $107,650 ... standard deduction 8,000",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://paidfamilyleave.ny.gov/2026",
+     "quote": "For 2026, employees will contribute 0.432 % of their gross wages per pay period, with a maximum annual contribution of $411.91.",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://docs.paidfamilyleave.ny.gov/content/main/DisabilityBenefits/employee-disability-benefits.jsp",
+     "quote": "Reported: the employee share of disability insurance is at most one half of one percent of pay, at most 60 cents a week.",
+     "tax_year": 2026,
+     "read": "search excerpt of the official page; the publisher refused a scripted download",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "OR": {
+   "name": "Oregon",
+   "verified": true,
+   "std_deduction": 2910,
+   "credit": 263,
+   "credit_agi_limit": 100000,
+   "federal_tax_subtraction": [
+    [
+     0,
+     8750
+    ],
+    [
+     125000,
+     7000
+    ],
+    [
+     130000,
+     5250
+    ],
+    [
+     135000,
+     3500
+    ],
+    [
+     140000,
+     1750
+    ],
+    [
+     145000,
+     0
+    ]
+   ],
+   "brackets": [
+    [
+     0,
+     4.75
+    ],
+    [
+     4550,
+     6.75
+    ],
+    [
+     11400,
+     8.75
+    ],
+    [
+     125000,
+     9.9
+    ]
+   ],
+   "payroll": [
+    {
+     "name": "Paid Leave Oregon",
+     "rate_pct": 0.6,
+     "wage_cap": 184500
+    },
+    {
+     "name": "Statewide transit tax",
+     "rate_pct": 0.1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.oregon.gov/dor/forms/FormsPubs/publication-or-estimate_101-026_2026.pdf",
+     "quote": "Over $11,400 but not over $125,000: $678 plus 8.75% of excess over $11,400; over $125,000: $10,618 plus 9.9%",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://www.oregon.gov/dor/forms/FormsPubs/withholding-tax-formulas_206-436_2026.pdf",
+     "quote": "BASE = wages - federal tax withheld (not to exceed $8,750) - standard deduction ($2,910[S]) ... (263 x allowances) ... exemption credit is $0 if your federal AGI is over $100,000",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://paidleave.oregon.gov/employers/pages/default.aspx",
+     "quote": "The total contribution rate for 2026 is 1% of gross wages up to $184,500 ... employees pay 60% of the 1% contribution rate.",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://www.oregon.gov/dor/programs/businesses/pages/statewide-transit-tax.aspx",
+     "quote": "withhold at the rate of one-tenth of 1 percent or .001.",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "PA": {
+   "name": "Pennsylvania",
+   "verified": true,
+   "brackets": [
+    [
+     0,
+     3.07
+    ]
+   ],
+   "payroll": [
+    {
+     "name": "UC",
+     "rate_pct": 0.07
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.pa.gov/agencies/revenue/resources/tax-rates",
+     "quote": "Personal Income Tax 3.07 percent",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://www.pa.gov/agencies/dli/resources/for-employers-and-educators/how-to-file/uc-tax/employee-withholding",
+     "quote": "2023 and thereafter: employee contribution rate 0.07% (.0007)",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "TN": {
+   "name": "Tennessee",
+   "verified": true,
+   "brackets": [],
+   "sources": [
+    {
+     "url": "https://revenue.support.tn.gov/hc/en-us/articles/360057595051-GEN-34-Income-Tax-Withholding",
+     "quote": "Reported: Tennessee has no individual income tax on wages, so there is nothing to withhold.",
+     "tax_year": 2026,
+     "read": "search excerpt of the official page; the publisher refused a scripted download",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "TX": {
+   "name": "Texas",
+   "verified": true,
+   "brackets": [],
+   "sources": [
+    {
+     "url": "https://star.comptroller.texas.gov/view/9610803L",
+     "quote": "Reported: neither the state nor local governments levy an income tax.",
+     "tax_year": 1996,
+     "read": "search excerpt of the official page; the publisher refused a scripted download",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "WA": {
+   "name": "Washington",
+   "verified": true,
+   "brackets": [],
+   "payroll": [
+    {
+     "name": "Paid Family and Medical Leave",
+     "rate_pct": 0.807159,
+     "wage_cap": 184500
+    },
+    {
+     "name": "WA Cares",
+     "rate_pct": 0.58
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://esd.wa.gov/about-us/news-release/2025/paid-family-medical-leave-premium-rate-increases-113-2026",
+     "quote": "The premium rate will be 1.13% ... employees will pay 71.43%.",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://wacaresfund.wa.gov/employers",
+     "quote": "The premium is 0.58% of an employee's gross wages",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "NY/New York": {
+   "name": "New York City",
+   "verified": true,
+   "extends": "NY",
+   "city": {
+    "brackets": [
+     [
+      0,
+      3.078
+     ],
+     [
+      12000,
+      3.762
+     ],
+     [
+      25000,
+      3.819
+     ],
+     [
+      50000,
+      3.876
+     ]
+    ],
+    "school_credit": 63,
+    "school_credit_income_limit": 250000,
+    "reduction": [
+     [
+      0,
+      0.171
+     ],
+     [
+      12000,
+      0.228
+     ]
+    ],
+    "reduction_income_limit": 500000
+   },
+   "sources": [
+    {
+     "url": "https://www.tax.ny.gov/pdf/current_forms/it/it2105i.pdf",
+     "quote": "New York City, single: 3.078% to $12,000; $369 plus 3.762% to $25,000; $858 plus 3.819% to $50,000; $1,813 plus 3.876% above. School tax credit $63; .171% of city taxable income up to $12,000, then $21 plus .228%",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "PA/Philadelphia": {
+   "name": "Philadelphia",
+   "verified": true,
+   "extends": "PA",
+   "city": {
+    "wage_rate_pct": 3.735
+   },
+   "sources": [
+    {
+     "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/",
+     "quote": "Resident rate from July 1, 2026: 3.735%",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "PA/Pittsburgh": {
+   "name": "Pittsburgh",
+   "verified": true,
+   "extends": "PA",
+   "city": {
+    "wage_rate_pct": 3.0,
+    "fee": 52,
+    "fee_from": 12000
+   },
+   "sources": [
+    {
+     "url": "https://www.pittsburghpa.gov/City-Government/Finance-Budget/Taxes",
+     "quote": "City 1%, School district 2%. ... $52/year (read through a page reader)",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    },
+    {
+     "url": "https://dced.pa.gov/local-government/local-income-tax-information/local-services-tax/",
+     "quote": "Reported: people earning under $12,000 a year are exempt from the local services tax.",
+     "tax_year": 2026,
+     "read": "search excerpt of the official page; the publisher refused a scripted download",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "MI/Detroit": {
+   "name": "Detroit",
+   "verified": false,
+   "extends": "MI",
+   "city": {
+    "wage_rate_pct": 2.4,
+    "exemption": 600
+   },
+   "unverified": "michigan.gov refused scripted download",
+   "sources": [
+    {
+     "url": "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/City-Withholding/TY2026/5469_ty2026.pdf",
+     "quote": "Reported: resident rate 2.4%, exemption $600 a year.",
+     "tax_year": 2026,
+     "read": "search excerpt of the official page; the publisher refused a scripted download",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "CO/Denver": {
+   "name": "Denver",
+   "verified": false,
+   "extends": "CO",
+   "city": {
+    "fee": 69,
+    "fee_from": 6000
+   },
+   "unverified": "inherits Colorado's unverified values",
+   "sources": [
+    {
+     "url": "https://www.denvergov.org/files/assets/public/v/4/finance/documents/treasury/tax-guides/2026/taxguidetopic61_occupationalprivilegetaxes.pdf",
+     "quote": "withhold at a rate of $5.75 per month ... compensation of at least $500 per month",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  "OR/Portland": {
+   "name": "Portland (Metro and Multnomah County taxes)",
+   "verified": true,
+   "extends": "OR",
+   "city": {
+    "surtaxes": [
+     [
+      128000,
+      1
+     ],
+     [
+      125000,
+      1.5
+     ],
+     [
+      250000,
+      1.5
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.portland.gov/revenue/personal-tax",
+     "quote": "SHS ... 1% personal income tax ... 2026 $128,000 single. PFA 1.5% over $125,000 for individuals and an additional 1.5% over $250,000",
+     "tax_year": 2026,
+     "read": "official page",
+     "checked": "2026-12-25"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+  "odata.metadata":"https://opendata.cbs.nl/ODataApi/OData/84494NED/$metadata#Cbs.OData.WebAPI.TypedDataSet","value":[
+    {
+      "ID":630,"Geslacht":"T001038","Inkomensbestanddelen":"A047878","KenmerkenVanPersonen":"53500  ","Perioden":"2011JJ00","PersonenMetInkomen_1":1623.0,"PersonenMetInkomenRelatief_2":86.3,"TotaalInkomen_3":47171,"GemiddeldInkomen_4":29.1,"MediaanInkomen_5":28.3,"AandeelVanBrutoInkomen_6":69.0
+    },{
+      "ID":631,"Geslacht":"T001038","Inkomensbestanddelen":"A047878","KenmerkenVanPersonen":"53500  ","Perioden":"2012JJ00","PersonenMetInkomen_1":1620.4,"PersonenMetInkomenRelatief_2":85.6,"TotaalInkomen_3":47099,"GemiddeldInkomen_4":29.1,"MediaanInkomen_5":28.3,"AandeelVanBrutoInkomen_6":68.2
+    },{
+      "ID":632,"Geslacht":"T001038","Inkomensbestanddelen":"A047878","KenmerkenVanPersonen":"53500  ","Perioden":"2013JJ00","PersonenMetInkomen_1":1610.7,"PersonenMetInkomenRelatief_2":84.7,"TotaalInkomen_3":46607,"GemiddeldInkomen_4":28.9,"MediaanInkomen_5":28.1,"AandeelVanBrutoInkomen_6":67.4
+    },{
+      "ID":633,"Geslacht":"T001038","Inkomensbestanddelen":"A047878","KenmerkenVanPersonen":"53500  ","Perioden":"2014JJ00","PersonenMetInkomen_1":1608.6,"PersonenMetInkomenRelatief_2":84.2,"TotaalInkomen_3":46943,"GemiddeldInkomen_4":29.2,"MediaanInkomen_5":28.2,"AandeelVanBrutoInkomen_6":67.1
+    },{
+      "ID":634,"Geslacht":"T001038","Inkomensbestanddelen":"A047878","KenmerkenVanPersonen":"53500  ","Perioden":"2015JJ00","PersonenMetInkomen_1":1620.8,"PersonenMetInkomenRelatief_2":84.1,"TotaalInkomen_3":47932,"GemiddeldInkomen_4":29.6,"MediaanInkomen_5":28.5,"AandeelVanBrutoInkomen_6":68.2
+    },{
+      "ID":635,"Geslacht":"T001038","Inkomensbestanddelen":"A047878","KenmerkenVanPersonen":"53500  ","Perioden":"2016JJ00","PersonenMetInkomen_1":1643.3,"PersonenMetInkomenRelatief_2":84.2,"TotaalInkomen_3":49243,"GemiddeldInkomen_4":30.0,"MediaanInkomen_5":28.8,"AandeelVanBrutoInkomen_6":68.0
+    },{
+      "ID":636,"Geslacht":"T001038","Inkomensbestanddelen":"A047878","KenmerkenVanPersonen":"53500  ","Perioden":"2017JJ00","PersonenMetInkomen_1":1680.8,"PersonenMetInkomenRelatief_2":84.4,"TotaalInkomen_3":51281,"GemiddeldInkomen_4":30.5,"MediaanInkomen_5":29.4,"AandeelVanBrutoInkomen_6":67.8
+    },{
+      "ID":637,"Geslacht":"T001038","Inkomensbestanddelen":"A047878","KenmerkenVanPersonen":"53500  ","Perioden":"2018JJ00","PersonenMetInkomen_1":1726.1,"PersonenMetInkomenRelatief_2":85.0,"TotaalInkomen_3":54268,"GemiddeldInkomen_4":31.4,"MediaanInkomen_5":30.2,"AandeelVanBrutoInkomen_6":67.8
+    },{
+      "ID":638,"Geslacht":"T001038","Inkomensbestanddelen":"A047878","KenmerkenVanPersonen":"53500  ","Perioden":"2019JJ00","PersonenMetInkomen_1":1766.2,"PersonenMetInkomenRelatief_2":85.1,"TotaalInkomen_3":57873,"GemiddeldInkomen_4":32.8,"MediaanInkomen_5":31.5,"AandeelVanBrutoInkomen_6":67.5
+    },{
+      "ID":639,"Geslacht":"T001038","Inkomensbestanddelen":"A047878","KenmerkenVanPersonen":"53500  ","Perioden":"2020JJ00","PersonenMetInkomen_1":1784.1,"PersonenMetInkomenRelatief_2":84.3,"TotaalInkomen_3":61140,"GemiddeldInkomen_4":34.3,"MediaanInkomen_5":33.1,"AandeelVanBrutoInkomen_6":67.2
+    },{
+      "ID":640,"Geslacht":"T001038","Inkomensbestanddelen":"A047878","KenmerkenVanPersonen":"53500  ","Perioden":"2021JJ00","PersonenMetInkomen_1":1807.9,"PersonenMetInkomenRelatief_2":84.6,"TotaalInkomen_3":64805,"GemiddeldInkomen_4":35.8,"MediaanInkomen_5":34.2,"AandeelVanBrutoInkomen_6":67.6
+    },{
+      "ID":641,"Geslacht":"T001038","Inkomensbestanddelen":"A047878","KenmerkenVanPersonen":"53500  ","Perioden":"2022JJ00","PersonenMetInkomen_1":1837.5,"PersonenMetInkomenRelatief_2":84.8,"TotaalInkomen_3":70374,"GemiddeldInkomen_4":38.3,"MediaanInkomen_5":36.5,"AandeelVanBrutoInkomen_6":67.0
+    },{
+      "ID":642,"Geslacht":"T001038","Inkomensbestanddelen":"A047878","KenmerkenVanPersonen":"53500  ","Perioden":"2023JJ00","PersonenMetInkomen_1":1865.8,"PersonenMetInkomenRelatief_2":84.4,"TotaalInkomen_3":76508,"GemiddeldInkomen_4":41.0,"MediaanInkomen_5":39.2,"AandeelVanBrutoInkomen_6":66.8
+    },{
+      "ID":643,"Geslacht":"T001038","Inkomensbestanddelen":"A047878","KenmerkenVanPersonen":"53500  ","Perioden":"2024JJ00","PersonenMetInkomen_1":1889.6,"PersonenMetInkomenRelatief_2":84.3,"TotaalInkomen_3":82681,"GemiddeldInkomen_4":43.8,"MediaanInkomen_5":41.9,"AandeelVanBrutoInkomen_6":67.2
+    }
+  ]
+}

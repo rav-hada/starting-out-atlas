@@ -1,0 +1,214 @@
+iso3,city,date,value,unit,source_id
+CHE,Geneva,2024,1781,chf_3_rooms,bfs_rents
+CHE,Zurich,2024,2125,chf_3_rooms,bfs_rents
+DEU,Berlin,2025,14.09,eur_per_sqm,deutschlandatlas_rents
+DEU,Cologne,2025,13.79,eur_per_sqm,deutschlandatlas_rents
+DEU,Hamburg,2025,14.68,eur_per_sqm,deutschlandatlas_rents
+DEU,Lübeck,2025,11.73,eur_per_sqm,deutschlandatlas_rents
+DEU,Münster,2025,11.84,eur_per_sqm,deutschlandatlas_rents
+DEU,Potsdam,2025,12.02,eur_per_sqm,deutschlandatlas_rents
+DEU,Wuppertal,2025,8.62,eur_per_sqm,deutschlandatlas_rents
+GBR,Birmingham,2026-11,1019,gbp_per_month,ons_pipr
+GBR,Brighton,2026-11,1539,gbp_per_month,ons_pipr
+GBR,Bristol,2026-11,1570,gbp_per_month,ons_pipr
+GBR,Cambridge,2026-11,1615,gbp_per_month,ons_pipr
+GBR,Cardiff,2026-11,1086,gbp_per_month,ons_pipr
+GBR,Coventry,2026-11,916,gbp_per_month,ons_pipr
+GBR,Edinburgh,2026-11,1325,gbp_per_month,ons_pipr
+GBR,Glasgow,2026-11,1092,gbp_per_month,ons_pipr
+GBR,Hull,2026-11,628,gbp_per_month,ons_pipr
+GBR,Leeds,2026-11,982,gbp_per_month,ons_pipr
+GBR,Leicester,2026-11,889,gbp_per_month,ons_pipr
+GBR,Liverpool,2026-11,846,gbp_per_month,ons_pipr
+GBR,London,2026-11,2253,gbp_per_month,ons_pipr
+GBR,Manchester,2026-11,1250,gbp_per_month,ons_pipr
+GBR,Newcastle upon Tyne,2026-11,1019,gbp_per_month,ons_pipr
+GBR,Norwich,2026-11,991,gbp_per_month,ons_pipr
+GBR,Oxford,2026-11,1670,gbp_per_month,ons_pipr
+GBR,Plymouth,2026-11,900,gbp_per_month,ons_pipr
+GBR,Portsmouth,2026-11,1160,gbp_per_month,ons_pipr
+GBR,Reading,2026-11,1403,gbp_per_month,ons_pipr
+GBR,Sheffield,2026-11,851,gbp_per_month,ons_pipr
+GBR,Southampton,2026-11,1140,gbp_per_month,ons_pipr
+GBR,Swansea,2026-11,798,gbp_per_month,ons_pipr
+GBR,York,2026-11,1097,gbp_per_month,ons_pipr
+USA,Atlanta,2019,1273,usd_per_month,census_acs_homes
+USA,Atlanta,2021,1460,usd_per_month,census_acs_homes
+USA,Atlanta,2022,1637,usd_per_month,census_acs_homes
+USA,Atlanta,2023,1778,usd_per_month,census_acs_homes
+USA,Atlanta,2024,1926,usd_per_month,census_acs_homes
+USA,Atlanta,2025,2086,usd_per_month,census_acs_homes
+USA,Austin,2019,1651,usd_per_month,census_acs_homes
+USA,Austin,2021,1764,usd_per_month,census_acs_homes
+USA,Austin,2022,1923,usd_per_month,census_acs_homes
+USA,Austin,2023,2105,usd_per_month,census_acs_homes
+USA,Austin,2024,2177,usd_per_month,census_acs_homes
+USA,Austin,2025,2121,usd_per_month,census_acs_homes
+USA,Baltimore,2019,1580,usd_per_month,census_acs_homes
+USA,Baltimore,2021,1677,usd_per_month,census_acs_homes
+USA,Baltimore,2022,1708,usd_per_month,census_acs_homes
+USA,Baltimore,2023,1841,usd_per_month,census_acs_homes
+USA,Baltimore,2024,1924,usd_per_month,census_acs_homes
+USA,Baltimore,2025,2036,usd_per_month,census_acs_homes
+USA,Boston,2019,1783,usd_per_month,census_acs_homes
+USA,Boston,2021,1904,usd_per_month,census_acs_homes
+USA,Boston,2022,2138,usd_per_month,census_acs_homes
+USA,Boston,2023,2237,usd_per_month,census_acs_homes
+USA,Boston,2024,2348,usd_per_month,census_acs_homes
+USA,Boston,2025,2475,usd_per_month,census_acs_homes
+USA,Charlotte,2019,1184,usd_per_month,census_acs_homes
+USA,Charlotte,2021,1282,usd_per_month,census_acs_homes
+USA,Charlotte,2022,1490,usd_per_month,census_acs_homes
+USA,Charlotte,2023,1600,usd_per_month,census_acs_homes
+USA,Charlotte,2024,1753,usd_per_month,census_acs_homes
+USA,Charlotte,2025,2008,usd_per_month,census_acs_homes
+USA,Chicago,2019,1332,usd_per_month,census_acs_homes
+USA,Chicago,2021,1472,usd_per_month,census_acs_homes
+USA,Chicago,2022,1531,usd_per_month,census_acs_homes
+USA,Chicago,2023,1648,usd_per_month,census_acs_homes
+USA,Chicago,2024,1706,usd_per_month,census_acs_homes
+USA,Chicago,2025,1875,usd_per_month,census_acs_homes
+USA,Dallas,2019,1467,usd_per_month,census_acs_homes
+USA,Dallas,2021,1599,usd_per_month,census_acs_homes
+USA,Dallas,2022,1766,usd_per_month,census_acs_homes
+USA,Dallas,2023,1980,usd_per_month,census_acs_homes
+USA,Dallas,2024,2082,usd_per_month,census_acs_homes
+USA,Dallas,2025,2195,usd_per_month,census_acs_homes
+USA,Denver,2019,1784,usd_per_month,census_acs_homes
+USA,Denver,2021,2023,usd_per_month,census_acs_homes
+USA,Denver,2022,2169,usd_per_month,census_acs_homes
+USA,Denver,2023,2429,usd_per_month,census_acs_homes
+USA,Denver,2024,2499,usd_per_month,census_acs_homes
+USA,Denver,2025,2603,usd_per_month,census_acs_homes
+USA,Detroit,2019,1120,usd_per_month,census_acs_homes
+USA,Detroit,2021,1201,usd_per_month,census_acs_homes
+USA,Detroit,2022,1303,usd_per_month,census_acs_homes
+USA,Detroit,2023,1356,usd_per_month,census_acs_homes
+USA,Detroit,2024,1462,usd_per_month,census_acs_homes
+USA,Detroit,2025,1575,usd_per_month,census_acs_homes
+USA,Houston,2019,1428,usd_per_month,census_acs_homes
+USA,Houston,2021,1494,usd_per_month,census_acs_homes
+USA,Houston,2022,1638,usd_per_month,census_acs_homes
+USA,Houston,2023,1766,usd_per_month,census_acs_homes
+USA,Houston,2024,1836,usd_per_month,census_acs_homes
+USA,Houston,2025,1943,usd_per_month,census_acs_homes
+USA,Las Vegas,2019,1432,usd_per_month,census_acs_homes
+USA,Las Vegas,2021,1564,usd_per_month,census_acs_homes
+USA,Las Vegas,2022,1766,usd_per_month,census_acs_homes
+USA,Las Vegas,2023,1976,usd_per_month,census_acs_homes
+USA,Las Vegas,2024,2117,usd_per_month,census_acs_homes
+USA,Las Vegas,2025,2118,usd_per_month,census_acs_homes
+USA,Los Angeles,2019,2108,usd_per_month,census_acs_homes
+USA,Los Angeles,2021,2260,usd_per_month,census_acs_homes
+USA,Los Angeles,2022,2439,usd_per_month,census_acs_homes
+USA,Los Angeles,2023,2542,usd_per_month,census_acs_homes
+USA,Los Angeles,2024,2683,usd_per_month,census_acs_homes
+USA,Los Angeles,2025,2787,usd_per_month,census_acs_homes
+USA,Miami,2019,1779,usd_per_month,census_acs_homes
+USA,Miami,2021,1885,usd_per_month,census_acs_homes
+USA,Miami,2022,2105,usd_per_month,census_acs_homes
+USA,Miami,2023,2350,usd_per_month,census_acs_homes
+USA,Miami,2024,2509,usd_per_month,census_acs_homes
+USA,Miami,2025,2645,usd_per_month,census_acs_homes
+USA,Minneapolis,2019,1482,usd_per_month,census_acs_homes
+USA,Minneapolis,2021,1640,usd_per_month,census_acs_homes
+USA,Minneapolis,2022,1703,usd_per_month,census_acs_homes
+USA,Minneapolis,2023,1856,usd_per_month,census_acs_homes
+USA,Minneapolis,2024,1817,usd_per_month,census_acs_homes
+USA,Minneapolis,2025,1924,usd_per_month,census_acs_homes
+USA,Nashville,2019,1275,usd_per_month,census_acs_homes
+USA,Nashville,2021,1503,usd_per_month,census_acs_homes
+USA,Nashville,2022,1647,usd_per_month,census_acs_homes
+USA,Nashville,2023,1859,usd_per_month,census_acs_homes
+USA,Nashville,2024,1896,usd_per_month,census_acs_homes
+USA,Nashville,2025,2016,usd_per_month,census_acs_homes
+USA,New York,2019,1744,usd_per_month,census_acs_homes
+USA,New York,2021,1879,usd_per_month,census_acs_homes
+USA,New York,2022,1937,usd_per_month,census_acs_homes
+USA,New York,2023,2069,usd_per_month,census_acs_homes
+USA,New York,2024,2187,usd_per_month,census_acs_homes
+USA,New York,2025,2270,usd_per_month,census_acs_homes
+USA,Orlando,2019,1486,usd_per_month,census_acs_homes
+USA,Orlando,2021,1600,usd_per_month,census_acs_homes
+USA,Orlando,2022,1795,usd_per_month,census_acs_homes
+USA,Orlando,2023,2055,usd_per_month,census_acs_homes
+USA,Orlando,2024,2224,usd_per_month,census_acs_homes
+USA,Orlando,2025,2213,usd_per_month,census_acs_homes
+USA,Philadelphia,2019,1309,usd_per_month,census_acs_homes
+USA,Philadelphia,2021,1377,usd_per_month,census_acs_homes
+USA,Philadelphia,2022,1514,usd_per_month,census_acs_homes
+USA,Philadelphia,2023,1644,usd_per_month,census_acs_homes
+USA,Philadelphia,2024,1720,usd_per_month,census_acs_homes
+USA,Philadelphia,2025,1810,usd_per_month,census_acs_homes
+USA,Phoenix,2019,1389,usd_per_month,census_acs_homes
+USA,Phoenix,2021,1645,usd_per_month,census_acs_homes
+USA,Phoenix,2022,1878,usd_per_month,census_acs_homes
+USA,Phoenix,2023,2073,usd_per_month,census_acs_homes
+USA,Phoenix,2024,2168,usd_per_month,census_acs_homes
+USA,Phoenix,2025,2195,usd_per_month,census_acs_homes
+USA,Pittsburgh,2019,1010,usd_per_month,census_acs_homes
+USA,Pittsburgh,2021,1079,usd_per_month,census_acs_homes
+USA,Pittsburgh,2022,1201,usd_per_month,census_acs_homes
+USA,Pittsburgh,2023,1203,usd_per_month,census_acs_homes
+USA,Pittsburgh,2024,1270,usd_per_month,census_acs_homes
+USA,Pittsburgh,2025,1445,usd_per_month,census_acs_homes
+USA,Portland,2019,1714,usd_per_month,census_acs_homes
+USA,Portland,2021,1814,usd_per_month,census_acs_homes
+USA,Portland,2022,1911,usd_per_month,census_acs_homes
+USA,Portland,2023,2111,usd_per_month,census_acs_homes
+USA,Portland,2024,2237,usd_per_month,census_acs_homes
+USA,Portland,2025,2283,usd_per_month,census_acs_homes
+USA,Raleigh,2019,1337,usd_per_month,census_acs_homes
+USA,Raleigh,2021,1430,usd_per_month,census_acs_homes
+USA,Raleigh,2022,1585,usd_per_month,census_acs_homes
+USA,Raleigh,2023,1756,usd_per_month,census_acs_homes
+USA,Raleigh,2024,1830,usd_per_month,census_acs_homes
+USA,Raleigh,2025,2015,usd_per_month,census_acs_homes
+USA,Riverside,2019,1635,usd_per_month,census_acs_homes
+USA,Riverside,2021,1758,usd_per_month,census_acs_homes
+USA,Riverside,2022,1917,usd_per_month,census_acs_homes
+USA,Riverside,2023,2085,usd_per_month,census_acs_homes
+USA,Riverside,2024,2227,usd_per_month,census_acs_homes
+USA,Riverside,2025,2337,usd_per_month,census_acs_homes
+USA,Sacramento,2019,1707,usd_per_month,census_acs_homes
+USA,Sacramento,2021,1896,usd_per_month,census_acs_homes
+USA,Sacramento,2022,1974,usd_per_month,census_acs_homes
+USA,Sacramento,2023,2082,usd_per_month,census_acs_homes
+USA,Sacramento,2024,2278,usd_per_month,census_acs_homes
+USA,Sacramento,2025,2349,usd_per_month,census_acs_homes
+USA,San Antonio,2019,1258,usd_per_month,census_acs_homes
+USA,San Antonio,2021,1419,usd_per_month,census_acs_homes
+USA,San Antonio,2022,1551,usd_per_month,census_acs_homes
+USA,San Antonio,2023,1631,usd_per_month,census_acs_homes
+USA,San Antonio,2024,1730,usd_per_month,census_acs_homes
+USA,San Antonio,2025,1679,usd_per_month,census_acs_homes
+USA,San Diego,2019,2160,usd_per_month,census_acs_homes
+USA,San Diego,2021,2466,usd_per_month,census_acs_homes
+USA,San Diego,2022,2614,usd_per_month,census_acs_homes
+USA,San Diego,2023,2841,usd_per_month,census_acs_homes
+USA,San Diego,2024,2849,usd_per_month,census_acs_homes
+USA,San Diego,2025,3056,usd_per_month,census_acs_homes
+USA,San Francisco,2019,2465,usd_per_month,census_acs_homes
+USA,San Francisco,2021,2747,usd_per_month,census_acs_homes
+USA,San Francisco,2022,2975,usd_per_month,census_acs_homes
+USA,San Francisco,2023,3107,usd_per_month,census_acs_homes
+USA,San Francisco,2024,3187,usd_per_month,census_acs_homes
+USA,San Francisco,2025,3267,usd_per_month,census_acs_homes
+USA,Seattle,2019,1929,usd_per_month,census_acs_homes
+USA,Seattle,2021,2076,usd_per_month,census_acs_homes
+USA,Seattle,2022,2309,usd_per_month,census_acs_homes
+USA,Seattle,2023,2429,usd_per_month,census_acs_homes
+USA,Seattle,2024,2518,usd_per_month,census_acs_homes
+USA,Seattle,2025,2666,usd_per_month,census_acs_homes
+USA,Tampa,2019,1337,usd_per_month,census_acs_homes
+USA,Tampa,2021,1527,usd_per_month,census_acs_homes
+USA,Tampa,2022,1737,usd_per_month,census_acs_homes
+USA,Tampa,2023,2016,usd_per_month,census_acs_homes
+USA,Tampa,2024,2110,usd_per_month,census_acs_homes
+USA,Tampa,2025,2240,usd_per_month,census_acs_homes
+USA,Washington,2019,1930,usd_per_month,census_acs_homes
+USA,Washington,2021,2020,usd_per_month,census_acs_homes
+USA,Washington,2022,2208,usd_per_month,census_acs_homes
+USA,Washington,2023,2314,usd_per_month,census_acs_homes
+USA,Washington,2024,2472,usd_per_month,census_acs_homes
+USA,Washington,2025,2562,usd_per_month,census_acs_homes

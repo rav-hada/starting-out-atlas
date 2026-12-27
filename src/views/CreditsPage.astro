@@ -1,0 +1,57 @@
+---
+// Sources, thanks and licences on the site itself. The words live in CREDITS.md (English), in each language's own copy of it,
+// and in the two licence files; the licences are legal texts and stay as they were written.
+import Base from "../layouts/Base.astro";
+import PageFrame from "../components/PageFrame.astro";
+import type { LangCode } from "../i18n/languages";
+import { markdown } from "../i18n/markdown";
+import { pageLang } from "../i18n/server";
+import { creditsJsonLd } from "../lib/seo";
+import { Content as Credits } from "../../CREDITS.md";
+import codeLicence from "../../LICENSE?raw";
+import contentLicence from "../../LICENSE-CONTENT?raw";
+
+interface Props {
+  code: LangCode;
+}
+const L = pageLang(Astro.props.code);
+const licences = [
+  { name: L.pages.licences.code, text: codeLicence },
+  { name: L.pages.licences.content, text: contentLicence },
+];
+const title = L.pages.meta.credits.title;
+const description = L.pages.meta.credits.description;
+const jsonLd = creditsJsonLd({ L, site: Astro.site, title, description });
+---
+<Base L={L} title={title} description={description} jsonLd={jsonLd}>
+  <PageFrame L={L}>
+    <div class="credits max-w-[880px] pt-g4 text-row text-ink-muted">
+      {L.pages.creditsPage ? <Fragment set:html={markdown(L.pages.creditsPage)} /> : <Credits />}
+      {licences.map((l) => (
+        <details>
+          <summary class="font-semibold text-ink">{l.name}</summary>
+          <div class="whitespace-pre-wrap break-words pb-g3" lang={L.code === "en" ? undefined : "en"}>{l.text}</div>
+        </details>
+      ))}
+    </div>
+  </PageFrame>
+</Base>
+
+<style>
+  .credits :global(h1),
+  .credits :global(h2) { font-family: var(--font-display); color: var(--color-ink); letter-spacing: -0.02em; text-wrap: balance; }
+  .credits :global(h1) { font-size: var(--text-title); line-height: var(--text-title--line-height); font-weight: 700; letter-spacing: -0.03em; }
+  .credits :global(h2) { font-size: var(--text-result); line-height: var(--text-result--line-height); font-weight: 700; margin-top: var(--spacing-g6); margin-bottom: var(--spacing-g1); }
+  .credits :global(h3) { font-weight: 700; color: var(--color-ink); margin-top: var(--spacing-g3); }
+  .credits :global(h1 + p) { font-size: var(--text-result); line-height: var(--text-result--line-height); color: var(--color-ink); }
+  .credits :global(p),
+  .credits :global(ul) { margin-top: var(--spacing-g2); }
+  .credits :global(strong) { color: var(--color-ink); }
+  .credits :global(details) { border-top: 1px solid var(--color-hairline); overflow-wrap: anywhere; }
+  .credits :global(summary:hover) { background-color: var(--color-surface); }
+  .credits :global(details[open]) { padding-bottom: var(--spacing-g3); }
+  /* Flex, so the arrow global.css puts on every summary sits beside the title. */
+  .credits :global(summary) { display: flex; align-items: center; min-height: 48px; padding-block: 12px; cursor: pointer; }
+  /* A tap area at least 48px high and wide for every link. */
+  .credits :global(a) { display: inline-block; min-height: 48px; min-width: 48px; padding-block: 12px; color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-ink-muted); text-underline-offset: 4px; }
+</style>

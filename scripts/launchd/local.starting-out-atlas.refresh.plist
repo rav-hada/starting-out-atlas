@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Monthly data refresh for Starting Out Atlas. Ready to enable, not loaded.
+  Runs on the 8th of every month at 07:30 local time: checks how fresh every source is, and
+  downloads and rebuilds only when a source is due or overdue. Never commits, pushes or publishes.
+  Report: state/refresh/latest.md in the checkout named by WorkingDirectory.
+
+  This file holds two placeholders, for the checkout folder and the home folder. The install command
+  fills them in; run it from the checkout the job should use, after "npm run setup" there.
+
+  Enable:   sed -e "s|__PROJECT_DIR__|$PWD|g" -e "s|__HOME__|$HOME|g" scripts/launchd/local.starting-out-atlas.refresh.plist > ~/Library/LaunchAgents/local.starting-out-atlas.refresh.plist
+            launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.starting-out-atlas.refresh.plist
+  Run now:  launchctl kickstart gui/$(id -u)/local.starting-out-atlas.refresh
+  Disable:  launchctl bootout gui/$(id -u)/local.starting-out-atlas.refresh
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.starting-out-atlas.refresh</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>-lc</string>
+    <string>python3 scripts/auto_refresh.py --scheduled</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__PROJECT_DIR__</string>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Day</key>
+    <integer>8</integer>
+    <key>Hour</key>
+    <integer>7</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>__HOME__/Library/Logs/starting-out-atlas-refresh.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Library/Logs/starting-out-atlas-refresh.log</string>
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>
+

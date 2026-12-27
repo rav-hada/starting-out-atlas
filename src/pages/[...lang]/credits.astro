@@ -1,0 +1,7 @@
+---
+import { langPaths } from "../../i18n/paths";
+import CreditsPage from "../../views/CreditsPage.astro";
+
+export const getStaticPaths = langPaths;
+---
+<CreditsPage code={Astro.props.code} />

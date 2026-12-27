@@ -1,0 +1,78 @@
+---
+// Getting a job. Every number and heading comes from public/data/getting-a-job.json.
+import { dates } from "../lib/dates";
+import Base from "../layouts/Base.astro";
+import PageFrame from "../components/PageFrame.astro";
+import Details from "../components/Details.astro";
+import JobDe from "../components/islands/job.de.tsx";
+import JobEn from "../components/islands/job.en.tsx";
+import JobEs from "../components/islands/job.es.tsx";
+import JobFr from "../components/islands/job.fr.tsx";
+import JobHi from "../components/islands/job.hi.tsx";
+import JobIt from "../components/islands/job.it.tsx";
+import type { LangCode } from "../i18n/languages";
+import { pageLang, sayJob } from "../i18n/server";
+import { loadPriceChecks, loadStep } from "../lib/data";
+import { passport } from "../lib/passport";
+import { jobJsonLd } from "../lib/seo";
+import { packJob } from "../lib/slim";
+import { OPENINGS, RATES, surveyChanges } from "../lib/step1";
+import { country, sourcesFor } from "../lib/story";
+
+interface Props {
+  code: LangCode;
+}
+const L = pageLang(Astro.props.code);
+const words = L.pages.jobNotes;
+const heads = L.pages.credits;
+
+const data = loadStep("getting-a-job");
+const rates = data.comparison.filter((s) => RATES.some((r) => r.id === s.measure));
+// Publishers keep their own names; on a page in another language they are marked as English.
+const named = (sources: { name: string; url: string }[]) =>
+  sources.map((s) => ({ name: s.name, url: s.url, lang: L.code === "en" ? undefined : ("en" as const) }));
+const people = [
+  ...named(sourcesFor(data, RATES.map((r) => r.id))),
+  // The US survey starts at 16; the pipeline adds its 15-year-olds from the UN's population figures.
+  ...(rates.some((s) => s.uses_un_population) ? [{ name: L.t.unPopulationFull, url: "https://population.un.org/wpp/" }] : []),
+];
+const per = L.f.num(1000);
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+const changed = L.f.list(surveyChanges(L, data, "jobless_per_1000").map((iso) => country(L, iso).subject));
+const JOB = ["job-hunting", "your-country"];
+const about = {
+  built: data.meta.built,
+  sources: data.meta.sources.map(({ id, name, url }) => ({ id, name, url })),
+  notes: [
+    { ...dates(L, words.dates, data), tabs: ["job-hunting", "open-jobs", "your-country"] },
+    { ...words.who(per), tabs: JOB },
+    { ...words.news, tabs: ["job-hunting"] },
+    { ...words.looking, tabs: JOB },
+    { ...words.care(capital(changed)), tabs: JOB },
+    { ...words.openJobs, tabs: ["open-jobs", "your-country"] },
+    { ...words.china, tabs: JOB },
+    { ...words.neet, tabs: ["job-hunting"] },
+    { ...words.india, tabs: ["your-country"] },
+  ],
+  credits: [
+    { label: heads.people, tabs: ["job-hunting", "open-jobs", "your-country"], sources: people },
+    { label: heads.openings, tabs: ["open-jobs", "your-country"], sources: named(sourcesFor(data, [OPENINGS]).filter((s) => data.comparison.some((c) => c.measure === OPENINGS && c.comparable && c.source_ids.includes(s.id)))) },
+    { label: heads.germanyOther, tabs: ["open-jobs", "your-country"], sources: [{ name: heads.iab, url: "https://idw-online.de/en/news862774" }] },
+  ],
+};
+const packed = packJob({ data, about, passport: passport(L, data, loadStep("getting-paid"), loadPriceChecks()) }, sayJob(L));
+const title = L.pages.meta.job.title;
+const description = L.pages.meta.job.description(L.f.num(data.countries.length));
+const jsonLd = jobJsonLd({ L, site: Astro.site, title, description, data });
+---
+<Base L={L} title={title} prefetch="/getting-paid/" description={description} jsonLd={jsonLd}>
+  <PageFrame L={L} current="job">
+    {L.code === "en" && <JobEn client:load packed={packed} />}
+    {L.code === "de" && <JobDe client:load packed={packed} />}
+    {L.code === "es" && <JobEs client:load packed={packed} />}
+    {L.code === "fr" && <JobFr client:load packed={packed} />}
+    {L.code === "it" && <JobIt client:load packed={packed} />}
+    {L.code === "hi" && <JobHi client:load packed={packed} />}
+    <Details L={L} slot="details" about={about} />
+  </PageFrame>
+</Base>

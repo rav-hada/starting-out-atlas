@@ -1,0 +1,210 @@
+---
+// Getting paid. Every number and heading comes from public/data/getting-paid.json.
+import { dates } from "../lib/dates";
+import Base from "../layouts/Base.astro";
+import PageFrame from "../components/PageFrame.astro";
+import Details from "../components/Details.astro";
+import PaidDe from "../components/islands/paid.de.tsx";
+import PaidEn from "../components/islands/paid.en.tsx";
+import PaidEs from "../components/islands/paid.es.tsx";
+import PaidFr from "../components/islands/paid.fr.tsx";
+import PaidHi from "../components/islands/paid.hi.tsx";
+import PaidIt from "../components/islands/paid.it.tsx";
+import type { LangCode } from "../i18n/languages";
+import { dataText, pageLang, requireDataTexts, sayPaid } from "../i18n/server";
+import { UNIT_PREFIX } from "../lib/currency";
+import { loadHome, loadPriceChecks, loadStep } from "../lib/data";
+import { HOME, PERSON, RENT } from "../lib/example";
+import { passport } from "../lib/passport";
+import { paidJsonLd } from "../lib/seo";
+import { packPaid } from "../lib/slim";
+import { MEASURE, graded, sourceChanges } from "../lib/step3";
+import { country, nameOf, periodOf, pointAt, seriesFor, sourcesFor } from "../lib/story";
+
+interface Props {
+  code: LangCode;
+}
+const L = pageLang(Astro.props.code);
+// The build stops here, listing them, when the data brings a text this language has no words for.
+requireDataTexts(L);
+const d = (text: string) => dataText(L, text);
+const words = L.pages.paidNotes;
+const heads = L.pages.credits;
+const foot = L.pages.foot;
+const english = L.code === "en";
+
+const data = loadStep("getting-paid");
+const home = loadHome();
+const checks = loadPriceChecks();
+const changed = sourceChanges(L, data);
+/** The countries of a list, each in the form that starts a sentence. */
+const these = (isos: string[]) => L.f.list(isos.map((iso) => country(L, iso).subject));
+// Publishers keep their own names; on a page in another language they are marked as English.
+const named = (sources: { name: string; url: string }[]) => sources.map((s) => ({ name: s.name, url: s.url, lang: english ? undefined : ("en" as const) }));
+const after = (iso: string, name: string, url: string) => (english ? { name: `${nameOf(L, iso)}: ${name}`, url } : { before: `${nameOf(L, iso)}${L.f.colon} `, name, url, lang: "en" as const });
+const rentSources = sourcesFor(data, [MEASURE.rentIndex])
+  .filter((s) => s.id !== "mospi_cpi")
+  // The US office's shared entry is named after its all-items index; the rent line uses its rent index.
+  .map((s) => (s.id === "bls_cpi" ? { ...s, name: "US Bureau of Labor Statistics, CPI rent of primary residence" } : s));
+const ALL = ["pay", "inflation", "renting", "buying", "your-country"];
+/** The tabs that compare pay: the second official figure, and everything said about pay, matters on each. */
+const PAY = ["pay", "renting", "buying", "your-country"];
+const { good, gaps } = graded(checks);
+const indiaHomePending = home.countries.find((c) => c.iso3 === "IND")?.coverage.state === "pending_permission";
+const notes = [
+  { ...dates(L, words.dates, data), tabs: ALL },
+  { ...words.example({ pay: L.f.num(PERSON.pay), rent: L.f.num(RENT), home: L.f.num(HOME), share: L.f.percentOf(L.f.num(PERSON.payShare)) }), tabs: ALL },
+  { ...words.pay, tabs: PAY },
+  { ...words.twoPay, tabs: PAY },
+  { ...words.chinaIndia, tabs: PAY },
+  { ...words.living, tabs: ["pay", "inflation", "your-country"] },
+  { ...words.counts, tabs: ["inflation"] },
+  { ...words.imf({ good: L.f.num(good.length), countries: L.f.list(gaps.map((c) => nameOf(L, c.iso3))), notes: gaps.map((c) => words.imfNote(nameOf(L, c.iso3), d(c.note!))).join(" ") }), tabs: ["pay", "inflation", "your-country"] },
+  { ...words.rent, tabs: ["inflation", "renting", "your-country"] },
+  { ...words.homeYears(L.f.percentOf(L.f.num(PERSON.payShare))), tabs: ["buying", "your-country"] },
+  { ...words.same, tabs: ["renting", "buying"] },
+  { ...words.canIBuy(indiaHomePending), tabs: ["can-i-buy"] },
+  { ...words.rateUp, tabs: ["can-i-buy"] },
+  { ...words.rentOrBuy, tabs: ["can-i-buy"] },
+  ...(changed.pay.length ? [{ ...words.payCare(these(changed.pay)), tabs: PAY }] : []),
+  ...(changed.homes.length ? [{ ...words.homesCare(these(changed.homes)), tabs: ["buying", "your-country"] }] : []),
+  ...(changed.rent.length ? [{ ...words.rentCare(these(changed.rent)), tabs: ["renting", "your-country"] }] : []),
+];
+const used = new Set(home.countries.flatMap((c) => [c.rate.source_id, ...c.cities.flatMap((x) => [x.source_id, ...(x.rent ? [x.rent.source_id] : []), ...(x.costs ? [x.costs.source_id] : [])]), c.typical_pay.source_id, ...c.tax_bands.map((b) => b.source_id), ...c.take_home.map((h) => h.source_id)]));
+const credits = [
+  { label: heads.pay, tabs: PAY, sources: named(sourcesFor(data, [MEASURE.pay]).filter((s) => s.id !== "nbs_wages")) },
+  {
+    label: heads.living, tabs: ["pay", "inflation", "renting", "buying", "your-country"],
+    sources: named(sourcesFor(data, [MEASURE.cpi])),
+  },
+  { label: heads.how, tabs: ["inflation"], sources: checks.countries.map((c) => after(c.iso3, d(c.office), c.office_url)) },
+  { label: heads.secondPay, tabs: PAY, sources: checks.countries.map((c) => after(c.iso3, c.pay_check.source, c.pay_check.url)) },
+  { label: heads.homes, tabs: ["buying", "your-country"], sources: named(sourcesFor(data, [MEASURE.house])) },
+  { label: heads.loanRate, tabs: ["buying", "your-country"], sources: named(sourcesFor(data, [MEASURE.mortgageRate])) },
+  { label: heads.rent, tabs: ["renting", "your-country"], sources: named(rentSources) },
+  { label: heads.canIBuy, tabs: ["can-i-buy"], sources: named(home.meta.sources.filter((s) => used.has(s.id))) },
+  { label: heads.bankRules, tabs: ["can-i-buy"], sources: named(home.meta.sources.filter((s) => !used.has(s.id) && s.id !== "nhb_residex_2018")) },
+];
+/** The bank rules and buying costs, in the data's own words; a state or canton tax is listed once with its range. */
+const rules = home.countries.map(({ rules: all, ...c }) => ({ ...c, rules: all.filter((r) => !r.region || c.cities.some((x) => x.region === r.region)) })).map((c) => ({
+  name: nameOf(L, c.iso3),
+  rate: foot.loanRate(L.f.percentOf(L.f.num(c.rate.value)), d(c.rate.product), L.f.period(c.rate.period_label)),
+  rules: [...new Set(c.rules.map((r) => r.source))].map((source) => {
+    const v = c.rules.filter((r) => r.source === source).map((r) => r.value);
+    const unit = c.rules.find((r) => r.source === source)!.unit;
+    const [low, high] = [Math.min(...v), Math.max(...v)];
+    const range = low === high ? L.f.num(v[0]) : foot.range(L.f.num(low), L.f.num(high));
+    // The list writes francs with a plain space, which may break.
+    const amount = UNIT_PREFIX[unit] ? L.f.withSign(UNIT_PREFIX[unit].trim(), range).replace(/^CHF\u00a0/, "CHF ") : unit === "times" ? foot.times(range) : unit === "years" ? foot.years_(range) : L.f.percentOf(range);
+    return foot.rule(amount, d(source));
+  }),
+}));
+const about = {
+  notes,
+  credits,
+  sources: data.meta.sources.map(({ id, name, url }) => ({ id, name, url })),
+  secondPaySources: Object.fromEntries(checks.countries.map((c) => [c.iso3, { name: c.pay_check.source, url: c.pay_check.url }])),
+  officeSources: Object.fromEntries(checks.countries.map((c) => [c.iso3, { name: d(c.office), url: c.office_url }])),
+  built: data.meta.built,
+};
+const packed = packPaid({ data, home, checks, about, passport: passport(L, loadStep("getting-a-job"), data, checks, home.countries.map((c) => c.iso3)) }, sayPaid(L));
+/** The looks of one folded part at the foot, said once on the part: there are hundreds of elements inside. */
+const FOLD = "pb-g2 [&>summary]:flex [&>summary]:min-h-[48px] [&>summary]:w-fit [&>summary]:cursor-pointer [&>summary]:items-center [&>summary]:text-note [&>summary]:font-semibold [&>summary]:text-ink";
+// Pay after inflation by our figure and by a second official one, 2019 = 100.
+const second = checks.countries.map((c) => {
+  const pct = (x: number) => (Math.abs(x - 100) < 0.05 ? L.t.common.noChange : (x > 100 ? foot.more : foot.less)(L.f.percentOf(L.f.fixed(Math.abs(x - 100), 1))));
+  const s = seriesFor(data, MEASURE.real, c.iso3)!;
+  const p = c.pay_check;
+  // Ours over the same period as theirs where the file has it; else our newest, and each says its own.
+  const theirPeriod = periodOf({ year: 0, ...p });
+  const same = pointAt(s, theirPeriod);
+  const ourPeriod = same ? theirPeriod : periodOf(s.points.at(-1)!);
+  const counted = String(p.from_year) === String(PERSON.year) ? L.f.through(theirPeriod) : foot.years(String(p.from_year), String(p.to_year));
+  return { iso: c.iso3, name: nameOf(L, c.iso3), ours: pct((same ?? s.points.at(-1)!).value), ourPeriod: L.f.through(ourPeriod), theirs: pct(p.real_pay_index), source: p.source, url: p.url, years: counted };
+});
+// The method behind each country's figures, in the sources' own terms.
+const method = data.countries.map((c) => ({
+  name: nameOf(L, c.iso3),
+  rows: ([["pay", MEASURE.pay], ["living", MEASURE.cpi], ["homes", MEASURE.house], ["rent", MEASURE.rentIndex]] as const).map(([label, m]) => {
+    const s = seriesFor(data, m, c.iso3);
+    return { label: foot.methodRows[label], text: s ? `${d(s.national_definition)} ${d(s.adjustment)}` : foot.noComparable };
+  }),
+}));
+/** The language each office's own words are written in; the English glosses inside them stay. */
+const QUOTED: Record<string, string> = { BRA: "pt", CHE: "de", CHN: "zh", DEU: "de", FRA: "fr", ITA: "it", JPN: "ja", AUT: "de", ESP: "es", NLD: "nl", POL: "pl", PRT: "pt", SWE: "sv" };
+/** A sentence's words before and after the link inside it. */
+const around = (say: (label: string) => string) => say("\u0000").split("\u0000");
+const facts = checks.countries.map((c) => ({
+  name: nameOf(L, c.iso3),
+  lang: (QUOTED[c.iso3] ?? "en") === L.code ? undefined : (QUOTED[c.iso3] ?? "en"),
+  items: [...c.counts.map((f) => ({ ...f, side: foot.counts })), ...c.leaves_out.map((f) => ({ ...f, side: foot.leavesOut }))].map((f) => {
+    const [before, rest] = around(f.side);
+    return { before, rest, url: f.url, quote: f.quote, label: foot.inList(d(f.label)) };
+  }),
+}));
+const title = L.pages.meta.paid.title;
+const description = L.pages.meta.paid.description(L.f.num(data.countries.length));
+const jsonLd = paidJsonLd({ L, site: Astro.site, title, description, data, home, checks, usedHomeSourceIds: used });
+---
+<Base L={L} title={title} prefetch="/" description={description} jsonLd={jsonLd}>
+  <PageFrame L={L} current="pay">
+    {L.code === "en" && <PaidEn client:load packed={packed} />}
+    {L.code === "de" && <PaidDe client:load packed={packed} />}
+    {L.code === "es" && <PaidEs client:load packed={packed} />}
+    {L.code === "fr" && <PaidFr client:load packed={packed} />}
+    {L.code === "it" && <PaidIt client:load packed={packed} />}
+    {L.code === "hi" && <PaidHi client:load packed={packed} />}
+    <Details L={L} slot="details" about={about}>
+      <details class:list={[FOLD, "[&>div]:border-t [&>div]:border-hairline [&>div]:py-2 [&>div]:text-note [&>div]:text-ink-muted [&>div]:sm:grid [&>div]:sm:gap-x-4 [&>div]:sm:grid-cols-[9.625rem_13rem_minmax(0,1fr)] [&>div>p:first-child]:font-semibold [&>div>p:first-child]:text-ink [&_a]:underline [&_a]:decoration-data-base [&_a]:underline-offset-2 [&_a:hover]:text-ink"]} data-second-count>
+        <summary>{foot.second}</summary>
+        <p class="pb-2 text-note text-ink-muted">{foot.secondLine()}</p>
+        {second.map((x) => (
+          <div data-second-row>
+            <p>{x.name}</p>
+            <p>{foot.here(x.ours)} ({x.ourPeriod})</p>
+            <p>{foot.other(x.theirs, x.years)} <a href={x.url} lang={english ? undefined : "en"}>{x.source}</a></p>
+          </div>
+        ))}
+      </details>
+      <details class:list={[FOLD, "[&>article]:border-t [&>article]:border-hairline [&>article]:py-g2 [&>article]:text-note [&>article]:text-ink-muted [&>article>p:first-child]:font-semibold [&>article>p:first-child]:text-ink [&_ul]:list-disc [&_ul]:pl-4 [&_li]:[overflow-wrap:anywhere] [&_a]:text-ink [&_a]:underline [&_a]:decoration-data-base [&_a]:underline-offset-2"]} data-inflation-facts>
+        <summary>{foot.facts}</summary>
+        {facts.map((c) => (
+          <article data-inflation-fact>
+            <p>{c.name}</p>
+            <ul>
+              {c.items.map((f) => (
+                <li>{f.before}<a href={f.url}>{f.label}</a>{f.rest}{L.f.stop} {L.f.quotes[0]}<span lang={c.lang}>{f.quote}</span>{L.f.quotes[1]}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </details>
+      <details class:list={[FOLD, "[&>article]:border-t [&>article]:border-hairline [&>article]:py-g2 [&>article]:text-note [&>article]:text-ink-muted [&>article>p:first-child]:font-semibold [&>article>p:first-child]:text-ink [&_dl>div]:mt-1 [&_dl>div]:sm:grid [&_dl>div]:sm:grid-cols-[10.625rem_minmax(0,1fr)] [&_dt]:text-ink [&_dd]:[overflow-wrap:anywhere]"]} data-methodology>
+        <summary>{foot.method}</summary>
+        {method.map((m) => (
+          <article data-method-row>
+            <p>{m.name}</p>
+            <dl>
+              {m.rows.map((r) => (
+                <div>
+                  <dt>{r.label}</dt>
+                  <dd>{r.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))}
+      </details>
+      <details class:list={[FOLD, "[&>article]:border-t [&>article]:border-hairline [&>article]:py-g2 [&>article]:text-note [&>article]:text-ink-muted [&>article>p:first-child]:font-semibold [&>article>p:first-child]:text-ink [&_ul]:list-disc [&_ul]:pl-4 [&_li]:[overflow-wrap:anywhere]"]} data-home-rules>
+        <summary>{foot.rules}</summary>
+        {rules.map((c) => (
+          <article data-home-rule>
+            <p>{c.name}</p>
+            <p>{c.rate}</p>
+            <ul>{c.rules.map((r) => <li>{r}</li>)}</ul>
+          </article>
+        ))}
+      </details>
+    </Details>
+  </PageFrame>
+</Base>

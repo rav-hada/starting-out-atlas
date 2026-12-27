@@ -1,0 +1,218 @@
+{
+ "about": "Federal Tax Administration tax calculator, asked by pipeline.sources.take_home.refresh_che().",
+ "url": "https://swisstaxcalculator.estv.admin.ch/delegate/ost-integration/v1/lg-proxy/operation/c3b67379_ESTV/API_calculateDetailedTaxes",
+ "tax_year": 2026,
+ "checked": "2026-12-25",
+ "places": {
+  "ZH": {
+   "location": "Zürich, 8001",
+   "points": [
+    {
+     "gross": 0,
+     "net": 0
+    },
+    {
+     "gross": 19,
+     "net": 0
+    },
+    {
+     "gross": 29,
+     "net": 3
+    },
+    {
+     "gross": 15000,
+     "net": 13991
+    },
+    {
+     "gross": 22680,
+     "net": 20818
+    },
+    {
+     "gross": 22681,
+     "net": 20729
+    },
+    {
+     "gross": 30000,
+     "net": 26943
+    },
+    {
+     "gross": 40000,
+     "net": 35312
+    },
+    {
+     "gross": 50000,
+     "net": 43507
+    },
+    {
+     "gross": 70000,
+     "net": 59183
+    },
+    {
+     "gross": 90000,
+     "net": 74351
+    },
+    {
+     "gross": 130000,
+     "net": 102738
+    },
+    {
+     "gross": 170000,
+     "net": 129437
+    },
+    {
+     "gross": 230000,
+     "net": 166891
+    },
+    {
+     "gross": 330000,
+     "net": 225576
+    },
+    {
+     "gross": 660000,
+     "net": 414616
+    }
+   ],
+   "examples": {
+    "30000": {
+     "total_tax": 1137,
+     "GrossIncome": 30000,
+     "AIOContribution": 1590,
+     "ALVContribution": 330,
+     "NBUContribution": 120,
+     "BVGContribution": 132,
+     "NetIncome": 27828
+    },
+    "50000": {
+     "total_tax": 3293,
+     "GrossIncome": 50000,
+     "AIOContribution": 2650,
+     "ALVContribution": 550,
+     "NBUContribution": 200,
+     "BVGContribution": 824,
+     "NetIncome": 45776
+    },
+    "67000": {
+     "total_tax": 5856,
+     "GrossIncome": 67000,
+     "AIOContribution": 3551,
+     "ALVContribution": 737,
+     "NBUContribution": 268,
+     "BVGContribution": 1419,
+     "NetIncome": 61025
+    },
+    "100000": {
+     "total_tax": 12106,
+     "GrossIncome": 100000,
+     "AIOContribution": 5300,
+     "ALVContribution": 1100,
+     "NBUContribution": 400,
+     "BVGContribution": 2574,
+     "NetIncome": 90626
+    }
+   }
+  },
+  "GE": {
+   "location": "Genève, 1201",
+   "points": [
+    {
+     "gross": 0,
+     "net": 0
+    },
+    {
+     "gross": 19,
+     "net": 0
+    },
+    {
+     "gross": 29,
+     "net": 2
+    },
+    {
+     "gross": 22680,
+     "net": 21204
+    },
+    {
+     "gross": 26340,
+     "net": 24533
+    },
+    {
+     "gross": 35000,
+     "net": 31493
+    },
+    {
+     "gross": 50000,
+     "net": 42913
+    },
+    {
+     "gross": 70000,
+     "net": 57205
+    },
+    {
+     "gross": 90000,
+     "net": 71194
+    },
+    {
+     "gross": 130000,
+     "net": 97357
+    },
+    {
+     "gross": 170000,
+     "net": 122408
+    },
+    {
+     "gross": 220000,
+     "net": 152270
+    },
+    {
+     "gross": 360000,
+     "net": 231919
+    },
+    {
+     "gross": 540000,
+     "net": 331124
+    },
+    {
+     "gross": 660000,
+     "net": 396354
+    }
+   ],
+   "examples": {
+    "30000": {
+     "total_tax": 574,
+     "GrossIncome": 30000,
+     "AIOContribution": 1590,
+     "ALVContribution": 330,
+     "NBUContribution": 120,
+     "BVGContribution": 132,
+     "NetIncome": 27828
+    },
+    "50000": {
+     "total_tax": 3887,
+     "GrossIncome": 50000,
+     "AIOContribution": 2650,
+     "ALVContribution": 550,
+     "NBUContribution": 200,
+     "BVGContribution": 824,
+     "NetIncome": 45776
+    },
+    "67000": {
+     "total_tax": 7612,
+     "GrossIncome": 67000,
+     "AIOContribution": 3551,
+     "ALVContribution": 737,
+     "NBUContribution": 268,
+     "BVGContribution": 1419,
+     "NetIncome": 61025
+    },
+    "100000": {
+     "total_tax": 15791,
+     "GrossIncome": 100000,
+     "AIOContribution": 5300,
+     "ALVContribution": 1100,
+     "NBUContribution": 400,
+     "BVGContribution": 2574,
+     "NetIncome": 90626
+    }
+   }
+  }
+ }
+}

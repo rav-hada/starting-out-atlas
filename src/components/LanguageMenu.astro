@@ -1,0 +1,119 @@
+---
+// The language switch in the masthead: a plain <details> with plain links, so it works without scripts. The script below adds
+// the manners of a menu, keeps the open tab and the reader's choices, and fetches the other language before it is asked for.
+import { LANGUAGES, samePage } from "../i18n/languages";
+import type { PageLang } from "../i18n/server";
+
+interface Props {
+  L: PageLang;
+  /** False on the 404 page: every language leads to its front page. */
+  found: boolean;
+}
+const { L, found } = Astro.props;
+const rows = LANGUAGES.map((l) => ({ ...l, href: samePage(found ? Astro.url.pathname : "/", l.code) }));
+---
+<details class="relative z-40 shrink-0 justify-self-end" data-lang-menu>
+  <summary class="press group flex min-h-[48px] min-w-[48px] cursor-pointer items-center justify-center rounded-full after:!hidden" aria-label={L.t.site.languageButton(LANGUAGES.find((l) => l.code === L.code)!.name)}>
+    <span class="flex h-[36px] items-center gap-g1 rounded-full border border-hairline bg-surface px-g2 text-note font-semibold text-ink group-hover:border-data-base">
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="h-[18px] w-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9S14.500 18.400 12 21c-2.500-2.600-3.700-5.600-3.700-9S9.500 5.600 12 3Z" /></svg>
+      <span class="uppercase">{L.code}</span>
+      <svg aria-hidden="true" viewBox="0 0 12 12" class="h-[10px] w-[10px] shrink-0 [details[open]_&]:rotate-180" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 4 4 4 4-4" /></svg>
+    </span>
+  </summary>
+  <ul class="absolute right-0 top-full mt-1 w-max min-w-[180px] overflow-hidden rounded-[20px] border border-hairline bg-surface py-1 shadow-lg">
+    {rows.map((l) => (
+      <li>
+        <a href={l.href} lang={l.code} hreflang={l.code} aria-current={l.code === L.code ? "true" : undefined} class="press flex min-h-[48px] items-center px-g3 text-row text-ink hover:bg-canvas aria-[current]:font-semibold">{l.name}</a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>("[data-lang-menu]")!;
+  const button = menu.querySelector("summary")!;
+  const links = [...menu.querySelectorAll("a")];
+  const list = menu.querySelector("ul")!;
+  // The list fades up and away instead of vanishing; where less movement is asked for, it shuts at once (global.css, "The page's own chrome", opens it).
+  let closing: Animation | null = null;
+  const still = () => !list.animate || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const keepOpen = () => {
+    if (!closing) return;
+    closing.onfinish = null;
+    closing.cancel();
+    closing = null;
+    menu.removeAttribute("data-closing");
+  };
+  const close = (focus: boolean) => {
+    if (focus) button.focus();
+    if (!menu.open || closing) return;
+    if (still()) {
+      menu.open = false;
+      return;
+    }
+    menu.setAttribute("data-closing", "");
+    closing = list.animate({ opacity: [1, 0], transform: ["translateY(0)", "translateY(-4px)"] }, { duration: 120, easing: "cubic-bezier(0.4, 0, 1, 1)" });
+    closing.onfinish = () => {
+      closing = null;
+      menu.removeAttribute("data-closing");
+      menu.open = false;
+    };
+  };
+  // A press on the open button shuts it the same way.
+  button.addEventListener("click", (e) => {
+    if (menu.open && !closing) {
+      e.preventDefault();
+      close(false);
+    } else if (closing) {
+      e.preventDefault();
+      keepOpen();
+    }
+  });
+  // The open tab is the address's #part, which changes without a reload.
+  const keepTab = () => links.forEach((a) => (a.hash = location.hash));
+  keepTab();
+  addEventListener("hashchange", keepTab);
+  const fetched = new Set<string>();
+  const prefetch = () => {
+    keepTab();
+    for (const a of links) {
+      const path = a.pathname;
+      if (a.hasAttribute("aria-current") || fetched.has(path)) continue;
+      fetched.add(path);
+      document.head.append(Object.assign(document.createElement("link"), { rel: "prefetch", href: path }));
+    }
+  };
+  for (const event of ["pointerenter", "focusin", "click"]) menu.addEventListener(event, prefetch);
+  menu.addEventListener("keydown", (e) => {
+    const at = links.indexOf(document.activeElement as HTMLAnchorElement);
+    if (e.key === "Escape" && menu.open) {
+      e.preventDefault();
+      close(true);
+    } else if (e.key === "ArrowDown" || e.key === "ArrowUp" || (menu.open && (e.key === "Home" || e.key === "End"))) {
+      e.preventDefault();
+      keepOpen();
+      menu.open = true;
+      const step = e.key === "ArrowDown" ? 1 : -1;
+      const to = e.key === "Home" ? 0 : e.key === "End" ? links.length - 1 : at < 0 ? (step > 0 ? 0 : links.length - 1) : (at + step + links.length) % links.length;
+      links[to].focus();
+    }
+  });
+  document.addEventListener("pointerdown", (e) => menu.open && !menu.contains(e.target as Node) && close(false));
+  menu.addEventListener("focusout", (e) => e.relatedTarget && !menu.contains(e.relatedTarget as Node) && close(false));
+  for (const a of links)
+    a.addEventListener("click", (e) => {
+      if (a.hasAttribute("aria-current")) {
+        e.preventDefault();
+        return close(true);
+      }
+      // Opened in a new tab: this page stays as it is.
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      keepTab();
+      try {
+        localStorage.setItem("site-language", a.lang);
+      } catch {}
+      // The charts hand over what the reader has chosen and typed, so the other language starts where this one stands.
+      // Only once this page is really left: what was typed is private and stays nowhere else.
+      addEventListener("pagehide", () => dispatchEvent(new CustomEvent("site:language")), { once: true });
+    });
+</script>

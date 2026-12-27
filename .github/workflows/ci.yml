@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  workflows:
+    name: Workflow syntax (actionlint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate GitHub Actions workflows
+        run: |
+          bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash)
+          ./actionlint -color
+
+  attribution:
+    name: No AI attribution in commits
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reject AI co-author trailers
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if git log --format=%B "$BASE..$HEAD" | grep -inE '^co-authored-by:.*(claude|anthropic|openai|chatgpt|copilot|cursor|gemini)'; then
+            echo "::error::A commit carries an AI Co-Authored-By trailer. Reword it before merging."
+            exit 1
+          fi
+
+  pipeline:
+    name: Pipeline tests (pytest, offline)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Python lint (ruff)
+        run: ruff check pipeline scripts tests
+      - name: Pipeline, schema export and sanity checks
+        run: python -m pytest -n auto tests/pipeline
+
+  data:
+    name: Data integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Data truth (manifest, required fields, and what every tab prints)
+        run: npm run verify:data   # any CI host can run this one command; no network, no browser
+      - name: The country audit table is the one this data makes
+        run: git diff --exit-code reports/country-audit-table.md   # out of date: run `npm run verify:data` and commit it
+      - name: Invariants
+        if: hashFiles('tests/invariants/**') != ''
+        run: python -m pytest tests/invariants
+      - name: Two offline builds give the same bytes
+        run: python -m pytest tests/pipeline/test_idempotent.py tests/pipeline/test_adapters.py
+
+  site:
+    name: Schema check and site build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Data files match their schemas (zod)
+        run: npm run test:site
+      - name: Type check
+        run: npm run check
+      - name: Build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}   # the public address, when there is one
+        run: npm run build
+      - name: Browser gate (five screen sizes, touch and mouse)
+        run: |
+          npx playwright install --with-deps chromium webkit
+          npm run test:e2e

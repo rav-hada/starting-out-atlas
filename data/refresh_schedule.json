@@ -1,0 +1,1239 @@
+{
+  "about": "When each official source publishes, and where its newest figure lands in data/clean. scripts/auto_refresh.py reads this file to say which sources are due, overdue or manual. Cadences come from docs/sources.md and the release calendars of the offices. Months count from the end of the period a figure describes. 'covers' lists the other source ids this entry stands for; 'hand' says what a person must do when a new release needs one. 'yearly' is the month new hand-entered figures apply and 'checked' the day a person last read them: after that month the entry is due until 'checked' is moved on.",
+  "version": 1,
+  "runner": {
+    "check_day_of_month": 8,
+    "why": "Once a month, on the 8th: monthly figures for the month before are out by then, and quarterly and yearly releases are caught within weeks. The GitHub workflow and the local launchd job both run on that day."
+  },
+  "sources": [
+    {
+      "id": "worldbank",
+      "name": "World Bank, World Development Indicators (youth jobless rate, NEET share, CPI)",
+      "cadence": "annual",
+      "fetch": "api",
+      "published": "about July for the year before",
+      "due_months": 20,
+      "watch": [
+        {
+          "table": "cpi.csv",
+          "time": "year"
+        }
+      ],
+      "note": "The US CPI for 2025 is carried forward from BLS."
+    },
+    {
+      "id": "ilostat",
+      "name": "ILOSTAT (ILO): jobless, long-term jobless, NEET, pay by age",
+      "cadence": "quarterly",
+      "fetch": "api",
+      "published": "quarters through the year, as countries report; the weekly run picks them up",
+      "due_months": 22,
+      "watch": [
+        {
+          "table": "comparable_step1_job.csv",
+          "time": "year",
+          "where": {
+            "source_id": "ilostat"
+          },
+          "ignore_countries": [
+            "JPN"
+          ],
+          "by_country": true
+        }
+      ],
+      "note": "Japan's ILOSTAT 15-24 series ends in 2017; Japan comes from its own statistics bureau instead."
+    },
+    {
+      "id": "eurostat",
+      "name": "Eurostat: NEET, living with parents, population (European countries)",
+      "cadence": "annual",
+      "fetch": "api",
+      "published": "spring to autumn for the year before",
+      "due_months": 22,
+      "watch": [
+        {
+          "table": "comparable_step4_life.csv",
+          "time": "year",
+          "where": {
+            "source_id": "eurostat"
+          },
+          "by_country": true
+        }
+      ]
+    },
+    {
+      "id": "estat_japan",
+      "name": "Statistics Bureau of Japan, Labour Force Survey",
+      "cadence": "annual",
+      "fetch": "manual_code",
+      "published": "yearly averages early the next year",
+      "due_months": 16,
+      "watch": [
+        {
+          "table": "comparable_step1_job.csv",
+          "time": "year",
+          "where": {
+            "source_id": "estat_japan"
+          }
+        }
+      ],
+      "hand": "A new year needs its e-Stat file ids added in pipeline/sources/estat_japan.py and, for Japan's pay, estat_bsws.py."
+    },
+    {
+      "id": "mospi_plfs",
+      "name": "India, Periodic Labour Force Survey quarterly bulletin",
+      "cadence": "quarterly",
+      "fetch": "manual_code",
+      "published": "about six weeks after the quarter",
+      "due_months": 6,
+      "watch": [
+        {
+          "table": "comparable_step1_job.csv",
+          "time": "through",
+          "where": {
+            "source_id": "mospi_plfs"
+          }
+        }
+      ],
+      "hand": "Copy the new bulletin's ages 15-29 figures and link into data/manual/india_plfs_quarter.json."
+    },
+    {
+      "id": "oecd_wages",
+      "name": "OECD, average annual wages",
+      "cadence": "annual",
+      "fetch": "api",
+      "published": "mid-year for the year before",
+      "due_months": 20,
+      "watch": [
+        {
+          "table": "comparable_step3_paid.csv",
+          "time": "year",
+          "where": {
+            "source_id": "oecd_wages"
+          },
+          "by_country": true
+        }
+      ]
+    },
+    {
+      "id": "oecd_cpi",
+      "name": "OECD, monthly national consumer prices and actual rentals",
+      "cadence": "monthly",
+      "fetch": "api",
+      "published": "the month after",
+      "due_months": 9,
+      "watch": [
+        {
+          "table": "comparable_step3_paid.csv",
+          "time": "through",
+          "where": {
+            "source_id": "oecd_cpi"
+          }
+        }
+      ],
+      "note": "Now is the newest four quarters. The United States has no window ending in 2026: October 2025 prices were not collected.",
+      "covers": [
+        "oecd_earnings"
+      ]
+    },
+    {
+      "id": "nbs_wages",
+      "name": "China NBS, yearly wage release (urban non-private units)",
+      "cadence": "annual",
+      "fetch": "manual_code",
+      "published": "May for the year before",
+      "due_months": 19,
+      "watch": [
+        {
+          "table": "comparable_step3_paid.csv",
+          "time": "year",
+          "where": {
+            "source_id": "nbs_wages"
+          }
+        }
+      ],
+      "hand": "A new year needs its release page added in pipeline/sources/nbs_wages.py."
+    },
+    {
+      "id": "bis_rpp",
+      "name": "BIS, residential property prices",
+      "cadence": "quarterly",
+      "fetch": "api",
+      "published": "about 3 months after the quarter",
+      "due_months": 9,
+      "watch": [
+        {
+          "table": "comparable_step3_paid.csv",
+          "time": "through",
+          "where": {
+            "source_id": "bis_rpp"
+          },
+          "by_country": true
+        }
+      ]
+    },
+    {
+      "id": "rent_indices",
+      "name": "Rent price indices: BLS (USA), StatCan (CAN), ONS (GBR), Japan CPI, IBGE IPCA (BRA), MoSPI (IND)",
+      "cadence": "monthly",
+      "fetch": "api",
+      "published": "the month after",
+      "due_months": 16,
+      "watch": [
+        {
+          "table": "comparable_step3_paid.csv",
+          "time": "through",
+          "where": {
+            "measure": "rent_index_2019"
+          },
+          "by_country": true
+        }
+      ],
+      "note": "Monthly, averaged over the newest four quarters. India's 2012-base rent index ends in December 2025.",
+      "covers": [
+        "bls_cpi",
+        "ons_cpi",
+        "japan_cpi",
+        "ibge_ipca",
+        "mospi_cpi"
+      ]
+    },
+    {
+      "id": "bls_jolts",
+      "name": "US BLS, job openings (JOLTS)",
+      "cadence": "monthly",
+      "fetch": "api",
+      "published": "about 5 weeks after the month",
+      "due_months": 16,
+      "watch": [
+        {
+          "table": "comparable_step1_job.csv",
+          "time": "year",
+          "where": {
+            "source_id": "bls_jolts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "statcan_jvws",
+      "name": "Statistics Canada, job vacancies (JVWS)",
+      "cadence": "monthly",
+      "fetch": "api",
+      "published": "about 2 months after",
+      "due_months": 16,
+      "watch": [
+        {
+          "table": "comparable_step1_job.csv",
+          "time": "year",
+          "where": {
+            "source_id": "statcan_jvws"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eurostat_jvs",
+      "name": "Eurostat, job vacancy statistics",
+      "cadence": "quarterly",
+      "fetch": "api",
+      "published": "about 3 months after the quarter",
+      "due_months": 16,
+      "watch": [
+        {
+          "table": "comparable_step1_job.csv",
+          "time": "year",
+          "where": {
+            "source_id": "eurostat_jvs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ons_lfs",
+      "name": "ONS, Labour Force Survey (UK job counts) and population aged 15",
+      "cadence": "quarterly",
+      "fetch": "api",
+      "published": "about six weeks after the quarter; the population aged 15 yearly, in the middle of the next year",
+      "due_months": 8,
+      "watch": [
+        {
+          "table": "comparable_step1_job.csv",
+          "time": "through",
+          "where": {
+            "source_id": "ons_lfs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ons_vacancies",
+      "name": "ONS, vacancy survey",
+      "cadence": "monthly",
+      "fetch": "api",
+      "published": "the month after",
+      "due_months": 16,
+      "watch": [
+        {
+          "table": "comparable_step1_job.csv",
+          "time": "year",
+          "where": {
+            "source_id": "ons_vacancies"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mhlw_openings",
+      "name": "Japan MHLW, openings-to-applicants ratio (e-Stat)",
+      "cadence": "monthly",
+      "fetch": "file",
+      "published": "the month after",
+      "due_months": 16,
+      "watch": [
+        {
+          "table": "comparable_step1_job.csv",
+          "time": "year",
+          "where": {
+            "source_id": "mhlw_openings"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nyfed",
+      "name": "New York Fed, college labour market (underemployment, unemployment, graduate pay)",
+      "cadence": "quarterly",
+      "fetch": "file",
+      "published": "February, May, August, November",
+      "due_months": 6,
+      "watch": [
+        {
+          "table": "grads_us_monthly.csv",
+          "time": "date"
+        }
+      ]
+    },
+    {
+      "id": "census_ad1",
+      "name": "US Census, table AD-1 adults living with parents",
+      "cadence": "annual",
+      "fetch": "file",
+      "published": "November",
+      "due_months": 15,
+      "watch": [
+        {
+          "table": "living_with_parents.csv",
+          "time": "year",
+          "where": {
+            "source": "census_ad1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eurostat_ses",
+      "name": "Eurostat Structure of Earnings Survey (German pay by age)",
+      "cadence": "four_yearly",
+      "fetch": "api",
+      "published": "about 2 years after the survey year",
+      "due_months": 76,
+      "watch": [
+        {
+          "table": "pay.csv",
+          "time": "year",
+          "where": {
+            "source": "Eurostat annual, under 30 vs all"
+          }
+        }
+      ]
+    },
+    {
+      "id": "census_hvs",
+      "name": "US Census Bureau, Housing Vacancy Survey: median asking rent",
+      "cadence": "quarterly",
+      "fetch": "file",
+      "published": "about 1 month after the quarter",
+      "due_months": 7,
+      "watch": [
+        {
+          "table": "rent.csv",
+          "time": "date",
+          "where": {
+            "source": "census_hvs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "statcan_rent",
+      "name": "Statistics Canada 46-10-0092 rents",
+      "cadence": "quarterly",
+      "fetch": "api",
+      "published": "about 1 month after the quarter",
+      "due_months": 6,
+      "watch": [
+        {
+          "table": "rent.csv",
+          "time": "date",
+          "where": {
+            "source": "statcan"
+          }
+        }
+      ],
+      "covers": [
+        "statcan"
+      ]
+    },
+    {
+      "id": "ecb_mir",
+      "name": "ECB, German home-loan rate (Bundesbank fallback)",
+      "cadence": "monthly",
+      "fetch": "api",
+      "published": "about 5 weeks after the month",
+      "due_months": 3,
+      "watch": [
+        {
+          "table": "home_rates.csv",
+          "time": "date",
+          "where": {
+            "source_id": "ecb_mir"
+          }
+        }
+      ],
+      "covers": [
+        "bundesbank"
+      ]
+    },
+    {
+      "id": "fhfa_nmdb",
+      "name": "US Federal Housing Finance Agency: US home-loan rate",
+      "cadence": "quarterly",
+      "fetch": "file",
+      "published": "about 6 months after the quarter",
+      "due_months": 12,
+      "watch": [
+        {
+          "table": "home_rates.csv",
+          "time": "date",
+          "where": {
+            "source_id": "fhfa_nmdb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snb_rates",
+      "name": "Swiss National Bank, 10-year fixed mortgage rate",
+      "cadence": "monthly",
+      "fetch": "api",
+      "published": "the month after",
+      "due_months": 3,
+      "watch": [
+        {
+          "table": "home_rates.csv",
+          "time": "date",
+          "where": {
+            "source_id": "snb_rates"
+          }
+        }
+      ]
+    },
+    {
+      "id": "census_acs_homes",
+      "name": "US Census Bureau, American Community Survey: home values, rents, property tax and insurance by metro area",
+      "cadence": "annual",
+      "fetch": "api",
+      "published": "September for the year before",
+      "due_months": 22,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "date",
+          "where": {
+            "source_id": "census_acs_homes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "german_boards",
+      "name": "German valuation boards: North Rhine-Westphalia, Hamburg, Brandenburg, Lübeck",
+      "cadence": "annual",
+      "fetch": "file",
+      "published": "spring to summer for the year before",
+      "due_months": 20,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "date",
+          "where": {
+            "source_id": "nrw_boards"
+          }
+        }
+      ],
+      "covers": [
+        "nrw_boards",
+        "hamburg_board",
+        "brandenburg_board",
+        "luebeck_board"
+      ]
+    },
+    {
+      "id": "berlin_gaa",
+      "name": "Berlin valuation board yearly market report",
+      "cadence": "annual",
+      "fetch": "file",
+      "published": "spring",
+      "due_months": 17,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "date",
+          "where": {
+            "source_id": "berlin_gaa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "swiss_prices",
+      "name": "Zurich and Geneva city prices",
+      "cadence": "annual",
+      "fetch": "file",
+      "published": "spring for the year before",
+      "due_months": 17,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "date",
+          "where": {
+            "source_id": "zurich_sales"
+          }
+        },
+        {
+          "table": "home_prices.csv",
+          "time": "date",
+          "where": {
+            "source_id": "geneva_ocstat"
+          }
+        }
+      ],
+      "covers": [
+        "zurich_sales",
+        "geneva_ocstat"
+      ]
+    },
+    {
+      "id": "ons_families",
+      "name": "ONS, young adults living with parents",
+      "cadence": "annual",
+      "fetch": "file",
+      "published": "spring",
+      "due_months": 17,
+      "watch": [
+        {
+          "table": "comparable_step4_life.csv",
+          "time": "year",
+          "where": {
+            "source_id": "ons_families"
+          }
+        }
+      ]
+    },
+    {
+      "id": "microdata_yearly",
+      "name": "Survey microdata listed by year in code: Brazil PNAD Continua, Japan e-Stat",
+      "cadence": "annual",
+      "fetch": "manual_code",
+      "published": "PNAD May, e-Stat March",
+      "due_months": 22,
+      "watch": [
+        {
+          "table": "comparable_step2_real_job.csv",
+          "time": "year",
+          "where": {
+            "source_id": "ibge_pnadc"
+          }
+        }
+      ],
+      "note": "US CPS and Canada LFS find a new year by themselves. Brazil and Japan need the new file or table ids added.",
+      "hand": "Add the new year to YEARS in pipeline/sources/pnadc.py and the e-Stat table ids in pipeline/sources/estat_bsws.py."
+    },
+    {
+      "id": "censuses",
+      "name": "Censuses: Statistics Canada, Brazil IBGE, Japan",
+      "cadence": "five_yearly",
+      "fetch": "manual_code",
+      "published": "1 to 2 years after the census",
+      "due_months": 96,
+      "watch": [
+        {
+          "table": "overqualification_ca.csv",
+          "time": "census_year"
+        }
+      ],
+      "hand": "A new census needs its table ids added in the census fetchers in pipeline/sources/."
+    },
+    {
+      "id": "rbi_walr",
+      "name": "Reserve Bank of India, housing-loan rate (Table 9)",
+      "cadence": "monthly",
+      "fetch": "manual_file",
+      "manual_glob": "data/manual/rbi_lending_rates_*.xlsx",
+      "published": "monthly bulletin",
+      "due_months": 3,
+      "watch": [
+        {
+          "table": "home_rates.csv",
+          "time": "date",
+          "where": {
+            "source_id": "rbi_walr"
+          }
+        }
+      ],
+      "note": "The site blocks scripts; a person saves the new file.",
+      "hand": "Save the new spreadsheet as data/manual/rbi_lending_rates_YYYY-MM.xlsx and update its release link in pipeline/sources/home_rates.py."
+    },
+    {
+      "id": "nhb_residex",
+      "name": "National Housing Bank RESIDEX city prices",
+      "cadence": "quarterly",
+      "fetch": "file",
+      "published": "quarterly",
+      "due_months": 6,
+      "watch": [],
+      "note": "Read by script only when ENABLE_NHB_RESIDEX=1; off by default, so no table holds its rows."
+    },
+    {
+      "id": "deutschlandatlas_rents",
+      "name": "Deutschlandatlas, asking rents by district",
+      "cadence": "annual",
+      "fetch": "file",
+      "published": "yearly update",
+      "due_months": 22,
+      "watch": [
+        {
+          "table": "home_rents.csv",
+          "time": "date",
+          "where": {
+            "source_id": "deutschlandatlas_rents"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bfs_rents",
+      "name": "Swiss Federal Statistical Office, rents in the largest cities",
+      "cadence": "annual",
+      "fetch": "manual_code",
+      "published": "the year after next",
+      "due_months": 30,
+      "watch": [
+        {
+          "table": "home_rents.csv",
+          "time": "date",
+          "where": {
+            "source_id": "bfs_rents"
+          }
+        }
+      ],
+      "hand": "The link names one edition of the table: check for a newer one and change it in pipeline/sources/home_rents.py."
+    },
+    {
+      "id": "price_checks",
+      "name": "Second official pay counts, how inflation is made, what inflation counts",
+      "cadence": "annual",
+      "fetch": "manual_file",
+      "manual_glob": "data/manual/price_checks.json",
+      "published": "after each year's figures",
+      "due_months": 16,
+      "watch": [
+        {
+          "table": "pay_checks.csv",
+          "time": "to",
+          "ignore_countries": [
+            "IND"
+          ]
+        }
+      ],
+      "note": "Read by hand once a year. India's second count runs to 2023-24.",
+      "hand": "Read the new figures from the linked pages into data/manual/price_checks.json."
+    },
+    {
+      "id": "home_rules",
+      "name": "Lending rules, taxes and buying costs",
+      "yearly": 1, "checked": "2026-12-26", "cadence": "when_changed",
+      "fetch": "manual_code",
+      "published": "when a law or guideline changes",
+      "watch": [],
+      "hand": "Read the linked law, regulator and ministry pages again, then edit RULES in pipeline/home.py.",
+      "covers": [
+        "pra_high_lti",
+        "ehs_first_buyers",
+        "uk_buying_reform",
+        "mospi_plfs_cities",
+        "bundesbank_fsr",
+        "bafin_homes",
+        "cfpb",
+        "cfpb_toolkit",
+        "cfpb_pmi",
+        "cfpb_costs",
+        "doj_agents",
+        "bwo_rules",
+        "niti_housing",
+        "schufa"
+      ]
+    },
+    {
+      "id": "boe_rates",
+      "name": "Bank of England, UK home-loan rates by size of deposit",
+      "cadence": "monthly",
+      "fetch": "api",
+      "published": "the month after",
+      "due_months": 3,
+      "watch": [
+        {
+          "table": "home_rate_steps.csv",
+          "time": "date",
+          "where": {
+            "source_id": "boe_rates"
+          }
+        }
+      ]
+    },
+    {
+      "id": "boc_rates",
+      "name": "Bank of Canada, new home-loan rates",
+      "cadence": "monthly",
+      "fetch": "api",
+      "published": "about 6 weeks after the month",
+      "due_months": 4,
+      "watch": [
+        {
+          "table": "home_rate_steps.csv",
+          "time": "date",
+          "where": {
+            "source_id": "boc_rates"
+          }
+        }
+      ],
+      "note": "Kept for Canada; no sourced city prices yet, so Canada is not in the tool."
+    },
+    {
+      "id": "uk_hpi_ftb",
+      "name": "HM Land Registry, prices first-time buyers paid",
+      "cadence": "monthly",
+      "fetch": "file",
+      "published": "about 7 weeks after the month",
+      "due_months": 4,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "date",
+          "where": {
+            "source_id": "uk_hpi_ftb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uk_taxes",
+      "name": "UK income tax, National Insurance and purchase tax bands (GOV.UK, Wales, Scotland)",
+      "yearly": 4, "checked": "2026-12-26", "cadence": "annual",
+      "fetch": "page",
+      "published": "new rates each April",
+      "due_months": 17,
+      "watch": [
+        {
+          "table": "home_tax_bands.csv",
+          "time": "period",
+          "where": {
+            "source_id": "uk_income_tax"
+          }
+        }
+      ],
+      "hand": "Scotland's bands are read from the 2026 to 2027 budget page: a new tax year needs the new link in pipeline/sources/uk_home.py.",
+      "covers": [
+        "uk_income_tax",
+        "uk_national_insurance",
+        "uk_stamp_duty",
+        "wales_ltt",
+        "scotland_lbtt"
+      ]
+    },
+    {
+      "id": "ons_pipr",
+      "name": "ONS, Price Index of Private Rents, UK city rents",
+      "cadence": "monthly",
+      "fetch": "file",
+      "published": "the month after",
+      "due_months": 4,
+      "watch": [
+        {
+          "table": "home_rents.csv",
+          "time": "date",
+          "where": {
+            "source_id": "ons_pipr"
+          }
+        }
+      ]
+    },
+    {
+      "id": "india_income_tax",
+      "name": "India income tax bands, new regime",
+      "yearly": 4, "checked": "2026-12-26", "cadence": "when_changed",
+      "fetch": "manual_code",
+      "published": "with the Union Budget, each February",
+      "watch": [],
+      "note": "Kept by hand in pipeline/sources/india_tax.py.",
+      "hand": "Edit pipeline/sources/india_tax.py after each Union Budget."
+    },
+    {
+      "id": "geonames",
+      "name": "GeoNames, city coordinates",
+      "cadence": "when_changed",
+      "fetch": "file",
+      "published": "daily, but cities do not move",
+      "watch": []
+    },
+    {
+      "id": "mortgage_rates",
+      "name": "Home-loan rates for new loans, by country (ECB, Bank of Canada and others)",
+      "cadence": "monthly",
+      "fetch": "api",
+      "published": "1 to 3 months after the month",
+      "due_months": 6,
+      "watch": [
+        {
+          "table": "mortgage_rates.csv",
+          "time": "date",
+          "where": {}
+        }
+      ]
+    },
+    {
+      "id": "bcb_sgs",
+      "name": "Banco Central do Brasil: home-loan rate",
+      "cadence": "monthly",
+      "fetch": "api",
+      "published": "about 2 months after the month",
+      "due_months": 6,
+      "watch": [
+        {
+          "table": "mortgage_rates.csv",
+          "time": "date",
+          "where": {
+            "source_id": "bcb_sgs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pboc_mpr",
+      "name": "People's Bank of China: home-loan rate",
+      "cadence": "quarterly",
+      "fetch": "manual_code",
+      "published": "with the quarterly policy report, about six weeks after the quarter",
+      "due_months": 6,
+      "watch": [
+        {
+          "table": "mortgage_rates.csv",
+          "time": "date",
+          "where": {
+            "source_id": "pboc_mpr"
+          }
+        }
+      ],
+      "hand": "Read the newest quarter's rate from the Monetary Policy Report PDF into data/manual/pboc_mortgage_rates.json."
+    },
+    {
+      "id": "ons_ashe6",
+      "name": "UK Office for National Statistics: pay by age and by city",
+      "cadence": "annual",
+      "fetch": "file",
+      "published": "autumn, for April of that year",
+      "due_months": 18,
+      "watch": [
+        {
+          "table": "youth_pay_annual.csv",
+          "time": "year",
+          "where": {
+            "source_id": "ons_ashe6"
+          }
+        }
+      ],
+      "covers": [
+        "ons_ashe8"
+      ]
+    },
+    {
+      "id": "bls_cps_earnings",
+      "name": "US Bureau of Labor Statistics: pay of 25 to 34 year olds",
+      "cadence": "quarterly",
+      "fetch": "api",
+      "published": "early in the following year",
+      "due_months": 9,
+      "watch": [
+        {
+          "table": "youth_pay_annual.csv",
+          "time": "year",
+          "where": {
+            "source_id": "bls_cps_earnings"
+          }
+        }
+      ],
+      "note": "Yearly 25 to 34 pay, plus the newest quarter for the Can I buy? tool."
+    },
+    {
+      "id": "ba_entgelt",
+      "name": "Germany, Federal Employment Agency: pay by age",
+      "cadence": "annual",
+      "fetch": "file",
+      "published": "summer, for December before",
+      "due_months": 24,
+      "watch": [
+        {
+          "table": "youth_pay_annual.csv",
+          "time": "year",
+          "where": {
+            "source_id": "ba_entgelt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bfs_lse",
+      "name": "Swiss Earnings Structure Survey: pay under 30",
+      "cadence": "annual",
+      "fetch": "api",
+      "published": "every two years, about 18 months after",
+      "due_months": 48,
+      "watch": [
+        {
+          "table": "youth_pay_annual.csv",
+          "time": "year",
+          "where": {
+            "source_id": "bfs_lse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cbs_income",
+      "name": "Statistics Netherlands: pay by age",
+      "cadence": "annual",
+      "fetch": "api",
+      "published": "yearly",
+      "due_months": 36,
+      "watch": [
+        {
+          "table": "youth_pay_annual.csv",
+          "time": "year",
+          "where": {
+            "source_id": "cbs_income"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scb_salary",
+      "name": "Statistics Sweden: pay by age",
+      "cadence": "annual",
+      "fetch": "api",
+      "published": "spring, for the year before",
+      "due_months": 24,
+      "watch": [
+        {
+          "table": "youth_pay_annual.csv",
+          "time": "year",
+          "where": {
+            "source_id": "scb_salary"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ine_eaes",
+      "name": "Spain, INE: pay by age",
+      "cadence": "annual",
+      "fetch": "api",
+      "published": "about 18 months after the year",
+      "due_months": 36,
+      "watch": [
+        {
+          "table": "youth_pay_annual.csv",
+          "time": "year",
+          "where": {
+            "source_id": "ine_eaes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "de_tax_law_2026",
+      "name": "German tax and social insurance rules",
+      "yearly": 1, "checked": "2026-12-26", "cadence": "when_changed",
+      "fetch": "manual_code",
+      "published": "each January",
+      "due_months": null,
+      "watch": [
+        {
+          "table": "home_take_home.csv",
+          "time": "year",
+          "where": {
+            "source_id": "de_tax_law_2026"
+          }
+        }
+      ],
+      "hand": "Update the year's rates in pipeline/sources/take_home.py."
+    },
+    {
+      "id": "us_tax_2026",
+      "name": "US federal, state and city tax rules",
+      "yearly": 1, "checked": "2026-12-26", "cadence": "annual",
+      "fetch": "manual_code",
+      "published": "each January",
+      "due_months": null,
+      "watch": [
+        {
+          "table": "home_take_home.csv",
+          "time": "year",
+          "where": {
+            "source_id": "us_tax_2026"
+          }
+        }
+      ],
+      "hand": "Update data/manual/us_state_tax.json from the official pages named in it."
+    },
+    {
+      "id": "estv_tax_calculator",
+      "name": "Swiss Federal Tax Administration: tax calculator results",
+      "yearly": 1, "checked": "2026-12-26", "cadence": "annual",
+      "fetch": "manual_code",
+      "published": "early each year",
+      "due_months": null,
+      "watch": [
+        {
+          "table": "home_take_home.csv",
+          "time": "year",
+          "where": {
+            "source_id": "estv_tax_calculator"
+          }
+        }
+      ],
+      "hand": "Update data/manual/che_estv_take_home.json from the federal tax calculator."
+    },
+    {
+      "id": "scottish_income_tax",
+      "name": "GOV.UK: Scottish income tax and student loan repayment",
+      "yearly": 4, "checked": "2026-12-26", "cadence": "annual",
+      "fetch": "page",
+      "published": "each April",
+      "due_months": null,
+      "watch": [
+        {
+          "table": "home_tax_bands.csv",
+          "time": "period",
+          "where": {
+            "source_id": "scottish_income_tax"
+          }
+        }
+      ],
+      "covers": [
+        "uk_student_loans"
+      ]
+    },
+    {
+      "id": "ecb_deposit_rates",
+      "name": "Savings account rates: central banks and deposit insurer",
+      "cadence": "quarterly",
+      "fetch": "api",
+      "published": "monthly or quarterly",
+      "due_months": 9,
+      "watch": [
+        {
+          "table": "savings_returns.csv",
+          "time": "period",
+          "where": {
+            "kind": "savings_account"
+          }
+        }
+      ],
+      "covers": [
+        "boe_deposit_rates",
+        "snb_deposit_rates",
+        "rbi_deposit_rates",
+        "fdic_national_rates"
+      ]
+    },
+    {
+      "id": "bmf_fund_example",
+      "name": "Long-run savings fund return assumptions",
+      "cadence": "annual",
+      "fetch": "manual_code",
+      "published": "when the offices revise them",
+      "due_months": null,
+      "watch": [
+        {
+          "table": "savings_returns.csv",
+          "time": "period",
+          "where": {
+            "kind": "share_fund"
+          }
+        }
+      ],
+      "covers": [
+        "fca_projection_rate",
+        "philadelphia_fed_spf",
+        "estv_return_estimate",
+        "epfo_interest_rate"
+      ],
+      "hand": "Re-check each assumption in data/manual/savings_assumptions.json against its linked page."
+    },
+    {
+      "id": "india_cities",
+      "name": "India city list and map points",
+      "cadence": "when_changed",
+      "fetch": "file",
+      "published": "rarely",
+      "due_months": null,
+      "watch": []
+    },
+    {
+      "id": "india_stamp_duty",
+      "name": "India stamp duty and registration fees by state",
+      "yearly": 4, "checked": "2026-12-26", "cadence": "annual",
+      "fetch": "manual_code",
+      "published": "when a state changes them",
+      "due_months": null,
+      "watch": [
+        {
+          "table": "india_stamp_duty.csv",
+          "time": "period",
+          "where": {
+            "source_id": "india_stamp_duty"
+          }
+        }
+      ],
+      "hand": "Update data/manual/india_stamp_duty.json from the linked state pages."
+    },
+    {
+      "id": "eurostat_lci",
+      "name": "Eurostat, labour cost index: wages per hour",
+      "cadence": "quarterly",
+      "fetch": "api",
+      "published": "about 3 months after the quarter",
+      "due_months": 9,
+      "watch": [
+        {
+          "table": "comparable_step3_paid.csv",
+          "time": "through",
+          "where": {
+            "source_id": "eurostat_lci"
+          },
+          "by_country": true
+        }
+      ]
+    },
+    {
+      "id": "statat_vpi",
+      "name": "Statistics Austria and Statistics Poland, consumer prices after the OECD series stops",
+      "cadence": "monthly",
+      "fetch": "api",
+      "published": "the month after",
+      "due_months": 6,
+      "watch": [
+        {
+          "table": "comparable_step3_paid.csv",
+          "time": "through",
+          "where": {
+            "iso3": "AUT",
+            "measure": "cpi_index_2019"
+          }
+        },
+        {
+          "table": "comparable_step3_paid.csv",
+          "time": "through",
+          "where": {
+            "iso3": "POL",
+            "measure": "cpi_index_2019"
+          }
+        }
+      ],
+      "covers": [
+        "gus_cpi"
+      ]
+    },
+    {
+      "id": "bls_ces",
+      "name": "Second pay counts: US payrolls, Canada SEPH, UK average weekly earnings, Brazil PNAD Continua",
+      "cadence": "quarterly",
+      "fetch": "api",
+      "published": "1 to 3 months after the quarter",
+      "due_months": 24,
+      "watch": [
+        {
+          "table": "pay_checks.csv",
+          "time": "through",
+          "where": {
+            "iso3": "GBR"
+          }
+        }
+      ],
+      "covers": [
+        "statcan_seph",
+        "ons_awe",
+        "ibge_pnadc_pay"
+      ]
+    },
+    {
+      "id": "destatis_wage_index",
+      "name": "Destatis, quarterly nominal wage index",
+      "cadence": "quarterly",
+      "fetch": "file",
+      "published": "about 2 months after the quarter",
+      "due_months": 9,
+      "watch": [
+        {
+          "table": "comparable_step3_paid.csv",
+          "time": "through",
+          "where": {
+            "source_id": "destatis_wage_index"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mhlw_wages",
+      "name": "Japan's labour ministry, monthly labour survey, real wage index",
+      "cadence": "monthly",
+      "fetch": "api",
+      "published": "about 2 months after the month",
+      "due_months": 9,
+      "watch": [
+        {
+          "table": "pay_checks.csv",
+          "time": "through",
+          "where": {
+            "iso3": "JPN"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mospi_plfs_2024",
+      "name": "India labour force survey 2024 microdata",
+      "cadence": "annual",
+      "fetch": "manual_code",
+      "published": "yearly",
+      "due_months": null,
+      "watch": [],
+      "covers": [
+        "mospi_plfs_2025",
+        "mospi_hces_2023"
+      ],
+      "hand": "Optional: download the survey files with a free login, then run npm run refresh:local (docs/v2/india.md). It writes data/manual/mospi_summary/."
+    }
+  ]
+}

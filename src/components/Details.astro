@@ -1,0 +1,66 @@
+---
+/** Every note, credit and method of the page in one place, closed until asked for. Each chart's own part of it is behind the chart's “i”. */
+import { LINK } from "./Chart";
+import type { PageLang } from "../i18n/server";
+import { LEFT_OUT } from "../lib/feedback";
+import { FEEDBACK_ON } from "../lib/feedbackOn";
+import { leftOutName, type About } from "../lib/story";
+interface Props {
+  L: PageLang;
+  about: About;
+}
+const { L } = Astro.props;
+const { notes, credits, built } = Astro.props.about;
+const missing = L.pages.missing;
+---
+<details data-details>
+  <summary class="flex w-fit min-h-[48px] cursor-pointer items-center text-note text-ink-muted">{L.pages.method}</summary>
+  <dl class="space-y-2 pb-g2 text-note text-ink-muted [&>div]:sm:grid [&>div]:sm:grid-cols-[10.625rem_minmax(0,1fr)] [&_dt]:font-semibold [&_dt]:text-ink [&_a]:underline [&_a]:decoration-data-base [&_a]:underline-offset-2 [&_a:hover]:text-ink">
+    {notes.map((n) => (
+      <div>
+        <dt>{n.label}</dt>
+        <dd>{n.text}</dd>
+      </div>
+    ))}
+    {credits.map((c) => (
+      <div data-credit>
+        <dt>{c.label}</dt>
+        <dd class="dot-line">
+          {c.sources.map((s, i) => (
+            <Fragment>{i > 0 && <span class="dot-gap"> </span>}<span>{i > 0 && <span class="dot">· </span>}{s.before}<a href={s.url} lang={s.lang}>{s.name}</a></span></Fragment>
+          ))}
+        </dd>
+      </div>
+    ))}
+    <div>
+      <dt>{L.t.common.updated}</dt>
+      <dd>{L.f.date(built)}</dd>
+    </div>
+  </dl>
+  <slot />
+  {/* The countries tested and left out. On a phone each row stacks; the roles keep it a table there too. */}
+  <details class="pb-g2 text-note text-ink-muted" data-missing>
+    <summary class="flex w-fit min-h-[48px] cursor-pointer items-center font-semibold text-ink">{missing.title}</summary>
+    <p class="pb-2">{missing.intro}</p>
+    <table class="w-full border-collapse text-left max-sm:block" role="table">
+      <thead class="max-sm:sr-only" role="rowgroup">
+        <tr role="row">
+          <th class="w-[10.625rem] py-1 font-semibold text-ink" scope="col" role="columnheader">{missing.country}</th>
+          <th class="py-1 font-semibold text-ink" scope="col" role="columnheader">{missing.what}</th>
+          {FEEDBACK_ON && <td role="cell"></td>}
+        </tr>
+      </thead>
+      <tbody class="max-sm:block" role="rowgroup">
+        {LEFT_OUT.map((iso) => (
+          <tr class="border-t border-hairline align-top max-sm:block max-sm:pt-g2" role="row" data-missing-row={iso}>
+            <th class="font-semibold text-ink max-sm:block sm:py-[12px] sm:pr-g2" scope="row" role="rowheader">{leftOutName(L, iso)}</th>
+            <td class="max-sm:block max-sm:pt-1 sm:py-[12px] sm:pr-g2" role="cell"><p>{missing.rows[iso]}</p></td>
+            {FEEDBACK_ON && <td class="max-sm:block sm:text-right sm:whitespace-nowrap" role="cell">
+              <button type="button" aria-haspopup="dialog" aria-label={`${missing.know} ${leftOutName(L, iso)}`} data-report data-category="country_request" data-country={iso} data-place="sources" class={LINK}>{missing.know}</button>
+            </td>}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+</details>

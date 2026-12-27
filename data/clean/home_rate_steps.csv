@@ -1,0 +1,567 @@
+iso3,date,loan_share,rate_pct,product,source_id
+CAN,2019-01,80,3.77,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2019-01,95,3.69,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2019-02,80,3.71,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2019-02,95,3.65,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2019-03,80,3.61,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2019-03,95,3.57,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2019-04,80,3.4,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2019-04,95,3.36,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2019-05,80,3.26,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2019-05,95,3.21,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2019-06,80,3.12,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2019-06,95,3.08,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2019-07,80,2.96,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2019-07,95,2.94,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2019-08,80,2.9,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2019-08,95,2.86,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2019-09,80,2.85,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2019-09,95,2.8,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2019-10,80,2.85,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2019-10,95,2.8,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2019-11,80,2.9,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2019-11,95,2.82,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2019-12,80,2.94,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2019-12,95,2.88,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2020-01,80,2.97,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2020-01,95,2.91,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2020-02,80,2.96,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2020-02,95,2.9,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2020-03,80,2.78,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2020-03,95,2.71,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2020-04,80,2.71,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2020-04,95,2.65,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2020-05,80,2.69,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2020-05,95,2.62,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2020-06,80,2.6,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2020-06,95,2.5,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2020-07,80,2.46,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2020-07,95,2.36,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2020-08,80,2.26,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2020-08,95,2.19,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2020-09,80,2.15,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2020-09,95,2.09,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2020-10,80,2.05,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2020-10,95,1.99,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2020-11,80,2.0,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2020-11,95,1.96,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2020-12,80,1.97,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2020-12,95,1.94,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2021-01,80,1.96,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2021-01,95,1.92,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2021-02,80,1.94,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2021-02,95,1.91,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2021-03,80,1.96,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2021-03,95,1.91,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2021-04,80,2.03,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2021-04,95,1.95,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2021-05,80,2.11,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2021-05,95,2.03,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2021-06,80,2.14,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2021-06,95,2.06,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2021-07,80,2.28,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2021-07,95,2.17,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2021-08,80,2.31,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2021-08,95,2.21,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2021-09,80,2.33,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2021-09,95,2.18,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2021-10,80,2.22,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2021-10,95,2.12,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2021-11,80,2.35,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2021-11,95,2.23,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2021-12,80,2.51,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2021-12,95,2.38,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2022-01,80,2.61,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2022-01,95,2.52,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2022-02,80,2.81,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2022-02,95,2.71,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2022-03,80,3.02,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2022-03,95,2.88,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2022-04,80,3.26,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2022-04,95,3.14,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2022-05,80,3.41,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2022-05,95,3.31,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2022-06,80,3.7,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2022-06,95,3.56,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2022-07,80,4.05,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2022-07,95,3.97,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2022-08,80,4.44,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2022-08,95,4.35,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2022-09,80,4.8,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2022-09,95,4.61,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2022-10,80,5.01,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2022-10,95,4.85,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2022-11,80,5.17,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2022-11,95,4.97,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2022-12,80,5.22,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2022-12,95,5.06,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2023-01,80,5.2,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2023-01,95,5.02,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2023-02,80,5.09,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2023-02,95,4.88,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2023-03,80,5.11,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2023-03,95,4.84,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2023-04,80,5.08,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2023-04,95,4.89,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2023-05,80,5.04,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2023-05,95,4.77,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2023-06,80,5.12,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2023-06,95,4.83,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2023-07,80,5.31,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2023-07,95,5.02,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2023-08,80,5.46,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2023-08,95,5.2,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2023-09,80,5.69,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2023-09,95,5.35,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2023-10,80,5.79,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2023-10,95,5.54,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2023-11,80,6.0,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2023-11,95,5.64,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2023-12,80,5.96,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2023-12,95,5.52,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2024-01,80,5.67,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2024-01,95,5.27,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2024-02,80,5.57,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2024-02,95,5.07,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2024-03,80,5.51,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2024-03,95,4.99,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2024-04,80,5.3,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2024-04,95,4.92,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2024-05,80,5.34,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2024-05,95,4.9,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2024-06,80,5.21,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2024-06,95,4.86,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2024-07,80,5.15,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2024-07,95,4.82,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2024-08,80,5.11,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2024-08,95,4.73,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2024-09,80,4.93,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2024-09,95,4.52,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2024-10,80,4.82,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2024-10,95,4.39,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2024-11,80,4.68,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2024-11,95,4.28,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2024-12,80,4.61,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2024-12,95,4.21,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2025-01,80,4.59,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2025-01,95,4.29,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2025-02,80,4.61,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2025-02,95,4.25,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2025-03,80,4.52,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2025-03,95,4.13,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2025-04,80,4.3,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2025-04,95,3.98,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2025-05,80,4.24,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2025-05,95,3.92,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2025-06,80,4.25,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2025-06,95,3.92,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2025-07,80,4.27,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2025-07,95,3.95,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2025-08,80,4.31,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2025-08,95,3.99,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2025-09,80,4.37,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2025-09,95,4.05,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2025-10,80,4.4,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2025-10,95,3.97,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2025-11,80,4.26,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2025-11,95,3.94,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2025-12,80,4.31,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2025-12,95,3.97,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2026-01,80,4.33,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2026-01,95,3.94,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2026-02,80,4.31,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2026-02,95,3.89,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2026-03,80,4.22,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2026-03,95,3.96,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2026-04,80,4.17,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2026-04,95,3.95,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2026-05,80,4.3,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2026-05,95,3.96,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2026-06,80,4.35,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2026-06,95,4.01,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2026-07,80,4.49,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2026-07,95,4.05,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2026-08,80,4.58,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2026-08,95,4.12,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2026-09,80,4.67,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2026-09,95,4.17,"insured, rate fixed for 5 years or more",boc_rates
+CAN,2026-10,80,4.73,"uninsured, rate fixed for 5 years or more",boc_rates
+CAN,2026-10,95,4.29,"insured, rate fixed for 5 years or more",boc_rates
+GBR,2019-01,75,2.05,rate fixed for 5 years,boe_rates
+GBR,2019-01,95,3.64,rate fixed for 5 years,boe_rates
+GBR,2019-02,60,1.96,rate fixed for 5 years,boe_rates
+GBR,2019-02,75,2.05,rate fixed for 5 years,boe_rates
+GBR,2019-02,90,2.56,rate fixed for 5 years,boe_rates
+GBR,2019-02,95,3.6,rate fixed for 5 years,boe_rates
+GBR,2019-03,60,1.95,rate fixed for 5 years,boe_rates
+GBR,2019-03,75,2.03,rate fixed for 5 years,boe_rates
+GBR,2019-03,90,2.56,rate fixed for 5 years,boe_rates
+GBR,2019-03,95,3.57,rate fixed for 5 years,boe_rates
+GBR,2019-04,60,1.92,rate fixed for 5 years,boe_rates
+GBR,2019-04,75,2.0,rate fixed for 5 years,boe_rates
+GBR,2019-04,90,2.54,rate fixed for 5 years,boe_rates
+GBR,2019-04,95,3.46,rate fixed for 5 years,boe_rates
+GBR,2019-05,60,1.93,rate fixed for 5 years,boe_rates
+GBR,2019-05,75,1.99,rate fixed for 5 years,boe_rates
+GBR,2019-05,90,2.54,rate fixed for 5 years,boe_rates
+GBR,2019-05,95,3.46,rate fixed for 5 years,boe_rates
+GBR,2019-06,60,1.93,rate fixed for 5 years,boe_rates
+GBR,2019-06,75,1.97,rate fixed for 5 years,boe_rates
+GBR,2019-06,90,2.53,rate fixed for 5 years,boe_rates
+GBR,2019-06,95,3.44,rate fixed for 5 years,boe_rates
+GBR,2019-07,60,1.88,rate fixed for 5 years,boe_rates
+GBR,2019-07,75,1.93,rate fixed for 5 years,boe_rates
+GBR,2019-07,90,2.54,rate fixed for 5 years,boe_rates
+GBR,2019-07,95,3.39,rate fixed for 5 years,boe_rates
+GBR,2019-08,60,1.82,rate fixed for 5 years,boe_rates
+GBR,2019-08,75,1.89,rate fixed for 5 years,boe_rates
+GBR,2019-08,90,2.5,rate fixed for 5 years,boe_rates
+GBR,2019-08,95,3.39,rate fixed for 5 years,boe_rates
+GBR,2019-09,60,1.75,rate fixed for 5 years,boe_rates
+GBR,2019-09,75,1.79,rate fixed for 5 years,boe_rates
+GBR,2019-09,90,2.5,rate fixed for 5 years,boe_rates
+GBR,2019-09,95,3.37,rate fixed for 5 years,boe_rates
+GBR,2019-10,60,1.69,rate fixed for 5 years,boe_rates
+GBR,2019-10,75,1.71,rate fixed for 5 years,boe_rates
+GBR,2019-10,90,2.49,rate fixed for 5 years,boe_rates
+GBR,2019-10,95,3.38,rate fixed for 5 years,boe_rates
+GBR,2019-11,60,1.63,rate fixed for 5 years,boe_rates
+GBR,2019-11,75,1.67,rate fixed for 5 years,boe_rates
+GBR,2019-11,90,2.5,rate fixed for 5 years,boe_rates
+GBR,2019-11,95,3.37,rate fixed for 5 years,boe_rates
+GBR,2019-12,60,1.61,rate fixed for 5 years,boe_rates
+GBR,2019-12,75,1.67,rate fixed for 5 years,boe_rates
+GBR,2019-12,90,2.49,rate fixed for 5 years,boe_rates
+GBR,2019-12,95,3.37,rate fixed for 5 years,boe_rates
+GBR,2020-01,60,1.61,rate fixed for 5 years,boe_rates
+GBR,2020-01,75,1.68,rate fixed for 5 years,boe_rates
+GBR,2020-01,90,2.49,rate fixed for 5 years,boe_rates
+GBR,2020-01,95,3.34,rate fixed for 5 years,boe_rates
+GBR,2020-02,60,1.59,rate fixed for 5 years,boe_rates
+GBR,2020-02,75,1.67,rate fixed for 5 years,boe_rates
+GBR,2020-02,90,2.49,rate fixed for 5 years,boe_rates
+GBR,2020-02,95,3.28,rate fixed for 5 years,boe_rates
+GBR,2020-03,60,1.57,rate fixed for 5 years,boe_rates
+GBR,2020-03,75,1.66,rate fixed for 5 years,boe_rates
+GBR,2020-03,90,2.48,rate fixed for 5 years,boe_rates
+GBR,2020-03,95,3.29,rate fixed for 5 years,boe_rates
+GBR,2020-04,60,1.57,rate fixed for 5 years,boe_rates
+GBR,2020-04,75,1.67,rate fixed for 5 years,boe_rates
+GBR,2020-04,90,2.39,rate fixed for 5 years,boe_rates
+GBR,2020-04,95,3.39,rate fixed for 5 years,boe_rates
+GBR,2020-05,60,1.56,rate fixed for 5 years,boe_rates
+GBR,2020-05,75,1.7,rate fixed for 5 years,boe_rates
+GBR,2020-05,90,2.33,rate fixed for 5 years,boe_rates
+GBR,2020-05,95,3.49,rate fixed for 5 years,boe_rates
+GBR,2020-06,60,1.55,rate fixed for 5 years,boe_rates
+GBR,2020-06,75,1.69,rate fixed for 5 years,boe_rates
+GBR,2020-06,90,2.5,rate fixed for 5 years,boe_rates
+GBR,2020-06,95,3.77,rate fixed for 5 years,boe_rates
+GBR,2020-07,60,1.57,rate fixed for 5 years,boe_rates
+GBR,2020-07,75,1.7,rate fixed for 5 years,boe_rates
+GBR,2020-07,90,2.86,rate fixed for 5 years,boe_rates
+GBR,2020-07,95,4.04,rate fixed for 5 years,boe_rates
+GBR,2020-08,60,1.62,rate fixed for 5 years,boe_rates
+GBR,2020-08,75,1.79,rate fixed for 5 years,boe_rates
+GBR,2020-08,90,3.02,rate fixed for 5 years,boe_rates
+GBR,2020-08,95,4.07,rate fixed for 5 years,boe_rates
+GBR,2020-09,60,1.71,rate fixed for 5 years,boe_rates
+GBR,2020-09,75,1.92,rate fixed for 5 years,boe_rates
+GBR,2020-09,90,3.95,rate fixed for 5 years,boe_rates
+GBR,2020-09,95,4.23,rate fixed for 5 years,boe_rates
+GBR,2020-10,60,1.71,rate fixed for 5 years,boe_rates
+GBR,2020-10,75,2.05,rate fixed for 5 years,boe_rates
+GBR,2020-10,90,4.16,rate fixed for 5 years,boe_rates
+GBR,2020-10,95,4.21,rate fixed for 5 years,boe_rates
+GBR,2020-11,60,1.62,rate fixed for 5 years,boe_rates
+GBR,2020-11,75,2.05,rate fixed for 5 years,boe_rates
+GBR,2020-11,90,4.07,rate fixed for 5 years,boe_rates
+GBR,2020-11,95,4.37,rate fixed for 5 years,boe_rates
+GBR,2020-12,60,1.57,rate fixed for 5 years,boe_rates
+GBR,2020-12,75,2.0,rate fixed for 5 years,boe_rates
+GBR,2020-12,90,3.8,rate fixed for 5 years,boe_rates
+GBR,2020-12,95,4.37,rate fixed for 5 years,boe_rates
+GBR,2021-01,60,1.52,rate fixed for 5 years,boe_rates
+GBR,2021-01,75,1.92,rate fixed for 5 years,boe_rates
+GBR,2021-01,90,3.65,rate fixed for 5 years,boe_rates
+GBR,2021-01,95,4.41,rate fixed for 5 years,boe_rates
+GBR,2021-02,60,1.46,rate fixed for 5 years,boe_rates
+GBR,2021-02,75,1.8,rate fixed for 5 years,boe_rates
+GBR,2021-02,90,3.51,rate fixed for 5 years,boe_rates
+GBR,2021-02,95,4.41,rate fixed for 5 years,boe_rates
+GBR,2021-03,60,1.44,rate fixed for 5 years,boe_rates
+GBR,2021-03,75,1.74,rate fixed for 5 years,boe_rates
+GBR,2021-03,90,3.45,rate fixed for 5 years,boe_rates
+GBR,2021-03,95,4.3,rate fixed for 5 years,boe_rates
+GBR,2021-04,60,1.41,rate fixed for 5 years,boe_rates
+GBR,2021-04,75,1.71,rate fixed for 5 years,boe_rates
+GBR,2021-04,90,3.45,rate fixed for 5 years,boe_rates
+GBR,2021-04,95,4.11,rate fixed for 5 years,boe_rates
+GBR,2021-05,60,1.35,rate fixed for 5 years,boe_rates
+GBR,2021-05,75,1.68,rate fixed for 5 years,boe_rates
+GBR,2021-05,90,3.43,rate fixed for 5 years,boe_rates
+GBR,2021-05,95,4.02,rate fixed for 5 years,boe_rates
+GBR,2021-06,60,1.3,rate fixed for 5 years,boe_rates
+GBR,2021-06,75,1.6,rate fixed for 5 years,boe_rates
+GBR,2021-06,90,3.36,rate fixed for 5 years,boe_rates
+GBR,2021-06,95,3.91,rate fixed for 5 years,boe_rates
+GBR,2021-07,60,1.25,rate fixed for 5 years,boe_rates
+GBR,2021-07,75,1.45,rate fixed for 5 years,boe_rates
+GBR,2021-07,90,3.2,rate fixed for 5 years,boe_rates
+GBR,2021-07,95,3.77,rate fixed for 5 years,boe_rates
+GBR,2021-08,60,1.17,rate fixed for 5 years,boe_rates
+GBR,2021-08,75,1.39,rate fixed for 5 years,boe_rates
+GBR,2021-08,90,2.96,rate fixed for 5 years,boe_rates
+GBR,2021-08,95,3.63,rate fixed for 5 years,boe_rates
+GBR,2021-09,60,1.11,rate fixed for 5 years,boe_rates
+GBR,2021-09,75,1.28,rate fixed for 5 years,boe_rates
+GBR,2021-09,90,2.74,rate fixed for 5 years,boe_rates
+GBR,2021-09,95,3.46,rate fixed for 5 years,boe_rates
+GBR,2021-10,60,1.14,rate fixed for 5 years,boe_rates
+GBR,2021-10,75,1.3,rate fixed for 5 years,boe_rates
+GBR,2021-10,90,2.62,rate fixed for 5 years,boe_rates
+GBR,2021-10,95,3.28,rate fixed for 5 years,boe_rates
+GBR,2021-11,60,1.39,rate fixed for 5 years,boe_rates
+GBR,2021-11,75,1.52,rate fixed for 5 years,boe_rates
+GBR,2021-11,90,2.58,rate fixed for 5 years,boe_rates
+GBR,2021-11,95,3.2,rate fixed for 5 years,boe_rates
+GBR,2021-12,60,1.5,rate fixed for 5 years,boe_rates
+GBR,2021-12,75,1.59,rate fixed for 5 years,boe_rates
+GBR,2021-12,90,2.47,rate fixed for 5 years,boe_rates
+GBR,2021-12,95,3.11,rate fixed for 5 years,boe_rates
+GBR,2022-01,60,1.54,rate fixed for 5 years,boe_rates
+GBR,2022-01,75,1.63,rate fixed for 5 years,boe_rates
+GBR,2022-01,90,2.41,rate fixed for 5 years,boe_rates
+GBR,2022-01,95,3.07,rate fixed for 5 years,boe_rates
+GBR,2022-02,60,1.74,rate fixed for 5 years,boe_rates
+GBR,2022-02,75,1.79,rate fixed for 5 years,boe_rates
+GBR,2022-02,90,2.42,rate fixed for 5 years,boe_rates
+GBR,2022-02,95,3.05,rate fixed for 5 years,boe_rates
+GBR,2022-03,60,2.03,rate fixed for 5 years,boe_rates
+GBR,2022-03,75,2.11,rate fixed for 5 years,boe_rates
+GBR,2022-03,90,2.56,rate fixed for 5 years,boe_rates
+GBR,2022-03,95,3.08,rate fixed for 5 years,boe_rates
+GBR,2022-04,60,2.29,rate fixed for 5 years,boe_rates
+GBR,2022-04,75,2.35,rate fixed for 5 years,boe_rates
+GBR,2022-04,90,2.67,rate fixed for 5 years,boe_rates
+GBR,2022-04,95,3.11,rate fixed for 5 years,boe_rates
+GBR,2022-05,60,2.54,rate fixed for 5 years,boe_rates
+GBR,2022-05,75,2.62,rate fixed for 5 years,boe_rates
+GBR,2022-05,90,2.86,rate fixed for 5 years,boe_rates
+GBR,2022-05,95,3.26,rate fixed for 5 years,boe_rates
+GBR,2022-06,60,2.87,rate fixed for 5 years,boe_rates
+GBR,2022-06,75,2.9,rate fixed for 5 years,boe_rates
+GBR,2022-06,90,3.18,rate fixed for 5 years,boe_rates
+GBR,2022-06,95,3.51,rate fixed for 5 years,boe_rates
+GBR,2022-07,60,3.32,rate fixed for 5 years,boe_rates
+GBR,2022-07,75,3.43,rate fixed for 5 years,boe_rates
+GBR,2022-07,90,3.66,rate fixed for 5 years,boe_rates
+GBR,2022-07,95,4.0,rate fixed for 5 years,boe_rates
+GBR,2022-08,60,3.49,rate fixed for 5 years,boe_rates
+GBR,2022-08,75,3.61,rate fixed for 5 years,boe_rates
+GBR,2022-08,90,3.8,rate fixed for 5 years,boe_rates
+GBR,2022-08,95,4.17,rate fixed for 5 years,boe_rates
+GBR,2022-09,60,3.87,rate fixed for 5 years,boe_rates
+GBR,2022-09,75,3.97,rate fixed for 5 years,boe_rates
+GBR,2022-09,90,4.16,rate fixed for 5 years,boe_rates
+GBR,2022-09,95,4.54,rate fixed for 5 years,boe_rates
+GBR,2022-10,60,5.52,rate fixed for 5 years,boe_rates
+GBR,2022-10,75,5.61,rate fixed for 5 years,boe_rates
+GBR,2022-10,90,5.8,rate fixed for 5 years,boe_rates
+GBR,2022-10,95,6.12,rate fixed for 5 years,boe_rates
+GBR,2022-11,60,5.5,rate fixed for 5 years,boe_rates
+GBR,2022-11,75,5.5,rate fixed for 5 years,boe_rates
+GBR,2022-11,90,5.84,rate fixed for 5 years,boe_rates
+GBR,2022-11,95,6.2,rate fixed for 5 years,boe_rates
+GBR,2022-12,60,4.98,rate fixed for 5 years,boe_rates
+GBR,2022-12,75,5.05,rate fixed for 5 years,boe_rates
+GBR,2022-12,90,5.41,rate fixed for 5 years,boe_rates
+GBR,2022-12,95,5.87,rate fixed for 5 years,boe_rates
+GBR,2023-01,60,4.62,rate fixed for 5 years,boe_rates
+GBR,2023-01,75,4.66,rate fixed for 5 years,boe_rates
+GBR,2023-01,90,5.06,rate fixed for 5 years,boe_rates
+GBR,2023-01,95,5.56,rate fixed for 5 years,boe_rates
+GBR,2023-02,60,4.34,rate fixed for 5 years,boe_rates
+GBR,2023-02,75,4.36,rate fixed for 5 years,boe_rates
+GBR,2023-02,90,4.73,rate fixed for 5 years,boe_rates
+GBR,2023-02,95,5.31,rate fixed for 5 years,boe_rates
+GBR,2023-03,60,4.22,rate fixed for 5 years,boe_rates
+GBR,2023-03,75,4.26,rate fixed for 5 years,boe_rates
+GBR,2023-03,90,4.66,rate fixed for 5 years,boe_rates
+GBR,2023-03,95,5.19,rate fixed for 5 years,boe_rates
+GBR,2023-04,60,4.11,rate fixed for 5 years,boe_rates
+GBR,2023-04,75,4.16,rate fixed for 5 years,boe_rates
+GBR,2023-04,90,4.57,rate fixed for 5 years,boe_rates
+GBR,2023-04,95,5.08,rate fixed for 5 years,boe_rates
+GBR,2023-05,60,4.23,rate fixed for 5 years,boe_rates
+GBR,2023-05,75,4.28,rate fixed for 5 years,boe_rates
+GBR,2023-05,90,4.62,rate fixed for 5 years,boe_rates
+GBR,2023-05,95,5.15,rate fixed for 5 years,boe_rates
+GBR,2023-06,60,4.93,rate fixed for 5 years,boe_rates
+GBR,2023-06,75,4.95,rate fixed for 5 years,boe_rates
+GBR,2023-06,90,5.2,rate fixed for 5 years,boe_rates
+GBR,2023-06,95,5.7,rate fixed for 5 years,boe_rates
+GBR,2023-07,60,5.74,rate fixed for 5 years,boe_rates
+GBR,2023-07,75,5.71,rate fixed for 5 years,boe_rates
+GBR,2023-07,90,5.87,rate fixed for 5 years,boe_rates
+GBR,2023-07,95,6.26,rate fixed for 5 years,boe_rates
+GBR,2023-08,60,5.55,rate fixed for 5 years,boe_rates
+GBR,2023-08,75,5.53,rate fixed for 5 years,boe_rates
+GBR,2023-08,90,5.82,rate fixed for 5 years,boe_rates
+GBR,2023-08,95,6.27,rate fixed for 5 years,boe_rates
+GBR,2023-09,60,5.27,rate fixed for 5 years,boe_rates
+GBR,2023-09,75,5.24,rate fixed for 5 years,boe_rates
+GBR,2023-09,90,5.62,rate fixed for 5 years,boe_rates
+GBR,2023-09,95,6.01,rate fixed for 5 years,boe_rates
+GBR,2023-10,60,5.03,rate fixed for 5 years,boe_rates
+GBR,2023-10,75,5.02,rate fixed for 5 years,boe_rates
+GBR,2023-10,90,5.38,rate fixed for 5 years,boe_rates
+GBR,2023-10,95,5.87,rate fixed for 5 years,boe_rates
+GBR,2023-11,60,4.85,rate fixed for 5 years,boe_rates
+GBR,2023-11,75,4.89,rate fixed for 5 years,boe_rates
+GBR,2023-11,90,5.18,rate fixed for 5 years,boe_rates
+GBR,2023-11,95,5.71,rate fixed for 5 years,boe_rates
+GBR,2023-12,60,4.62,rate fixed for 5 years,boe_rates
+GBR,2023-12,75,4.68,rate fixed for 5 years,boe_rates
+GBR,2023-12,90,5.01,rate fixed for 5 years,boe_rates
+GBR,2023-12,95,5.52,rate fixed for 5 years,boe_rates
+GBR,2024-01,60,4.35,rate fixed for 5 years,boe_rates
+GBR,2024-01,75,4.43,rate fixed for 5 years,boe_rates
+GBR,2024-01,90,4.84,rate fixed for 5 years,boe_rates
+GBR,2024-01,95,5.24,rate fixed for 5 years,boe_rates
+GBR,2024-02,60,4.27,rate fixed for 5 years,boe_rates
+GBR,2024-02,75,4.41,rate fixed for 5 years,boe_rates
+GBR,2024-02,90,4.7,rate fixed for 5 years,boe_rates
+GBR,2024-02,95,5.16,rate fixed for 5 years,boe_rates
+GBR,2024-03,60,4.43,rate fixed for 5 years,boe_rates
+GBR,2024-03,75,4.53,rate fixed for 5 years,boe_rates
+GBR,2024-03,90,4.85,rate fixed for 5 years,boe_rates
+GBR,2024-03,95,5.3,rate fixed for 5 years,boe_rates
+GBR,2024-04,60,4.38,rate fixed for 5 years,boe_rates
+GBR,2024-04,75,4.51,rate fixed for 5 years,boe_rates
+GBR,2024-04,90,4.91,rate fixed for 5 years,boe_rates
+GBR,2024-04,95,5.34,rate fixed for 5 years,boe_rates
+GBR,2024-05,60,4.54,rate fixed for 5 years,boe_rates
+GBR,2024-05,75,4.66,rate fixed for 5 years,boe_rates
+GBR,2024-05,90,5.07,rate fixed for 5 years,boe_rates
+GBR,2024-05,95,5.48,rate fixed for 5 years,boe_rates
+GBR,2024-06,60,4.5,rate fixed for 5 years,boe_rates
+GBR,2024-06,75,4.64,rate fixed for 5 years,boe_rates
+GBR,2024-06,90,5.07,rate fixed for 5 years,boe_rates
+GBR,2024-06,95,5.47,rate fixed for 5 years,boe_rates
+GBR,2024-07,60,4.32,rate fixed for 5 years,boe_rates
+GBR,2024-07,75,4.49,rate fixed for 5 years,boe_rates
+GBR,2024-07,90,5.01,rate fixed for 5 years,boe_rates
+GBR,2024-07,95,5.43,rate fixed for 5 years,boe_rates
+GBR,2024-08,60,4.1,rate fixed for 5 years,boe_rates
+GBR,2024-08,75,4.33,rate fixed for 5 years,boe_rates
+GBR,2024-08,90,4.88,rate fixed for 5 years,boe_rates
+GBR,2024-08,95,5.33,rate fixed for 5 years,boe_rates
+GBR,2024-09,60,3.93,rate fixed for 5 years,boe_rates
+GBR,2024-09,75,4.09,rate fixed for 5 years,boe_rates
+GBR,2024-09,90,4.73,rate fixed for 5 years,boe_rates
+GBR,2024-09,95,5.23,rate fixed for 5 years,boe_rates
+GBR,2024-10,60,3.94,rate fixed for 5 years,boe_rates
+GBR,2024-10,75,4.06,rate fixed for 5 years,boe_rates
+GBR,2024-10,90,4.69,rate fixed for 5 years,boe_rates
+GBR,2024-10,95,5.14,rate fixed for 5 years,boe_rates
+GBR,2024-11,60,4.18,rate fixed for 5 years,boe_rates
+GBR,2024-11,75,4.29,rate fixed for 5 years,boe_rates
+GBR,2024-11,90,4.8,rate fixed for 5 years,boe_rates
+GBR,2024-11,95,5.24,rate fixed for 5 years,boe_rates
+GBR,2024-12,60,4.23,rate fixed for 5 years,boe_rates
+GBR,2024-12,75,4.37,rate fixed for 5 years,boe_rates
+GBR,2024-12,90,4.8,rate fixed for 5 years,boe_rates
+GBR,2024-12,95,5.24,rate fixed for 5 years,boe_rates
+GBR,2025-01,60,4.22,rate fixed for 5 years,boe_rates
+GBR,2025-01,75,4.37,rate fixed for 5 years,boe_rates
+GBR,2025-01,90,4.8,rate fixed for 5 years,boe_rates
+GBR,2025-01,95,5.25,rate fixed for 5 years,boe_rates
+GBR,2025-02,60,4.24,rate fixed for 5 years,boe_rates
+GBR,2025-02,75,4.38,rate fixed for 5 years,boe_rates
+GBR,2025-02,90,4.81,rate fixed for 5 years,boe_rates
+GBR,2025-02,95,5.26,rate fixed for 5 years,boe_rates
+GBR,2025-03,60,4.17,rate fixed for 5 years,boe_rates
+GBR,2025-03,75,4.32,rate fixed for 5 years,boe_rates
+GBR,2025-03,90,4.71,rate fixed for 5 years,boe_rates
+GBR,2025-03,95,5.12,rate fixed for 5 years,boe_rates
+GBR,2025-04,60,4.15,rate fixed for 5 years,boe_rates
+GBR,2025-04,75,4.29,rate fixed for 5 years,boe_rates
+GBR,2025-04,90,4.66,rate fixed for 5 years,boe_rates
+GBR,2025-04,95,5.04,rate fixed for 5 years,boe_rates
+GBR,2025-05,60,4.04,rate fixed for 5 years,boe_rates
+GBR,2025-05,75,4.19,rate fixed for 5 years,boe_rates
+GBR,2025-05,90,4.57,rate fixed for 5 years,boe_rates
+GBR,2025-05,95,4.95,rate fixed for 5 years,boe_rates
+GBR,2025-06,60,4.12,rate fixed for 5 years,boe_rates
+GBR,2025-06,75,4.26,rate fixed for 5 years,boe_rates
+GBR,2025-06,90,4.58,rate fixed for 5 years,boe_rates
+GBR,2025-06,95,4.96,rate fixed for 5 years,boe_rates
+GBR,2025-07,60,4.03,rate fixed for 5 years,boe_rates
+GBR,2025-07,75,4.15,rate fixed for 5 years,boe_rates
+GBR,2025-07,90,4.5,rate fixed for 5 years,boe_rates
+GBR,2025-07,95,4.88,rate fixed for 5 years,boe_rates
+GBR,2025-08,60,4.03,rate fixed for 5 years,boe_rates
+GBR,2025-08,75,4.11,rate fixed for 5 years,boe_rates
+GBR,2025-08,90,4.43,rate fixed for 5 years,boe_rates
+GBR,2025-08,95,4.86,rate fixed for 5 years,boe_rates
+GBR,2025-09,60,4.07,rate fixed for 5 years,boe_rates
+GBR,2025-09,75,4.16,rate fixed for 5 years,boe_rates
+GBR,2025-09,90,4.51,rate fixed for 5 years,boe_rates
+GBR,2025-09,95,4.9,rate fixed for 5 years,boe_rates
+GBR,2025-10,60,4.08,rate fixed for 5 years,boe_rates
+GBR,2025-10,75,4.17,rate fixed for 5 years,boe_rates
+GBR,2025-10,90,4.49,rate fixed for 5 years,boe_rates
+GBR,2025-10,95,4.88,rate fixed for 5 years,boe_rates
+GBR,2025-11,60,3.95,rate fixed for 5 years,boe_rates
+GBR,2025-11,75,4.06,rate fixed for 5 years,boe_rates
+GBR,2025-11,90,4.41,rate fixed for 5 years,boe_rates
+GBR,2025-11,95,4.81,rate fixed for 5 years,boe_rates
+GBR,2025-12,60,3.87,rate fixed for 5 years,boe_rates
+GBR,2025-12,75,3.99,rate fixed for 5 years,boe_rates
+GBR,2025-12,90,4.35,rate fixed for 5 years,boe_rates
+GBR,2025-12,95,4.75,rate fixed for 5 years,boe_rates
+GBR,2026-01,60,3.82,rate fixed for 5 years,boe_rates
+GBR,2026-01,75,3.94,rate fixed for 5 years,boe_rates
+GBR,2026-01,90,4.3,rate fixed for 5 years,boe_rates
+GBR,2026-01,95,4.73,rate fixed for 5 years,boe_rates
+GBR,2026-02,60,3.89,rate fixed for 5 years,boe_rates
+GBR,2026-02,75,4.0,rate fixed for 5 years,boe_rates
+GBR,2026-02,90,4.32,rate fixed for 5 years,boe_rates
+GBR,2026-02,95,4.77,rate fixed for 5 years,boe_rates
+GBR,2026-03,60,4.32,rate fixed for 5 years,boe_rates
+GBR,2026-03,75,4.42,rate fixed for 5 years,boe_rates
+GBR,2026-03,90,4.72,rate fixed for 5 years,boe_rates
+GBR,2026-03,95,5.12,rate fixed for 5 years,boe_rates
+GBR,2026-04,60,4.9,rate fixed for 5 years,boe_rates
+GBR,2026-04,75,4.96,rate fixed for 5 years,boe_rates
+GBR,2026-04,90,5.2,rate fixed for 5 years,boe_rates
+GBR,2026-04,95,5.61,rate fixed for 5 years,boe_rates
+GBR,2026-05,60,4.69,rate fixed for 5 years,boe_rates
+GBR,2026-05,75,4.77,rate fixed for 5 years,boe_rates
+GBR,2026-05,90,5.08,rate fixed for 5 years,boe_rates
+GBR,2026-05,95,5.42,rate fixed for 5 years,boe_rates
+GBR,2026-06,60,4.52,rate fixed for 5 years,boe_rates
+GBR,2026-06,75,4.62,rate fixed for 5 years,boe_rates
+GBR,2026-06,90,4.93,rate fixed for 5 years,boe_rates
+GBR,2026-06,95,5.31,rate fixed for 5 years,boe_rates
+GBR,2026-07,60,4.49,rate fixed for 5 years,boe_rates
+GBR,2026-07,75,4.6,rate fixed for 5 years,boe_rates
+GBR,2026-07,90,4.85,rate fixed for 5 years,boe_rates
+GBR,2026-07,95,5.29,rate fixed for 5 years,boe_rates
+GBR,2026-08,60,4.62,rate fixed for 5 years,boe_rates
+GBR,2026-08,75,4.8,rate fixed for 5 years,boe_rates
+GBR,2026-08,90,4.95,rate fixed for 5 years,boe_rates
+GBR,2026-08,95,5.36,rate fixed for 5 years,boe_rates
+GBR,2026-09,60,4.84,rate fixed for 5 years,boe_rates
+GBR,2026-09,75,5.0,rate fixed for 5 years,boe_rates
+GBR,2026-09,90,5.17,rate fixed for 5 years,boe_rates
+GBR,2026-09,95,5.55,rate fixed for 5 years,boe_rates
+GBR,2026-10,60,5.08,rate fixed for 5 years,boe_rates
+GBR,2026-10,75,5.2,rate fixed for 5 years,boe_rates
+GBR,2026-10,90,5.38,rate fixed for 5 years,boe_rates
+GBR,2026-10,95,5.78,rate fixed for 5 years,boe_rates
+GBR,2026-11,60,5.01,rate fixed for 5 years,boe_rates
+GBR,2026-11,75,5.17,rate fixed for 5 years,boe_rates
+GBR,2026-11,90,5.34,rate fixed for 5 years,boe_rates
+GBR,2026-11,95,5.73,rate fixed for 5 years,boe_rates

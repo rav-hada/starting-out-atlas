@@ -1,0 +1,2970 @@
+{
+ "adapters": [
+  {
+   "id": "ba_entgelt:annual",
+   "table": "youth_pay_annual",
+   "countries": [
+    "DEU"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 14,
+   "newest": "2025",
+   "max_age_months": 24,
+   "breaks": [],
+   "sha256": "f30d3b46f0f3b2cf879929e0300dbaa02b8ba0d0e4ea1764518c2c82cb8b6eb6"
+  },
+  {
+   "id": "ba_entgelt:home_pay",
+   "table": "home_pay",
+   "countries": [
+    "DEU"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 14,
+   "newest": "2025-12",
+   "max_age_months": 24,
+   "breaks": [],
+   "sha256": "2c78511d0c97ed2ed87e80a83cb6f775a41cf79dcd17be6ae4d0626538ae0218"
+  },
+  {
+   "id": "bcb_sgs:mortgage_bra",
+   "table": "mortgage_rates",
+   "countries": [
+    "BRA"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 94,
+   "newest": "2026-10",
+   "max_age_months": 4,
+   "breaks": [],
+   "sha256": "a5d780b710b1258580a0075638a632010a022e908aacb05888ba8c417ae81c1b"
+  },
+  {
+   "id": "berlin_gaa",
+   "table": "home_prices",
+   "countries": [
+    "DEU"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 1,
+   "newest": "2025",
+   "max_age_months": 17,
+   "breaks": [],
+   "sha256": "d06393d31b879690168829991b48277263ef65cbbfece06df0221cfb19e4e787"
+  },
+  {
+   "id": "bfs_lse:annual",
+   "table": "youth_pay_annual",
+   "countries": [
+    "CHE"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 4,
+   "newest": "2024",
+   "max_age_months": 36,
+   "breaks": [],
+   "sha256": "ca84103e7d29376b1f17a91faa5f97c90f3d65fd0bebb3c1d101914a901fcbd5"
+  },
+  {
+   "id": "bfs_lse:home_pay",
+   "table": "home_pay",
+   "countries": [
+    "CHE"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 4,
+   "newest": "2024",
+   "max_age_months": 36,
+   "breaks": [],
+   "sha256": "613a6c5405d02484ce46d4b10211cd29bc4ef81590042b2ef0ecab745c91da39"
+  },
+  {
+   "id": "bfs_rents",
+   "table": "home_rents",
+   "countries": [
+    "CHE"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 2,
+   "newest": "2024",
+   "max_age_months": 30,
+   "breaks": [],
+   "sha256": "2eedd2223dcec56217c8d0fa1c0992ac8c15e3e1dca4bba942bd67ce93a0e84f"
+  },
+  {
+   "id": "bls_cps_earnings:annual",
+   "table": "youth_pay_annual",
+   "countries": [
+    "USA"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 7,
+   "newest": "2025",
+   "max_age_months": 24,
+   "breaks": [],
+   "sha256": "a0eec02062125921e5e40b735cf3a1d74e76df33cc6c5c3326930871b04e157f"
+  },
+  {
+   "id": "bls_cps_earnings:home_pay",
+   "table": "home_pay",
+   "countries": [
+    "USA"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 8,
+   "newest": "2026-Q3",
+   "max_age_months": 24,
+   "breaks": [],
+   "sha256": "2906f7615bfa683f99064f1680dc7acf10fcf0464de1f180a327e11f2a961488"
+  },
+  {
+   "id": "bmf_fund_example:share_fund",
+   "table": "savings_returns",
+   "countries": [
+    "CHE",
+    "DEU",
+    "GBR",
+    "IND",
+    "USA"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 5,
+   "newest": "2026",
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": "612dbee590f9ff7c964ff99ce2512d08629150e5c80ab340ee2d0a3c09484dea"
+  },
+  {
+   "id": "boc_rates",
+   "table": "home_rates",
+   "countries": [
+    "CAN"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 94,
+   "newest": "2026-10",
+   "max_age_months": 4,
+   "breaks": [],
+   "sha256": "3398e169c930a6091bde0f09b57dc72b7d1afa615d5d26f7f29cf3049625cd43"
+  },
+  {
+   "id": "boc_rates:by_loan_share",
+   "table": "home_rate_steps",
+   "countries": [
+    "CAN"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 188,
+   "newest": "2026-10",
+   "max_age_months": 4,
+   "breaks": [],
+   "sha256": "a689fb42c00154f72e843119439e66d571ee145e71da6c708bbbccfb4425487e"
+  },
+  {
+   "id": "boc_rates:mortgage_can",
+   "table": "mortgage_rates",
+   "countries": [
+    "CAN"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 94,
+   "newest": "2026-10",
+   "max_age_months": 4,
+   "breaks": [],
+   "sha256": "0466b2b37671381a910be17177eb97e469d7712c7ed57b8edff8fcd5595d30d7"
+  },
+  {
+   "id": "boe_rates",
+   "table": "home_rates",
+   "countries": [
+    "GBR"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 95,
+   "newest": "2026-11",
+   "max_age_months": 3,
+   "breaks": [],
+   "sha256": "efcc3b9481c2b2fc07a3069b12f08fd62631e285c758408e37073c0982b8a812"
+  },
+  {
+   "id": "boe_rates:by_loan_share",
+   "table": "home_rate_steps",
+   "countries": [
+    "GBR"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 378,
+   "newest": "2026-11",
+   "max_age_months": 3,
+   "breaks": [],
+   "sha256": "486d70fc0f93760440484de46ef6c38597ed16a8772143bf8c312096319584ee"
+  },
+  {
+   "id": "boe_rates:mortgage_gbr",
+   "table": "mortgage_rates",
+   "countries": [
+    "GBR"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 104,
+   "newest": "2026-11",
+   "max_age_months": 3,
+   "breaks": [],
+   "sha256": "bad2a68cf8ab6a94e209c3db69de6d09d3899bbd7db1000a5b8f647cee868585"
+  },
+  {
+   "id": "cbs_income:annual",
+   "table": "youth_pay_annual",
+   "countries": [
+    "NLD"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 6,
+   "newest": "2024",
+   "max_age_months": 36,
+   "breaks": [],
+   "sha256": "5b2d22c76bdf3f156e5f4fbb9b6473df2900c9f58cbf8858429b506ad1afc2ea"
+  },
+  {
+   "id": "cbs_income:home_pay",
+   "table": "home_pay",
+   "countries": [
+    "NLD"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 6,
+   "newest": "2024",
+   "max_age_months": 36,
+   "breaks": [],
+   "sha256": "417e7ca79716307440b3c1dc777f74a002875793da30e6be797f7cc33d582f7e"
+  },
+  {
+   "id": "census_acs_homes:costs",
+   "table": "home_us_costs",
+   "countries": [
+    "USA"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 30,
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": [],
+   "sha256": "63608662fd21c6784fc9b95c67949ecdbdd52f6e735b9d6e28bffd4c06d03fed"
+  },
+  {
+   "id": "census_acs_homes:home_pay",
+   "table": "home_pay",
+   "countries": [
+    "USA"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 60,
+   "newest": "2025",
+   "max_age_months": 24,
+   "breaks": [],
+   "sha256": "28c25ecf4918dd3f412c488a6cc6aedcd7b24a594a11f6ecbfb8c4200353af56"
+  },
+  {
+   "id": "census_acs_homes:prices",
+   "table": "home_prices",
+   "countries": [
+    "USA"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 180,
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": [],
+   "sha256": "ee7ceebd798cab05b8f3b456e2b74d36f9b920ce28b75364ec3b64ddb4e42910"
+  },
+  {
+   "id": "census_acs_homes:rents",
+   "table": "home_rents",
+   "countries": [
+    "USA"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 180,
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": [],
+   "sha256": "ed29a66a658aa9211bed37b17a2365293f2a89598ac5c6324ea679d18f3280a0"
+  },
+  {
+   "id": "de_tax_law_2026:take_home",
+   "table": "home_take_home",
+   "countries": [
+    "DEU"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 17,
+   "newest": "2026",
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": "f12485c20fb92dea7d85b882bae188554f12c60b7793d0eca65029d90f37022d"
+  },
+  {
+   "id": "deutschlandatlas_rents",
+   "table": "home_rents",
+   "countries": [
+    "DEU"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 7,
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": [],
+   "sha256": "0870fb940572049caf0a112f74b5c50b5b1485cb28dfb7dd3793f5edf2d2ed20"
+  },
+  {
+   "id": "ecb_deposit_rates:savings_account",
+   "table": "savings_returns",
+   "countries": [
+    "CHE",
+    "DEU",
+    "GBR",
+    "IND",
+    "USA"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 5,
+   "newest": "2026-12",
+   "max_age_months": 6,
+   "breaks": [],
+   "sha256": "eb30d2d1031bbb385fba94d1b80f033a222c2b1799136801a106ede2a8779a24"
+  },
+  {
+   "id": "ecb_mir",
+   "table": "home_rates",
+   "countries": [
+    "DEU"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 94,
+   "newest": "2026-10",
+   "max_age_months": 3,
+   "breaks": [],
+   "sha256": "67ec45a89b018685d84f73d628f1378a7a688c977b902a8dde1a155e5d0b3827"
+  },
+  {
+   "id": "ecb_mir:mortgage_aut",
+   "table": "mortgage_rates",
+   "countries": [
+    "AUT"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 94,
+   "newest": "2026-10",
+   "max_age_months": 4,
+   "breaks": [],
+   "sha256": "f05e525f224a1ea9d03188b79e631b251005622d850db9c9f08c372583d7a2ff"
+  },
+  {
+   "id": "ecb_mir:mortgage_deu",
+   "table": "mortgage_rates",
+   "countries": [
+    "DEU"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 94,
+   "newest": "2026-10",
+   "max_age_months": 4,
+   "breaks": [],
+   "sha256": "0d2566cebfe91e6e0cd6d143d37896476ad717a8677c0b26c85006d652ccd900"
+  },
+  {
+   "id": "ecb_mir:mortgage_esp",
+   "table": "mortgage_rates",
+   "countries": [
+    "ESP"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 94,
+   "newest": "2026-10",
+   "max_age_months": 4,
+   "breaks": [],
+   "sha256": "a653781ac1c3e4b892255bde036f663ea673fef2e53efe5aeb4b0a0db2151fd0"
+  },
+  {
+   "id": "ecb_mir:mortgage_fra",
+   "table": "mortgage_rates",
+   "countries": [
+    "FRA"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 94,
+   "newest": "2026-10",
+   "max_age_months": 4,
+   "breaks": [],
+   "sha256": "2bbb61a40016c8ae67ee309ba24c52a5fd3f7d8fe4f42c13780f501c5c08ee07"
+  },
+  {
+   "id": "ecb_mir:mortgage_irl",
+   "table": "mortgage_rates",
+   "countries": [
+    "IRL"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 94,
+   "newest": "2026-10",
+   "max_age_months": 4,
+   "breaks": [],
+   "sha256": "7dee9d3fa740ea34901405fabbab37bcc83ab2e82e3afa692e2aeda98ed6888f"
+  },
+  {
+   "id": "ecb_mir:mortgage_ita",
+   "table": "mortgage_rates",
+   "countries": [
+    "ITA"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 94,
+   "newest": "2026-10",
+   "max_age_months": 4,
+   "breaks": [],
+   "sha256": "c618276dcfd088139cbb2f88e771e5673e93ec1cf00227416938bd802c1f668e"
+  },
+  {
+   "id": "ecb_mir:mortgage_nld",
+   "table": "mortgage_rates",
+   "countries": [
+    "NLD"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 94,
+   "newest": "2026-10",
+   "max_age_months": 4,
+   "breaks": [],
+   "sha256": "6b65a8bae952582046e53572c6b2b372253d09c443ece8fbd7cea26b5fde7f51"
+  },
+  {
+   "id": "ecb_mir:mortgage_pol",
+   "table": "mortgage_rates",
+   "countries": [
+    "POL"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 94,
+   "newest": "2026-10",
+   "max_age_months": 4,
+   "breaks": [],
+   "sha256": "4267a178b5755df93063a6ee291ea166d6da295566543bef068d70c8dd5bf58d"
+  },
+  {
+   "id": "ecb_mir:mortgage_prt",
+   "table": "mortgage_rates",
+   "countries": [
+    "PRT"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 94,
+   "newest": "2026-10",
+   "max_age_months": 4,
+   "breaks": [],
+   "sha256": "8576b10cf06c6222649329d619d9fa6715a94c55c426bf470d8f1c85d37c131e"
+  },
+  {
+   "id": "ecb_mir:mortgage_swe",
+   "table": "mortgage_rates",
+   "countries": [
+    "SWE"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 94,
+   "newest": "2026-10",
+   "max_age_months": 4,
+   "breaks": [],
+   "sha256": "9e98c32c208dce09563162d1d05197d98d4202bd779c2a868cd1e326caba400f"
+  },
+  {
+   "id": "estat_bsws:annual",
+   "table": "youth_pay_annual",
+   "countries": [
+    "JPN"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 7,
+   "newest": "2025",
+   "max_age_months": 24,
+   "breaks": [
+    {
+     "iso3": "JPN",
+     "period": "2020",
+     "what": "new estimation method; the 2019 figure here is the ministry's own re-working of 2019 on it",
+     "spliced": true
+    }
+   ],
+   "sha256": "fbb451b335966863c05ece83d8551854dd4ecbfcbb5b9946807a63e771f310d5"
+  },
+  {
+   "id": "estat_bsws:home_pay",
+   "table": "home_pay",
+   "countries": [
+    "JPN"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 7,
+   "newest": "2025",
+   "max_age_months": 24,
+   "breaks": [
+    {
+     "iso3": "JPN",
+     "period": "2020",
+     "what": "new estimation method; the 2019 figure here is the ministry's own re-working of 2019 on it",
+     "spliced": true
+    }
+   ],
+   "sha256": "8e1287545c0c0bb304553041885d94cb5e3d10418ccce4455753d4551c5d3b6f"
+  },
+  {
+   "id": "estv_tax_calculator:take_home",
+   "table": "home_take_home",
+   "countries": [
+    "CHE"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 47,
+   "newest": "2026",
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": "7bdd5c9bb0091018992350541bc20fb95a5d9f87e84cd4b1a56d692e08205d60"
+  },
+  {
+   "id": "fhfa_nmdb",
+   "table": "home_rates",
+   "countries": [
+    "USA"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 29,
+   "newest": "2026-03",
+   "max_age_months": 12,
+   "breaks": [],
+   "sha256": "936914f5ab7af1084c4bf99d175c07e412ae45f1876360ff6c5c0302ad5240ee"
+  },
+  {
+   "id": "fhfa_nmdb:mortgage_usa",
+   "table": "mortgage_rates",
+   "countries": [
+    "USA"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 29,
+   "newest": "2026-03",
+   "max_age_months": 12,
+   "breaks": [],
+   "sha256": "7e684c84f437b3d6008035c07aeb7b5ed98b1d70be267c3fda65f7544facad3e"
+  },
+  {
+   "id": "geonames",
+   "table": "home_places",
+   "countries": [
+    "CHE",
+    "DEU",
+    "GBR",
+    "IND",
+    "USA"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 113,
+   "newest": null,
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": "7c6277f1749af1db2364ca04223753020fab52fccea294e55819f6b081fcedc7"
+  },
+  {
+   "id": "german_boards",
+   "table": "home_prices",
+   "countries": [
+    "DEU"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 11,
+   "newest": "2025",
+   "max_age_months": 20,
+   "breaks": [],
+   "sha256": "a8a18c66f26067bd733bc57d7ece7db2ef2577394d3578c10b9fb13054b013fd"
+  },
+  {
+   "id": "home_rules",
+   "table": "home_rules",
+   "countries": [
+    "CHE",
+    "DEU",
+    "GBR",
+    "IND",
+    "USA"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 70,
+   "newest": null,
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": "d6dabcca00fee1160543dc61693dca0734df686bd12129e1f8803a8080c87a36"
+  },
+  {
+   "id": "india_cities",
+   "table": "home_cities",
+   "countries": [
+    "IND"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 50,
+   "newest": null,
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": "08801991690e8c60550c287faf6949ddffefd22eaf924ba21e976dc012c79c98"
+  },
+  {
+   "id": "india_income_tax",
+   "table": "home_tax_bands",
+   "countries": [
+    "IND"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 10,
+   "newest": "2025-26",
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": "5158f39b83db02968479da893b458714f78080498ce7600ad9a328a29c4d7a5d"
+  },
+  {
+   "id": "india_stamp_duty",
+   "table": "india_stamp_duty",
+   "countries": [
+    "IND"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 49,
+   "newest": null,
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": "e2039620f3e51d931675e3f3f1429f0a07f1350f301df3ee67f162ddc8d82eae"
+  },
+  {
+   "id": "ine_eaes:annual",
+   "table": "youth_pay_annual",
+   "countries": [
+    "ESP"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 6,
+   "newest": "2024",
+   "max_age_months": 36,
+   "breaks": [],
+   "sha256": "5a7dbfb9edb7a83bd00b2c03e59c28f04de615840ca3a71287ab358c9de2c28b"
+  },
+  {
+   "id": "ine_eaes:home_pay",
+   "table": "home_pay",
+   "countries": [
+    "ESP"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 6,
+   "newest": "2024",
+   "max_age_months": 36,
+   "breaks": [],
+   "sha256": "e388b3b69bf17c7e6c0fb31547aeda709fac186b5443caf8582c7003f02ff35d"
+  },
+  {
+   "id": "mospi_hces_2023:home_rents_region",
+   "table": "home_rents_region",
+   "countries": [
+    "IND"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 0,
+   "newest": null,
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": null,
+   "status": "waiting for files"
+  },
+  {
+   "id": "mospi_plfs_2024:home_pay",
+   "table": "home_pay",
+   "countries": [
+    "IND"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 0,
+   "newest": null,
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": null,
+   "status": "waiting for files"
+  },
+  {
+   "id": "mospi_plfs_2024:home_pay_region",
+   "table": "home_pay_region",
+   "countries": [
+    "IND"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 0,
+   "newest": null,
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": null,
+   "status": "waiting for files"
+  },
+  {
+   "id": "mospi_plfs_2025:home_pay",
+   "table": "home_pay",
+   "countries": [
+    "IND"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 0,
+   "newest": null,
+   "max_age_months": null,
+   "breaks": [
+    {
+     "iso3": "IND",
+     "period": "2025",
+     "what": "the labour force survey was redesigned in January 2025 (new sample, monthly rounds): 2025 is not compared with 2024 or earlier",
+     "spliced": false
+    }
+   ],
+   "sha256": null,
+   "status": "waiting for files"
+  },
+  {
+   "id": "mospi_plfs_2025:home_pay_region",
+   "table": "home_pay_region",
+   "countries": [
+    "IND"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 0,
+   "newest": null,
+   "max_age_months": null,
+   "breaks": [
+    {
+     "iso3": "IND",
+     "period": "2025",
+     "what": "the labour force survey was redesigned in January 2025 (new sample, monthly rounds): 2025 is not compared with 2024 or earlier",
+     "spliced": false
+    }
+   ],
+   "sha256": null,
+   "status": "waiting for files"
+  },
+  {
+   "id": "nhb_residex",
+   "table": "home_prices",
+   "countries": [
+    "IND"
+   ],
+   "enabled": false,
+   "switch": "ENABLE_NHB_RESIDEX",
+   "rows": 0,
+   "newest": null,
+   "max_age_months": 9,
+   "breaks": [
+    {
+     "iso3": "IND",
+     "period": "2025-Q2",
+     "what": "RESIDEX starts a new base (2024-25). The bank's 2017-18 base, which holds 2019, is not linked to it.",
+     "spliced": false
+    }
+   ],
+   "sha256": null
+  },
+  {
+   "id": "ons_ashe6:annual",
+   "table": "youth_pay_annual",
+   "countries": [
+    "GBR"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 8,
+   "newest": "2026",
+   "max_age_months": 24,
+   "breaks": [
+    {
+     "iso3": "GBR",
+     "period": "2021",
+     "what": "new occupation classification (SOC 2020) used in weighting; ONS published 2021 on both the old and the new one. 2020 and 2021 include furloughed staff",
+     "spliced": true
+    }
+   ],
+   "sha256": "d85a228b719df5224f1b2ba61a462c8e7e3c4287b506cf1412d37702d93c6ec4"
+  },
+  {
+   "id": "ons_ashe6:home_pay",
+   "table": "home_pay",
+   "countries": [
+    "GBR"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 8,
+   "newest": "2026-04",
+   "max_age_months": 24,
+   "breaks": [
+    {
+     "iso3": "GBR",
+     "period": "2021",
+     "what": "new occupation classification (SOC 2020) used in weighting; ONS published 2021 on both the old and the new one. 2020 and 2021 include furloughed staff",
+     "spliced": true
+    }
+   ],
+   "sha256": "a8eb6d757e8d7f43c486487a4ba6961764f44a1bde1c08aa15d5985d643af6ac"
+  },
+  {
+   "id": "ons_ashe8:home_pay",
+   "table": "home_pay",
+   "countries": [
+    "GBR"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 48,
+   "newest": "2025-04",
+   "max_age_months": 24,
+   "breaks": [],
+   "sha256": "d471594f5ff4372ed20b749bd6226c23e7b587c34863c38065ea3a5087bdd528"
+  },
+  {
+   "id": "ons_pipr",
+   "table": "home_rents",
+   "countries": [
+    "GBR"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 24,
+   "newest": "2026-11",
+   "max_age_months": 4,
+   "breaks": [],
+   "sha256": "3e9faf8dcf92e40f1d073a2720f55451d14c1d38f9f8162da00cd6991d74f1a1"
+  },
+  {
+   "id": "pboc_mpr:mortgage_chn",
+   "table": "mortgage_rates",
+   "countries": [
+    "CHN"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 31,
+   "newest": "2026-09",
+   "max_age_months": 8,
+   "breaks": [],
+   "sha256": "6c170512d615c95ccc75f6ae1dcd2b47c125eb22cce78b290ded711ef1405a64"
+  },
+  {
+   "id": "rbi_walr",
+   "table": "home_rates",
+   "countries": [
+    "IND"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 79,
+   "newest": "2026-10",
+   "max_age_months": 3,
+   "breaks": [],
+   "sha256": "a16487561bb1f8621c8119acbfc1b44b9358fa2ecadf7fc5fcc6c1a5048a9b50"
+  },
+  {
+   "id": "rbi_walr:mortgage_ind",
+   "table": "mortgage_rates",
+   "countries": [
+    "IND"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 79,
+   "newest": "2026-10",
+   "max_age_months": 5,
+   "breaks": [
+    {
+     "iso3": "IND",
+     "period": "2021-05",
+     "what": "April 2020 to April 2021 covers domestic banks only; all scheduled commercial banks otherwise",
+     "spliced": false
+    }
+   ],
+   "sha256": "e687fdd456eeeb96e4b24d36e99296c3d233f1ee9da54a433a6440c548b20241"
+  },
+  {
+   "id": "scb_salary:annual",
+   "table": "youth_pay_annual",
+   "countries": [
+    "SWE"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 7,
+   "newest": "2025",
+   "max_age_months": 24,
+   "breaks": [
+    {
+     "iso3": "SWE",
+     "period": "2023",
+     "what": "new table: the survey's upper age limit rose from 66 to 68, which does not touch ages 25 to 34",
+     "spliced": true
+    }
+   ],
+   "sha256": "cfff918d24a99aa04da696085aae10089a8371f521315125421c01dcb5118ee7"
+  },
+  {
+   "id": "scb_salary:home_pay",
+   "table": "home_pay",
+   "countries": [
+    "SWE"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 7,
+   "newest": "2025",
+   "max_age_months": 24,
+   "breaks": [
+    {
+     "iso3": "SWE",
+     "period": "2023",
+     "what": "new table: the survey's upper age limit rose from 66 to 68, which does not touch ages 25 to 34",
+     "spliced": true
+    }
+   ],
+   "sha256": "ef2e45a3227daf63484af7454221d4a10d04857cb0209798be163a7e0383c67b"
+  },
+  {
+   "id": "scottish_income_tax:uk_more_tax",
+   "table": "home_tax_bands",
+   "countries": [
+    "GBR"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 14,
+   "newest": "2026-27",
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": "82064f45e34f8f9488ff1df1eed68cd05d3980f8895436996139b989fd198614"
+  },
+  {
+   "id": "snb_rates",
+   "table": "home_rates",
+   "countries": [
+    "CHE"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 94,
+   "newest": "2026-10",
+   "max_age_months": 3,
+   "breaks": [],
+   "sha256": "91e13877c57ba708e913fb044b11ecc302487496dac6b9530f8c62fed3e47c82"
+  },
+  {
+   "id": "snb_rates:mortgage_che",
+   "table": "mortgage_rates",
+   "countries": [
+    "CHE"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 94,
+   "newest": "2026-10",
+   "max_age_months": 4,
+   "breaks": [],
+   "sha256": "6f7d7fc2bdb3cdecf7fac2982b55d370d550a7320cc6663c2352f0750fbcd0aa"
+  },
+  {
+   "id": "swiss_prices",
+   "table": "home_prices",
+   "countries": [
+    "CHE"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 14,
+   "newest": "2025",
+   "max_age_months": 17,
+   "breaks": [],
+   "sha256": "f3169e0695b45a9357d4eb1f8817e57c69e189f0d169d46b60d5123ff42f6c75"
+  },
+  {
+   "id": "uk_hpi_ftb",
+   "table": "home_prices",
+   "countries": [
+    "GBR"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 2256,
+   "newest": "2026-10",
+   "max_age_months": 4,
+   "breaks": [],
+   "sha256": "862e6fb7a17b8b7b044d0f0ded2cae20eaf44bc9b5aacd64976cc5695d143bc5"
+  },
+  {
+   "id": "uk_taxes",
+   "table": "home_tax_bands",
+   "countries": [
+    "GBR"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 31,
+   "newest": "2026-27",
+   "max_age_months": 17,
+   "breaks": [],
+   "sha256": "7cf5e8423399a7faf84bce17a325fc7453e2ff0ed66cafbe998cc7713d904691"
+  },
+  {
+   "id": "us_tax_2026:take_home",
+   "table": "home_take_home",
+   "countries": [
+    "USA"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 344,
+   "newest": "2026",
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": "f8150d2ac7e6566e707d38afffc33ec0788ae07382b2684fb7ecb6853ebc45af"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "ad1",
+   "source": "census_ad1",
+   "countries": [
+    "USA"
+   ],
+   "newest": "2026",
+   "max_age_months": 15,
+   "breaks": []
+  },
+  {
+   "id": "all_rate",
+   "source": "worldbank",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 20,
+   "breaks": []
+  },
+  {
+   "id": "at_cpi",
+   "source": "statat_vpi",
+   "countries": [
+    "AUT"
+   ],
+   "newest": "2026-11",
+   "max_age_months": 4,
+   "breaks": []
+  },
+  {
+   "id": "br_census",
+   "source": "ibge_census",
+   "countries": [
+    "BRA"
+   ],
+   "newest": "2022",
+   "max_age_months": 96,
+   "breaks": []
+  },
+  {
+   "id": "br_rent_index",
+   "source": "ibge_ipca",
+   "countries": [
+    "BRA"
+   ],
+   "newest": "2026-11",
+   "max_age_months": 4,
+   "breaks": []
+  },
+  {
+   "id": "ca_duration",
+   "source": "statcan",
+   "countries": [
+    "CAN"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "ca_duration_months",
+   "source": "statcan",
+   "countries": [
+    "CAN"
+   ],
+   "newest": "2026-11",
+   "max_age_months": 6,
+   "breaks": []
+  },
+  {
+   "id": "ca_living",
+   "source": "statcan",
+   "countries": [
+    "CAN"
+   ],
+   "newest": "2021",
+   "max_age_months": 96,
+   "breaks": []
+  },
+  {
+   "id": "ca_overqual",
+   "source": "statcan",
+   "countries": [
+    "CAN"
+   ],
+   "newest": "2021",
+   "max_age_months": 96,
+   "breaks": []
+  },
+  {
+   "id": "ca_parents",
+   "source": "statcan",
+   "countries": [
+    "CAN"
+   ],
+   "newest": "2021",
+   "max_age_months": 96,
+   "breaks": []
+  },
+  {
+   "id": "ca_rent",
+   "source": "statcan",
+   "countries": [
+    "CAN"
+   ],
+   "newest": "2026-07",
+   "max_age_months": 6,
+   "breaks": []
+  },
+  {
+   "id": "ca_rent_index",
+   "source": "statcan",
+   "countries": [
+    "CAN"
+   ],
+   "newest": "2026-11",
+   "max_age_months": 4,
+   "breaks": []
+  },
+  {
+   "id": "cpi_de",
+   "source": "oecd_earnings",
+   "countries": [
+    "DEU"
+   ],
+   "newest": "2026-11",
+   "max_age_months": 20,
+   "breaks": []
+  },
+  {
+   "id": "cpi_monthly",
+   "source": "oecd_cpi",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2026-11",
+   "max_age_months": 16,
+   "breaks": []
+  },
+  {
+   "id": "cpi_u",
+   "source": "bls_cpi",
+   "countries": [
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 16,
+   "breaks": []
+  },
+  {
+   "id": "cpi_wb",
+   "source": "worldbank",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 20,
+   "breaks": []
+  },
+  {
+   "id": "cps",
+   "source": "census_cps",
+   "countries": [
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": [
+    {
+     "iso3": "USA",
+     "period": "2020",
+     "what": "New Census occupation list",
+     "spliced": false
+    }
+   ]
+  },
+  {
+   "id": "de_pay",
+   "source": "destatis_earnings",
+   "countries": [
+    "DEU"
+   ],
+   "newest": "2026",
+   "max_age_months": null,
+   "breaks": [
+    {
+     "iso3": "DEU",
+     "period": "2022",
+     "what": "Structure of Earnings Survey replaced by the Earnings Survey",
+     "spliced": false
+    }
+   ]
+  },
+  {
+   "id": "de_wage_index",
+   "source": "destatis_wage_index",
+   "countries": [
+    "DEU"
+   ],
+   "newest": "2026-Q3",
+   "max_age_months": 9,
+   "breaks": [
+    {
+     "iso3": "DEU",
+     "period": "2022",
+     "what": "Destatis joined the old and new earnings survey with the ten-year average rate of change",
+     "spliced": true
+    }
+   ]
+  },
+  {
+   "id": "dfe",
+   "source": "dfe_glms",
+   "countries": [
+    "GBR"
+   ],
+   "newest": "2024",
+   "max_age_months": null,
+   "breaks": []
+  },
+  {
+   "id": "duration",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "eurostat_breaks",
+   "source": "eurostat",
+   "countries": [
+    "AUT",
+    "CHE",
+    "DEU",
+    "ESP",
+    "FRA",
+    "IRL",
+    "ITA",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE"
+   ],
+   "newest": null,
+   "max_age_months": null,
+   "breaks": []
+  },
+  {
+   "id": "eurostat_long_counts",
+   "source": "eurostat",
+   "countries": [
+    "AUT",
+    "CHE",
+    "DEU",
+    "ESP",
+    "FRA",
+    "IRL",
+    "ITA",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE"
+   ],
+   "newest": "2026-Q3",
+   "max_age_months": 12,
+   "breaks": []
+  },
+  {
+   "id": "eurostat_long_share",
+   "source": "eurostat",
+   "countries": [
+    "AUT",
+    "CHE",
+    "DEU",
+    "ESP",
+    "FRA",
+    "IRL",
+    "ITA",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE"
+   ],
+   "newest": "2026-Q3",
+   "max_age_months": 12,
+   "breaks": []
+  },
+  {
+   "id": "eurostat_neet",
+   "source": "eurostat",
+   "countries": [
+    "AUT",
+    "CHE",
+    "DEU",
+    "ESP",
+    "FRA",
+    "IRL",
+    "ITA",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "eurostat_neet_q",
+   "source": "eurostat",
+   "countries": [
+    "AUT",
+    "CHE",
+    "DEU",
+    "ESP",
+    "FRA",
+    "IRL",
+    "ITA",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE"
+   ],
+   "newest": "2026-Q3",
+   "max_age_months": 12,
+   "breaks": []
+  },
+  {
+   "id": "gb_youth_pay",
+   "source": "ons_ashe6",
+   "countries": [
+    "GBR"
+   ],
+   "newest": "2026",
+   "max_age_months": 24,
+   "breaks": [
+    {
+     "iso3": "GBR",
+     "period": "2021",
+     "what": "new occupation classification (SOC 2020) used in weighting; ONS published 2021 on both the old and the new one. 2020 and 2021 include furloughed staff",
+     "spliced": true
+    }
+   ]
+  },
+  {
+   "id": "hourly_pay",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": [
+    {
+     "iso3": "PRT",
+     "period": "2021",
+     "what": "Labour force survey redesigned (Eurostat flags it, the ILO pay table does not)",
+     "spliced": false
+    },
+    {
+     "iso3": "IND",
+     "period": "2025",
+     "what": "New PLFS sample design (MoSPI press note, 14 May 2025)",
+     "spliced": false
+    }
+   ]
+  },
+  {
+   "id": "house_prices",
+   "source": "bis_rpp",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2026-Q3",
+   "max_age_months": 9,
+   "breaks": [
+    {
+     "iso3": "CAN",
+     "period": "2022",
+     "what": "BIS links the price index to the MLS index",
+     "spliced": true
+    },
+    {
+     "iso3": "IND",
+     "period": "2022",
+     "what": "BIS links 10 cities to 18 cities (second quarter)",
+     "spliced": true
+    }
+   ]
+  },
+  {
+   "id": "ie_rent_index",
+   "source": "eurostat",
+   "countries": [
+    "AUT",
+    "IRL",
+    "ITA",
+    "POL"
+   ],
+   "newest": "2026-11",
+   "max_age_months": 4,
+   "breaks": []
+  },
+  {
+   "id": "ilo_duration",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "ilo_edu_jobless",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": [
+    {
+     "iso3": "AUT",
+     "period": "2022",
+     "what": "ILO education tables switch to the older ISCED-97 levels",
+     "spliced": false
+    }
+   ]
+  },
+  {
+   "id": "ilo_edu_occupation",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": [
+    {
+     "iso3": "AUT",
+     "period": "2022",
+     "what": "ILO education tables switch to the older ISCED-97 levels",
+     "spliced": false
+    }
+   ]
+  },
+  {
+   "id": "ilo_model_neet",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2029",
+   "max_age_months": null,
+   "breaks": []
+  },
+  {
+   "id": "ilo_model_unemployed",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2029",
+   "max_age_months": null,
+   "breaks": []
+  },
+  {
+   "id": "ilo_neet",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "ilo_population",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "ilo_population_25_34",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "ilo_q_duration",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2026-Q3",
+   "max_age_months": 16,
+   "breaks": []
+  },
+  {
+   "id": "ilo_q_neet",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2026-Q3",
+   "max_age_months": 16,
+   "breaks": []
+  },
+  {
+   "id": "ilo_q_population",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2026-Q3",
+   "max_age_months": 16,
+   "breaks": []
+  },
+  {
+   "id": "ilo_q_unemployed",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2026-Q3",
+   "max_age_months": 16,
+   "breaks": [
+    {
+     "iso3": "JPN",
+     "period": "2018",
+     "what": "Job search window goes from the past week to the past month",
+     "spliced": false
+    },
+    {
+     "iso3": "IND",
+     "period": "2025",
+     "what": "New PLFS sample design (MoSPI press note, 14 May 2025)",
+     "spliced": false
+    }
+   ]
+  },
+  {
+   "id": "ilo_un_pop",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2030",
+   "max_age_months": null,
+   "breaks": []
+  },
+  {
+   "id": "ilo_unemployed",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": [
+    {
+     "iso3": "JPN",
+     "period": "2018",
+     "what": "Job search window goes from the past week to the past month",
+     "spliced": false
+    },
+    {
+     "iso3": "IND",
+     "period": "2025",
+     "what": "New PLFS sample design (MoSPI press note, 14 May 2025)",
+     "spliced": false
+    }
+   ]
+  },
+  {
+   "id": "ilo_unemployed_25_34",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "ilo_unemployed_all",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "in_cpi",
+   "source": "mospi_cpi",
+   "countries": [
+    "IND"
+   ],
+   "newest": "2026-11",
+   "max_age_months": 4,
+   "breaks": []
+  },
+  {
+   "id": "in_rent_index",
+   "source": "mospi_cpi",
+   "countries": [
+    "IND"
+   ],
+   "newest": "2025-12",
+   "max_age_months": 16,
+   "breaks": []
+  },
+  {
+   "id": "job_openings",
+   "source": "bls_jolts",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2026-11",
+   "max_age_months": 16,
+   "breaks": [
+    {
+     "iso3": "SWE",
+     "period": "2024",
+     "what": "Eurostat flags a break in the vacancy series (jvs_q_r21)",
+     "spliced": false
+    }
+   ]
+  },
+  {
+   "id": "jp_census",
+   "source": "estat_census",
+   "countries": [
+    "JPN"
+   ],
+   "newest": "2025",
+   "max_age_months": 96,
+   "breaks": []
+  },
+  {
+   "id": "jp_ess",
+   "source": "estat_jp",
+   "countries": [
+    "JPN"
+   ],
+   "newest": "2022",
+   "max_age_months": 96,
+   "breaks": []
+  },
+  {
+   "id": "jp_pay",
+   "source": "estat_bsws",
+   "countries": [
+    "JPN"
+   ],
+   "newest": "2025",
+   "max_age_months": null,
+   "breaks": [
+    {
+     "iso3": "JPN",
+     "period": "2020",
+     "what": "New estimation method; 2019 is the ministry's own re-working on it",
+     "spliced": true
+    }
+   ]
+  },
+  {
+   "id": "jp_rent_index",
+   "source": "japan_cpi",
+   "countries": [
+    "JPN"
+   ],
+   "newest": "2026-11",
+   "max_age_months": 4,
+   "breaks": []
+  },
+  {
+   "id": "jp_survey",
+   "source": "estat_japan",
+   "countries": [
+    "JPN"
+   ],
+   "newest": "2025",
+   "max_age_months": 16,
+   "breaks": []
+  },
+  {
+   "id": "jp_survey_q",
+   "source": "estat_japan",
+   "countries": [
+    "JPN"
+   ],
+   "newest": "2026-Q3",
+   "max_age_months": 8,
+   "breaks": []
+  },
+  {
+   "id": "jp_youth_pay",
+   "source": "estat_bsws",
+   "countries": [
+    "JPN"
+   ],
+   "newest": "2025",
+   "max_age_months": 24,
+   "breaks": [
+    {
+     "iso3": "JPN",
+     "period": "2020",
+     "what": "new estimation method; the 2019 figure here is the ministry's own re-working of 2019 on it",
+     "spliced": true
+    }
+   ]
+  },
+  {
+   "id": "lci",
+   "source": "eurostat_lci",
+   "countries": [
+    "AUT",
+    "DEU",
+    "ESP",
+    "FRA",
+    "IRL",
+    "ITA",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE"
+   ],
+   "newest": "2026-Q3",
+   "max_age_months": 9,
+   "breaks": [
+    {
+     "iso3": "DEU",
+     "period": "2022",
+     "what": "Destatis changed the earnings survey behind the index and says the effect cannot be quantified",
+     "spliced": false
+    }
+   ]
+  },
+  {
+   "id": "lfs_ca",
+   "source": "statcan_lfs",
+   "countries": [
+    "CAN"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "lvps08",
+   "source": "eurostat",
+   "countries": [
+    "AUT",
+    "CHE",
+    "DEU",
+    "ESP",
+    "FRA",
+    "IRL",
+    "ITA",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "lvps08_young",
+   "source": "eurostat",
+   "countries": [
+    "AUT",
+    "CHE",
+    "DEU",
+    "ESP",
+    "FRA",
+    "IRL",
+    "ITA",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "median_hourly_pay",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "monthly_pay_age",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": [
+    {
+     "iso3": "IND",
+     "period": "2025",
+     "what": "New PLFS sample design (MoSPI press note, 14 May 2025)",
+     "spliced": false
+    }
+   ]
+  },
+  {
+   "id": "mortgage_rates",
+   "source": "mortgage_rates",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IRL",
+    "ITA",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2026-11",
+   "max_age_months": 6,
+   "breaks": []
+  },
+  {
+   "id": "nbs_wages",
+   "source": "nbs_wages",
+   "countries": [
+    "CHN"
+   ],
+   "newest": "2025",
+   "max_age_months": 19,
+   "breaks": []
+  },
+  {
+   "id": "neet",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "neet_share",
+   "source": "worldbank",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 20,
+   "breaks": []
+  },
+  {
+   "id": "oecd_rent",
+   "source": "oecd_cpi",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2026-11",
+   "max_age_months": 16,
+   "breaks": []
+  },
+  {
+   "id": "oecd_wages",
+   "source": "oecd_wages",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 20,
+   "breaks": []
+  },
+  {
+   "id": "oq_employed",
+   "source": "eurostat_oq",
+   "countries": [
+    "AUT",
+    "CHE",
+    "DEU",
+    "ESP",
+    "FRA",
+    "IRL",
+    "ITA",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "oq_rate",
+   "source": "eurostat_oq",
+   "countries": [
+    "AUT",
+    "CHE",
+    "DEU",
+    "ESP",
+    "FRA",
+    "IRL",
+    "ITA",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "overburden",
+   "source": "eurostat",
+   "countries": [
+    "AUT",
+    "CHE",
+    "DEU",
+    "ESP",
+    "FRA",
+    "IRL",
+    "ITA",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "pl_cpi",
+   "source": "gus_cpi",
+   "countries": [
+    "POL"
+   ],
+   "newest": "2026-11",
+   "max_age_months": 4,
+   "breaks": []
+  },
+  {
+   "id": "pnadc",
+   "source": "ibge_pnadc",
+   "countries": [
+    "BRA"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "pop_breaks",
+   "source": "eurostat",
+   "countries": [
+    "AUT",
+    "CHE",
+    "DEU",
+    "ESP",
+    "FRA",
+    "IRL",
+    "ITA",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE"
+   ],
+   "newest": null,
+   "max_age_months": null,
+   "breaks": []
+  },
+  {
+   "id": "pop_eu",
+   "source": "eurostat",
+   "countries": [
+    "AUT",
+    "CHE",
+    "DEU",
+    "ESP",
+    "FRA",
+    "IRL",
+    "ITA",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "ppp",
+   "source": "worldbank",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 20,
+   "breaks": []
+  },
+  {
+   "id": "se_youth_pay",
+   "source": "scb_salary",
+   "countries": [
+    "SWE"
+   ],
+   "newest": "2025",
+   "max_age_months": 24,
+   "breaks": [
+    {
+     "iso3": "SWE",
+     "period": "2023",
+     "what": "new table: the survey's upper age limit rose from 66 to 68, which does not touch ages 25 to 34",
+     "spliced": true
+    }
+   ]
+  },
+  {
+   "id": "ses",
+   "source": "eurostat",
+   "countries": [
+    "AUT",
+    "CHE",
+    "DEU",
+    "ESP",
+    "FRA",
+    "IRL",
+    "ITA",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE"
+   ],
+   "newest": "2022",
+   "max_age_months": 76,
+   "breaks": []
+  },
+  {
+   "id": "uk_families",
+   "source": "ons_families",
+   "countries": [
+    "GBR"
+   ],
+   "newest": "2025",
+   "max_age_months": 17,
+   "breaks": []
+  },
+  {
+   "id": "uk_lfs",
+   "source": "ons_lfs",
+   "countries": [
+    "GBR"
+   ],
+   "newest": "2026-Q3",
+   "max_age_months": 8,
+   "breaks": [
+    {
+     "iso3": "GBR",
+     "period": "2019",
+     "what": "ONS reweighted the survey from January to March 2019: a step against earlier years",
+     "spliced": false
+    }
+   ]
+  },
+  {
+   "id": "uk_rent",
+   "source": "ons_pipr",
+   "countries": [
+    "GBR"
+   ],
+   "newest": "2026-11",
+   "max_age_months": 4,
+   "breaks": []
+  },
+  {
+   "id": "uk_rent_index",
+   "source": "ons_cpi",
+   "countries": [
+    "GBR"
+   ],
+   "newest": "2026-11",
+   "max_age_months": 4,
+   "breaks": []
+  },
+  {
+   "id": "under",
+   "source": "nyfed",
+   "countries": [
+    "USA"
+   ],
+   "newest": "2026-09-01",
+   "max_age_months": 6,
+   "breaks": []
+  },
+  {
+   "id": "une",
+   "source": "ilostat",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 22,
+   "breaks": []
+  },
+  {
+   "id": "unemp",
+   "source": "nyfed",
+   "countries": [
+    "USA"
+   ],
+   "newest": "2026-09-01",
+   "max_age_months": 6,
+   "breaks": []
+  },
+  {
+   "id": "us_cpi_monthly",
+   "source": "bls_cpi",
+   "countries": [
+    "USA"
+   ],
+   "newest": "2026-11",
+   "max_age_months": 4,
+   "breaks": []
+  },
+  {
+   "id": "us_pay_quarters",
+   "source": "bls_cps_earnings",
+   "countries": [
+    "USA"
+   ],
+   "newest": "2026-Q3",
+   "max_age_months": 9,
+   "breaks": []
+  },
+  {
+   "id": "us_rent",
+   "source": "census_hvs",
+   "countries": [
+    "USA"
+   ],
+   "newest": "2026-07",
+   "max_age_months": 7,
+   "breaks": []
+  },
+  {
+   "id": "us_rent_index",
+   "source": "bls_cpi",
+   "countries": [
+    "USA"
+   ],
+   "newest": "2026-11",
+   "max_age_months": 4,
+   "breaks": []
+  },
+  {
+   "id": "us_youth_pay",
+   "source": "bls_cps_earnings",
+   "countries": [
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 24,
+   "breaks": []
+  },
+  {
+   "id": "wage_gap",
+   "source": "oecd_earnings",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 20,
+   "breaks": []
+  },
+  {
+   "id": "wages",
+   "source": "nyfed",
+   "countries": [
+    "USA"
+   ],
+   "newest": "2025-01-01",
+   "max_age_months": 27,
+   "breaks": []
+  },
+  {
+   "id": "youth_rate",
+   "source": "worldbank",
+   "countries": [
+    "AUT",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHN",
+    "DEU",
+    "ESP",
+    "FRA",
+    "GBR",
+    "IND",
+    "IRL",
+    "ITA",
+    "JPN",
+    "NLD",
+    "POL",
+    "PRT",
+    "SWE",
+    "USA"
+   ],
+   "newest": "2025",
+   "max_age_months": 20,
+   "breaks": []
+  }
+ ],
+ "tables": {
+  "comparable_step1_job": "b310b1f406d0dcbf93c99f93b1900e834ce8bf939c95944c2e7574701756086f",
+  "comparable_step2_real_job": "267c6f2fe98874973e75a3d742138f01a01f99f8b12d46bfaa182553dc80597f",
+  "comparable_step3_paid": "8a3596e9e1c1824693702b5c2c37400f17aabac2072453a709b938c47b4ac2f5",
+  "comparable_step4_life": "f7e26af666079a3a07fe0f6cbb55821ed1a6f7cc48a22b4928a63f15abf62856",
+  "cpi": "d20a5babd2c586beea9cac5fb6bc49a78df04d81baf2ef56868b189112cc0875",
+  "grad_wages_us": "50da3374474c80bd43c4144f0097397ea37bb798cd139fec378420c4ee1ea31a",
+  "grads_us_monthly": "a93511cd54f973665c29e648da4b320a9c0f579972831a94e0767672c3c558d3",
+  "home_cities": "08801991690e8c60550c287faf6949ddffefd22eaf924ba21e976dc012c79c98",
+  "home_pay": "48100db34480753137f52900c32c3ef3b3c2987db8405a73fb0e7158a598397a",
+  "home_places": "7c6277f1749af1db2364ca04223753020fab52fccea294e55819f6b081fcedc7",
+  "home_prices": "588faafc9b2cb5bc2746ef0b73e762b0dede3f72a573384d17991a4ebb0394f1",
+  "home_rate_steps": "26698d05cc11601330b9d252229c23c287099f37749adc57b106e5e489299b95",
+  "home_rates": "2e82fdf621e19cbeb8c7216e82355b7449144571c80bf30a476fa7660ece67a5",
+  "home_rents": "73f4254826b8a058f8aefcde400cd42f13070d0bce12c9112e9e04d52c2aec4d",
+  "home_rules": "d6dabcca00fee1160543dc61693dca0734df686bd12129e1f8803a8080c87a36",
+  "home_take_home": "507509f2e9e6528c8e518aacc58f9d1c11508776d608f89840a733434071d7df",
+  "home_tax_bands": "79a2250e144098efdf6d15c46196d2cf35897e69f2859610cb7aa8bbeda47634",
+  "home_us_costs": "63608662fd21c6784fc9b95c67949ecdbdd52f6e735b9d6e28bffd4c06d03fed",
+  "india_stamp_duty": "e2039620f3e51d931675e3f3f1429f0a07f1350f301df3ee67f162ddc8d82eae",
+  "inflation_counts": "50fc8bb3c5ee321bc100814cd031d1a66ec5e39d161b90326c77bf2f3d7fc3aa",
+  "inflation_methods": "99f8cfcb7fb3e0cd3eebadcfac8801c94e69ed5f2682176374ca8e8a504b504b",
+  "jobless": "58ae6de7951a2fbe7104c5786c3f818ee28172f0aa8fdc03e5ee74f019449cd5",
+  "living_with_parents": "51615a418f8a315e221f56e591b665209a1da32739276f90efa70a5fd061b224",
+  "long_jobless": "44a652a34ad0d3439d4380e82451b227848374b0e6f54e19f284f7929d994f65",
+  "mortgage_rates": "533365bce2f2ae268c48170d9e81f338202f55ba6327760a304fa2ba0de705d4",
+  "neet": "2cfa1c11bc637c46e4d7020470554ec3996a1ad0fa6e076a34540b8463eae06b",
+  "overqualification_ca": "e5ff78aa9b1f6ecf598f98f4302cadf55e26bea3e9b051071970af4fc3bc7a56",
+  "pay": "a00656de8adc804b21846d5df26306e543a660d60cee0a673674545693fff4a6",
+  "pay_checks": "24bdf7c598c281e246ae3d4a8d93c7baf15dea819df8bc565e644d3feb7d3df6",
+  "rent": "f04e9975dca4bcb014a2614f6982226719c20efb3e12806a858e042ee4c4605f",
+  "rent_share_us": "4a49bee2dabc346ccc331711d2df301d75531b5895d02e06f18fc94b484fe08e",
+  "savings_returns": "da0f202a20024b88bb2f64e17d62fb00ae490b4e43e6139e4649ecd6327a8867",
+  "us_cpi": "aa75b3306791ff4c73d766ed00f4313941206168885ec2217240b4c011d06916",
+  "youth_pay_annual": "8a0eeb6cd05ff2720f0052ec78463d1d91837ef9ddf835eddc8e6a64c0e0b8e6"
+ },
+ "files": {
+  "clean/comparable_step1_job.csv": "6f98f0b668cb1eb4cc3a119c00fd6a4a4d1b86610083cb91fbca5d7cfc1626ac",
+  "clean/comparable_step2_real_job.csv": "e692bd07ee7224dc2feaf2d140ae4cc8336dd478cd1d266406fcddba99f4f929",
+  "clean/comparable_step3_paid.csv": "f22597c66f061d3c228636f79bf1fcb84e04effafe5bf03b851920e7b7d911a7",
+  "clean/comparable_step4_life.csv": "f1c00df300aaee4af9f48be4c58289f3d2e555b659c61d74ea5accccccf9f989",
+  "clean/cpi.csv": "1d37e10c7f85d695993a11027c6c3093094ab18defd059ca8d79502939e9126b",
+  "clean/grad_wages_us.csv": "8197fa29d4a6d28da9998af19698729839cd53dc760007a8284bfc158d09f53f",
+  "clean/grads_us_monthly.csv": "641f11c680ce5f130b8ce235d064c809c440b5f59374021d4e132e88ff0be873",
+  "clean/home_cities.csv": "6b9132ca80b69b116695ecbc5394b5f822d22b0858e6cbfec21506ed2c8e4c20",
+  "clean/home_pay.csv": "36fd7d2f14dd57dd246bdbb0bff14e80beda43a3af375e442c9029f55313a454",
+  "clean/home_places.csv": "38057709d30ed21c8392e60fa11c1db193b62e13e46734d97f769abd2e9b2d42",
+  "clean/home_prices.csv": "0a3b8d064fb1aded1f0b66051a2c09c8329537528d4132c77ad7886d1fd46137",
+  "clean/home_rate_steps.csv": "1880a62ec9fc0596ba0ff11d71daf17a22eb6c6daa039f3b0fc438ddc0312fe4",
+  "clean/home_rates.csv": "004250c5da057fdd417a2ad70b88a9e71e232d5baeb11c5017419568e937c7a7",
+  "clean/home_rents.csv": "b1b663a6d1a6975b32c3874f195b6a29f5a6b723079f112b617195952c0383ae",
+  "clean/home_rules.csv": "0a193e3daaa5402c164fa8eb6b86d40067e8e2c5d0acacc4c26ec90705b9c7ea",
+  "clean/home_take_home.csv": "fb7bd32c27ecb273915ca9cf9f27541207e00de187a8dfbca4075c1d2c8bfef2",
+  "clean/home_tax_bands.csv": "d610d0085029d7617d344eb03044e28da7e1993c4b2910ed9082ca0d3b6f6f57",
+  "clean/home_us_costs.csv": "ecce16df746b1f23cac45ca9d3e9ade097aa4eb7350fd7dcf539de5651a92dea",
+  "clean/india_stamp_duty.csv": "479281d052fd095d69497f094e2b9c5ba723adaa94154809e2b76aeaffeb926e",
+  "clean/inflation_counts.csv": "9768351d989467d344039846730684a3b792ff568c1f2dd60100453b3206d3b2",
+  "clean/inflation_methods.csv": "4de6d40f1524fe3309251d7528ddc6a8cef23db151df8653206d17a0227e81a0",
+  "clean/jobless.csv": "0c7501918ed7b123c6617ec7d74706a3faba112a469ae2d7bd92b8906c465eb1",
+  "clean/living_with_parents.csv": "2d2aa93fc04210d158552bf1f55cbf7c82371827c3343bd35778b29dae45384c",
+  "clean/long_jobless.csv": "84691664d15e0809c1b5827b3eb581c56b4e4f54ab1e85b9447ca5d3cd4cf1c2",
+  "clean/mortgage_rates.csv": "fdfd94cafa5000b243522e955ee720d86704a139772e1e978b5b4528545fea56",
+  "clean/neet.csv": "ac1bc52fdf492a9516e8b2206454b33afee628e0f5daf2604c7db9a67d3c94bd",
+  "clean/overqualification_ca.csv": "ea946aa2d312584065042826999ed539267f474318c108927a6e5eac18b5bc2a",
+  "clean/pay.csv": "6c1f23643e4d86c665c5faf2723a1c45b0e3effb507c04449f2c6d017fb41fc1",
+  "clean/pay_checks.csv": "626a163bbee79b19e188db9a87a58468b7772a3bb0a9abd476e534e06dcbdaff",
+  "clean/rent.csv": "b67d9dbeddfab34b0eccda45d6ae67003a8784719bfa879329aaf592d246ef29",
+  "clean/rent_share_us.csv": "875adb4ed7270fecc56274045edbfaa40714320526fae0196d8e851ecf6c3f99",
+  "clean/savings_returns.csv": "56837248979f10e6acc4b582b71e059397efc35eb611492f5cd05af9df584bf4",
+  "clean/us_cpi.csv": "980f1f0272041021364fa5b778b1c32a034047ee431e6950827caec029ba8f69",
+  "clean/youth_pay_annual.csv": "6ebea0af0847d38c97000d312523c98a4da41c68f9209127d00e206c0a47aa61",
+  "public/getting-a-job.json": "8b938ca57134df397c5fc781413db452344da98ebd95154468f65b63e6949802",
+  "public/getting-a-life.json": "6098790def1b3b889b4e435491af9c1a7d6b76637b8213a22832b65d9189a35a",
+  "public/getting-a-real-job.json": "4cafeed9621bfd11817bd5a9bad40e46d55a04dee72fdee140067d0f17feb253",
+  "public/getting-paid.json": "1a80b762d1eb533675c583d0af741d1bd8a6e86eb0cf70fb79d2f8df9dd44fc3",
+  "public/glossary.json": "f053d26665d7b550a636b25e967ba5a59756878e735fbe90e5d6ff42ddf767a6",
+  "public/home-affordability.json": "c58726dc9acde0e3f278a6424c13c458678317a4c72bfeeff6b2bfe881cdac98",
+  "public/price-checks.json": "ff0482b0be2535508e71283ea4c0b96fdb4367160de8eee017129fc8cefc3576",
+  "public/sources.json": "23c4d35154575736fb1764f6722c8077c635ae26fdbf16505e6802808fde8dc4",
+  "schemas/getting-a-job.schema.json": "54ceebf7b3495634e6cff09b5c9ae58b291b9703eca6839de83f649d240114fc",
+  "schemas/getting-a-life.schema.json": "bcee615584ea4bb5c89e2f356eae557f519ec6507025f48f6b1416ad6837b6d2",
+  "schemas/getting-a-real-job.schema.json": "a2f4d191e81b14141a962f3b6fa64fabd4ceed18a0e47612640c194074c2e043",
+  "schemas/getting-paid.schema.json": "92cb99c2b5d9a24ab88ce04b061fdced998967c8329f45fda5aaae8634fb273f",
+  "schemas/glossary.schema.json": "d72ddf49f16d056cf1dc455dce21049d316983f0aa3fc13926cef04f947c016d",
+  "schemas/home-affordability.schema.json": "c1581988d9e105e06aa9881e93f1ccb5b70ae07713dff3f80958abd5674f9012",
+  "schemas/price-checks.schema.json": "11ebd8a8c80ae82c84f0cb9711f14ebb197028d2ec51494acabccefe29a0bea4",
+  "schemas/sources.schema.json": "d7a9a7afe69c9ac467486ad5d37cad0d5e819ba4916fe21cdd0199c2a89fa4cf"
+ }
+}

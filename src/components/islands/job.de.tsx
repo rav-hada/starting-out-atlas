@@ -1,0 +1,15 @@
+/** The "job" charts in one language: a page loads only its own dictionary. */
+import JobStory from "@/components/JobStory";
+import { de } from "@/i18n/de";
+import { speak } from "@/i18n/lang";
+import { LangContext } from "@/i18n/react";
+
+const L = speak("de", de);
+
+export default function Island({ packed }: { packed: string }) {
+  return (
+    <LangContext.Provider value={L}>
+      <JobStory packed={packed} />
+    </LangContext.Provider>
+  );
+}

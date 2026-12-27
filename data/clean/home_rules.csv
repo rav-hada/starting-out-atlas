@@ -1,0 +1,71 @@
+iso3,rule,region,value,unit,estimate,source
+CHE,deposit_share,,20,percent,1,"Typical Swiss bank expectation: own funds of 20% of the price, as banks lend up to 80%"
+CHE,fix_years,,10,years,0,The rate shown is for a mortgage fixed for 10 years
+CHE,land_tax_share,GE,3,percent,0,Canton of Geneva registration duty (LDE art. 33): 3%; a rebate for lower-priced main homes (Casatax) is not counted
+CHE,land_tax_share,ZH,0,percent,0,Canton of Zurich: no property transfer tax since 2005
+CHE,max_payment_share_gross,,33.3,percent,1,"Federal Office for Housing, on Swiss banks' usual limit: housing costs, counted at the test rate below, at most a third of pay before tax"
+CHE,notary_registry_share,,0.5,percent,1,"Typical notary and land registry fees, about 0.2% (Zurich) to 0.7% of the price; set by each canton"
+CHE,own_cash_share,,10,percent,0,"Swiss Bankers Association minimum requirements for mortgages, recognised by the regulator FINMA: at least 10% own funds, measured on the value the bank accepts for the home; money from the workplace pension does not count towards it"
+CHE,price_rent_growth,,1,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (euro area, US and UK 2%, India 4%, Switzerland under 2%, taken as 1%)"
+CHE,repay_down_to_share,,66.7,percent,0,Swiss Bankers Association minimum requirements: the loan must fall to two thirds of the value the bank accepts for the home
+CHE,repay_down_years,,15,years,0,Swiss Bankers Association minimum requirements: two thirds must be reached within 15 years
+CHE,selling_cost_share,,3,percent,1,"Typical Swiss agent fee paid by the seller, 2-3% of the price"
+CHE,test_rate,,5,percent,1,"Federal Office for Housing, on Swiss banks' usual test: whether you could still pay at a rate of about 5%"
+CHE,upkeep_share,,1,percent,1,"Federal Office for Housing, on Swiss banks' usual allowance for upkeep and running costs: 1% of the price a year"
+DEU,agent_share,,3.57,percent,1,"Agent fee: by law (BGB sections 656c-656d) a buyer of a flat or house pays at most half; usually 3.57% of the price, VAT included, lower in some states (about 2.98% in Bremen and Hesse)"
+DEU,deposit_share,,20,percent,1,"Our assumption: own funds of 20% of the price, plus all buying costs. Deutsche Bundesbank, Financial Stability Report 2025: buyers put in a little more than a fifth on average"
+DEU,fix_years,,10,years,1,Our assumption: fixed for 10 years. The rate shown is for loans fixed for over 10 years; the borrower may leave after 10 years (BGB section 489)
+DEU,initial_repayment_share,,2,percent,1,"Typical German initial repayment (Tilgung): 2% of the loan a year, on top of interest"
+DEU,land_tax_share,BB,6.5,percent,0,Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)
+DEU,land_tax_share,BE,6.0,percent,0,Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)
+DEU,land_tax_share,BW,5.0,percent,0,Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)
+DEU,land_tax_share,BY,3.5,percent,0,Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)
+DEU,land_tax_share,HB,5.5,percent,0,Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)
+DEU,land_tax_share,HE,6.0,percent,0,Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)
+DEU,land_tax_share,HH,5.5,percent,0,Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)
+DEU,land_tax_share,MV,6.0,percent,0,Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)
+DEU,land_tax_share,NI,5.0,percent,0,Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)
+DEU,land_tax_share,NW,6.5,percent,0,Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)
+DEU,land_tax_share,RP,5.0,percent,0,Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)
+DEU,land_tax_share,SH,6.5,percent,0,Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)
+DEU,land_tax_share,SL,6.5,percent,0,Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)
+DEU,land_tax_share,SN,5.5,percent,0,Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)
+DEU,land_tax_share,ST,5.0,percent,0,Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)
+DEU,land_tax_share,TH,5.0,percent,0,Grunderwerbsteuer rate set by each state (Grunderwerbsteuergesetz section 11 and state laws)
+DEU,max_payment_share_net,,35,percent,1,"Our assumption: the loan payment at most 35% of take-home pay. No law sets a limit. Deutsche Bundesbank, Financial Stability Report 2025: new loans take 31% of income on average"
+DEU,notary_registry_share,,2.0,percent,1,"Notary and land registry fees under the GNotKG fee law, about 1.5-2% of the price"
+DEU,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (euro area, US and UK 2%, India 4%, Switzerland under 2%, taken as 1%)"
+DEU,selling_cost_share,,3.57,percent,1,Assumption: the seller pays the same agent fee as the buyer
+DEU,stretched_payment_share_net,,40,percent,1,Our assumption: above 40% of take-home pay is too much. No law sets a limit; the regulator BaFin (notice 12/2026) counts 41% of new loans above 40% of income
+DEU,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
+GBR,buying_fees,,1540,gbp,1,"Legal work, about £1,540 for a buyer (UK government, home buying and selling reform consultation). A survey and lender fees are not included"
+GBR,deposit_share,,10,percent,1,A 10% deposit. English Housing Survey 2025-26: 63% of first-time buyers put down less than 20%. 5% is possible at a higher rate
+GBR,fix_years,,5,years,0,The Bank of England rate shown is for loans fixed for 5 years
+GBR,loan_years,,30,years,1,A 30-year loan. English Housing Survey 2025-26: 62% of first-time buyers with a mortgage took 30 years or more
+GBR,max_loan_income_multiple,,4.5,times,1,"Bank of England and FCA, policy statement PS19/26, October 2026: a loan of 4.5 times yearly pay before tax or more counts as high, and such loans should stay within 15% of new lending. Some lenders go higher for some buyers"
+GBR,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (euro area, US and UK 2%, India 4%, Switzerland under 2%, taken as 1%)"
+GBR,selling_cost_share,,2,percent,1,Assumption: agent and legal fees of about 2% of the price when selling
+GBR,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
+IND,fix_years,,0,years,1,"Most Indian home loans have a floating rate, which can change at any time"
+IND,loan_years,,20,years,1,Our assumption: a 20-year loan
+IND,max_loan_share_30l_75l,,80,percent,0,Reserve Bank of India loan-to-value cap: up to 80% for loans of Rs 30-75 lakh
+IND,max_loan_share_over_75l,,75,percent,0,Reserve Bank of India loan-to-value cap: up to 75% for loans above Rs 75 lakh
+IND,max_loan_share_upto_30l,,90,percent,0,Reserve Bank of India loan-to-value cap: up to 90% of the price for loans up to Rs 30 lakh
+IND,max_payment_share_net,,50,percent,1,Our assumption: loan payments at most 50% of take-home pay. No official limit was found
+IND,price_rent_growth,,4,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (euro area, US and UK 2%, India 4%, Switzerland under 2%, taken as 1%)"
+IND,selling_cost_share,,2,percent,1,Assumption: agent fee of 2% when selling; no official figure found
+IND,tax_cess,,4,percent,0,Health and education cess: 4% on top of the income tax
+IND,tax_deduction,,75000,inr,0,"Income tax, new regime, tax year 2025-26: standard deduction for employees, taken off yearly pay before the bands"
+IND,tax_free_limit,,1200000,inr,0,"Income tax, new regime, tax year 2025-26: no tax up to Rs 12 lakh of taxable income; just above it, never more tax than the income over the limit"
+IND,typical_pay_month,,28808,inr,0,"Average monthly earnings of regular salaried employees in cities of over a million people, 2025 (statistics ministry MoSPI, labour force survey PLFS)"
+IND,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
+USA,closing_cost_share,,3,percent,1,US consumer regulator CFPB: closing costs are usually 2-5% of the price; we use 3%
+USA,deposit_share,,20,percent,1,"US consumer regulator CFPB: with 20% down, a conventional loan needs no private mortgage insurance"
+USA,fix_years,,30,years,1,The rate of the 30-year fixed mortgage never changes
+USA,loan_years,,30,years,1,"A 30-year loan with a fixed rate, the most common US home loan"
+USA,max_debt_share_gross,,36,percent,1,"US consumer regulator CFPB, debt-to-income tool: the housing payment and all other monthly debts together at most 36% of pay before tax"
+USA,max_payment_share_gross,,28,percent,1,"US consumer regulator CFPB, home loan toolkit: housing payment (loan, tax, insurance) at or below 28% of pay before tax"
+USA,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (euro area, US and UK 2%, India 4%, Switzerland under 2%, taken as 1%)"
+USA,selling_cost_share,,6,percent,1,"Agent commission when selling: 5-6% of the price up to 2024, says the US Department of Justice; we use 6%"
+USA,stretched_payment_share_gross,,35,percent,1,US consumer regulator CFPB: consider keeping the mortgage at 28 to 35% of pay before tax
+USA,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year

@@ -1,0 +1,114 @@
+iso3,city,lat,lon,source_id
+CHE,Geneva,46.2,6.15,geonames
+CHE,Zurich,47.37,8.55,geonames
+DEU,Berlin,52.52,13.41,geonames
+DEU,Cologne,50.93,6.95,geonames
+DEU,Hamburg,53.55,9.99,geonames
+DEU,Lübeck,53.87,10.69,geonames
+DEU,Münster,51.96,7.63,geonames
+DEU,Potsdam,52.4,13.07,geonames
+DEU,Wuppertal,51.26,7.15,geonames
+GBR,Birmingham,52.48,-1.9,geonames
+GBR,Brighton,50.83,-0.14,geonames
+GBR,Bristol,51.46,-2.6,geonames
+GBR,Cambridge,52.2,0.12,geonames
+GBR,Cardiff,51.48,-3.18,geonames
+GBR,Coventry,52.41,-1.51,geonames
+GBR,Edinburgh,55.95,-3.2,geonames
+GBR,Glasgow,55.87,-4.26,geonames
+GBR,Hull,53.74,-0.34,geonames
+GBR,Leeds,53.8,-1.55,geonames
+GBR,Leicester,52.64,-1.13,geonames
+GBR,Liverpool,53.41,-2.98,geonames
+GBR,London,51.51,-0.13,geonames
+GBR,Manchester,53.48,-2.24,geonames
+GBR,Newcastle upon Tyne,54.97,-1.61,geonames
+GBR,Norwich,52.63,1.3,geonames
+GBR,Oxford,51.75,-1.26,geonames
+GBR,Plymouth,50.37,-4.14,geonames
+GBR,Portsmouth,50.8,-1.09,geonames
+GBR,Reading,51.46,-0.97,geonames
+GBR,Sheffield,53.38,-1.47,geonames
+GBR,Southampton,50.9,-1.4,geonames
+GBR,Swansea,51.62,-3.94,geonames
+GBR,York,53.96,-1.08,geonames
+IND,Ahmedabad,23.03,72.59,geonames
+IND,Bengaluru,12.97,77.59,geonames
+IND,Bhiwadi,28.21,76.86,geonames
+IND,Bhopal,23.25,77.4,geonames
+IND,Bhubaneswar,20.27,85.83,geonames
+IND,Bidhan Nagar,22.56,88.36,geonames
+IND,Chakan,18.76,73.86,geonames
+IND,Chandigarh,30.74,76.79,geonames
+IND,Chennai,13.09,80.28,geonames
+IND,Coimbatore,11.01,76.97,geonames
+IND,Dehradun,30.32,78.03,geonames
+IND,Delhi,28.65,77.23,geonames
+IND,Faridabad,28.41,77.31,geonames
+IND,Gandhinagar,23.22,72.68,geonames
+IND,Ghaziabad,28.67,77.44,geonames
+IND,Greater Noida,28.58,77.33,geonames
+IND,Gurugram,28.46,77.03,geonames
+IND,Guwahati,26.18,91.75,geonames
+IND,Howrah,22.58,88.32,geonames
+IND,Hyderabad,17.38,78.46,geonames
+IND,Indore,22.72,75.83,geonames
+IND,Jaipur,26.92,75.79,geonames
+IND,Kalyan Dombivali,19.24,73.14,geonames
+IND,Kanpur,26.47,80.35,geonames
+IND,Kochi,9.94,76.26,geonames
+IND,Kolkata,22.56,88.36,geonames
+IND,Lucknow,26.84,80.92,geonames
+IND,Ludhiana,30.91,75.85,geonames
+IND,Meerut,28.98,77.71,geonames
+IND,Mira Bhayander,19.3,72.85,geonames
+IND,Mumbai,19.07,72.88,geonames
+IND,Nagpur,21.15,79.08,geonames
+IND,Nashik,20.0,73.79,geonames
+IND,Navi Mumbai,19.04,73.02,geonames
+IND,New Town Kolkata,22.56,88.36,geonames
+IND,Noida,28.58,77.33,geonames
+IND,Panvel,18.99,73.11,geonames
+IND,Patna,25.59,85.14,geonames
+IND,Pimpri Chinchwad,18.62,73.81,geonames
+IND,Pune,18.52,73.86,geonames
+IND,Raipur,21.23,81.63,geonames
+IND,Rajkot,22.29,70.79,geonames
+IND,Ranchi,23.34,85.31,geonames
+IND,Surat,21.2,72.83,geonames
+IND,Thane,19.2,72.96,geonames
+IND,Thiruvananthapuram,8.49,76.95,geonames
+IND,Vadodara,22.3,73.21,geonames
+IND,Vasai Virar,19.46,72.81,geonames
+IND,Vijayawada,16.51,80.65,geonames
+IND,Visakhapatnam,17.68,83.2,geonames
+USA,Atlanta,33.75,-84.39,geonames
+USA,Austin,30.27,-97.74,geonames
+USA,Baltimore,39.29,-76.61,geonames
+USA,Boston,42.36,-71.06,geonames
+USA,Charlotte,35.23,-80.84,geonames
+USA,Chicago,41.85,-87.65,geonames
+USA,Dallas,32.78,-96.81,geonames
+USA,Denver,39.74,-104.98,geonames
+USA,Detroit,42.33,-83.05,geonames
+USA,Houston,29.76,-95.36,geonames
+USA,Las Vegas,36.17,-115.14,geonames
+USA,Los Angeles,34.05,-118.24,geonames
+USA,Miami,25.77,-80.19,geonames
+USA,Minneapolis,44.98,-93.26,geonames
+USA,Nashville,36.17,-86.78,geonames
+USA,New York,40.71,-74.01,geonames
+USA,Orlando,28.54,-81.38,geonames
+USA,Philadelphia,39.95,-75.16,geonames
+USA,Phoenix,33.45,-112.07,geonames
+USA,Pittsburgh,40.44,-80.0,geonames
+USA,Portland,45.52,-122.68,geonames
+USA,Raleigh,35.77,-78.64,geonames
+USA,Riverside,33.95,-117.4,geonames
+USA,Sacramento,38.58,-121.49,geonames
+USA,San Antonio,29.42,-98.49,geonames
+USA,San Diego,32.72,-117.16,geonames
+USA,San Francisco,37.77,-122.42,geonames
+USA,Seattle,47.61,-122.33,geonames
+USA,Tampa,27.95,-82.46,geonames
+USA,Washington,38.9,-77.04,geonames

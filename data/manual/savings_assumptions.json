@@ -1,0 +1,18 @@
+{
+ "about": "Figures for what savings earn that no script can fetch: regulator and government long-run assumptions for money in shares or funds, India's provident fund rate and the US national deposit rate (fdic.gov refuses scripts). Nominal, percent a year, read by hand.",
+ "checked": "2026-12-25",
+ "rows": [
+  {"iso3": "USA", "kind": "savings_account", "rate_pct": 1.84, "period": "2026-12", "label": "12-month certificate of deposit, national average", "source_id": "fdic_national_rates",
+   "url": "https://www.fdic.gov/national-rates-and-rate-caps", "quote": "Savings 0.43, 12 Month CD 1.84 (national deposit rate, information as of December 21, 2026)", "read": "through a page reader; the page refuses scripts"},
+  {"iso3": "DEU", "kind": "share_fund", "rate_pct": 5.0, "period": "2026", "label": "Finance Ministry's example for funds, before costs and tax", "source_id": "bmf_fund_example",
+   "url": "https://www.bundesfinanzministerium.de/Monatsberichte/Ausgabe/2026/12/Inhalte/Kapitel-2-Analysen/2-2-finanzbildung-fuer-alle-lebensphasen.html", "quote": "Bei einer rein rechnerisch angenommenen jährlichen Wertentwicklung von 3 Prozent würden daraus rund 46.000 Euro, bei 5 Prozent rund 76.000 Euro – vor Kosten und Steuern und ohne Aussage über künftige Renditen.", "read": "official page"},
+  {"iso3": "GBR", "kind": "share_fund", "rate_pct": 5.0, "period": "2018", "label": "Financial regulator's highest middle assumption for tax-free accounts, before charges", "source_id": "fca_projection_rate",
+   "url": "https://www.fca.org.uk/publication/handbook/handbook-notice-51.pdf", "quote": "keep the cap on the nominal intermediate rate of return for tax-exempt business at 5% and for all other products at 4.5%", "read": "official page"},
+  {"iso3": "USA", "kind": "share_fund", "rate_pct": 7.0, "period": "2026", "label": "Forecasters' middle view of US shares over 10 years", "source_id": "philadelphia_fed_spf",
+   "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/2026/spfQ126.pdf", "quote": "The forecasters predict the S&P 500 returning an annual-average of 7.00 percent over the next 10 years", "read": "official page"},
+  {"iso3": "CHE", "kind": "share_fund", "rate_pct": 5.0, "period": "2023", "label": "Federal Tax Administration's estimate for investment fund units, before tax", "source_id": "estv_return_estimate",
+   "url": "https://www.estv2.admin.ch/stp/berichte/stp-berichte-2023-20231122-de.pdf", "quote": "Aktien und andere Anteilsrechte 7.00%; Anteile an kollektiven Kapitalanlagen 5.00% (Quelle: Schätzung ESTV auf Basis von Zahlen der SNB)", "read": "official page"},
+  {"iso3": "IND", "kind": "share_fund", "rate_pct": 8.25, "period": "2025-26", "label": "Employees' Provident Fund rate (mostly bonds, not a share fund)", "source_id": "epfo_interest_rate",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2234502&reg=48&lang=2", "quote": "CBT recommended 8.25 % annual rate of interest to be credited on EPF accumulations in members’ accounts for the financial year 2025-26. The interest rate would be officially notified by the Government of India", "read": "official page"}
+ ]
+}

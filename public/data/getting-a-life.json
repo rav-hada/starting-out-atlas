@@ -1,0 +1,7013 @@
+{
+ "meta": {
+  "slug": "getting-a-life",
+  "title": "Getting a life",
+  "question": "Can I move out?",
+  "built": "2026-12-27",
+  "base_year": 2019,
+  "sources": [
+   {
+    "id": "census_ad1",
+    "name": "US Census Bureau, Table AD-1 (Current Population Survey)",
+    "url": "https://www.census.gov/data/tables/time-series/demo/families/adults.html",
+    "datasets": [
+     "AD-1",
+     "Table AD-1"
+    ]
+   },
+   {
+    "id": "statcan",
+    "name": "Statistics Canada",
+    "url": "https://www150.statcan.gc.ca/n1/en/type/data",
+    "datasets": [
+     "98-10-0137-01"
+    ]
+   },
+   {
+    "id": "eurostat",
+    "name": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/data/database",
+    "datasets": [
+     "ilc_lvps08",
+     "ilc_lvps08 x demo_pjangroup"
+    ]
+   },
+   {
+    "id": "estat_census",
+    "name": "Statistics Bureau of Japan, Population Census (e-Stat)",
+    "url": "https://www.e-stat.go.jp/stat-search/files?toukei=00200521",
+    "datasets": [
+     "2010 Census table 14-2",
+     "2015 Census table 14-2",
+     "2020 Census table 13-2",
+     "2025 Census table 13-2"
+    ]
+   },
+   {
+    "id": "ons_families",
+    "name": "Office for National Statistics (Labour Force Survey)",
+    "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/families/datasets/youngadultslivingwiththeirparents",
+    "datasets": [
+     "Young adults living with their parents (LFS), 1996-2025"
+    ]
+   },
+   {
+    "id": "ibge_census",
+    "name": "IBGE, Censo Demográfico (SIDRA)",
+    "url": "https://sidra.ibge.gov.br/pesquisa/censo-demografico/series-temporais",
+    "datasets": [
+     "SIDRA table 10186",
+     "SIDRA table 1378"
+    ]
+   }
+  ],
+  "step": 4
+ },
+ "headline": {
+  "label": "Americans aged 25 to 34 living with their parents",
+  "country": "USA",
+  "unit": "people",
+  "value": 8245000.0,
+  "year": 2026,
+  "baseline_value": 7580000.0,
+  "baseline_year": 2019,
+  "change": 665000.0,
+  "source_id": "census_ad1",
+  "clean_table": "data/clean/living_with_parents.csv",
+  "estimate": false,
+  "note": "Break in series: the survey changed this year, so compare across it with care"
+ },
+ "countries": [
+  {
+   "iso3": "USA",
+   "name": "United States"
+  },
+  {
+   "iso3": "CAN",
+   "name": "Canada"
+  },
+  {
+   "iso3": "DEU",
+   "name": "Germany"
+  },
+  {
+   "iso3": "JPN",
+   "name": "Japan"
+  },
+  {
+   "iso3": "GBR",
+   "name": "United Kingdom"
+  },
+  {
+   "iso3": "FRA",
+   "name": "France"
+  },
+  {
+   "iso3": "ITA",
+   "name": "Italy"
+  },
+  {
+   "iso3": "BRA",
+   "name": "Brazil"
+  },
+  {
+   "iso3": "CHE",
+   "name": "Switzerland"
+  },
+  {
+   "iso3": "IRL",
+   "name": "Ireland"
+  },
+  {
+   "iso3": "AUT",
+   "name": "Austria"
+  },
+  {
+   "iso3": "NLD",
+   "name": "Netherlands"
+  },
+  {
+   "iso3": "ESP",
+   "name": "Spain"
+  },
+  {
+   "iso3": "PRT",
+   "name": "Portugal"
+  },
+  {
+   "iso3": "SWE",
+   "name": "Sweden"
+  },
+  {
+   "iso3": "POL",
+   "name": "Poland"
+  }
+ ],
+ "series": [
+  {
+   "id": "living_with_parents_25_34",
+   "label": "Adults aged 25 to 34 living with their parents",
+   "country": "USA",
+   "unit": "people",
+   "source_id": "census_ad1",
+   "clean_table": "data/clean/living_with_parents.csv",
+   "estimate": false,
+   "points": [
+    {
+     "year": 1960,
+     "value": 2038000.0
+    },
+    {
+     "year": 1970,
+     "value": 1958000.0
+    },
+    {
+     "year": 1980,
+     "value": 3194000.0
+    },
+    {
+     "year": 1983,
+     "value": 4184000.0
+    },
+    {
+     "year": 1984,
+     "value": 4174000.0
+    },
+    {
+     "year": 1985,
+     "value": 4346000.0
+    },
+    {
+     "year": 1986,
+     "value": 4667000.0
+    },
+    {
+     "year": 1987,
+     "value": 4726000.0
+    },
+    {
+     "year": 1988,
+     "value": 4998000.0
+    },
+    {
+     "year": 1989,
+     "value": 4858000.0
+    },
+    {
+     "year": 1990,
+     "value": 4987000.0
+    },
+    {
+     "year": 1991,
+     "value": 5059000.0
+    },
+    {
+     "year": 1992,
+     "value": 5099000.0
+    },
+    {
+     "year": 1993,
+     "value": 5144000.0
+    },
+    {
+     "year": 1994,
+     "value": 5120000.0
+    },
+    {
+     "year": 1995,
+     "value": 4925000.0
+    },
+    {
+     "year": 1996,
+     "value": 5023000.0
+    },
+    {
+     "year": 1997,
+     "value": 4654000.0
+    },
+    {
+     "year": 1998,
+     "value": 4525000.0
+    },
+    {
+     "year": 1999,
+     "value": 4326000.0
+    },
+    {
+     "year": 2000,
+     "value": 3989000.0
+    },
+    {
+     "year": 2001,
+     "value": 4103000.0
+    },
+    {
+     "year": 2002,
+     "value": 4228000.0
+    },
+    {
+     "year": 2003,
+     "value": 4006000.0
+    },
+    {
+     "year": 2004,
+     "value": 4279000.0
+    },
+    {
+     "year": 2005,
+     "value": 4257000.0
+    },
+    {
+     "year": 2006,
+     "value": 4571000.0
+    },
+    {
+     "year": 2007,
+     "value": 4699000.0
+    },
+    {
+     "year": 2008,
+     "value": 5097000.0
+    },
+    {
+     "year": 2009,
+     "value": 5166000.0
+    },
+    {
+     "year": 2010,
+     "value": 5520000.0
+    },
+    {
+     "year": 2011,
+     "value": 5458000.0
+    },
+    {
+     "year": 2012,
+     "value": 5614000.0
+    },
+    {
+     "year": 2013,
+     "value": 5814000.0
+    },
+    {
+     "year": 2014,
+     "value": 6233000.0
+    },
+    {
+     "year": 2015,
+     "value": 6509000.0
+    },
+    {
+     "year": 2016,
+     "value": 7020000.0
+    },
+    {
+     "year": 2017,
+     "value": 7108000.0
+    },
+    {
+     "year": 2018,
+     "value": 7537000.0
+    },
+    {
+     "year": 2019,
+     "value": 7580000.0
+    },
+    {
+     "year": 2020,
+     "value": 8032000.0
+    },
+    {
+     "year": 2021,
+     "value": 7536000.0
+    },
+    {
+     "year": 2022,
+     "value": 6941000.0
+    },
+    {
+     "year": 2023,
+     "value": 7194000.0
+    },
+    {
+     "year": 2024,
+     "value": 7095000.0
+    },
+    {
+     "year": 2025,
+     "value": 7529000.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care"
+    },
+    {
+     "year": 2026,
+     "value": 8245000.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care"
+    }
+   ]
+  },
+  {
+   "id": "living_with_parents_25_34_per_100",
+   "label": "Adults aged 25 to 34 per 100 living with their parents",
+   "country": "USA",
+   "unit": "per_100",
+   "source_id": "census_ad1",
+   "clean_table": "data/clean/living_with_parents.csv",
+   "estimate": false,
+   "points": [
+    {
+     "year": 1960,
+     "value": 9.1
+    },
+    {
+     "year": 1970,
+     "value": 8.0
+    },
+    {
+     "year": 1980,
+     "value": 8.7
+    },
+    {
+     "year": 1983,
+     "value": 10.6
+    },
+    {
+     "year": 1984,
+     "value": 10.4
+    },
+    {
+     "year": 1985,
+     "value": 10.6
+    },
+    {
+     "year": 1986,
+     "value": 11.1
+    },
+    {
+     "year": 1987,
+     "value": 11.1
+    },
+    {
+     "year": 1988,
+     "value": 11.6
+    },
+    {
+     "year": 1989,
+     "value": 11.2
+    },
+    {
+     "year": 1990,
+     "value": 11.5
+    },
+    {
+     "year": 1991,
+     "value": 11.8
+    },
+    {
+     "year": 1992,
+     "value": 12.0
+    },
+    {
+     "year": 1993,
+     "value": 12.3
+    },
+    {
+     "year": 1994,
+     "value": 12.2
+    },
+    {
+     "year": 1995,
+     "value": 11.9
+    },
+    {
+     "year": 1996,
+     "value": 12.3
+    },
+    {
+     "year": 1997,
+     "value": 11.6
+    },
+    {
+     "year": 1998,
+     "value": 11.5
+    },
+    {
+     "year": 1999,
+     "value": 11.2
+    },
+    {
+     "year": 2000,
+     "value": 10.6
+    },
+    {
+     "year": 2001,
+     "value": 10.6
+    },
+    {
+     "year": 2002,
+     "value": 10.9
+    },
+    {
+     "year": 2003,
+     "value": 10.2
+    },
+    {
+     "year": 2004,
+     "value": 10.9
+    },
+    {
+     "year": 2005,
+     "value": 10.8
+    },
+    {
+     "year": 2006,
+     "value": 11.6
+    },
+    {
+     "year": 2007,
+     "value": 11.8
+    },
+    {
+     "year": 2008,
+     "value": 12.7
+    },
+    {
+     "year": 2009,
+     "value": 12.8
+    },
+    {
+     "year": 2010,
+     "value": 13.4
+    },
+    {
+     "year": 2011,
+     "value": 13.4
+    },
+    {
+     "year": 2012,
+     "value": 13.6
+    },
+    {
+     "year": 2013,
+     "value": 13.9
+    },
+    {
+     "year": 2014,
+     "value": 14.7
+    },
+    {
+     "year": 2015,
+     "value": 15.1
+    },
+    {
+     "year": 2016,
+     "value": 16.0
+    },
+    {
+     "year": 2017,
+     "value": 16.1
+    },
+    {
+     "year": 2018,
+     "value": 16.8
+    },
+    {
+     "year": 2019,
+     "value": 16.8
+    },
+    {
+     "year": 2020,
+     "value": 17.8
+    },
+    {
+     "year": 2021,
+     "value": 16.8
+    },
+    {
+     "year": 2022,
+     "value": 15.6
+    },
+    {
+     "year": 2023,
+     "value": 16.0
+    },
+    {
+     "year": 2024,
+     "value": 15.8
+    },
+    {
+     "year": 2025,
+     "value": 16.4,
+     "note": "Break in series: the survey changed this year, so compare across it with care"
+    },
+    {
+     "year": 2026,
+     "value": 17.9,
+     "note": "Break in series: the survey changed this year, so compare across it with care"
+    }
+   ]
+  }
+ ],
+ "measures": [
+  {
+   "id": "with_parents_per_100",
+   "unit": "per_100",
+   "age": "25-34",
+   "definition": "People aged 25-34 who live in the same private household as at least one parent, with or without a partner or child of their own, per 100 people aged 25-34 in private households.",
+   "lead": true
+  },
+  {
+   "id": "with_parents_people",
+   "unit": "people",
+   "age": "25-34",
+   "definition": "Head count of people aged 25-34 who live in the same private household as at least one parent.",
+   "lead": false
+  },
+  {
+   "id": "with_parents_18_24_per_100",
+   "unit": "per_100",
+   "age": "18-24",
+   "definition": "People aged 18-24 who live with at least one parent, per 100 people aged 18-24; students living away who still belong to the parents' household count as living there.",
+   "lead": false
+  }
+ ],
+ "compared": [
+  {
+   "country": "USA",
+   "unit": "per_100",
+   "year": 2026,
+   "value": 17.9,
+   "baseline_year": 2019,
+   "baseline_value": 16.8,
+   "change": 1.1,
+   "index_2019": 106.5,
+   "comparable": true,
+   "estimate": false,
+   "no_comparable_data": false,
+   "breaks_since_baseline": [
+    2025,
+    2026
+   ],
+   "caveats": [
+    "The survey changed in 2025, 2026: part of the change since 2019 may come from the new method"
+   ],
+   "trend_reliable": false,
+   "coverage": {
+    "state": "live"
+   },
+   "note": "Break in series: the survey changed this year, so compare across it with care"
+  },
+  {
+   "country": "CAN",
+   "unit": "per_100",
+   "year": 2021,
+   "value": 23.1,
+   "baseline_year": 2016,
+   "baseline_value": 21.4,
+   "change": 1.7,
+   "index_2019": 107.9,
+   "comparable": true,
+   "estimate": false,
+   "no_comparable_data": false,
+   "breaks_since_baseline": [],
+   "caveats": [
+    "No 2019 figure; compared with 2016"
+   ],
+   "trend_reliable": true,
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "country": "CHN",
+   "unit": "per_100",
+   "comparable": false,
+   "estimate": false,
+   "no_comparable_data": true,
+   "breaks_since_baseline": [],
+   "caveats": [
+    "no comparable data"
+   ],
+   "trend_reliable": false,
+   "coverage": {
+    "state": "unavailable",
+    "reason": "no_comparable_data"
+   },
+   "note": "no comparable data"
+  },
+  {
+   "country": "DEU",
+   "unit": "per_100",
+   "year": 2025,
+   "value": 13.5,
+   "baseline_year": 2019,
+   "baseline_value": 16.6,
+   "change": -3.1,
+   "index_2019": 81.3,
+   "comparable": true,
+   "estimate": false,
+   "no_comparable_data": false,
+   "breaks_since_baseline": [
+    2020
+   ],
+   "caveats": [
+    "The survey changed in 2020: part of the change since 2019 may come from the new method"
+   ],
+   "trend_reliable": false,
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "country": "JPN",
+   "unit": "per_100",
+   "year": 2025,
+   "value": 26.7,
+   "baseline_year": 2015,
+   "baseline_value": 32.9,
+   "change": -6.2,
+   "index_2019": 81.2,
+   "comparable": true,
+   "estimate": false,
+   "no_comparable_data": false,
+   "breaks_since_baseline": [],
+   "caveats": [
+    "No 2019 figure; compared with 2015",
+    "10 years between the two figures"
+   ],
+   "trend_reliable": false,
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "country": "IND",
+   "unit": "per_100",
+   "comparable": false,
+   "estimate": false,
+   "no_comparable_data": true,
+   "breaks_since_baseline": [],
+   "caveats": [
+    "no comparable data"
+   ],
+   "trend_reliable": false,
+   "coverage": {
+    "state": "unavailable",
+    "reason": "no_comparable_data"
+   },
+   "note": "no comparable data"
+  },
+  {
+   "country": "GBR",
+   "unit": "per_100",
+   "year": 2025,
+   "value": 16.8,
+   "baseline_year": 2019,
+   "baseline_value": 15.7,
+   "change": 1.1,
+   "index_2019": 107.0,
+   "comparable": false,
+   "estimate": false,
+   "no_comparable_data": false,
+   "breaks_since_baseline": [],
+   "caveats": [],
+   "trend_reliable": true,
+   "coverage": {
+    "state": "partial",
+    "reason": "different_definition"
+   },
+   "note": "Not comparable with other countries this year"
+  },
+  {
+   "country": "FRA",
+   "unit": "per_100",
+   "year": 2025,
+   "value": 14.8,
+   "baseline_year": 2019,
+   "baseline_value": 11.4,
+   "change": 3.4,
+   "index_2019": 129.8,
+   "comparable": true,
+   "estimate": false,
+   "no_comparable_data": false,
+   "breaks_since_baseline": [
+    2020,
+    2022
+   ],
+   "caveats": [
+    "The survey changed in 2020, 2022: part of the change since 2019 may come from the new method"
+   ],
+   "trend_reliable": false,
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "country": "ITA",
+   "unit": "per_100",
+   "year": 2025,
+   "value": 50.7,
+   "baseline_year": 2019,
+   "baseline_value": 53.1,
+   "change": -2.4,
+   "index_2019": 95.5,
+   "comparable": true,
+   "estimate": false,
+   "no_comparable_data": false,
+   "breaks_since_baseline": [],
+   "caveats": [],
+   "trend_reliable": true,
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "country": "BRA",
+   "unit": "per_100",
+   "year": 2022,
+   "value": 24.5,
+   "baseline_year": 2010,
+   "baseline_value": 25.5,
+   "change": -1.0,
+   "index_2019": 96.1,
+   "comparable": true,
+   "estimate": false,
+   "no_comparable_data": false,
+   "breaks_since_baseline": [],
+   "caveats": [
+    "No 2019 figure; compared with 2010",
+    "12 years between the two figures"
+   ],
+   "trend_reliable": false,
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "country": "CHE",
+   "unit": "per_100",
+   "year": 2024,
+   "value": 19.9,
+   "baseline_year": 2019,
+   "baseline_value": 14.5,
+   "change": 5.4,
+   "index_2019": 137.2,
+   "comparable": true,
+   "estimate": false,
+   "no_comparable_data": false,
+   "breaks_since_baseline": [],
+   "caveats": [],
+   "trend_reliable": true,
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "country": "IRL",
+   "unit": "per_100",
+   "year": 2025,
+   "value": 38.4,
+   "baseline_year": 2019,
+   "baseline_value": 33.2,
+   "change": 5.2,
+   "index_2019": 115.7,
+   "comparable": true,
+   "estimate": false,
+   "no_comparable_data": false,
+   "breaks_since_baseline": [
+    2020
+   ],
+   "caveats": [
+    "The survey changed in 2020: part of the change since 2019 may come from the new method"
+   ],
+   "trend_reliable": false,
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "country": "AUT",
+   "unit": "per_100",
+   "year": 2025,
+   "value": 16.9,
+   "baseline_year": 2019,
+   "baseline_value": 19.3,
+   "change": -2.4,
+   "index_2019": 87.6,
+   "comparable": true,
+   "estimate": false,
+   "no_comparable_data": false,
+   "breaks_since_baseline": [],
+   "caveats": [],
+   "trend_reliable": true,
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "country": "NLD",
+   "unit": "per_100",
+   "year": 2025,
+   "value": 10.9,
+   "baseline_year": 2019,
+   "baseline_value": 10.2,
+   "change": 0.7,
+   "index_2019": 106.9,
+   "comparable": true,
+   "estimate": false,
+   "no_comparable_data": false,
+   "breaks_since_baseline": [],
+   "caveats": [],
+   "trend_reliable": true,
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "country": "ESP",
+   "unit": "per_100",
+   "year": 2025,
+   "value": 50.2,
+   "baseline_year": 2019,
+   "baseline_value": 46.4,
+   "change": 3.8,
+   "index_2019": 108.2,
+   "comparable": true,
+   "estimate": false,
+   "no_comparable_data": false,
+   "breaks_since_baseline": [],
+   "caveats": [],
+   "trend_reliable": true,
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "country": "PRT",
+   "unit": "per_100",
+   "year": 2025,
+   "value": 42.1,
+   "baseline_year": 2019,
+   "baseline_value": 45.2,
+   "change": -3.1,
+   "index_2019": 93.1,
+   "comparable": true,
+   "estimate": false,
+   "no_comparable_data": false,
+   "breaks_since_baseline": [],
+   "caveats": [],
+   "trend_reliable": true,
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "country": "SWE",
+   "unit": "per_100",
+   "year": 2025,
+   "value": 7.5,
+   "baseline_year": 2019,
+   "baseline_value": 5.7,
+   "change": 1.8,
+   "index_2019": 131.6,
+   "comparable": true,
+   "estimate": false,
+   "no_comparable_data": false,
+   "breaks_since_baseline": [],
+   "caveats": [],
+   "trend_reliable": true,
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "country": "POL",
+   "unit": "per_100",
+   "year": 2025,
+   "value": 51.0,
+   "baseline_year": 2019,
+   "baseline_value": 43.9,
+   "change": 7.1,
+   "index_2019": 116.2,
+   "comparable": true,
+   "estimate": false,
+   "no_comparable_data": false,
+   "breaks_since_baseline": [],
+   "caveats": [],
+   "trend_reliable": true,
+   "coverage": {
+    "state": "live"
+   }
+  }
+ ],
+ "comparison": [
+  {
+   "measure": "with_parents_per_100",
+   "country": "USA",
+   "unit": "per_100",
+   "age": "25-34",
+   "source_ids": [
+    "census_ad1"
+   ],
+   "datasets": [
+    "Table AD-1"
+   ],
+   "national_definition": "Child of the householder in the Current Population Survey (March supplement). Unmarried college students living in dormitories count as living in their parents' home. A young adult who is the householder, with a parent living in, is not counted. This misses young adults who head a home their parent lives in: a small undercount against the reference, unmeasured, so the figure is kept as comparable.",
+   "adjustment": "Men and women added, then divided by the band's total.",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2000,
+     "value": 10.6,
+     "through": "2000-03"
+    },
+    {
+     "year": 2001,
+     "value": 10.6,
+     "through": "2001-03"
+    },
+    {
+     "year": 2002,
+     "value": 10.9,
+     "through": "2002-03"
+    },
+    {
+     "year": 2003,
+     "value": 10.2,
+     "through": "2003-03"
+    },
+    {
+     "year": 2004,
+     "value": 10.9,
+     "through": "2004-03"
+    },
+    {
+     "year": 2005,
+     "value": 10.8,
+     "through": "2005-03"
+    },
+    {
+     "year": 2006,
+     "value": 11.6,
+     "through": "2006-03"
+    },
+    {
+     "year": 2007,
+     "value": 11.8,
+     "through": "2007-03"
+    },
+    {
+     "year": 2008,
+     "value": 12.7,
+     "through": "2008-03"
+    },
+    {
+     "year": 2009,
+     "value": 12.8,
+     "through": "2009-03"
+    },
+    {
+     "year": 2010,
+     "value": 13.4,
+     "through": "2010-03"
+    },
+    {
+     "year": 2011,
+     "value": 13.4,
+     "through": "2011-03"
+    },
+    {
+     "year": 2012,
+     "value": 13.6,
+     "through": "2012-03"
+    },
+    {
+     "year": 2013,
+     "value": 13.9,
+     "through": "2013-03"
+    },
+    {
+     "year": 2014,
+     "value": 14.7,
+     "through": "2014-03"
+    },
+    {
+     "year": 2015,
+     "value": 15.1,
+     "through": "2015-03"
+    },
+    {
+     "year": 2016,
+     "value": 16.0,
+     "through": "2016-03"
+    },
+    {
+     "year": 2017,
+     "value": 16.1,
+     "through": "2017-03"
+    },
+    {
+     "year": 2018,
+     "value": 16.8,
+     "through": "2018-03"
+    },
+    {
+     "year": 2019,
+     "value": 16.8,
+     "through": "2019-03"
+    },
+    {
+     "year": 2020,
+     "value": 17.8,
+     "through": "2020-03"
+    },
+    {
+     "year": 2021,
+     "value": 16.8,
+     "through": "2021-03"
+    },
+    {
+     "year": 2022,
+     "value": 15.6,
+     "through": "2022-03"
+    },
+    {
+     "year": 2023,
+     "value": 16.0,
+     "through": "2023-03"
+    },
+    {
+     "year": 2024,
+     "value": 15.8,
+     "through": "2024-03"
+    },
+    {
+     "year": 2025,
+     "value": 16.4,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2025-03"
+    },
+    {
+     "year": 2026,
+     "value": 17.9,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2026-03"
+    }
+   ],
+   "metric": {
+    "period_type": "month",
+    "period_label": "March 2026",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_per_100",
+   "country": "CAN",
+   "unit": "per_100",
+   "age": "25-34",
+   "source_ids": [
+    "statcan"
+   ],
+   "datasets": [
+    "98-10-0137-01"
+   ],
+   "national_definition": "Census: lives in the same private household as at least one parent, with or without a partner or child. Students are recorded at their parents' home if they return to it during the year.",
+   "adjustment": "Ages 25-29 and 30-34 added.",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2011,
+     "value": 19.7,
+     "through": "2011"
+    },
+    {
+     "year": 2016,
+     "value": 21.4,
+     "through": "2016"
+    },
+    {
+     "year": 2021,
+     "value": 23.1,
+     "through": "2021"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2021",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_per_100",
+   "country": "DEU",
+   "unit": "per_100",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2005,
+     "value": 21.7,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 16.6,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 17.9,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 15.0,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 15.0,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 14.6,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 14.7,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 17.3,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 16.8,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 18.3,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 19.1,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 17.9,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 17.3,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 16.5,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 16.6,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 12.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 12.1,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 13.1,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 13.2,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 13.6,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 13.5,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_per_100",
+   "country": "JPN",
+   "unit": "per_100",
+   "age": "25-34",
+   "source_ids": [
+    "estat_census"
+   ],
+   "datasets": [
+    "2010 Census table 14-2",
+    "2015 Census table 14-2",
+    "2020 Census table 13-2",
+    "2025 Census table 13-2"
+   ],
+   "national_definition": "Population Census: relationship to the household head is 'child' (子), in private households. A child's spouse is not counted. A young adult who is the head, with a parent living in, is not counted. Students living away are counted where they live. The census is taken every five years: there is no figure for 2021, 2022, 2023 or 2024. This misses young adults who head a home their parent lives in: a small undercount against the reference, unmeasured, so the figure is kept as comparable.",
+   "adjustment": "Ages 25-29 and 30-34 added; children of the head divided by all private household members of known age.",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2010,
+     "value": 34.4,
+     "through": "2010"
+    },
+    {
+     "year": 2015,
+     "value": 32.9,
+     "through": "2015"
+    },
+    {
+     "year": 2020,
+     "value": 29.9,
+     "through": "2020"
+    },
+    {
+     "year": 2025,
+     "value": 26.7,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_per_100",
+   "country": "GBR",
+   "unit": "per_100",
+   "age": "25-34",
+   "source_ids": [
+    "ons_families"
+   ],
+   "datasets": [
+    "Young adults living with their parents (LFS), 1996-2025"
+   ],
+   "national_definition": "Labour Force Survey: a child in the parents' family. Anyone living with a partner or with their own child is counted as not living with parents, even in the same house. Students in term-time halls count as not living with parents. 'Parent' can include step-parents and grandparents.",
+   "adjustment": "Single years of age 25 to 34 added (April-June quarter). Still narrower than the reference: partnered people and parents living at home are left out.",
+   "comparable": false,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2000,
+     "value": 10.9,
+     "note": "Not comparable with other countries this year",
+     "through": "2000-Q2"
+    },
+    {
+     "year": 2001,
+     "value": 11.3,
+     "note": "Not comparable with other countries this year",
+     "through": "2001-Q2"
+    },
+    {
+     "year": 2002,
+     "value": 10.5,
+     "note": "Not comparable with other countries this year",
+     "through": "2002-Q2"
+    },
+    {
+     "year": 2003,
+     "value": 11.2,
+     "note": "Not comparable with other countries this year",
+     "through": "2003-Q2"
+    },
+    {
+     "year": 2004,
+     "value": 11.7,
+     "note": "Not comparable with other countries this year",
+     "through": "2004-Q2"
+    },
+    {
+     "year": 2005,
+     "value": 11.4,
+     "note": "Not comparable with other countries this year",
+     "through": "2005-Q2"
+    },
+    {
+     "year": 2006,
+     "value": 11.4,
+     "note": "Not comparable with other countries this year",
+     "through": "2006-Q2"
+    },
+    {
+     "year": 2007,
+     "value": 11.7,
+     "note": "Not comparable with other countries this year",
+     "through": "2007-Q2"
+    },
+    {
+     "year": 2008,
+     "value": 12.3,
+     "note": "Not comparable with other countries this year",
+     "through": "2008-Q2"
+    },
+    {
+     "year": 2009,
+     "value": 12.8,
+     "note": "Not comparable with other countries this year",
+     "through": "2009-Q2"
+    },
+    {
+     "year": 2010,
+     "value": 12.6,
+     "note": "Not comparable with other countries this year",
+     "through": "2010-Q2"
+    },
+    {
+     "year": 2011,
+     "value": 12.8,
+     "note": "Not comparable with other countries this year",
+     "through": "2011-Q2"
+    },
+    {
+     "year": 2012,
+     "value": 12.9,
+     "note": "Not comparable with other countries this year",
+     "through": "2012-Q2"
+    },
+    {
+     "year": 2013,
+     "value": 14.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2013-Q2"
+    },
+    {
+     "year": 2014,
+     "value": 14.3,
+     "note": "Not comparable with other countries this year",
+     "through": "2014-Q2"
+    },
+    {
+     "year": 2015,
+     "value": 14.2,
+     "note": "Not comparable with other countries this year",
+     "through": "2015-Q2"
+    },
+    {
+     "year": 2016,
+     "value": 14.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2016-Q2"
+    },
+    {
+     "year": 2017,
+     "value": 14.7,
+     "note": "Not comparable with other countries this year",
+     "through": "2017-Q2"
+    },
+    {
+     "year": 2018,
+     "value": 14.9,
+     "note": "Not comparable with other countries this year",
+     "through": "2018-Q2"
+    },
+    {
+     "year": 2019,
+     "value": 15.7,
+     "note": "Not comparable with other countries this year",
+     "through": "2019-Q2"
+    },
+    {
+     "year": 2020,
+     "value": 15.6,
+     "note": "Not comparable with other countries this year",
+     "through": "2020-Q2"
+    },
+    {
+     "year": 2021,
+     "value": 15.6,
+     "note": "Not comparable with other countries this year",
+     "through": "2021-Q2"
+    },
+    {
+     "year": 2022,
+     "value": 15.4,
+     "note": "Not comparable with other countries this year",
+     "through": "2022-Q2"
+    },
+    {
+     "year": 2023,
+     "value": 16.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2023-Q2"
+    },
+    {
+     "year": 2024,
+     "value": 15.8,
+     "note": "Not comparable with other countries this year",
+     "through": "2024-Q2"
+    },
+    {
+     "year": 2025,
+     "value": 16.8,
+     "note": "Not comparable with other countries this year",
+     "through": "2025-Q2"
+    }
+   ],
+   "metric": {
+    "period_type": "four_quarters",
+    "period_label": "year to Jun 2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "partial",
+    "reason": "different_definition"
+   }
+  },
+  {
+   "measure": "with_parents_per_100",
+   "country": "FRA",
+   "unit": "per_100",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2004,
+     "value": 9.9,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 9.4,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 8.4,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 8.0,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 11.0,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 10.3,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 12.2,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 11.6,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 11.5,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 11.9,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 11.1,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 10.1,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 13.4,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 13.5,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 14.7,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 11.4,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 15.7,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 15.3,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 15.6,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 16.4,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 14.0,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 14.8,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_per_100",
+   "country": "ITA",
+   "unit": "per_100",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2004,
+     "value": 46.3,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 46.4,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 45.8,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 45.8,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 45.4,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 44.7,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 45.2,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 44.0,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 46.0,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 48.1,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 48.4,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 50.6,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 48.9,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 49.3,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 49.2,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 53.1,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 51.8,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 53.7,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 52.0,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 50.8,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 49.8,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 50.7,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_per_100",
+   "country": "BRA",
+   "unit": "per_100",
+   "age": "25-34",
+   "source_ids": [
+    "ibge_census"
+   ],
+   "datasets": [
+    "SIDRA table 10186",
+    "SIDRA table 1378"
+   ],
+   "national_definition": "Census: son, daughter or stepchild of the person responsible for the household, in private households. Sons- and daughters-in-law are not counted, nor is a young adult who is the responsible person with a parent living in. This misses young adults who head a home their parent lives in: a small undercount against the reference, unmeasured, so the figure is kept as comparable.",
+   "adjustment": "Children and stepchildren added; ages 25-29 and 30-34 added; for 2010, people alone in collective households taken out of the total.",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2010,
+     "value": 25.5,
+     "through": "2010"
+    },
+    {
+     "year": 2022,
+     "value": 24.5,
+     "through": "2022"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2022",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_per_100",
+   "country": "CHE",
+   "unit": "per_100",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2007,
+     "value": 9.2,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 12.4,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 12.4,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 13.2,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 14.2,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 14.4,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 14.5,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 14.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 13.7,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 15.4,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 15.6,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 17.4,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 14.5,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 16.0,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 15.5,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 14.5,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 17.8,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 19.9,
+     "through": "2024"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2024",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_per_100",
+   "country": "IRL",
+   "unit": "per_100",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2003,
+     "value": 24.5,
+     "through": "2003"
+    },
+    {
+     "year": 2004,
+     "value": 31.2,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 24.1,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 27.6,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 25.2,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 24.5,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 19.7,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 21.2,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 22.6,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 21.1,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 19.4,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 21.7,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 22.3,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 27.4,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 28.5,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 22.8,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 33.2,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 30.5,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 39.6,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 44.1,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 39.7,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 42.2,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 38.4,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_per_100",
+   "country": "AUT",
+   "unit": "per_100",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2003,
+     "value": 21.0,
+     "through": "2003"
+    },
+    {
+     "year": 2004,
+     "value": 20.6,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 22.1,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 23.8,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 24.6,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 24.2,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 22.6,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 25.0,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 23.6,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 21.8,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 22.6,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 20.5,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 21.4,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 18.2,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 17.5,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 19.0,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 19.3,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 18.0,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 17.9,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 17.0,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 18.1,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 17.5,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 16.9,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_per_100",
+   "country": "NLD",
+   "unit": "per_100",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2005,
+     "value": 9.0,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 9.9,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 9.1,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 9.4,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 8.2,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 8.0,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 9.7,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 10.6,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 10.5,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 9.5,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 9.9,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 10.6,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 11.4,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 10.6,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 10.2,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 10.2,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 11.2,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 10.9,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 10.9,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 11.2,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 10.9,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_per_100",
+   "country": "ESP",
+   "unit": "per_100",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2004,
+     "value": 33.2,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 38.7,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 38.7,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 38.9,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 36.6,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 35.5,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 35.1,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 36.6,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 37.2,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 37.4,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 39.6,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 39.1,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 40.0,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 42.8,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 43.8,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 46.4,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 46.8,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 46.0,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 46.3,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 45.7,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 48.3,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 50.2,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_per_100",
+   "country": "PRT",
+   "unit": "per_100",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2004,
+     "value": 36.9,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 39.1,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 39.3,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 41.7,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 44.2,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 46.2,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 46.8,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 46.3,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 44.5,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 45.0,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 45.1,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 45.7,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 45.6,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 45.6,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 45.5,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 45.2,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 52.3,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 56.4,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 54.4,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 51.0,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 43.6,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 42.1,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_per_100",
+   "country": "SWE",
+   "unit": "per_100",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2004,
+     "value": 2.7,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 3.3,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 3.7,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 4.1,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 4.4,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 4.1,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 4.6,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 5.6,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 5.1,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 5.1,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 4.8,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 5.3,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 6.0,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 6.0,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 6.4,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 5.7,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 6.1,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 6.3,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 6.9,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 6.4,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 7.5,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 7.5,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_per_100",
+   "country": "POL",
+   "unit": "per_100",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2005,
+     "value": 36.4,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 37.8,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 38.8,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 39.5,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 40.1,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 40.7,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 44.4,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 43.4,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 43.5,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 44.1,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 45.7,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 45.5,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 44.7,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 45.1,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 43.9,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 47.5,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 48.8,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 51.0,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 52.9,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 53.8,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 51.0,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_people",
+   "country": "USA",
+   "unit": "people",
+   "age": "25-34",
+   "source_ids": [
+    "census_ad1"
+   ],
+   "datasets": [
+    "Table AD-1"
+   ],
+   "national_definition": "Child of the householder in the Current Population Survey (March supplement). Unmarried college students living in dormitories count as living in their parents' home. A young adult who is the householder, with a parent living in, is not counted. This misses young adults who head a home their parent lives in: a small undercount against the reference, unmeasured, so the figure is kept as comparable.",
+   "adjustment": "Men and women added; thousands turned into people.",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2000,
+     "value": 3989000.0,
+     "through": "2000-03"
+    },
+    {
+     "year": 2001,
+     "value": 4103000.0,
+     "through": "2001-03"
+    },
+    {
+     "year": 2002,
+     "value": 4228000.0,
+     "through": "2002-03"
+    },
+    {
+     "year": 2003,
+     "value": 4006000.0,
+     "through": "2003-03"
+    },
+    {
+     "year": 2004,
+     "value": 4279000.0,
+     "through": "2004-03"
+    },
+    {
+     "year": 2005,
+     "value": 4257000.0,
+     "through": "2005-03"
+    },
+    {
+     "year": 2006,
+     "value": 4571000.0,
+     "through": "2006-03"
+    },
+    {
+     "year": 2007,
+     "value": 4699000.0,
+     "through": "2007-03"
+    },
+    {
+     "year": 2008,
+     "value": 5097000.0,
+     "through": "2008-03"
+    },
+    {
+     "year": 2009,
+     "value": 5166000.0,
+     "through": "2009-03"
+    },
+    {
+     "year": 2010,
+     "value": 5520000.0,
+     "through": "2010-03"
+    },
+    {
+     "year": 2011,
+     "value": 5458000.0,
+     "through": "2011-03"
+    },
+    {
+     "year": 2012,
+     "value": 5614000.0,
+     "through": "2012-03"
+    },
+    {
+     "year": 2013,
+     "value": 5814000.0,
+     "through": "2013-03"
+    },
+    {
+     "year": 2014,
+     "value": 6233000.0,
+     "through": "2014-03"
+    },
+    {
+     "year": 2015,
+     "value": 6509000.0,
+     "through": "2015-03"
+    },
+    {
+     "year": 2016,
+     "value": 7020000.0,
+     "through": "2016-03"
+    },
+    {
+     "year": 2017,
+     "value": 7108000.0,
+     "through": "2017-03"
+    },
+    {
+     "year": 2018,
+     "value": 7537000.0,
+     "through": "2018-03"
+    },
+    {
+     "year": 2019,
+     "value": 7580000.0,
+     "through": "2019-03"
+    },
+    {
+     "year": 2020,
+     "value": 8032000.0,
+     "through": "2020-03"
+    },
+    {
+     "year": 2021,
+     "value": 7536000.0,
+     "through": "2021-03"
+    },
+    {
+     "year": 2022,
+     "value": 6941000.0,
+     "through": "2022-03"
+    },
+    {
+     "year": 2023,
+     "value": 7194000.0,
+     "through": "2023-03"
+    },
+    {
+     "year": 2024,
+     "value": 7095000.0,
+     "through": "2024-03"
+    },
+    {
+     "year": 2025,
+     "value": 7529000.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2025-03"
+    },
+    {
+     "year": 2026,
+     "value": 8245000.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2026-03"
+    }
+   ],
+   "metric": {
+    "period_type": "month",
+    "period_label": "March 2026",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "people",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_people",
+   "country": "CAN",
+   "unit": "people",
+   "age": "25-34",
+   "source_ids": [
+    "statcan"
+   ],
+   "datasets": [
+    "98-10-0137-01"
+   ],
+   "national_definition": "Census: lives in the same private household as at least one parent, with or without a partner or child. Students are recorded at their parents' home if they return to it during the year.",
+   "adjustment": "Ages 25-29 and 30-34 added.",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2011,
+     "value": 844855.0,
+     "through": "2011"
+    },
+    {
+     "year": 2016,
+     "value": 978055.0,
+     "through": "2016"
+    },
+    {
+     "year": 2021,
+     "value": 1130065.0,
+     "through": "2021"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2021",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "people",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_people",
+   "country": "DEU",
+   "unit": "people",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08 x demo_pjangroup"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "Estimate: survey share (private households) times the whole population aged 25-34 on 1 January.",
+   "comparable": true,
+   "estimate": true,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2005,
+     "value": 2177394.0,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 1635972.0,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 1738039.0,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 1452022.0,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 1453029.0,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 1417613.0,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 1399380.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 1672107.0,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 1652953.0,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 1837758.0,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 1956013.0,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 1889442.0,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 1831695.0,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 1747075.0,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 1759992.0,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 1268423.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 1269777.0,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 1368470.0,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 1356432.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 1396532.0,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 1378925.0,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "people",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_people",
+   "country": "JPN",
+   "unit": "people",
+   "age": "25-34",
+   "source_ids": [
+    "estat_census"
+   ],
+   "datasets": [
+    "2010 Census table 14-2",
+    "2015 Census table 14-2",
+    "2020 Census table 13-2",
+    "2025 Census table 13-2"
+   ],
+   "national_definition": "Population Census: relationship to the household head is 'child' (子), in private households. A child's spouse is not counted. A young adult who is the head, with a parent living in, is not counted. Students living away are counted where they live. The census is taken every five years: there is no figure for 2021, 2022, 2023 or 2024. This misses young adults who head a home their parent lives in: a small undercount against the reference, unmeasured, so the figure is kept as comparable.",
+   "adjustment": "Ages 25-29 and 30-34 added; children of the head divided by all private household members of known age.",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2010,
+     "value": 5341739.0,
+     "through": "2010"
+    },
+    {
+     "year": 2015,
+     "value": 4483160.0,
+     "through": "2015"
+    },
+    {
+     "year": 2020,
+     "value": 3715797.0,
+     "through": "2020"
+    },
+    {
+     "year": 2025,
+     "value": 3255624.0,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "people",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_people",
+   "country": "GBR",
+   "unit": "people",
+   "age": "25-34",
+   "source_ids": [
+    "ons_families"
+   ],
+   "datasets": [
+    "Young adults living with their parents (LFS), 1996-2025"
+   ],
+   "national_definition": "Labour Force Survey: a child in the parents' family. Anyone living with a partner or with their own child is counted as not living with parents, even in the same house. Students in term-time halls count as not living with parents. 'Parent' can include step-parents and grandparents.",
+   "adjustment": "Single years of age 25 to 34 added (April-June quarter). Still narrower than the reference: partnered people and parents living at home are left out. Thousands turned into people.",
+   "comparable": false,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2000,
+     "value": 933000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2000-Q2"
+    },
+    {
+     "year": 2001,
+     "value": 950000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2001-Q2"
+    },
+    {
+     "year": 2002,
+     "value": 860000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2002-Q2"
+    },
+    {
+     "year": 2003,
+     "value": 898000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2003-Q2"
+    },
+    {
+     "year": 2004,
+     "value": 926000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2004-Q2"
+    },
+    {
+     "year": 2005,
+     "value": 906000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2005-Q2"
+    },
+    {
+     "year": 2006,
+     "value": 903000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2006-Q2"
+    },
+    {
+     "year": 2007,
+     "value": 930000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2007-Q2"
+    },
+    {
+     "year": 2008,
+     "value": 993000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2008-Q2"
+    },
+    {
+     "year": 2009,
+     "value": 1040000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2009-Q2"
+    },
+    {
+     "year": 2010,
+     "value": 1041000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2010-Q2"
+    },
+    {
+     "year": 2011,
+     "value": 1070000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2011-Q2"
+    },
+    {
+     "year": 2012,
+     "value": 1092000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2012-Q2"
+    },
+    {
+     "year": 2013,
+     "value": 1199000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2013-Q2"
+    },
+    {
+     "year": 2014,
+     "value": 1236000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2014-Q2"
+    },
+    {
+     "year": 2015,
+     "value": 1243000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2015-Q2"
+    },
+    {
+     "year": 2016,
+     "value": 1231000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2016-Q2"
+    },
+    {
+     "year": 2017,
+     "value": 1308000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2017-Q2"
+    },
+    {
+     "year": 2018,
+     "value": 1333000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2018-Q2"
+    },
+    {
+     "year": 2019,
+     "value": 1410000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2019-Q2"
+    },
+    {
+     "year": 2020,
+     "value": 1396000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2020-Q2"
+    },
+    {
+     "year": 2021,
+     "value": 1393000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2021-Q2"
+    },
+    {
+     "year": 2022,
+     "value": 1375000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2022-Q2"
+    },
+    {
+     "year": 2023,
+     "value": 1437000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2023-Q2"
+    },
+    {
+     "year": 2024,
+     "value": 1423000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2024-Q2"
+    },
+    {
+     "year": 2025,
+     "value": 1538000.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2025-Q2"
+    }
+   ],
+   "metric": {
+    "period_type": "four_quarters",
+    "period_label": "year to Jun 2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "people",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "partial",
+    "reason": "different_definition"
+   }
+  },
+  {
+   "measure": "with_parents_people",
+   "country": "FRA",
+   "unit": "people",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08 x demo_pjangroup"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "Estimate: survey share (private households) times the whole population aged 25-34 on 1 January.",
+   "comparable": true,
+   "estimate": true,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2004,
+     "value": 822718.0,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 774626.0,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 689707.0,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 653160.0,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 890332.0,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 823350.0,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 970362.0,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 925434.0,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 923724.0,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 957983.0,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 900492.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 819601.0,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 1079060.0,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 1078474.0,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 1167971.0,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 899843.0,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 1234684.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 1204634.0,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 1234345.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 1302657.0,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 1115580.0,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 1184116.0,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "people",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_people",
+   "country": "ITA",
+   "unit": "people",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08 x demo_pjangroup"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "Estimate: survey share (private households) times the whole population aged 25-34 on 1 January.",
+   "comparable": true,
+   "estimate": true,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2004,
+     "value": 3982760.0,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 3937286.0,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 3801018.0,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 3693643.0,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 3599369.0,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 3463680.0,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 3395014.0,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 3217275.0,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 3277150.0,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 3366866.0,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 3337115.0,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 3432613.0,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 3276094.0,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 3267783.0,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 3228953.0,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 3449429.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 3320864.0,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 3367916.0,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 3230757.0,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 3164735.0,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 3100323.0,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 3160149.0,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "people",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_people",
+   "country": "BRA",
+   "unit": "people",
+   "age": "25-34",
+   "source_ids": [
+    "ibge_census"
+   ],
+   "datasets": [
+    "SIDRA table 10186",
+    "SIDRA table 1378"
+   ],
+   "national_definition": "Census: son, daughter or stepchild of the person responsible for the household, in private households. Sons- and daughters-in-law are not counted, nor is a young adult who is the responsible person with a parent living in. This misses young adults who head a home their parent lives in: a small undercount against the reference, unmeasured, so the figure is kept as comparable.",
+   "adjustment": "Children and stepchildren added; ages 25-29 and 30-34 added; for 2010, people alone in collective households taken out of the total.",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2010,
+     "value": 8333426.0,
+     "through": "2010"
+    },
+    {
+     "year": 2022,
+     "value": 7479559.0,
+     "through": "2022"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2022",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "people",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_people",
+   "country": "CHE",
+   "unit": "people",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08 x demo_pjangroup"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "Estimate: survey share (private households) times the whole population aged 25-34 on 1 January.",
+   "comparable": true,
+   "estimate": true,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2007,
+     "value": 90485.0,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 123612.0,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 126171.0,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 136272.0,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 149975.0,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 154746.0,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 158256.0,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 155952.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 155343.0,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 177080.0,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 181690.0,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 203878.0,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 170488.0,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 188468.0,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 182964.0,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 171470.0,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 211835.0,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 239590.0,
+     "through": "2024"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2024",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "people",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_people",
+   "country": "IRL",
+   "unit": "people",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08 x demo_pjangroup"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "Estimate: survey share (private households) times the whole population aged 25-34 on 1 January.",
+   "comparable": true,
+   "estimate": true,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2003,
+     "value": 154211.0,
+     "through": "2003"
+    },
+    {
+     "year": 2004,
+     "value": 201641.0,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 162282.0,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 196246.0,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 189405.0,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 189465.0,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 152755.0,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 162605.0,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 172351.0,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 156324.0,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 139447.0,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 150766.0,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 150074.0,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 180777.0,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 184445.0,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 143993.0,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 208158.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 190881.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 248033.0,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 278888.0,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 257601.0,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 276111.0,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 258197.0,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "people",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_people",
+   "country": "AUT",
+   "unit": "people",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08 x demo_pjangroup"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "Estimate: survey share (private households) times the whole population aged 25-34 on 1 January.",
+   "comparable": true,
+   "estimate": true,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2003,
+     "value": 242432.0,
+     "through": "2003"
+    },
+    {
+     "year": 2004,
+     "value": 231345.0,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 243424.0,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 260106.0,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 266794.0,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 262021.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 244860.0,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 270578.0,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 256048.0,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 238638.0,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 250747.0,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 231818.0,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 247278.0,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 215501.0,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 209508.0,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 228501.0,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 232927.0,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 217625.0,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 216404.0,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 206244.0,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 222280.0,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 214486.0,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 205285.0,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "people",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_people",
+   "country": "NLD",
+   "unit": "people",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08 x demo_pjangroup"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "Estimate: survey share (private households) times the whole population aged 25-34 on 1 January.",
+   "comparable": true,
+   "estimate": true,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2005,
+     "value": 196589.0,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 209565.0,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 187244.0,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 189381.0,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 164032.0,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 159913.0,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 194611.0,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 214180.0,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 213450.0,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 194147.0,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 204278.0,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 221364.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 241932.0,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 228848.0,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 224274.0,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 228589.0,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 253056.0,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 248845.0,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 254774.0,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 266191.0,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 261866.0,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "people",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_people",
+   "country": "ESP",
+   "unit": "people",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08 x demo_pjangroup"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "Estimate: survey share (private households) times the whole population aged 25-34 on 1 January.",
+   "comparable": true,
+   "estimate": true,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2004,
+     "value": 2437601.0,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 2905076.0,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 2950610.0,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 2996816.0,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 2848053.0,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 2738754.0,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 2632957.0,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 2647940.0,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 2579958.0,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 2465534.0,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 2464822.0,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 2321789.0,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 2279839.0,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 2362572.0,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 2369804.0,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 2492545.0,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 2512282.0,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 2447895.0,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 2436911.0,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 2455439.0,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 2638160.0,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 2796972.0,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "people",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_people",
+   "country": "PRT",
+   "unit": "people",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08 x demo_pjangroup"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "Estimate: survey share (private households) times the whole population aged 25-34 on 1 January.",
+   "comparable": true,
+   "estimate": true,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2004,
+     "value": 597056.0,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 632219.0,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 633632.0,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 665623.0,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 696409.0,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 712485.0,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 702760.0,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 668846.0,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 615794.0,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 594004.0,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 572402.0,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 559637.0,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 542068.0,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 529016.0,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 517027.0,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 506045.0,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 580050.0,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 622617.0,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 647760.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 658915.0,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 603035.0,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 607366.0,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "people",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_people",
+   "country": "SWE",
+   "unit": "people",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08 x demo_pjangroup"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "Estimate: survey share (private households) times the whole population aged 25-34 on 1 January.",
+   "comparable": true,
+   "estimate": true,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2004,
+     "value": 31456.0,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 38226.0,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 42710.0,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 47141.0,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 50497.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 47073.0,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 52984.0,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 65172.0,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 60193.0,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 61228.0,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 59100.0,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 67052.0,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 78089.0,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 81172.0,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 89376.0,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 81593.0,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 88791.0,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 91836.0,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 100334.0,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 92637.0,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 106714.0,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 104974.0,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "people",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_people",
+   "country": "POL",
+   "unit": "people",
+   "age": "25-34",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08 x demo_pjangroup"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "Estimate: survey share (private households) times the whole population aged 25-34 on 1 January.",
+   "comparable": true,
+   "estimate": true,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2005,
+     "value": 2084630.0,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 2216166.0,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 2315215.0,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 2403698.0,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 2492240.0,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 2517826.0,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 2761514.0,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 2690978.0,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 2681882.0,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 2694244.0,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 2755369.0,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 2704045.0,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 2621062.0,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 2582536.0,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 2438170.0,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 2554706.0,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 2431515.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 2460404.0,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 2472936.0,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 2431417.0,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 2231116.0,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "people",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_18_24_per_100",
+   "country": "USA",
+   "unit": "per_100",
+   "age": "18-24",
+   "source_ids": [
+    "census_ad1"
+   ],
+   "datasets": [
+    "Table AD-1"
+   ],
+   "national_definition": "Child of the householder in the Current Population Survey (March supplement). Unmarried college students living in dormitories count as living in their parents' home. A young adult who is the householder, with a parent living in, is not counted. This misses young adults who head a home their parent lives in: a small undercount against the reference, unmeasured, so the figure is kept as comparable.",
+   "adjustment": "Men and women added, then divided by the band's total.",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2000,
+     "value": 52.1,
+     "through": "2000-03"
+    },
+    {
+     "year": 2001,
+     "value": 50.2,
+     "through": "2001-03"
+    },
+    {
+     "year": 2002,
+     "value": 50.7,
+     "through": "2002-03"
+    },
+    {
+     "year": 2003,
+     "value": 50.3,
+     "through": "2003-03"
+    },
+    {
+     "year": 2004,
+     "value": 51.6,
+     "through": "2004-03"
+    },
+    {
+     "year": 2005,
+     "value": 49.5,
+     "through": "2005-03"
+    },
+    {
+     "year": 2006,
+     "value": 50.2,
+     "through": "2006-03"
+    },
+    {
+     "year": 2007,
+     "value": 51.2,
+     "through": "2007-03"
+    },
+    {
+     "year": 2008,
+     "value": 52.2,
+     "through": "2008-03"
+    },
+    {
+     "year": 2009,
+     "value": 52.8,
+     "through": "2009-03"
+    },
+    {
+     "year": 2010,
+     "value": 53.3,
+     "through": "2010-03"
+    },
+    {
+     "year": 2011,
+     "value": 54.4,
+     "through": "2011-03"
+    },
+    {
+     "year": 2012,
+     "value": 56.2,
+     "through": "2012-03"
+    },
+    {
+     "year": 2013,
+     "value": 55.3,
+     "through": "2013-03"
+    },
+    {
+     "year": 2014,
+     "value": 54.9,
+     "through": "2014-03"
+    },
+    {
+     "year": 2015,
+     "value": 55.0,
+     "through": "2015-03"
+    },
+    {
+     "year": 2016,
+     "value": 55.7,
+     "through": "2016-03"
+    },
+    {
+     "year": 2017,
+     "value": 54.8,
+     "through": "2017-03"
+    },
+    {
+     "year": 2018,
+     "value": 54.9,
+     "through": "2018-03"
+    },
+    {
+     "year": 2019,
+     "value": 54.6,
+     "through": "2019-03"
+    },
+    {
+     "year": 2020,
+     "value": 58.2,
+     "through": "2020-03"
+    },
+    {
+     "year": 2021,
+     "value": 57.8,
+     "through": "2021-03"
+    },
+    {
+     "year": 2022,
+     "value": 55.6,
+     "through": "2022-03"
+    },
+    {
+     "year": 2023,
+     "value": 56.5,
+     "through": "2023-03"
+    },
+    {
+     "year": 2024,
+     "value": 57.4,
+     "through": "2024-03"
+    },
+    {
+     "year": 2025,
+     "value": 57.6,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2025-03"
+    },
+    {
+     "year": 2026,
+     "value": 60.0,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2026-03"
+    }
+   ],
+   "metric": {
+    "period_type": "month",
+    "period_label": "March 2026",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_18_24_per_100",
+   "country": "CAN",
+   "unit": "per_100",
+   "age": "20-24",
+   "source_ids": [
+    "statcan"
+   ],
+   "datasets": [
+    "98-10-0137-01"
+   ],
+   "national_definition": "Census: lives in the same private household as at least one parent, with or without a partner or child. Students are recorded at their parents' home if they return to it during the year.",
+   "adjustment": "Only five-year bands are published: ages 20-24 stand in for 18-24.",
+   "comparable": false,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2011,
+     "value": 61.4,
+     "note": "Not comparable with other countries this year",
+     "through": "2011"
+    },
+    {
+     "year": 2016,
+     "value": 63.4,
+     "note": "Not comparable with other countries this year",
+     "through": "2016"
+    },
+    {
+     "year": 2021,
+     "value": 62.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2021"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2021",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "partial",
+    "reason": "different_definition"
+   }
+  },
+  {
+   "measure": "with_parents_18_24_per_100",
+   "country": "DEU",
+   "unit": "per_100",
+   "age": "18-24",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2005,
+     "value": 92.5,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 82.5,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 81.1,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 81.9,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 81.7,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 81.2,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 84.5,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 84.4,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 85.3,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 84.2,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 85.3,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 83.8,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 82.3,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 82.9,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 85.5,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 61.5,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 60.5,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 62.0,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 62.1,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 61.6,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 63.7,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_18_24_per_100",
+   "country": "JPN",
+   "unit": "per_100",
+   "age": "20-24",
+   "source_ids": [
+    "estat_census"
+   ],
+   "datasets": [
+    "2010 Census table 14-2",
+    "2015 Census table 14-2",
+    "2020 Census table 13-2",
+    "2025 Census table 13-2"
+   ],
+   "national_definition": "Population Census: relationship to the household head is 'child' (子), in private households. A child's spouse is not counted. A young adult who is the head, with a parent living in, is not counted. Students living away are counted where they live. The census is taken every five years: there is no figure for 2021, 2022, 2023 or 2024. This misses young adults who head a home their parent lives in: a small undercount against the reference, unmeasured, so the figure is kept as comparable.",
+   "adjustment": "Only five-year bands are published: ages 20-24 stand in for 18-24.",
+   "comparable": false,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2010,
+     "value": 59.4,
+     "note": "Not comparable with other countries this year",
+     "through": "2010"
+    },
+    {
+     "year": 2015,
+     "value": 59.7,
+     "note": "Not comparable with other countries this year",
+     "through": "2015"
+    },
+    {
+     "year": 2020,
+     "value": 57.9,
+     "note": "Not comparable with other countries this year",
+     "through": "2020"
+    },
+    {
+     "year": 2025,
+     "value": 56.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "partial",
+    "reason": "different_definition"
+   }
+  },
+  {
+   "measure": "with_parents_18_24_per_100",
+   "country": "GBR",
+   "unit": "per_100",
+   "age": "18-24",
+   "source_ids": [
+    "ons_families"
+   ],
+   "datasets": [
+    "Young adults living with their parents (LFS), 1996-2025"
+   ],
+   "national_definition": "Labour Force Survey: a child in the parents' family. Anyone living with a partner or with their own child is counted as not living with parents, even in the same house. Students in term-time halls count as not living with parents. 'Parent' can include step-parents and grandparents.",
+   "adjustment": "Single years of age 18 to 24 added. Still narrower than the reference: partnered people and parents living at home are left out. Students in halls are also left out.",
+   "comparable": false,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2000,
+     "value": 52.5,
+     "note": "Not comparable with other countries this year",
+     "through": "2000-Q2"
+    },
+    {
+     "year": 2001,
+     "value": 52.2,
+     "note": "Not comparable with other countries this year",
+     "through": "2001-Q2"
+    },
+    {
+     "year": 2002,
+     "value": 52.6,
+     "note": "Not comparable with other countries this year",
+     "through": "2002-Q2"
+    },
+    {
+     "year": 2003,
+     "value": 51.6,
+     "note": "Not comparable with other countries this year",
+     "through": "2003-Q2"
+    },
+    {
+     "year": 2004,
+     "value": 53.1,
+     "note": "Not comparable with other countries this year",
+     "through": "2004-Q2"
+    },
+    {
+     "year": 2005,
+     "value": 52.5,
+     "note": "Not comparable with other countries this year",
+     "through": "2005-Q2"
+    },
+    {
+     "year": 2006,
+     "value": 53.6,
+     "note": "Not comparable with other countries this year",
+     "through": "2006-Q2"
+    },
+    {
+     "year": 2007,
+     "value": 51.9,
+     "note": "Not comparable with other countries this year",
+     "through": "2007-Q2"
+    },
+    {
+     "year": 2008,
+     "value": 51.5,
+     "note": "Not comparable with other countries this year",
+     "through": "2008-Q2"
+    },
+    {
+     "year": 2009,
+     "value": 54.1,
+     "note": "Not comparable with other countries this year",
+     "through": "2009-Q2"
+    },
+    {
+     "year": 2010,
+     "value": 53.5,
+     "note": "Not comparable with other countries this year",
+     "through": "2010-Q2"
+    },
+    {
+     "year": 2011,
+     "value": 54.3,
+     "note": "Not comparable with other countries this year",
+     "through": "2011-Q2"
+    },
+    {
+     "year": 2012,
+     "value": 55.8,
+     "note": "Not comparable with other countries this year",
+     "through": "2012-Q2"
+    },
+    {
+     "year": 2013,
+     "value": 57.3,
+     "note": "Not comparable with other countries this year",
+     "through": "2013-Q2"
+    },
+    {
+     "year": 2014,
+     "value": 56.8,
+     "note": "Not comparable with other countries this year",
+     "through": "2014-Q2"
+    },
+    {
+     "year": 2015,
+     "value": 56.7,
+     "note": "Not comparable with other countries this year",
+     "through": "2015-Q2"
+    },
+    {
+     "year": 2016,
+     "value": 56.3,
+     "note": "Not comparable with other countries this year",
+     "through": "2016-Q2"
+    },
+    {
+     "year": 2017,
+     "value": 57.7,
+     "note": "Not comparable with other countries this year",
+     "through": "2017-Q2"
+    },
+    {
+     "year": 2018,
+     "value": 56.5,
+     "note": "Not comparable with other countries this year",
+     "through": "2018-Q2"
+    },
+    {
+     "year": 2019,
+     "value": 58.0,
+     "note": "Not comparable with other countries this year",
+     "through": "2019-Q2"
+    },
+    {
+     "year": 2020,
+     "value": 61.6,
+     "note": "Not comparable with other countries this year",
+     "through": "2020-Q2"
+    },
+    {
+     "year": 2021,
+     "value": 63.4,
+     "note": "Not comparable with other countries this year",
+     "through": "2021-Q2"
+    },
+    {
+     "year": 2022,
+     "value": 59.3,
+     "note": "Not comparable with other countries this year",
+     "through": "2022-Q2"
+    },
+    {
+     "year": 2023,
+     "value": 60.4,
+     "note": "Not comparable with other countries this year",
+     "through": "2023-Q2"
+    },
+    {
+     "year": 2024,
+     "value": 62.4,
+     "note": "Not comparable with other countries this year",
+     "through": "2024-Q2"
+    },
+    {
+     "year": 2025,
+     "value": 62.2,
+     "note": "Not comparable with other countries this year",
+     "through": "2025-Q2"
+    }
+   ],
+   "metric": {
+    "period_type": "four_quarters",
+    "period_label": "year to Jun 2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "partial",
+    "reason": "different_definition"
+   }
+  },
+  {
+   "measure": "with_parents_18_24_per_100",
+   "country": "FRA",
+   "unit": "per_100",
+   "age": "18-24",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2004,
+     "value": 61.7,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 64.4,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 62.3,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 56.0,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 67.9,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 68.1,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 66.3,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 64.4,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 66.1,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 68.6,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 71.4,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 69.4,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 71.3,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 69.4,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 69.4,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 71.6,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 79.7,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 81.6,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 79.5,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 80.4,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 73.1,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 73.9,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_18_24_per_100",
+   "country": "ITA",
+   "unit": "per_100",
+   "age": "18-24",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2004,
+     "value": 89.1,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 89.8,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 90.5,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 89.6,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 89.9,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 90.3,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 89.9,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 91.5,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 92.9,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 92.9,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 92.6,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 94.5,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 93.7,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 94.0,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 93.5,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 94.7,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 95.5,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 95.6,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 96.2,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 94.7,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 95.6,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 96.9,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_18_24_per_100",
+   "country": "BRA",
+   "unit": "per_100",
+   "age": "20-24",
+   "source_ids": [
+    "ibge_census"
+   ],
+   "datasets": [
+    "SIDRA table 10186",
+    "SIDRA table 1378"
+   ],
+   "national_definition": "Census: son, daughter or stepchild of the person responsible for the household, in private households. Sons- and daughters-in-law are not counted, nor is a young adult who is the responsible person with a parent living in. This misses young adults who head a home their parent lives in: a small undercount against the reference, unmeasured, so the figure is kept as comparable.",
+   "adjustment": "Only five-year bands are published: ages 20-24 stand in for 18-24.",
+   "comparable": false,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2010,
+     "value": 51.7,
+     "note": "Not comparable with other countries this year",
+     "through": "2010"
+    },
+    {
+     "year": 2022,
+     "value": 50.3,
+     "note": "Not comparable with other countries this year",
+     "through": "2022"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2022",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "partial",
+    "reason": "different_definition"
+   }
+  },
+  {
+   "measure": "with_parents_18_24_per_100",
+   "country": "CHE",
+   "unit": "per_100",
+   "age": "18-24",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2007,
+     "value": 78.8,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 81.4,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 81.9,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 84.9,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 81.9,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 84.8,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 86.4,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 80.8,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 78.6,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 78.3,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 77.0,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 83.1,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 83.0,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 79.8,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 80.9,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 79.8,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 82.1,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 83.8,
+     "through": "2024"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2024",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_18_24_per_100",
+   "country": "IRL",
+   "unit": "per_100",
+   "age": "18-24",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2003,
+     "value": 73.9,
+     "through": "2003"
+    },
+    {
+     "year": 2004,
+     "value": 77.6,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 82.0,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 79.2,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 80.4,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 81.2,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 79.1,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 81.5,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 76.1,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 78.0,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 81.4,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 76.5,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 84.8,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 87.1,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 84.2,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 88.6,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 89.1,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 91.4,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 92.2,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 91.2,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 88.4,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 90.3,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 94.0,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_18_24_per_100",
+   "country": "AUT",
+   "unit": "per_100",
+   "age": "18-24",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2003,
+     "value": 76.0,
+     "through": "2003"
+    },
+    {
+     "year": 2004,
+     "value": 69.7,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 76.7,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 76.2,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 76.9,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 75.2,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 77.4,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 76.4,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 74.8,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 76.3,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 78.0,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 76.7,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 74.3,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 74.5,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 75.5,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 81.3,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 84.2,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 81.9,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 77.8,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 81.4,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 81.3,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 81.5,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 84.7,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_18_24_per_100",
+   "country": "NLD",
+   "unit": "per_100",
+   "age": "18-24",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2005,
+     "value": 69.1,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 69.7,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 70.3,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 70.1,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 71.3,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 70.5,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 70.3,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 71.2,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 70.7,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 73.4,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 72.9,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 71.5,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 70.1,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 71.9,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 71.1,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 73.5,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 72.2,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 71.5,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 73.2,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 72.8,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 71.5,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_18_24_per_100",
+   "country": "ESP",
+   "unit": "per_100",
+   "age": "18-24",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2004,
+     "value": 85.5,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 88.7,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 88.8,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 88.5,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 86.1,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 86.1,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 85.8,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 86.9,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 88.9,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 90.3,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 90.5,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 91.9,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 92.5,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 92.4,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 93.7,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 93.3,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 93.7,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 92.7,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 94.9,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 94.4,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 95.1,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 95.3,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_18_24_per_100",
+   "country": "PRT",
+   "unit": "per_100",
+   "age": "18-24",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2004,
+     "value": 84.7,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 86.8,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 87.5,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 89.3,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 89.6,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 89.1,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 90.7,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 88.8,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 87.9,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 86.5,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 88.8,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 90.1,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 88.9,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 90.2,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 91.0,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 91.7,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 94.3,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 94.5,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 94.4,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 93.0,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 91.3,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 90.4,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_18_24_per_100",
+   "country": "SWE",
+   "unit": "per_100",
+   "age": "18-24",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2004,
+     "value": 43.6,
+     "through": "2004"
+    },
+    {
+     "year": 2005,
+     "value": 47.4,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 48.7,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 50.4,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 53.9,
+     "note": "Break in series: the survey changed this year, so compare across it with care",
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 53.8,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 55.4,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 58.3,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 56.2,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 55.9,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 51.1,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 54.8,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 54.3,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 57.7,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 55.6,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 53.7,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 55.5,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 51.5,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 50.3,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 50.1,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 51.9,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 55.3,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  },
+  {
+   "measure": "with_parents_18_24_per_100",
+   "country": "POL",
+   "unit": "per_100",
+   "age": "18-24",
+   "source_ids": [
+    "eurostat"
+   ],
+   "datasets": [
+    "ilc_lvps08"
+   ],
+   "national_definition": "EU-SILC: lives in the same private household as at least one parent. Students living away who still benefit from the household income count as members of it.",
+   "adjustment": "",
+   "comparable": true,
+   "estimate": false,
+   "clean_table": "data/clean/comparable_step4_life.csv",
+   "points": [
+    {
+     "year": 2005,
+     "value": 83.9,
+     "through": "2005"
+    },
+    {
+     "year": 2006,
+     "value": 87.0,
+     "through": "2006"
+    },
+    {
+     "year": 2007,
+     "value": 87.9,
+     "through": "2007"
+    },
+    {
+     "year": 2008,
+     "value": 86.8,
+     "through": "2008"
+    },
+    {
+     "year": 2009,
+     "value": 86.5,
+     "through": "2009"
+    },
+    {
+     "year": 2010,
+     "value": 86.9,
+     "through": "2010"
+    },
+    {
+     "year": 2011,
+     "value": 88.6,
+     "through": "2011"
+    },
+    {
+     "year": 2012,
+     "value": 88.8,
+     "through": "2012"
+    },
+    {
+     "year": 2013,
+     "value": 90.0,
+     "through": "2013"
+    },
+    {
+     "year": 2014,
+     "value": 89.2,
+     "through": "2014"
+    },
+    {
+     "year": 2015,
+     "value": 89.2,
+     "through": "2015"
+    },
+    {
+     "year": 2016,
+     "value": 89.2,
+     "through": "2016"
+    },
+    {
+     "year": 2017,
+     "value": 89.4,
+     "through": "2017"
+    },
+    {
+     "year": 2018,
+     "value": 88.3,
+     "through": "2018"
+    },
+    {
+     "year": 2019,
+     "value": 88.4,
+     "through": "2019"
+    },
+    {
+     "year": 2020,
+     "value": 93.6,
+     "through": "2020"
+    },
+    {
+     "year": 2021,
+     "value": 94.4,
+     "through": "2021"
+    },
+    {
+     "year": 2022,
+     "value": 93.8,
+     "through": "2022"
+    },
+    {
+     "year": 2023,
+     "value": 93.6,
+     "through": "2023"
+    },
+    {
+     "year": 2024,
+     "value": 94.4,
+     "through": "2024"
+    },
+    {
+     "year": 2025,
+     "value": 93.9,
+     "through": "2025"
+    }
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": false,
+    "is_provisional": false,
+    "unit": "per_100",
+    "axis_baseline": 0
+   },
+   "coverage": {
+    "state": "live"
+   }
+  }
+ ]
+}

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youth jobs reality: what the headline jobless rate hides</title>
+<meta name="description" content="How many young people can't find work, how many are neither working nor studying, and how their pay compares, across the 10 largest economies.">
+<style>
+:root {
+  --ink: #1d1d1f; --ink-2: #5f6368; --ink-3: #8a8f98; --line: #e6e8eb; --bg: #ffffff; --panel: #f7f8fa;
+  --accent: #1a5fd0; --accent-soft: #dce8fb; --bad: #c4352b; --good: #1e7d46; --grey: #b8bdc5; --grey-soft: #e3e6ea;
+  --radius: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 64px; }
+.eyebrow { font-size: 13px; color: var(--ink-2); letter-spacing: .02em; margin: 0 0 10px; }
+h1 { font-size: clamp(28px, 4.6vw, 44px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 14px; font-weight: 700; max-width: 900px; }
+.lede { font-size: 18px; line-height: 1.5; color: var(--ink-2); margin: 0 0 32px; max-width: 760px; }
+.lede b { color: var(--ink); }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 40px; }
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .cards { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border-radius: var(--radius); padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 6px; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; transition: box-shadow .15s; }
+.card:hover, .card:focus-visible { box-shadow: 0 0 0 2px var(--accent) inset; outline: none; }
+.card .k { font-size: 13px; color: var(--ink-2); }
+.card .v { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.05; }
+.card .v small { font-size: 15px; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
+.card .d { font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.card .go { font-size: 12px; color: var(--accent); margin-top: auto; padding-top: 4px; }
+.bad { color: var(--bad); } .good { color: var(--good); }
+section.panel { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-bottom: 28px; }
+@media (max-width: 520px) { section.panel { padding: 16px; } main { padding-top: 28px; } }
+h2 { font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 6px; }
+.sub { font-size: 14px; color: var(--ink-2); margin: 0 0 16px; line-height: 1.5; }
+.tabs { display: inline-flex; background: var(--panel); border-radius: 999px; padding: 4px; gap: 2px; margin-bottom: 14px; flex-wrap: wrap; }
+@media (max-width: 520px) { .tabs { display: flex; flex-wrap: nowrap; } .tabs button { font-size: 13px !important; padding: 7px 9px !important; flex: 1 1 auto; } }
+.tabs button { border: 0; background: transparent; font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 999px; cursor: pointer; color: var(--ink-2); }
+.tabs button[aria-selected="true"] { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.chips button { border: 1px solid var(--line); background: #fff; font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; cursor: pointer; color: var(--ink); }
+.chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chips button:focus-visible, .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.callout { font-size: 17px; line-height: 1.45; margin: 0 0 12px; min-height: 50px; }
+.callout b { font-variant-numeric: tabular-nums; }
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; overflow: visible; }
+.chart text { font-size: 12px; fill: var(--ink-2); font-family: inherit; }
+.chart .lab { fill: var(--ink); font-size: 13px; }
+.chart .lab-strong { fill: var(--ink); font-weight: 600; }
+.chart .val { fill: var(--ink); font-variant-numeric: tabular-nums; font-size: 12px; }
+.chart .ann { fill: var(--ink); font-size: 12px; font-weight: 600; }
+.chart .domain { display: none; }
+.chart .tick line { stroke: var(--grey-soft); }
+.tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0,0,0,.10); border-radius: 10px; padding: 8px 10px; font-size: 12px; line-height: 1.5; white-space: nowrap; z-index: 3; font-variant-numeric: tabular-nums; }
+.tip strong { display: block; font-size: 13px; }
+.tip span { color: var(--ink-2); }
+.source { font-size: 12px; color: var(--ink-3); margin: 12px 0 0; line-height: 1.5; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); margin: 0 0 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+details { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 8px; font-size: 14px; color: var(--ink-2); line-height: 1.6; }
+summary { cursor: pointer; color: var(--ink); font-weight: 600; font-size: 15px; }
+details h3 { font-size: 14px; color: var(--ink); margin: 18px 0 4px; }
+details a { color: var(--accent); }
+footer { font-size: 12px; color: var(--ink-3); margin-top: 32px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Youth jobs reality · the 10 largest economies · data to <span id="lastYear">2025</span></p>
+  <h1 id="headline">Loading…</h1>
+  <p class="lede" id="lede"></p>
+
+  <div class="cards" id="cards"></div>
+
+  <section class="panel" id="explore">
+    <h2 id="exploreTitle">Pick a country and a measure</h2>
+    <p class="sub">Every number below is people or money, not percentage points. Tap a bar or point for the exact figure.</p>
+    <div class="tabs" role="tablist" aria-label="Measure">
+      <button role="tab" data-m="jobless" aria-selected="true">Can't find work</button>
+      <button role="tab" data-m="neet" aria-selected="false">Not working or studying</button>
+      <button role="tab" data-m="pay" aria-selected="false">Pay vs older workers</button>
+    </div>
+    <div class="chips" id="chips" aria-label="Country"></div>
+    <p class="callout" id="callout"></p>
+    <div class="legend" id="legend"></div>
+    <div class="chart" id="mainChart"></div>
+    <p class="source" id="mainSource"></p>
+  </section>
+
+  <section class="panel" id="compare">
+    <h2 id="compareTitle">Change since 2019 in young people who can't find work</h2>
+    <p class="sub">Ages 15 to 24 who want a job, are looking, and have none. Latest year compared with 2019, the last year before the pandemic.</p>
+    <div class="chart" id="rankChart"></div>
+    <p class="source">Source: International Labour Organization (ILOSTAT), national labour force surveys. China publishes no comparable head count.</p>
+  </section>
+
+  <details id="proof">
+    <summary>Sources, methods and limits</summary>
+    <h3>What each measure means</h3>
+    <p><b>Can't find work:</b> people aged 15 to 24 with no job who looked for one recently and could start (the international definition of unemployed). <b>Not working or studying:</b> young people with no job and in no education or training, whether or not they are looking; this catches people who gave up. <b>Pay vs older workers:</b> average hourly pay of employees aged 15 to 24 divided by that of employees 25 and over, shown as cents earned for every dollar (or euro) an older worker earns. For Germany, France and Italy the pay comparison uses the EU earnings survey (under 30 vs all employees, every four years), because the ILO has no hourly series by age for Germany.</p>
+    <h3>Sources</h3>
+    <p>World Bank World Development Indicators (rates and consumer prices), ILOSTAT (head counts and pay by age), Eurostat Structure of Earnings Survey. Built by <code>pipeline/build.py</code>; every figure is in <code>data/clean/*.csv</code> in this repository.</p>
+    <h3>Limits</h3>
+    <p>Ages 15 to 24 include teenagers, so these are not graduate-specific yet. The latest year is partly an estimate and will be revised. Pay is the average (mean), so very high earners pull the older-worker figure up; a median cross-check against national statistics is the next step. Survey methods changed in some countries over time (India's series starts 2018, Brazil's 2012).</p>
+  </details>
+  <footer id="footer"></footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script>
+(async function () {
+  const D = await fetch('data.json').then((r) => r.json());
+  const RICH = ['USA', 'DEU', 'JPN', 'GBR', 'FRA', 'ITA', 'CAN'];
+  const BASE = D.meta.base_year;
+  const names = Object.fromEntries(D.meta.countries.map((c) => [c.iso3, c.name]));
+  const num = (v) => (v === '' || v == null ? null : +v);
+  const series = (rows, iso, key) => rows.filter((r) => r.iso3 === iso && num(r[key]) != null).map((r) => ({ year: +r.year, v: num(r[key]), r })).sort((a, b) => a.year - b.year);
+  const at = (s, y) => (s.find((p) => p.year === y) || {}).v;
+  const last = (s) => s[s.length - 1];
+
+  // People formatting: thousands in the data
+  const people = (k) => (k >= 1000 ? d3.format('.1f')(k / 1000).replace(/\.0$/, '') + ' million' : d3.format(',')(Math.round(k) * 1000));
+  const peopleShort = (k) => (k >= 1000 ? d3.format('.1f')(k / 1000).replace(/\.0$/, '') + 'M' : Math.round(k) + 'K');
+  const signedPeople = (k) => (k >= 0 ? '+' : '−') + people(Math.abs(k));
+  const pctChange = (a, b) => Math.round(((a - b) / b) * 100);
+
+  const lastYear = d3.max(D.jobless, (r) => +r.year);
+  document.getElementById('lastYear').textContent = lastYear;
+
+  // ---- Headline facts
+  const sumAt = (rows, key, isos, y) => d3.sum(isos, (iso) => at(series(rows, iso, key), y) || 0);
+  const jNow = sumAt(D.jobless, 'youth_jobless_thousands', RICH, lastYear);
+  const jBase = sumAt(D.jobless, 'youth_jobless_thousands', RICH, BASE);
+  const nNow = sumAt(D.neet, 'neet_thousands', RICH.filter((i) => i !== 'JPN'), lastYear);
+  const nBase = sumAt(D.neet, 'neet_thousands', RICH.filter((i) => i !== 'JPN'), BASE);
+  document.getElementById('headline').textContent = `${people(jNow - jBase)} more young people in the 7 richest economies can't find a job than before the pandemic`;
+  const lede = document.getElementById('lede');
+  lede.innerHTML = '';
+  const add = (t, bold) => { const e = document.createElement(bold ? 'b' : 'span'); e.textContent = t; lede.appendChild(e); };
+  add(`In the US, Canada, UK, Germany, France, Italy and Japan together, `); add(people(jNow), true);
+  add(` people aged 15 to 24 were looking for work and had none in ${lastYear}, up ${pctChange(jNow, jBase)}% from ${BASE}. `);
+  add(`India and Brazil went the other way: fewer young jobless than in ${BASE}.`);
+
+  // ---- Cards
+  const usPay = series(D.pay.filter((r) => r.source.startsWith('ILO')), 'USA', 'cents_per_dollar');
+  const usMin = d3.min(usPay, (p) => p.v), usNow = last(usPay);
+  const usLowest = usNow.v === usMin;
+  const caRate = last(series(D.jobless, 'CAN', 'youth_rate'));
+  const deN = series(D.neet, 'DEU', 'neet_thousands');
+  const cards = [
+    { k: `Young people who can't find work, 7 richest economies`, v: `+${peopleShort(jNow - jBase)}`, vs: ` since ${BASE}`, d: `${people(jNow)} in ${lastYear}, up ${pctChange(jNow, jBase)}%. Biggest rise: UK, Canada.`, cls: 'bad', go: ['jobless', 'GBR'] },
+    { k: 'Not working, not studying (same countries, excl. Japan)', v: `+${peopleShort(nNow - nBase)}`, vs: ` since ${BASE}`, d: `${people(nNow)} young people in ${lastYear}. Germany: ${people(last(deN).v)}, up ${pctChange(last(deN).v, at(deN, BASE))}%.`, cls: 'bad', go: ['neet', 'DEU'] },
+    { k: `US: pay of a young worker per $1 an older worker earns`, v: `${usNow.v}¢`, vs: '', d: `${usLowest ? `Lowest since ${usPay[0].year}. ` : ''}Was ${at(usPay, 2022)}¢ in 2022. Pay rises went mostly to older workers.`, cls: 'bad', go: ['pay', 'USA'] },
+    { k: `Canada: young people in the job market without a job`, v: `1 in ${Math.round(100 / caRate.v)}`, vs: '', d: `${people(last(series(D.jobless, 'CAN', 'youth_jobless_thousands')).v)} people, up ${pctChange(last(series(D.jobless, 'CAN', 'youth_jobless_thousands')).v, at(series(D.jobless, 'CAN', 'youth_jobless_thousands'), BASE))}% since ${BASE}.`, cls: 'bad', go: ['jobless', 'CAN'] },
+  ];
+  const cardsEl = document.getElementById('cards');
+  cards.forEach((c) => {
+    const b = document.createElement('button'); b.className = 'card'; b.type = 'button';
+    const k = document.createElement('div'); k.className = 'k'; k.textContent = c.k;
+    const v = document.createElement('div'); v.className = 'v ' + c.cls; v.textContent = c.v;
+    if (c.vs) { const s = document.createElement('small'); s.textContent = c.vs; v.appendChild(s); }
+    const d = document.createElement('div'); d.className = 'd'; d.textContent = c.d;
+    const g = document.createElement('div'); g.className = 'go'; g.textContent = 'See the chart →';
+    b.append(k, v, d, g);
+    b.addEventListener('click', () => { state.m = c.go[0]; state.iso = c.go[1]; render(); document.getElementById('explore').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    cardsEl.appendChild(b);
+  });
+
+  // ---- Explorer state
+  const state = { m: 'jobless', iso: 'USA' };
+  const ORDER = ['USA', 'CAN', 'GBR', 'DEU', 'FRA', 'ITA', 'JPN', 'CHN', 'IND', 'BRA'];
+  const chips = document.getElementById('chips');
+  ORDER.forEach((iso) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = names[iso]; b.dataset.iso = iso;
+    b.addEventListener('click', () => { state.iso = iso; render(); });
+    chips.appendChild(b);
+  });
+  document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => { state.m = b.dataset.m; render(); }));
+
+  function tipBox(el) { let t = el.querySelector('.tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; el.appendChild(t); } return t; }
+  function showTip(el, t, title, lines, x, y) {
+    t.replaceChildren(); const s = document.createElement('strong'); s.textContent = title; t.appendChild(s);
+    lines.forEach(([a, b]) => { const d = document.createElement('div'); const sp = document.createElement('span'); sp.textContent = a + ' '; d.append(sp, document.createTextNode(b)); t.appendChild(d); });
+    t.hidden = false; const w = t.offsetWidth, W = el.clientWidth;
+    t.style.left = Math.min(Math.max(0, x - w / 2), W - w) + 'px'; t.style.top = Math.max(0, y - t.offsetHeight - 12) + 'px';
+  }
+
+  function barChart(el, s, fmtLabel, tipLines) {
+    el.replaceChildren();
+    const W = el.clientWidth, H = W < 520 ? 240 : 300, m = { t: 26, r: 8, b: 26, l: 8 };
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img');
+    const x = d3.scaleBand(s.map((p) => p.year), [m.l, W - m.r]).padding(0.18);
+    const y = d3.scaleLinear([0, d3.max(s, (p) => p.v) * 1.12], [H - m.b, m.t]);
+    const step = W < 520 ? 5 : W < 800 ? 3 : 2;
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues((() => { const base = s.map((p) => p.year).filter((yr) => yr % step === 0 || yr === last(s).year); if (!base.some((yr) => Math.abs(yr - BASE) <= (step > 2 ? 1 : 0))) base.push(BASE); return base.filter((yr, i, a) => !(yr !== last(s).year && a.some((z) => z === last(s).year) && last(s).year - yr > 0 && last(s).year - yr < step && yr % step === 0 && step > 2)); })()).tickSize(0).tickPadding(8));
+    const bars = svg.append('g').selectAll('rect').data(s).join('rect')
+      .attr('x', (p) => x(p.year)).attr('width', x.bandwidth()).attr('y', (p) => y(p.v)).attr('height', (p) => y(0) - y(p.v)).attr('rx', Math.min(4, x.bandwidth() / 3))
+      .attr('fill', (p) => (p.year === last(s).year ? 'var(--accent)' : p.year === BASE ? '#5f6368' : 'var(--grey)'));
+    [last(s), s.find((p) => p.year === BASE)].filter(Boolean).forEach((p) => {
+      svg.append('text').attr('class', 'ann').attr('x', x(p.year) + x.bandwidth() / 2).attr('y', y(p.v) - 8).attr('text-anchor', p === last(s) ? 'end' : 'middle').text(fmtLabel(p.v));
+    });
+    const t = tipBox(el);
+    svg.append('g').selectAll('rect').data(s).join('rect').attr('x', (p) => x(p.year) - (x.step() - x.bandwidth()) / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, p) => { bars.attr('opacity', (q) => (q === p ? 1 : 0.55)); showTip(el, t, String(p.year), tipLines(p), x(p.year) + x.bandwidth() / 2, y(p.v)); })
+      .on('pointerleave', () => { bars.attr('opacity', 1); t.hidden = true; });
+    svg.attr('aria-label', `Bar chart by year, ${s[0].year} to ${last(s).year}`);
+  }
+
+  function payChart(el, iso) {
+    el.replaceChildren();
+    const rows = D.pay;
+    const all = ORDER.map((c) => ({ iso: c, s: series(rows, c, 'cents_per_dollar') })).filter((o) => o.s.length);
+    const W = el.clientWidth, H = W < 520 ? 260 : 320, m = { t: 14, r: W < 520 ? 44 : 120, b: 26, l: 36 };
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Line chart: young workers pay per dollar older workers earn, by country');
+    const x = d3.scaleLinear([2000, lastYear], [m.l, W - m.r]);
+    const y = d3.scaleLinear([40, 80], [H - m.b, m.t]);
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => v + '¢').tickSize(-(W - m.l - m.r)));
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 520 ? 4 : 6).tickFormat(d3.format('d')).tickSize(0).tickPadding(8));
+    const line = d3.line().x((p) => x(p.year)).y((p) => y(p.v));
+    const sel = all.find((o) => o.iso === iso);
+    all.filter((o) => o !== sel).forEach((o) => {
+      svg.append('path').datum(o.s).attr('d', line).attr('fill', 'none').attr('stroke', 'var(--grey)').attr('stroke-width', 1.5);
+      if (W >= 520) svg.append('text').attr('x', x(last(o.s).year) + 6).attr('y', y(last(o.s).v)).attr('dy', '0.35em').text(names[o.iso]).style('fill', 'var(--ink-3)').attr('class', 'side');
+    });
+    if (sel) {
+      svg.append('path').datum(sel.s).attr('d', line).attr('fill', 'none').attr('stroke', 'var(--accent)').attr('stroke-width', 3);
+      svg.append('g').selectAll('circle').data(sel.s).join('circle').attr('cx', (p) => x(p.year)).attr('cy', (p) => y(p.v)).attr('r', 3.5).attr('fill', 'var(--accent)');
+      const lp = last(sel.s);
+      svg.append('text').attr('class', 'ann').attr('x', x(lp.year) + 8).attr('y', y(lp.v)).attr('dy', '0.35em').text(lp.v + '¢');
+    }
+    // de-collide grey labels
+    const labs = svg.selectAll('text.side').nodes().sort((a, b) => +a.getAttribute('y') - +b.getAttribute('y'));
+    for (let i = 1; i < labs.length; i++) { const p = +labs[i - 1].getAttribute('y'), c = +labs[i].getAttribute('y'); if (c - p < 13) labs[i].setAttribute('y', p + 13); }
+    const t = tipBox(el);
+    const pts = all.flatMap((o) => o.s.map((p) => ({ ...p, iso: o.iso })));
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointermove pointerenter', function (ev) {
+        const [px, py] = d3.pointer(ev, this);
+        const near = d3.least(pts, (p) => Math.hypot(x(p.year) - px, y(p.v) - py));
+        if (!near) return;
+        showTip(el, t, `${names[near.iso]}, ${near.year}`, [['Young worker earns', `${near.v}¢ per 1.00`], ['Measure', near.r.source]], x(near.year), y(near.v));
+      })
+      .on('pointerleave', () => { t.hidden = true; });
+  }
+
+  function render() {
+    document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.m === state.m)));
+    document.querySelectorAll('#chips button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.iso === state.iso)));
+    const el = document.getElementById('mainChart'), call = document.getElementById('callout'), src = document.getElementById('mainSource'), leg = document.getElementById('legend');
+    const name = names[state.iso];
+    call.replaceChildren(); leg.replaceChildren(); el.replaceChildren();
+    const say = (...parts) => parts.forEach((p) => { const e = document.createElement(typeof p === 'object' ? 'b' : 'span'); e.textContent = typeof p === 'object' ? p.b : p; if (p.cls) e.className = p.cls; call.appendChild(e); });
+    const legend = (items) => items.forEach(([c, t]) => { const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = c; s.append(i, document.createTextNode(t)); leg.appendChild(s); });
+
+    if (state.m === 'jobless' || state.m === 'neet') {
+      const isJ = state.m === 'jobless';
+      const s = series(isJ ? D.jobless : D.neet, state.iso, isJ ? 'youth_jobless_thousands' : 'neet_thousands');
+      if (!s.length) {
+        const r = last(series(D.jobless, state.iso, 'youth_rate'));
+        say(`${name} publishes no comparable head count. Its youth unemployment rate is `, { b: `${r ? r.v : '—'}%` }, r ? `, about 1 in ${Math.round(100 / r.v)} young people in the job market.` : '.');
+        src.textContent = 'Source: World Bank (ILO modelled estimate).';
+        return;
+      }
+      const now = last(s), base = s.find((p) => p.year === BASE);
+      const diff = base ? now.v - base.v : null;
+      say(`${name}: `, { b: people(now.v) }, isJ ? ` young people can't find work (${now.year})` : ` young people are neither working nor studying (${now.year})`);
+      if (base) say(`, `, { b: (diff >= 0 ? `${people(diff)} more` : `${people(-diff)} fewer`), cls: diff > 0 ? 'bad' : 'good' }, ` than in ${BASE} (${diff >= 0 ? '+' : ''}${pctChange(now.v, base.v)}%).`);
+      else say('.');
+      legend([['var(--accent)', `${now.year}`], ['#5f6368', `${BASE}, before the pandemic`], ['var(--grey)', 'Other years']]);
+      const rate = isJ ? series(D.jobless, state.iso, 'youth_rate') : series(D.neet, state.iso, 'neet_share');
+      barChart(el, s, (v) => peopleShort(v), (p) => [[isJ ? 'Out of work' : 'Not working or studying', people(p.v)], [isJ ? 'Share of young job seekers' : 'Share of all young people', (at(rate, p.year) != null ? at(rate, p.year) + '%' : '—')]]);
+      src.textContent = 'Source: International Labour Organization (ILOSTAT), national labour force surveys, ages 15 to 24.';
+    } else {
+      const s = series(D.pay, state.iso, 'cents_per_dollar');
+      if (!s.length) {
+        say(`${name} publishes no comparable pay-by-age series. Other countries are shown for comparison.`);
+      } else {
+        const now = last(s), first = s[0];
+        const peak = d3.greatest(s.filter((p) => p.year >= now.year - 10), (p) => p.v);
+        say(`${name}: a young worker earns `, { b: `${now.v}¢` }, ` for every 1.00 an older worker earns (${now.year}). `);
+        if (peak.year !== now.year && peak.v - now.v >= 2) say(`Down from `, { b: `${peak.v}¢ in ${peak.year}`, cls: 'bad' }, '.');
+        else say(`It was ${first.v}¢ in ${first.year}.`);
+        // Buying power of young pay, if prices available
+        const cpi = D.cpi.filter((c) => c.iso3 === state.iso);
+        const cp = (y) => (cpi.find((c) => +c.year === y) || {}).cpi;
+        const pts = s.filter((p) => cp(p.year));
+        if (pts.length >= 2) {
+          const a = [...pts].reverse().find((p) => p.year <= BASE) || pts[0], b = last(pts);
+          const real = (b.r.youth_pay / cp(b.year)) / (a.r.youth_pay / cp(a.year)) - 1;
+          const adult = (b.r.adult_pay / cp(b.year)) / (a.r.adult_pay / cp(a.year)) - 1;
+          if (a !== b) say(` After inflation, young pay ${real >= 0 ? 'rose' : 'fell'} `, { b: `${Math.abs(Math.round(real * 100))}%`, cls: real < 0 ? 'bad' : '' }, ` from ${a.year} to ${b.year}; older workers' pay ${adult >= 0 ? 'rose' : 'fell'} ${Math.abs(Math.round(adult * 100))}%.`);
+        }
+      }
+      legend([['var(--accent)', name], ['var(--grey)', 'Other countries']]);
+      payChart(el, state.iso);
+      src.textContent = 'Source: ILOSTAT hourly pay, ages 15 to 24 vs 25 and over; Germany, France, Italy: Eurostat earnings survey, under 30 vs all employees. Inflation: World Bank consumer prices.';
+    }
+  }
+
+  // ---- Ranking: change since BASE in people and %
+  function rank() {
+    const el = document.getElementById('rankChart'); el.replaceChildren();
+    const rows = ORDER.map((iso) => { const s = series(D.jobless, iso, 'youth_jobless_thousands'); const b = at(s, BASE), n = s.length ? last(s).v : null; return b && n ? { iso, b, n, d: n - b, p: (n - b) / b } : null; }).filter(Boolean).sort((a, b) => b.p - a.p);
+    const W = el.clientWidth, rowH = 34, nameW = W < 520 ? 104 : 130, H = rows.length * rowH + 10;
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Bar chart: percentage change since 2019 in young people out of work, by country');
+    const lim = d3.max(rows, (r) => Math.abs(r.p));
+    const labW = W < 520 ? 62 : 150;
+    const x = d3.scaleLinear([-lim, lim], [nameW + labW, W - labW]);
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', H).attr('stroke', 'var(--ink-3)');
+    const g = svg.selectAll('g.r').data(rows).join('g').attr('class', 'r').attr('transform', (r, i) => `translate(0,${i * rowH + rowH / 2})`);
+    g.append('text').attr('class', (r) => (r.iso === 'USA' || r.iso === 'CAN' ? 'lab lab-strong' : 'lab')).attr('x', 0).attr('dy', '0.35em').text((r) => names[r.iso]);
+    g.append('rect').attr('x', (r) => Math.min(x(0), x(r.p))).attr('width', (r) => Math.abs(x(r.p) - x(0))).attr('y', -10).attr('height', 20).attr('rx', 4)
+      .attr('fill', (r) => (r.p > 0 ? 'var(--bad)' : 'var(--grey)'));
+    g.append('text').attr('class', 'val').attr('x', (r) => (r.p >= 0 ? x(r.p) + 6 : x(r.p) - 6)).attr('text-anchor', (r) => (r.p >= 0 ? 'start' : 'end')).attr('dy', '0.35em')
+      .text((r) => (W < 520 ? `${r.p > 0 ? '+' : '−'}${Math.abs(Math.round(r.p * 100))}%` : `${signedPeople(r.d)} (${r.p > 0 ? '+' : '−'}${Math.abs(Math.round(r.p * 100))}%)`));
+    const t = tipBox(el);
+    g.append('rect').attr('x', 0).attr('width', W).attr('y', -rowH / 2).attr('height', rowH).attr('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, r) => { const [px] = d3.pointer(ev, el); const i = rows.indexOf(r); showTip(el, t, names[r.iso], [[`${BASE}`, people(r.b)], ['Latest', people(r.n)], ['Change', signedPeople(r.d)]], px, i * rowH + 6); })
+      .on('pointerleave', () => { t.hidden = true; })
+      .on('click', (ev, r) => { state.m = 'jobless'; state.iso = r.iso; render(); document.getElementById('explore').scrollIntoView({ behavior: 'smooth' }); });
+  }
+
+  render(); rank();
+  let w = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 4) { w = innerWidth; render(); rank(); } });
+  document.getElementById('footer').textContent = `Data built ${D.meta.built}. Open data, open code.`;
+})();
+</script>
+</body>
+</html>

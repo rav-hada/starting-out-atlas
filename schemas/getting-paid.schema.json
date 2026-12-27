@@ -1,0 +1,1316 @@
+{
+  "$defs": {
+    "Compared": {
+      "additionalProperties": false,
+      "description": "Lead measure for one country: latest value against 2019 (or the nearest earlier year from 2010).",
+      "properties": {
+        "country": {
+          "enum": [
+            "USA",
+            "CAN",
+            "CHN",
+            "DEU",
+            "JPN",
+            "IND",
+            "GBR",
+            "FRA",
+            "ITA",
+            "BRA",
+            "CHE",
+            "IRL",
+            "AUT",
+            "NLD",
+            "ESP",
+            "PRT",
+            "SWE",
+            "POL"
+          ],
+          "title": "Country",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "people",
+            "per_1000",
+            "per_100",
+            "cents_per_dollar",
+            "usd_per_year",
+            "usd_per_month",
+            "cad_per_month",
+            "ppp_usd_per_year",
+            "ppp_usd_per_month",
+            "ppp_usd_per_hour",
+            "index_2019",
+            "percent_a_year",
+            "jobs",
+            "per_100_openings",
+            "years",
+            "months",
+            "hours"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "year": {
+          "anyOf": [
+            {
+              "maximum": 2100,
+              "minimum": 1960,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "baseline_year": {
+          "anyOf": [
+            {
+              "maximum": 2019,
+              "minimum": 2010,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline Year"
+        },
+        "baseline_value": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline Value"
+        },
+        "change": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Change"
+        },
+        "index_2019": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Latest value as an index, 2019 = 100",
+          "title": "Index 2019"
+        },
+        "people": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Head count when the lead measure is people",
+          "title": "People"
+        },
+        "comparable": {
+          "description": "Both the baseline and the latest figure are on the reference definition",
+          "title": "Comparable",
+          "type": "boolean"
+        },
+        "estimate": {
+          "title": "Estimate",
+          "type": "boolean"
+        },
+        "no_comparable_data": {
+          "default": false,
+          "description": "True when this country has no comparable series",
+          "title": "No Comparable Data",
+          "type": "boolean"
+        },
+        "breaks_since_baseline": {
+          "description": "Survey changes after the baseline",
+          "items": {
+            "type": "integer"
+          },
+          "title": "Breaks Since Baseline",
+          "type": "array"
+        },
+        "caveats": {
+          "description": "Plain reasons the change could mislead; empty when none",
+          "items": {
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        },
+        "trend_reliable": {
+          "description": "A change exists, with no survey change in the window, a latest year after 2020 and at most 8 years between the figures",
+          "title": "Trend Reliable",
+          "type": "boolean"
+        },
+        "coverage": {
+          "$ref": "#/$defs/Coverage",
+          "description": "Availability and comparability state of the lead measure"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "country",
+        "unit",
+        "comparable",
+        "estimate",
+        "caveats",
+        "trend_reliable",
+        "coverage"
+      ],
+      "title": "Compared",
+      "type": "object"
+    },
+    "ComparisonSeries_Literal__real_pay_index_2019____housing_squeeze_index_2019____rent_squeeze_index_2019____mortgage_rate____payment_index_2019____payment_squeeze_index_2019____nominal_pay_index_2019____cpi_index_2019____house_price_index_2019____rent_index_2019____youth_pay_cents_per_adult_dollar____youth_fulltime_pay_cents_per_adult_dollar____youth_hourly_pay_ppp____rent_cents_per_young_dollar____young_housing_overburden_per_100____youth_pay_index_2019___": {
+      "additionalProperties": false,
+      "properties": {
+        "measure": {
+          "enum": [
+            "real_pay_index_2019",
+            "housing_squeeze_index_2019",
+            "rent_squeeze_index_2019",
+            "mortgage_rate",
+            "payment_index_2019",
+            "payment_squeeze_index_2019",
+            "nominal_pay_index_2019",
+            "cpi_index_2019",
+            "house_price_index_2019",
+            "rent_index_2019",
+            "youth_pay_cents_per_adult_dollar",
+            "youth_fulltime_pay_cents_per_adult_dollar",
+            "youth_hourly_pay_ppp",
+            "rent_cents_per_young_dollar",
+            "young_housing_overburden_per_100",
+            "youth_pay_index_2019"
+          ],
+          "title": "Measure",
+          "type": "string"
+        },
+        "country": {
+          "enum": [
+            "USA",
+            "CAN",
+            "CHN",
+            "DEU",
+            "JPN",
+            "IND",
+            "GBR",
+            "FRA",
+            "ITA",
+            "BRA",
+            "CHE",
+            "IRL",
+            "AUT",
+            "NLD",
+            "ESP",
+            "PRT",
+            "SWE",
+            "POL"
+          ],
+          "title": "Country",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "people",
+            "per_1000",
+            "per_100",
+            "cents_per_dollar",
+            "usd_per_year",
+            "usd_per_month",
+            "cad_per_month",
+            "ppp_usd_per_year",
+            "ppp_usd_per_month",
+            "ppp_usd_per_hour",
+            "index_2019",
+            "percent_a_year",
+            "jobs",
+            "per_100_openings",
+            "years",
+            "months",
+            "hours"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "age": {
+          "description": "Age band actually covered; differs from the measure's when adjusted",
+          "title": "Age",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "datasets": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Datasets",
+          "type": "array"
+        },
+        "national_definition": {
+          "description": "How this country defines it, in plain words",
+          "minLength": 1,
+          "title": "National Definition",
+          "type": "string"
+        },
+        "adjustment": {
+          "description": "What was done to make it comparable; empty when nothing",
+          "title": "Adjustment",
+          "type": "string"
+        },
+        "comparable": {
+          "description": "False when the figure still differs from the reference in a way that matters",
+          "title": "Comparable",
+          "type": "boolean"
+        },
+        "estimate": {
+          "title": "Estimate",
+          "type": "boolean"
+        },
+        "clean_table": {
+          "pattern": "^data/clean/comparable_[a-z0-9_]+\\.csv$",
+          "title": "Clean Table",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/Point"
+          },
+          "minItems": 1,
+          "title": "Points",
+          "type": "array"
+        },
+        "survey_changed": {
+          "anyOf": [
+            {
+              "maximum": 2100,
+              "minimum": 2020,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "First year of a survey change the publisher does not link; the points stop before it",
+          "title": "Survey Changed"
+        },
+        "metric": {
+          "$ref": "#/$defs/Metric",
+          "description": "The newest point: its period, marks, unit and axis"
+        },
+        "new_survey": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NewSurvey"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Newest level from the new survey, after that change: not comparable with 2019 or with the points"
+        },
+        "coverage": {
+          "$ref": "#/$defs/Coverage",
+          "description": "Availability and comparability state of this series"
+        },
+        "geo_scope": {
+          "anyOf": [
+            {
+              "enum": [
+                "national",
+                "urban"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Explicit geographic coverage when restricted, such as 'urban'",
+          "title": "Geo Scope"
+        },
+        "min_age": {
+          "anyOf": [
+            {
+              "const": 16,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Lowest age surveyed when the national survey starts above 15",
+          "title": "Min Age"
+        },
+        "uses_un_population": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "True when UN population figures fill an uncounted age or weight",
+          "title": "Uses Un Population"
+        },
+        "extra_source_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Extra source ids spliced into the series beyond source_ids",
+          "title": "Extra Source Ids"
+        }
+      },
+      "required": [
+        "measure",
+        "country",
+        "unit",
+        "age",
+        "source_ids",
+        "datasets",
+        "national_definition",
+        "adjustment",
+        "comparable",
+        "estimate",
+        "clean_table",
+        "points",
+        "metric",
+        "coverage"
+      ],
+      "title": "ComparisonSeries[Literal['real_pay_index_2019', 'housing_squeeze_index_2019', 'rent_squeeze_index_2019', 'mortgage_rate', 'payment_index_2019', 'payment_squeeze_index_2019', 'nominal_pay_index_2019', 'cpi_index_2019', 'house_price_index_2019', 'rent_index_2019', 'youth_pay_cents_per_adult_dollar', 'youth_fulltime_pay_cents_per_adult_dollar', 'youth_hourly_pay_ppp', 'rent_cents_per_young_dollar', 'young_housing_overburden_per_100', 'youth_pay_index_2019']]",
+      "type": "object"
+    },
+    "Country": {
+      "additionalProperties": false,
+      "properties": {
+        "iso3": {
+          "enum": [
+            "USA",
+            "CAN",
+            "CHN",
+            "DEU",
+            "JPN",
+            "IND",
+            "GBR",
+            "FRA",
+            "ITA",
+            "BRA",
+            "CHE",
+            "IRL",
+            "AUT",
+            "NLD",
+            "ESP",
+            "PRT",
+            "SWE",
+            "POL"
+          ],
+          "title": "Iso3",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "iso3",
+        "name"
+      ],
+      "title": "Country",
+      "type": "object"
+    },
+    "Coverage": {
+      "additionalProperties": false,
+      "description": "Availability and scope status of a series or country dataset.",
+      "properties": {
+        "state": {
+          "enum": [
+            "live",
+            "pending_permission",
+            "pending_files",
+            "partial",
+            "unavailable"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "maximum": 2100,
+              "minimum": 2010,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "title": "Coverage",
+      "type": "object"
+    },
+    "Headline": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "Plain sentence naming what is counted",
+          "title": "Label",
+          "type": "string"
+        },
+        "country": {
+          "enum": [
+            "USA",
+            "CAN",
+            "CHN",
+            "DEU",
+            "JPN",
+            "IND",
+            "GBR",
+            "FRA",
+            "ITA",
+            "BRA",
+            "CHE",
+            "IRL",
+            "AUT",
+            "NLD",
+            "ESP",
+            "PRT",
+            "SWE",
+            "POL"
+          ],
+          "title": "Country",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "people",
+            "per_1000",
+            "per_100",
+            "cents_per_dollar",
+            "usd_per_year",
+            "usd_per_month",
+            "cad_per_month",
+            "ppp_usd_per_year",
+            "ppp_usd_per_month",
+            "ppp_usd_per_hour",
+            "index_2019",
+            "percent_a_year",
+            "jobs",
+            "per_100_openings",
+            "years",
+            "months",
+            "hours"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "minimum": 0,
+          "title": "Value",
+          "type": "number"
+        },
+        "year": {
+          "maximum": 2100,
+          "minimum": 1960,
+          "title": "Year",
+          "type": "integer"
+        },
+        "baseline_value": {
+          "minimum": 0,
+          "title": "Baseline Value",
+          "type": "number"
+        },
+        "baseline_year": {
+          "maximum": 2100,
+          "minimum": 1960,
+          "title": "Baseline Year",
+          "type": "integer"
+        },
+        "change": {
+          "description": "value minus baseline_value, same unit",
+          "title": "Change",
+          "type": "number"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "clean_table": {
+          "pattern": "^data/clean/[a-z0-9_]+\\.csv$",
+          "title": "Clean Table",
+          "type": "string"
+        },
+        "estimate": {
+          "default": false,
+          "title": "Estimate",
+          "type": "boolean"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Caveat on the latest value, for example a part year",
+          "title": "Note"
+        }
+      },
+      "required": [
+        "label",
+        "country",
+        "unit",
+        "value",
+        "year",
+        "baseline_value",
+        "baseline_year",
+        "change",
+        "source_id",
+        "clean_table"
+      ],
+      "title": "Headline",
+      "type": "object"
+    },
+    "Measure_Literal__real_pay_index_2019____housing_squeeze_index_2019____rent_squeeze_index_2019____mortgage_rate____payment_index_2019____payment_squeeze_index_2019____nominal_pay_index_2019____cpi_index_2019____house_price_index_2019____rent_index_2019____youth_pay_cents_per_adult_dollar____youth_fulltime_pay_cents_per_adult_dollar____youth_hourly_pay_ppp____rent_cents_per_young_dollar____young_housing_overburden_per_100____youth_pay_index_2019___": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "enum": [
+            "real_pay_index_2019",
+            "housing_squeeze_index_2019",
+            "rent_squeeze_index_2019",
+            "mortgage_rate",
+            "payment_index_2019",
+            "payment_squeeze_index_2019",
+            "nominal_pay_index_2019",
+            "cpi_index_2019",
+            "house_price_index_2019",
+            "rent_index_2019",
+            "youth_pay_cents_per_adult_dollar",
+            "youth_fulltime_pay_cents_per_adult_dollar",
+            "youth_hourly_pay_ppp",
+            "rent_cents_per_young_dollar",
+            "young_housing_overburden_per_100",
+            "youth_pay_index_2019"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "people",
+            "per_1000",
+            "per_100",
+            "cents_per_dollar",
+            "usd_per_year",
+            "usd_per_month",
+            "cad_per_month",
+            "ppp_usd_per_year",
+            "ppp_usd_per_month",
+            "ppp_usd_per_hour",
+            "index_2019",
+            "percent_a_year",
+            "jobs",
+            "per_100_openings",
+            "years",
+            "months",
+            "hours"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "age": {
+          "title": "Age",
+          "type": "string"
+        },
+        "definition": {
+          "title": "Definition",
+          "type": "string"
+        },
+        "lead": {
+          "description": "True for the one measure the step leads with",
+          "title": "Lead",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "unit",
+        "age",
+        "definition",
+        "lead"
+      ],
+      "title": "Measure[Literal['real_pay_index_2019', 'housing_squeeze_index_2019', 'rent_squeeze_index_2019', 'mortgage_rate', 'payment_index_2019', 'payment_squeeze_index_2019', 'nominal_pay_index_2019', 'cpi_index_2019', 'house_price_index_2019', 'rent_index_2019', 'youth_pay_cents_per_adult_dollar', 'youth_fulltime_pay_cents_per_adult_dollar', 'youth_hourly_pay_ppp', 'rent_cents_per_young_dollar', 'young_housing_overburden_per_100', 'youth_pay_index_2019']]",
+      "type": "object"
+    },
+    "Metric": {
+      "additionalProperties": false,
+      "description": "What a shown figure says about itself (pipeline/metric.py). The site draws the period, the \"estimate\" and\n\"provisional\" marks and the start of the axis from it, so no field may be left out.",
+      "properties": {
+        "period_type": {
+          "enum": [
+            "year",
+            "four_quarters",
+            "quarters",
+            "quarter",
+            "month"
+          ],
+          "title": "Period Type",
+          "type": "string"
+        },
+        "period_label": {
+          "description": "English name of the period, for example 'Jul\u2013Sep 2026'",
+          "minLength": 4,
+          "title": "Period Label",
+          "type": "string"
+        },
+        "is_estimate": {
+          "description": "Worked out by us or modelled, not published as it stands",
+          "title": "Is Estimate",
+          "type": "boolean"
+        },
+        "is_provisional": {
+          "description": "The publisher marks any part of the figure as provisional",
+          "title": "Is Provisional",
+          "type": "boolean"
+        },
+        "unit": {
+          "minLength": 4,
+          "title": "Unit",
+          "type": "string"
+        },
+        "axis_baseline": {
+          "description": "Where a bar of this figure starts: 100 for an index against 2019",
+          "enum": [
+            0,
+            100
+          ],
+          "title": "Axis Baseline",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "period_type",
+        "period_label",
+        "is_estimate",
+        "is_provisional",
+        "unit",
+        "axis_baseline"
+      ],
+      "title": "Metric",
+      "type": "object"
+    },
+    "NewSurvey": {
+      "additionalProperties": false,
+      "description": "The newest level on a changed survey: a figure of its own, with its own marks.",
+      "properties": {
+        "year": {
+          "maximum": 2100,
+          "minimum": 1960,
+          "title": "Year",
+          "type": "integer"
+        },
+        "value": {
+          "description": "Head counts, rates per 100, cents and money are never negative",
+          "minimum": 0,
+          "title": "Value",
+          "type": "number"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For example 'January to September average'",
+          "title": "Note"
+        },
+        "through": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}(-Q[1-4]|-(0[1-9]|1[0-2]))?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Last period the figure covers: '2025', '2026-Q3' (the four quarters ending then) or '2026-04'",
+          "title": "Through"
+        },
+        "since": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-Q[1-4]$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The first quarter covered, where that is not four quarters: after a period never collected (set against the same quarters of 2019), or one quarter alone, equal to `through` (never set against 2019)",
+          "title": "Since"
+        },
+        "pay_index": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only on a ratio of pay and a cost: pay against 2019 = 100 over the period the ratio names",
+          "title": "Pay Index"
+        },
+        "cost_index": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only on a ratio: the price, rent, home price or loan payment against 2019 = 100 over the matching period",
+          "title": "Cost Index"
+        },
+        "base_through": {
+          "anyOf": [
+            {
+              "pattern": "^2019(-Q[1-4])?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only on a ratio: where the 2019 window of both parts ends; '2019' is the calendar year, '2019-Q1' the year to March 2019 (for an April pay survey)",
+          "title": "Base Through"
+        },
+        "provisional": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only where the publisher marks any part of this figure as provisional",
+          "title": "Provisional"
+        },
+        "metric": {
+          "$ref": "#/$defs/Metric"
+        },
+        "age": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Age band of the new survey when it differs from the series",
+          "title": "Age"
+        }
+      },
+      "required": [
+        "year",
+        "value",
+        "metric"
+      ],
+      "title": "NewSurvey",
+      "type": "object"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "year": {
+          "maximum": 2100,
+          "minimum": 1960,
+          "title": "Year",
+          "type": "integer"
+        },
+        "value": {
+          "description": "Head counts, rates per 100, cents and money are never negative",
+          "minimum": 0,
+          "title": "Value",
+          "type": "number"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For example 'January to September average'",
+          "title": "Note"
+        },
+        "through": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}(-Q[1-4]|-(0[1-9]|1[0-2]))?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Last period the figure covers: '2025', '2026-Q3' (the four quarters ending then) or '2026-04'",
+          "title": "Through"
+        },
+        "since": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-Q[1-4]$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The first quarter covered, where that is not four quarters: after a period never collected (set against the same quarters of 2019), or one quarter alone, equal to `through` (never set against 2019)",
+          "title": "Since"
+        },
+        "pay_index": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only on a ratio of pay and a cost: pay against 2019 = 100 over the period the ratio names",
+          "title": "Pay Index"
+        },
+        "cost_index": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only on a ratio: the price, rent, home price or loan payment against 2019 = 100 over the matching period",
+          "title": "Cost Index"
+        },
+        "base_through": {
+          "anyOf": [
+            {
+              "pattern": "^2019(-Q[1-4])?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only on a ratio: where the 2019 window of both parts ends; '2019' is the calendar year, '2019-Q1' the year to March 2019 (for an April pay survey)",
+          "title": "Base Through"
+        },
+        "provisional": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only where the publisher marks any part of this figure as provisional",
+          "title": "Provisional"
+        }
+      },
+      "required": [
+        "year",
+        "value"
+      ],
+      "title": "Point",
+      "type": "object"
+    },
+    "Series_Literal__youth_cents_per_adult_dollar____recent_grad_median_pay____typical_rent____rent_cents_per_grad_dollar___": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "enum": [
+            "youth_cents_per_adult_dollar",
+            "recent_grad_median_pay",
+            "typical_rent",
+            "rent_cents_per_grad_dollar"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "country": {
+          "enum": [
+            "USA",
+            "CAN",
+            "CHN",
+            "DEU",
+            "JPN",
+            "IND",
+            "GBR",
+            "FRA",
+            "ITA",
+            "BRA",
+            "CHE",
+            "IRL",
+            "AUT",
+            "NLD",
+            "ESP",
+            "PRT",
+            "SWE",
+            "POL"
+          ],
+          "title": "Country",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "people",
+            "per_1000",
+            "per_100",
+            "cents_per_dollar",
+            "usd_per_year",
+            "usd_per_month",
+            "cad_per_month",
+            "ppp_usd_per_year",
+            "ppp_usd_per_month",
+            "ppp_usd_per_hour",
+            "index_2019",
+            "percent_a_year",
+            "jobs",
+            "per_100_openings",
+            "years",
+            "months",
+            "hours"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "clean_table": {
+          "pattern": "^data/clean/[a-z0-9_]+\\.csv$",
+          "title": "Clean Table",
+          "type": "string"
+        },
+        "estimate": {
+          "default": false,
+          "description": "True when derived by us, not published as is",
+          "title": "Estimate",
+          "type": "boolean"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/Point"
+          },
+          "minItems": 1,
+          "title": "Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "country",
+        "unit",
+        "source_id",
+        "clean_table",
+        "points"
+      ],
+      "title": "Series[Literal['youth_cents_per_adult_dollar', 'recent_grad_median_pay', 'typical_rent', 'rent_cents_per_grad_dollar']]",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Short source key, used by series and headline",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "datasets": {
+          "description": "Exact dataset ids used from this source",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Datasets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "url",
+        "datasets"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Step3Meta": {
+      "additionalProperties": false,
+      "properties": {
+        "slug": {
+          "const": "getting-paid",
+          "title": "Slug",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "built": {
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+          "title": "Built",
+          "type": "string"
+        },
+        "base_year": {
+          "title": "Base Year",
+          "type": "integer"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "step": {
+          "const": 3,
+          "title": "Step",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "question",
+        "built",
+        "base_year",
+        "sources",
+        "step"
+      ],
+      "title": "Step3Meta",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Step 3: is the pay enough to live on?",
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/Step3Meta"
+    },
+    "headline": {
+      "$ref": "#/$defs/Headline"
+    },
+    "countries": {
+      "items": {
+        "$ref": "#/$defs/Country"
+      },
+      "minItems": 1,
+      "title": "Countries",
+      "type": "array"
+    },
+    "series": {
+      "items": {
+        "$ref": "#/$defs/Series_Literal__youth_cents_per_adult_dollar____recent_grad_median_pay____typical_rent____rent_cents_per_grad_dollar___"
+      },
+      "minItems": 1,
+      "title": "Series",
+      "type": "array"
+    },
+    "measures": {
+      "items": {
+        "$ref": "#/$defs/Measure_Literal__real_pay_index_2019____housing_squeeze_index_2019____rent_squeeze_index_2019____mortgage_rate____payment_index_2019____payment_squeeze_index_2019____nominal_pay_index_2019____cpi_index_2019____house_price_index_2019____rent_index_2019____youth_pay_cents_per_adult_dollar____youth_fulltime_pay_cents_per_adult_dollar____youth_hourly_pay_ppp____rent_cents_per_young_dollar____young_housing_overburden_per_100____youth_pay_index_2019___"
+      },
+      "minItems": 1,
+      "title": "Measures",
+      "type": "array"
+    },
+    "compared": {
+      "items": {
+        "$ref": "#/$defs/Compared"
+      },
+      "minItems": 1,
+      "title": "Compared",
+      "type": "array"
+    },
+    "comparison": {
+      "items": {
+        "$ref": "#/$defs/ComparisonSeries_Literal__real_pay_index_2019____housing_squeeze_index_2019____rent_squeeze_index_2019____mortgage_rate____payment_index_2019____payment_squeeze_index_2019____nominal_pay_index_2019____cpi_index_2019____house_price_index_2019____rent_index_2019____youth_pay_cents_per_adult_dollar____youth_fulltime_pay_cents_per_adult_dollar____youth_hourly_pay_ppp____rent_cents_per_young_dollar____young_housing_overburden_per_100____youth_pay_index_2019___"
+      },
+      "minItems": 1,
+      "title": "Comparison",
+      "type": "array"
+    }
+  },
+  "required": [
+    "meta",
+    "headline",
+    "countries",
+    "series",
+    "measures",
+    "compared",
+    "comparison"
+  ],
+  "title": "GettingPaid",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "getting-paid.schema.json"
+}

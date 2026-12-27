@@ -1,0 +1,9 @@
+# Data pipeline (python3 pipeline/build.py) and its tests (pytest)
+pydantic>=2.10,<3
+xlrd>=2.0.1,<3
+certifi>=2024.2.2
+pypdf>=5,<8
+pytest>=8,<10
+# Lint (npm run lint)
+ruff>=0.17,<0.18
+pytest-xdist>=3.6,<4

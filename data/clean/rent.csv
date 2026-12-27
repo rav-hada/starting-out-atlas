@@ -1,0 +1,110 @@
+iso3,country,date,measure,currency,monthly_rent,source
+USA,United States,2015-01,"median asking rent, vacant homes for rent",USD,799.0,census_hvs
+USA,United States,2015-04,"median asking rent, vacant homes for rent",USD,803.0,census_hvs
+USA,United States,2015-07,"median asking rent, vacant homes for rent",USD,802.0,census_hvs
+USA,United States,2015-10,"median asking rent, vacant homes for rent",USD,850.0,census_hvs
+USA,United States,2016-01,"median asking rent, vacant homes for rent",USD,870.0,census_hvs
+USA,United States,2016-04,"median asking rent, vacant homes for rent",USD,847.0,census_hvs
+USA,United States,2016-07,"median asking rent, vacant homes for rent",USD,842.0,census_hvs
+USA,United States,2016-10,"median asking rent, vacant homes for rent",USD,864.0,census_hvs
+USA,United States,2017-01,"median asking rent, vacant homes for rent",USD,864.0,census_hvs
+USA,United States,2017-04,"median asking rent, vacant homes for rent",USD,910.0,census_hvs
+USA,United States,2017-07,"median asking rent, vacant homes for rent",USD,912.0,census_hvs
+USA,United States,2017-10,"median asking rent, vacant homes for rent",USD,910.0,census_hvs
+USA,United States,2018-01,"median asking rent, vacant homes for rent",USD,954.0,census_hvs
+USA,United States,2018-04,"median asking rent, vacant homes for rent",USD,951.0,census_hvs
+USA,United States,2018-07,"median asking rent, vacant homes for rent",USD,1003.0,census_hvs
+USA,United States,2018-10,"median asking rent, vacant homes for rent",USD,947.0,census_hvs
+USA,United States,2019-01,"median asking rent, vacant homes for rent",USD,1006.0,census_hvs
+USA,United States,2019-04,"median asking rent, vacant homes for rent",USD,1008.0,census_hvs
+USA,United States,2019-07,"median asking rent, vacant homes for rent",USD,1002.0,census_hvs
+USA,United States,2019-10,"median asking rent, vacant homes for rent",USD,1005.0,census_hvs
+USA,United States,2020-01,"median asking rent, vacant homes for rent",USD,1041.0,census_hvs
+USA,United States,2020-04,"median asking rent, vacant homes for rent",USD,1033.0,census_hvs
+USA,United States,2020-07,"median asking rent, vacant homes for rent",USD,1160.0,census_hvs
+USA,United States,2020-10,"median asking rent, vacant homes for rent",USD,1190.0,census_hvs
+USA,United States,2021-01,"median asking rent, vacant homes for rent",USD,1226.0,census_hvs
+USA,United States,2021-04,"median asking rent, vacant homes for rent",USD,1228.0,census_hvs
+USA,United States,2021-07,"median asking rent, vacant homes for rent",USD,1203.0,census_hvs
+USA,United States,2021-10,"median asking rent, vacant homes for rent",USD,1207.0,census_hvs
+USA,United States,2022-01,"median asking rent, vacant homes for rent",USD,1255.0,census_hvs
+USA,United States,2022-04,"median asking rent, vacant homes for rent",USD,1314.0,census_hvs
+USA,United States,2022-07,"median asking rent, vacant homes for rent",USD,1334.0,census_hvs
+USA,United States,2022-10,"median asking rent, vacant homes for rent",USD,1322.0,census_hvs
+USA,United States,2023-01,"median asking rent, vacant homes for rent",USD,1462.0,census_hvs
+USA,United States,2023-04,"median asking rent, vacant homes for rent",USD,1445.0,census_hvs
+USA,United States,2023-07,"median asking rent, vacant homes for rent",USD,1462.0,census_hvs
+USA,United States,2023-10,"median asking rent, vacant homes for rent",USD,1465.0,census_hvs
+USA,United States,2024-01,"median asking rent, vacant homes for rent",USD,1469.0,census_hvs
+USA,United States,2024-04,"median asking rent, vacant homes for rent",USD,1481.0,census_hvs
+USA,United States,2024-07,"median asking rent, vacant homes for rent",USD,1523.0,census_hvs
+USA,United States,2024-10,"median asking rent, vacant homes for rent",USD,1475.0,census_hvs
+USA,United States,2025-01,"median asking rent, vacant homes for rent",USD,1468.0,census_hvs
+USA,United States,2025-04,"median asking rent, vacant homes for rent",USD,1494.0,census_hvs
+USA,United States,2025-07,"median asking rent, vacant homes for rent",USD,1534.0,census_hvs
+USA,United States,2025-10,"median asking rent, vacant homes for rent",USD,1464.0,census_hvs
+USA,United States,2026-01,"median asking rent, vacant homes for rent",USD,1579.0,census_hvs
+USA,United States,2026-04,"median asking rent, vacant homes for rent",USD,1531.0,census_hvs
+USA,United States,2026-07,"median asking rent, vacant homes for rent",USD,1541.0,census_hvs
+CAN,Canada,2019-01,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1300.0,statcan
+CAN,Canada,2019-04,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1310.0,statcan
+CAN,Canada,2019-07,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1380.0,statcan
+CAN,Canada,2019-10,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1380.0,statcan
+CAN,Canada,2020-01,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1400.0,statcan
+CAN,Canada,2020-04,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1370.0,statcan
+CAN,Canada,2020-07,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1380.0,statcan
+CAN,Canada,2020-10,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1350.0,statcan
+CAN,Canada,2021-01,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1360.0,statcan
+CAN,Canada,2021-04,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1370.0,statcan
+CAN,Canada,2021-07,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1390.0,statcan
+CAN,Canada,2021-10,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1430.0,statcan
+CAN,Canada,2022-01,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1460.0,statcan
+CAN,Canada,2022-04,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1510.0,statcan
+CAN,Canada,2022-07,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1630.0,statcan
+CAN,Canada,2022-10,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1650.0,statcan
+CAN,Canada,2023-01,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1690.0,statcan
+CAN,Canada,2023-04,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1740.0,statcan
+CAN,Canada,2023-07,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1810.0,statcan
+CAN,Canada,2023-10,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1820.0,statcan
+CAN,Canada,2024-01,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1810.0,statcan
+CAN,Canada,2024-04,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1820.0,statcan
+CAN,Canada,2024-07,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1810.0,statcan
+CAN,Canada,2024-10,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1790.0,statcan
+CAN,Canada,2025-01,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1770.0,statcan
+CAN,Canada,2025-04,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1780.0,statcan
+CAN,Canada,2025-07,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1810.0,statcan
+CAN,Canada,2025-10,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1760.0,statcan
+CAN,Canada,2026-01,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1740.0,statcan
+CAN,Canada,2026-04,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1730.0,statcan
+CAN,Canada,2026-07,"average asking rent, 1-bedroom apartment, all CMAs",CAD,1730.0,statcan
+CAN,Canada,2019-01,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1020.0,statcan
+CAN,Canada,2019-04,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1030.0,statcan
+CAN,Canada,2019-07,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1050.0,statcan
+CAN,Canada,2019-10,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1070.0,statcan
+CAN,Canada,2020-01,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1080.0,statcan
+CAN,Canada,2020-04,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1080.0,statcan
+CAN,Canada,2020-07,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1080.0,statcan
+CAN,Canada,2020-10,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1070.0,statcan
+CAN,Canada,2021-01,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1080.0,statcan
+CAN,Canada,2021-04,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1100.0,statcan
+CAN,Canada,2021-07,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1110.0,statcan
+CAN,Canada,2021-10,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1120.0,statcan
+CAN,Canada,2022-01,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1130.0,statcan
+CAN,Canada,2022-04,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1140.0,statcan
+CAN,Canada,2022-07,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1150.0,statcan
+CAN,Canada,2022-10,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1160.0,statcan
+CAN,Canada,2023-01,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1180.0,statcan
+CAN,Canada,2023-04,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1210.0,statcan
+CAN,Canada,2023-07,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1230.0,statcan
+CAN,Canada,2023-10,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1260.0,statcan
+CAN,Canada,2024-01,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1290.0,statcan
+CAN,Canada,2024-04,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1320.0,statcan
+CAN,Canada,2024-07,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1340.0,statcan
+CAN,Canada,2024-10,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1360.0,statcan
+CAN,Canada,2025-01,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1380.0,statcan
+CAN,Canada,2025-04,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1410.0,statcan
+CAN,Canada,2025-07,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1450.0,statcan
+CAN,Canada,2025-10,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1470.0,statcan
+CAN,Canada,2026-01,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1480.0,statcan
+CAN,Canada,2026-04,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1490.0,statcan
+CAN,Canada,2026-07,"average paid rent, 1-bedroom apartment, all CMAs",CAD,1500.0,statcan

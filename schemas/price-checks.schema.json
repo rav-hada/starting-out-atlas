@@ -1,0 +1,442 @@
+{
+  "$defs": {
+    "CountedFact": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "In plain words, as printed on the page",
+          "maxLength": 50,
+          "title": "Label",
+          "type": "string"
+        },
+        "topics": {
+          "description": "Which questions on the page it answers",
+          "pattern": "^(rent|own|health|loan|buy|people|other)( (rent|own|loan))*$",
+          "title": "Topics",
+          "type": "string"
+        },
+        "means": {
+          "anyOf": [
+            {
+              "maxLength": 70,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What it means for the reader, where that differs by country",
+          "title": "Means"
+        },
+        "partial": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "True when the office covers part of the topic and leaves the rest unstated",
+          "title": "Partial"
+        },
+        "quote": {
+          "description": "The statistics office's own sentence, with a translation where needed",
+          "title": "Quote",
+          "type": "string"
+        },
+        "url": {
+          "pattern": "^https://",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "topics",
+        "quote",
+        "url"
+      ],
+      "title": "CountedFact",
+      "type": "object"
+    },
+    "HomeMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "built": {
+          "format": "date",
+          "title": "Built",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/HomeSource"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "built",
+        "sources"
+      ],
+      "title": "HomeMeta",
+      "type": "object"
+    },
+    "HomeSource": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "official",
+                "market",
+                "estimate"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Public office; company, portal or research group; a guide. Home tool only",
+          "title": "Kind"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "url"
+      ],
+      "title": "HomeSource",
+      "type": "object"
+    },
+    "Metric": {
+      "additionalProperties": false,
+      "description": "What a shown figure says about itself (pipeline/metric.py). The site draws the period, the \"estimate\" and\n\"provisional\" marks and the start of the axis from it, so no field may be left out.",
+      "properties": {
+        "period_type": {
+          "enum": [
+            "year",
+            "four_quarters",
+            "quarters",
+            "quarter",
+            "month"
+          ],
+          "title": "Period Type",
+          "type": "string"
+        },
+        "period_label": {
+          "description": "English name of the period, for example 'Jul\u2013Sep 2026'",
+          "minLength": 4,
+          "title": "Period Label",
+          "type": "string"
+        },
+        "is_estimate": {
+          "description": "Worked out by us or modelled, not published as it stands",
+          "title": "Is Estimate",
+          "type": "boolean"
+        },
+        "is_provisional": {
+          "description": "The publisher marks any part of the figure as provisional",
+          "title": "Is Provisional",
+          "type": "boolean"
+        },
+        "unit": {
+          "minLength": 4,
+          "title": "Unit",
+          "type": "string"
+        },
+        "axis_baseline": {
+          "description": "Where a bar of this figure starts: 100 for an index against 2019",
+          "enum": [
+            0,
+            100
+          ],
+          "title": "Axis Baseline",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "period_type",
+        "period_label",
+        "is_estimate",
+        "is_provisional",
+        "unit",
+        "axis_baseline"
+      ],
+      "title": "Metric",
+      "type": "object"
+    },
+    "PayCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "who": {
+          "description": "Whose pay it counts, as printed on the page",
+          "maxLength": 40,
+          "title": "Who",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 10,
+          "title": "Source",
+          "type": "string"
+        },
+        "url": {
+          "pattern": "^https://",
+          "title": "Url",
+          "type": "string"
+        },
+        "from_year": {
+          "pattern": "^\\d{4}(-\\d{2})?$",
+          "title": "From Year",
+          "type": "string"
+        },
+        "to_year": {
+          "pattern": "^\\d{4}(-\\d{2})?$",
+          "title": "To Year",
+          "type": "string"
+        },
+        "real_pay_index": {
+          "description": "Pay after inflation in to_year, from_year = 100",
+          "exclusiveMaximum": 200,
+          "exclusiveMinimum": 50,
+          "title": "Real Pay Index",
+          "type": "number"
+        },
+        "through": {
+          "description": "The last period the count covers",
+          "pattern": "^\\d{4}(-Q[1-4]|-\\d{2})?$",
+          "title": "Through",
+          "type": "string"
+        },
+        "since": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-Q[1-4]$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The first quarter covered, where a period was never collected",
+          "title": "Since"
+        },
+        "names_pay": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "True when `who` already names pay or wages explicitly",
+          "title": "Names Pay"
+        },
+        "metric": {
+          "$ref": "#/$defs/Metric"
+        }
+      },
+      "required": [
+        "who",
+        "source",
+        "url",
+        "from_year",
+        "to_year",
+        "real_pay_index",
+        "through",
+        "metric"
+      ],
+      "title": "PayCheck",
+      "type": "object"
+    },
+    "PriceCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "iso3": {
+          "enum": [
+            "USA",
+            "CAN",
+            "CHN",
+            "DEU",
+            "JPN",
+            "IND",
+            "GBR",
+            "FRA",
+            "ITA",
+            "BRA",
+            "CHE",
+            "IRL",
+            "AUT",
+            "NLD",
+            "ESP",
+            "PRT",
+            "SWE",
+            "POL"
+          ],
+          "title": "Iso3",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "office": {
+          "title": "Office",
+          "type": "string"
+        },
+        "office_url": {
+          "pattern": "^https?://",
+          "title": "Office Url",
+          "type": "string"
+        },
+        "own_home": {
+          "description": "How the inflation figure treats people who own their home",
+          "enum": [
+            "as_if_rented",
+            "owner_costs",
+            "rents_in_towns",
+            "not_counted"
+          ],
+          "title": "Own Home",
+          "type": "string"
+        },
+        "imf_mark": {
+          "description": "The IMF's mark for the country's price figures; A is best",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "title": "Imf Mark",
+          "type": "string"
+        },
+        "imf_date": {
+          "pattern": "^\\d{4}-\\d{2}$",
+          "title": "Imf Date",
+          "type": "string"
+        },
+        "imf_page": {
+          "minimum": 1,
+          "title": "Imf Page",
+          "type": "integer"
+        },
+        "imf_url": {
+          "pattern": "^https://",
+          "title": "Imf Url",
+          "type": "string"
+        },
+        "counts": {
+          "description": "What the inflation figure includes, beyond everyday shopping",
+          "items": {
+            "$ref": "#/$defs/CountedFact"
+          },
+          "minItems": 1,
+          "title": "Counts",
+          "type": "array"
+        },
+        "leaves_out": {
+          "description": "What it does not include",
+          "items": {
+            "$ref": "#/$defs/CountedFact"
+          },
+          "minItems": 1,
+          "title": "Leaves Out",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "One documented problem, if one was found",
+          "title": "Note"
+        },
+        "note_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note Url"
+        },
+        "pay_check": {
+          "$ref": "#/$defs/PayCheck"
+        }
+      },
+      "required": [
+        "iso3",
+        "name",
+        "office",
+        "office_url",
+        "own_home",
+        "imf_mark",
+        "imf_date",
+        "imf_page",
+        "imf_url",
+        "counts",
+        "leaves_out",
+        "pay_check"
+      ],
+      "title": "PriceCheck",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "public/data/price-checks.json: how inflation is made in each country, and a second official count of pay.",
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/HomeMeta"
+    },
+    "countries": {
+      "items": {
+        "$ref": "#/$defs/PriceCheck"
+      },
+      "maxItems": 18,
+      "minItems": 18,
+      "title": "Countries",
+      "type": "array"
+    }
+  },
+  "required": [
+    "meta",
+    "countries"
+  ],
+  "title": "PriceChecks",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "price-checks.schema.json"
+}

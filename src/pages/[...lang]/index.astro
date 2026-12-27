@@ -1,0 +1,7 @@
+---
+import { langPaths } from "../../i18n/paths";
+import JobPage from "../../views/JobPage.astro";
+
+export const getStaticPaths = langPaths;
+---
+<JobPage code={Astro.props.code} />

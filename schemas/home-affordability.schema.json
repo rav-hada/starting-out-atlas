@@ -1,0 +1,1041 @@
+{
+  "$defs": {
+    "Coverage": {
+      "additionalProperties": false,
+      "description": "Availability and scope status of a series or country dataset.",
+      "properties": {
+        "state": {
+          "enum": [
+            "live",
+            "pending_permission",
+            "pending_files",
+            "partial",
+            "unavailable"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "maximum": 2100,
+              "minimum": 2010,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "title": "Coverage",
+      "type": "object"
+    },
+    "HomeCity": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "region": {
+          "title": "Region",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "usd_typical_home",
+            "gbp_first_home",
+            "eur_per_sqm",
+            "inr_per_sqft_carpet",
+            "chf_per_sqm"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Missing where no official price may be shown",
+          "title": "Value"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period"
+        },
+        "period_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period Label"
+        },
+        "estimate": {
+          "default": false,
+          "description": "True when we worked the figure out as a sales-weighted mean of the office's own averages",
+          "title": "Estimate",
+          "type": "boolean"
+        },
+        "value_2019": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value 2019"
+        },
+        "typical_size_sqm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Average size of flats sold, if published",
+          "title": "Typical Size Sqm"
+        },
+        "rent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HomeCityRent"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Missing where no source was found"
+        },
+        "pay": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HomeCityPay"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "United States and United Kingdom: pay in the same place"
+        },
+        "costs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HomeCityCosts"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "United States only"
+        },
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Lat",
+          "type": "number"
+        },
+        "lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Lon",
+          "type": "number"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "metric": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Metric"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Of the home price; missing only where the price is"
+        },
+        "clean_table": {
+          "anyOf": [
+            {
+              "const": "data/clean/home_prices.csv",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clean Table"
+        }
+      },
+      "required": [
+        "name",
+        "region",
+        "unit",
+        "lat",
+        "lon"
+      ],
+      "title": "HomeCity",
+      "type": "object"
+    },
+    "HomeCityCosts": {
+      "additionalProperties": false,
+      "properties": {
+        "property_tax_share": {
+          "description": "Median tax paid a year as a percent of the median home value",
+          "exclusiveMaximum": 5,
+          "exclusiveMinimum": 0,
+          "title": "Property Tax Share",
+          "type": "number"
+        },
+        "property_tax_at_least": {
+          "description": "The Census stops at $10,000: the real tax is this much or more",
+          "title": "Property Tax At Least",
+          "type": "boolean"
+        },
+        "insurance_year": {
+          "description": "Middle owner's yearly insurance, read from cost bands",
+          "exclusiveMinimum": 0,
+          "title": "Insurance Year",
+          "type": "number"
+        },
+        "period_label": {
+          "title": "Period Label",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "clean_table": {
+          "const": "data/clean/home_us_costs.csv",
+          "title": "Clean Table",
+          "type": "string"
+        },
+        "metric": {
+          "$ref": "#/$defs/Metric"
+        }
+      },
+      "required": [
+        "property_tax_share",
+        "property_tax_at_least",
+        "insurance_year",
+        "period_label",
+        "source_id",
+        "clean_table",
+        "metric"
+      ],
+      "title": "HomeCityCosts",
+      "type": "object"
+    },
+    "HomeCityPay": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "description": "Median pay a year, before tax",
+          "exclusiveMinimum": 0,
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "enum": [
+            "usd_per_year",
+            "gbp_per_year"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "value_2019": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "In money of 2019, not adjusted for prices",
+          "title": "Value 2019"
+        },
+        "who": {
+          "title": "Who",
+          "type": "string"
+        },
+        "age": {
+          "title": "Age",
+          "type": "string"
+        },
+        "period_label": {
+          "title": "Period Label",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "clean_table": {
+          "const": "data/clean/home_pay.csv",
+          "title": "Clean Table",
+          "type": "string"
+        },
+        "metric": {
+          "$ref": "#/$defs/Metric"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "who",
+        "age",
+        "period_label",
+        "source_id",
+        "clean_table",
+        "metric"
+      ],
+      "title": "HomeCityPay",
+      "type": "object"
+    },
+    "HomeCityRent": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "exclusiveMinimum": 0,
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "description": "A month: whole home, per m2 or sq ft, or a 3-room flat",
+          "enum": [
+            "usd_per_month",
+            "gbp_per_month",
+            "eur_per_sqm",
+            "chf_3_rooms",
+            "inr_per_sqft"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "period_label": {
+          "title": "Period Label",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "clean_table": {
+          "const": "data/clean/home_rents.csv",
+          "title": "Clean Table",
+          "type": "string"
+        },
+        "metric": {
+          "$ref": "#/$defs/Metric"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "period_label",
+        "source_id",
+        "clean_table",
+        "metric"
+      ],
+      "title": "HomeCityRent",
+      "type": "object"
+    },
+    "HomeCountry": {
+      "additionalProperties": false,
+      "properties": {
+        "iso3": {
+          "enum": [
+            "USA",
+            "DEU",
+            "IND",
+            "CHE",
+            "GBR"
+          ],
+          "title": "Iso3",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "currency": {
+          "enum": [
+            "USD",
+            "EUR",
+            "INR",
+            "CHF",
+            "GBP"
+          ],
+          "title": "Currency",
+          "type": "string"
+        },
+        "coverage": {
+          "$ref": "#/$defs/Coverage",
+          "description": "Availability state of official city home prices for this country"
+        },
+        "rate": {
+          "$ref": "#/$defs/HomeRate"
+        },
+        "typical_pay": {
+          "$ref": "#/$defs/HomeTypicalPay"
+        },
+        "tax_bands": {
+          "description": "Used for take-home pay where the country's own bands are known",
+          "items": {
+            "$ref": "#/$defs/HomeTaxBand"
+          },
+          "title": "Tax Bands",
+          "type": "array"
+        },
+        "take_home": {
+          "description": "Otherwise: points of pay before and after tax, by region",
+          "items": {
+            "$ref": "#/$defs/HomeTakeHome"
+          },
+          "title": "Take Home",
+          "type": "array"
+        },
+        "savings_returns": {
+          "items": {
+            "$ref": "#/$defs/HomeSavingsReturn"
+          },
+          "minItems": 1,
+          "title": "Savings Returns",
+          "type": "array"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/HomeRule"
+          },
+          "minItems": 3,
+          "title": "Rules",
+          "type": "array"
+        },
+        "rules_checked": {
+          "description": "When the rules were last read against their sources",
+          "title": "Rules Checked",
+          "type": "string"
+        },
+        "cities": {
+          "description": "A price only where it is openly licensed and official",
+          "items": {
+            "$ref": "#/$defs/HomeCity"
+          },
+          "minItems": 2,
+          "title": "Cities",
+          "type": "array"
+        }
+      },
+      "required": [
+        "iso3",
+        "name",
+        "currency",
+        "coverage",
+        "rate",
+        "typical_pay",
+        "tax_bands",
+        "take_home",
+        "savings_returns",
+        "rules",
+        "rules_checked",
+        "cities"
+      ],
+      "title": "HomeCountry",
+      "type": "object"
+    },
+    "HomeMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "built": {
+          "format": "date",
+          "title": "Built",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/HomeSource"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "built",
+        "sources"
+      ],
+      "title": "HomeMeta",
+      "type": "object"
+    },
+    "HomeRate": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "description": "Interest rate in percent a year",
+          "exclusiveMaximum": 30,
+          "exclusiveMinimum": 0,
+          "title": "Value",
+          "type": "number"
+        },
+        "period": {
+          "pattern": "^\\d{4}-\\d{2}$",
+          "title": "Period",
+          "type": "string"
+        },
+        "period_label": {
+          "title": "Period Label",
+          "type": "string"
+        },
+        "product": {
+          "description": "Which loan, for example '30-year fixed mortgage'",
+          "title": "Product",
+          "type": "string"
+        },
+        "value_2019": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "2019 average, for 'against 2019'",
+          "title": "Value 2019"
+        },
+        "steps": {
+          "description": "The rate by size of deposit, where published",
+          "items": {
+            "$ref": "#/$defs/HomeRateStep"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "clean_table": {
+          "const": "data/clean/home_rates.csv",
+          "title": "Clean Table",
+          "type": "string"
+        },
+        "metric": {
+          "$ref": "#/$defs/Metric"
+        }
+      },
+      "required": [
+        "value",
+        "period",
+        "period_label",
+        "product",
+        "steps",
+        "source_id",
+        "clean_table",
+        "metric"
+      ],
+      "title": "HomeRate",
+      "type": "object"
+    },
+    "HomeRateStep": {
+      "additionalProperties": false,
+      "properties": {
+        "loan_share": {
+          "description": "The loan covers at most this percent of the price",
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "title": "Loan Share",
+          "type": "number"
+        },
+        "value": {
+          "exclusiveMaximum": 30,
+          "exclusiveMinimum": 0,
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "loan_share",
+        "value"
+      ],
+      "title": "HomeRateStep",
+      "type": "object"
+    },
+    "HomeRule": {
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "title": "Rule",
+          "type": "string"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "State code when the rule differs by state",
+          "title": "Region"
+        },
+        "value": {
+          "minimum": 0,
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "enum": [
+            "percent",
+            "years",
+            "times",
+            "chf",
+            "usd",
+            "gbp",
+            "inr"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "estimate": {
+          "description": "True for a typical value, false for a rule set in law or regulation",
+          "title": "Estimate",
+          "type": "boolean"
+        },
+        "source": {
+          "description": "Where the rule is set down",
+          "minLength": 20,
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule",
+        "value",
+        "unit",
+        "estimate",
+        "source"
+      ],
+      "title": "HomeRule",
+      "type": "object"
+    },
+    "HomeSavingsReturn": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "fund",
+            "account"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "rate": {
+          "description": "Percent a year, nominal, before tax",
+          "maximum": 20,
+          "minimum": -2,
+          "title": "Rate",
+          "type": "number"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "period_label": {
+          "title": "Period Label",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "rate",
+        "label",
+        "period_label",
+        "source_id"
+      ],
+      "title": "HomeSavingsReturn",
+      "type": "object"
+    },
+    "HomeSource": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "official",
+                "market",
+                "estimate"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Public office; company, portal or research group; a guide. Home tool only",
+          "title": "Kind"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "url"
+      ],
+      "title": "HomeSource",
+      "type": "object"
+    },
+    "HomeTakeHome": {
+      "additionalProperties": false,
+      "description": "One point of pay before and after tax; join the points of one region with straight lines.",
+      "properties": {
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "State, canton or State/City; none means national taxes only",
+          "title": "Region"
+        },
+        "gross": {
+          "description": "Yearly pay before tax, single person without children",
+          "minimum": 0,
+          "title": "Gross",
+          "type": "number"
+        },
+        "net": {
+          "description": "What is left after income tax and the employee's social contributions",
+          "minimum": 0,
+          "title": "Net",
+          "type": "number"
+        },
+        "period_label": {
+          "title": "Period Label",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "gross",
+        "net",
+        "period_label",
+        "source_id"
+      ],
+      "title": "HomeTakeHome",
+      "type": "object"
+    },
+    "HomeTaxBand": {
+      "additionalProperties": false,
+      "description": "A `surcharge` row (India) raises the income tax itself by `rate` percent when taxable income is above `over`, with\nmarginal relief. Other bands apply to the part above `over`, except India's stamp duty and registration: the rate of the row with the\nlargest `over` below the price applies to the whole price.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "income_tax",
+            "national_insurance",
+            "student_loan",
+            "stamp_duty",
+            "stamp_duty_first",
+            "stamp_first_limit",
+            "registration",
+            "surcharge"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Nation, state or student-loan plan; none means everywhere",
+          "title": "Region"
+        },
+        "over": {
+          "description": "The amount above which this row applies, a year or of the price",
+          "minimum": 0,
+          "title": "Over",
+          "type": "number"
+        },
+        "rate": {
+          "maximum": 70,
+          "minimum": 0,
+          "title": "Rate",
+          "type": "number"
+        },
+        "cap": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The most this charge can come to, where the law sets one",
+          "title": "Cap"
+        },
+        "estimate": {
+          "default": false,
+          "description": "India: not read on an official page",
+          "title": "Estimate",
+          "type": "boolean"
+        },
+        "period_label": {
+          "title": "Period Label",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "over",
+        "rate",
+        "period_label",
+        "source_id"
+      ],
+      "title": "HomeTaxBand",
+      "type": "object"
+    },
+    "HomeTypicalPay": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "description": "A month, before tax",
+          "exclusiveMinimum": 0,
+          "title": "Value",
+          "type": "number"
+        },
+        "age": {
+          "enum": [
+            "22-29",
+            "25-34",
+            "25-54",
+            "up to 29",
+            "all"
+          ],
+          "title": "Age",
+          "type": "string"
+        },
+        "who": {
+          "title": "Who",
+          "type": "string"
+        },
+        "period_label": {
+          "title": "Period Label",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "metric": {
+          "$ref": "#/$defs/Metric"
+        }
+      },
+      "required": [
+        "value",
+        "age",
+        "who",
+        "period_label",
+        "source_id",
+        "metric"
+      ],
+      "title": "HomeTypicalPay",
+      "type": "object"
+    },
+    "Metric": {
+      "additionalProperties": false,
+      "description": "What a shown figure says about itself (pipeline/metric.py). The site draws the period, the \"estimate\" and\n\"provisional\" marks and the start of the axis from it, so no field may be left out.",
+      "properties": {
+        "period_type": {
+          "enum": [
+            "year",
+            "four_quarters",
+            "quarters",
+            "quarter",
+            "month"
+          ],
+          "title": "Period Type",
+          "type": "string"
+        },
+        "period_label": {
+          "description": "English name of the period, for example 'Jul\u2013Sep 2026'",
+          "minLength": 4,
+          "title": "Period Label",
+          "type": "string"
+        },
+        "is_estimate": {
+          "description": "Worked out by us or modelled, not published as it stands",
+          "title": "Is Estimate",
+          "type": "boolean"
+        },
+        "is_provisional": {
+          "description": "The publisher marks any part of the figure as provisional",
+          "title": "Is Provisional",
+          "type": "boolean"
+        },
+        "unit": {
+          "minLength": 4,
+          "title": "Unit",
+          "type": "string"
+        },
+        "axis_baseline": {
+          "description": "Where a bar of this figure starts: 100 for an index against 2019",
+          "enum": [
+            0,
+            100
+          ],
+          "title": "Axis Baseline",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "period_type",
+        "period_label",
+        "is_estimate",
+        "is_provisional",
+        "unit",
+        "axis_baseline"
+      ],
+      "title": "Metric",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "public/data/home-affordability.json: inputs for the 'Can I buy this home?' tool.",
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/HomeMeta"
+    },
+    "countries": {
+      "items": {
+        "$ref": "#/$defs/HomeCountry"
+      },
+      "minItems": 2,
+      "title": "Countries",
+      "type": "array"
+    }
+  },
+  "required": [
+    "meta",
+    "countries"
+  ],
+  "title": "HomeAffordability",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "home-affordability.schema.json"
+}

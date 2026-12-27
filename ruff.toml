@@ -1,0 +1,14 @@
+# Python lint for pipeline/, scripts/ and tests/. Run with `npm run lint`.
+extend-exclude = ["archive", "data", "docs"]
+
+[lint]
+# Ruff's long-standing core rules, listed so that a new ruff release does not change the gate.
+select = ["E4", "E7", "E9", "F"]
+
+[lint.per-file-ignores]
+# One short local helper kept as a lambda next to its only use.
+"pipeline/price_checks.py" = ["E731"]
+# `l` names a line of text in a few one-line comprehensions.
+"scripts/auto_refresh.py" = ["E741"]
+# Each broken-input case is kept on one line so the cases read as a list.
+"tests/pipeline/test_build.py" = ["E702"]

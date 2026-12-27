@@ -1,0 +1,212 @@
+---
+import "../styles/global.css";
+import tokens from "../../design.tokens.json";
+import { LANGUAGES, language, samePage } from "../i18n/languages";
+import type { PageLang } from "../i18n/server";
+
+interface Props {
+  L: PageLang;
+  title: string;
+  description: string;
+  /** False for a page with no address of its own (404). */
+  found?: boolean;
+  /** The address the page switch leads to from here. */
+  prefetch?: string;
+  /** Optional Schema.org JSON-LD graph for indexable pages. */
+  jsonLd?: Record<string, unknown>;
+}
+const { L, title, description, found = true, prefetch, jsonLd } = Astro.props;
+const { dir, locale } = language(L.code);
+// Full addresses need a site address (SITE_URL, see astro.config.mjs). Until then canonical and image paths stay root-relative.
+const address = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
+const pathname = !found || Astro.url.pathname.endsWith("/") || Astro.url.pathname.endsWith(".html") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const url = found ? address(pathname) : undefined;
+// Indexable by default; a build with PUBLIC_NOINDEX=1 (a preview, say) keeps search engines out.
+const noindex = import.meta.env.PUBLIC_NOINDEX === "1" || !found;
+// The same page in every language, and English for a reader of any other.
+const others = found ? [...LANGUAGES.map((l) => ({ lang: l.code as string, href: address(samePage(pathname, l.code)) })), { lang: "x-default", href: address(samePage(pathname, "en")) }] : [];
+const image = address("/og.png");
+const imageAlt = L.pages.meta.imageAlt;
+---
+<!doctype html>
+<html lang={L.code} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+    {url && <link rel="canonical" href={url} />}
+    {others.map((o) => <link rel="alternate" hreflang={o.lang} href={o.href} />)}
+    <link rel="alternate" type="application/rss+xml" title="RSS" href={address("/rss.xml")} />
+    {Astro.site && url && <meta property="og:url" content={url} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={L.t.site.name} />
+    <meta property="og:locale" content={locale.replace("-", "_")} />
+    {found && LANGUAGES.filter((l) => l.code !== L.code).map((l) => <meta property="og:locale:alternate" content={l.locale.replace("-", "_")} />)}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    {/* The browser's own bar takes the page's colour; the page is light only. */}
+    <meta name="theme-color" content={tokens.color.canvas.toLowerCase()} />
+    <meta name="color-scheme" content="light" />
+    {/* A page full of figures: no phone turns a year or a count into a number to call. */}
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+    <meta name="apple-mobile-web-app-title" content={L.t.site.name} />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {found && jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />}
+    {/* The other page of the site, so changing over is instant. */}
+    {prefetch && <link rel="prefetch" href={L.prefix + prefetch} />}
+    {/* Without JavaScript every tab is laid out one under the other. Among !important rules the earliest layer wins, and Tailwind hides [hidden] from a later one. */}
+    <noscript><style is:inline>@layer theme{[role="tabpanel"][hidden]{display:block!important}}</style></noscript>
+    {/* Someone arriving on an English page from outside goes to the language they chose here before, else their device's. An
+        address that names a language is left alone, and so is a move within the site, so this cannot loop. */}
+    {L.code === "en" && found && (
+      <script is:inline define:vars={{ languages: LANGUAGES.map((l) => ({ code: l.code, prefix: l.prefix })) }}>
+        (() => {
+          if (document.referrer.startsWith(location.origin + "/")) return;
+          // Back, forward and reload return to the page that was there, in its own language.
+          if (["back_forward", "reload"].includes(performance.getEntriesByType("navigation")[0]?.type)) return;
+          const known = (code) => languages.find((l) => l.code === code);
+          let pick;
+          try {
+            pick = known(localStorage.getItem("site-language"));
+          } catch {}
+          pick ||= (navigator.languages || []).map((l) => known(l.split("-")[0].toLowerCase())).find(Boolean);
+          if (!pick || !pick.prefix) return;
+          document.documentElement.style.visibility = "hidden";
+          setTimeout(() => (document.documentElement.style.visibility = ""), 3000);
+          location.replace(pick.prefix + location.pathname + location.search + location.hash);
+        })();
+      </script>
+    )}
+    <script is:inline>
+      addEventListener("keydown", (e) => { if (/^(Tab|Arrow|Home|End|Page|Escape)/.test(e.key)) document.documentElement.dataset.input = "keyboard"; }, true);
+      addEventListener("pointerdown", () => { document.documentElement.dataset.input = "pointer"; }, true);
+      // iPhone Safari shows a pressed state only where something listens for touches.
+      document.addEventListener("touchstart", () => {}, { passive: true });
+    </script>
+    {/* A press can land before the scripts that answer it, on a slow line. The last one on a button of a chart is kept
+        and made once the page is ready (Chart.tsx says when); a choice from a list is told to the scripts again. Links,
+        <details> and the menu work without scripts. Once React has started on an island (`ssr` is gone) it answers
+        presses itself, so nothing is made twice. */}
+    <script is:inline>
+      (() => {
+        const page = document.documentElement;
+        // A button that opens the form (components/Feedback.tsx) may stand outside the islands, and is answered by one.
+        const unanswered = (e) => !!e.closest("astro-island[ssr]") || (e.matches("[data-report]") && !!document.querySelector("astro-island[ssr]"));
+        let pressed = null;
+        const picked = new Map();
+        const drop = () => { pressed = null; };
+        const listen = {
+          // A tap anywhere else lets the press go (a scroll ends in `pointercancel`, and keeps it). iPhone Safari may send no
+          // click for a tap on plain text, so this is asked before the click.
+          pointerup: drop,
+          click: (e) => {
+            const button = e.target.closest("button");
+            pressed = !e.defaultPrevented && button && unanswered(button) ? button : null;
+          },
+          change: (e) => {
+            drop();
+            if (e.target.tagName === "SELECT" && unanswered(e.target)) picked.set(e.target, e.target.value);
+            else picked.delete(e.target);
+          },
+          hashchange: drop,
+          popstate: drop,
+          pagehide: () => { drop(); picked.clear(); },
+        };
+        for (const [type, f] of Object.entries(listen)) addEventListener(type, f, true);
+        const there = (e) => e.isConnected && e.getClientRects().length > 0;
+        new MutationObserver((_, watch) => {
+          if (page.dataset.ready === undefined) return;
+          watch.disconnect();
+          for (const [type, f] of Object.entries(listen)) removeEventListener(type, f, true);
+          for (const [list, value] of picked) {
+            if (!there(list)) continue;
+            list.value = value;
+            list.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (pressed && there(pressed)) pressed.click();
+        }).observe(page, { attributeFilter: ["data-ready"] });
+      })();
+    </script>
+  </head>
+  <body class="min-h-dvh">
+    <div aria-hidden="true" class="liquid-glass-defs">
+    <svg width="0" height="0">
+      <defs>
+        <filter id="liquid-glass-lens" primitiveUnits="objectBoundingBox" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feImage
+            result="map"
+            width="100%"
+            height="100%"
+            x="0"
+            y="0"
+            preserveAspectRatio="none"
+            href="data:image/png;base64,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"
+          />
+          <feGaussianBlur in="SourceGraphic" stdDeviation="0.006" result="blur" />
+          <feDisplacementMap in="blur" in2="map" scale="0.055" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="liquid-glass-surface" x="0%" y="0%" width="100%" height="100%" filterUnits="objectBoundingBox">
+          <feTurbulence type="fractalNoise" baseFrequency="0.004 0.008" numOctaves="1" seed="2" result="turbulence" />
+          <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="8" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+    </div>
+    {/* First in the tab order, off screen until it has the focus. */}
+    <a href="#main" class="fixed left-g2 top-g2 z-40 flex min-h-[48px] min-w-[48px] -translate-y-[500%] items-center border border-ink bg-surface px-g2 text-row font-semibold text-ink focus:translate-y-0" data-skip>{L.t.site.skip}</a>
+    <slot />
+    {/* Everything that opens and closes does it smoothly, in every browser. `open` means what it always did; without this
+        script, or where less movement is asked for, it opens at once. */}
+    <script is:inline>
+      document.addEventListener("click", (e) => {
+        const summary = e.target.closest("summary");
+        const box = summary && summary.parentElement;
+        if (!box || e.defaultPrevented || !box.animate || box.hasAttribute("data-lang-menu") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        e.preventDefault();
+        const opening = !box.open || box.hasAttribute("data-closing");
+        const from = box.offsetHeight;
+        box.getAnimations({ subtree: true }).forEach((a) => a.id === "fold" && a.cancel());
+        box.style.overflow = "hidden";
+        box.open = opening;
+        const to = box.offsetHeight;
+        box.open = true;
+        box.toggleAttribute("data-closing", !opening);
+        const timing = { id: "fold", duration: opening ? 240 : 180, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" };
+        const grow = box.animate({ height: [from + "px", to + "px"] }, timing);
+        for (const part of box.children) if (part !== summary) part.animate({ opacity: opening ? [0, 1] : [1, 0] }, timing);
+        grow.onfinish = () => {
+          if (!opening) box.open = false;
+          box.removeAttribute("data-closing");
+          box.style.overflow = "";
+          box.getAnimations({ subtree: true }).forEach((a) => a.id === "fold" && a.cancel());
+        };
+      });
+    </script>
+    {/* The open tab lives in the address, so skipping must not change it: focus the tab's panel instead. */}
+    <script is:inline>
+      document.querySelector("[data-skip]").addEventListener("click", (e) => {
+        const target = document.querySelector('[data-panel][data-active]') || document.getElementById("main");
+        if (!target) return;
+        e.preventDefault();
+        target.focus({ preventScroll: true });
+        target.scrollIntoView();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+iso3,who,source,url,from,to,value_from,value_to,after_inflation,real_pay_index,through,since,provisional
+USA,Hourly pay in private firms,"US Bureau of Labor Statistics, average hourly pay in private firms",https://data.bls.gov/timeseries/CES0500000003,2019,2026,27.89,37.5,0,103.27,2026-Q3,2026-Q1,0
+CAN,"Weekly pay, all ages","Statistics Canada, average weekly pay from employers",https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410020301,2019,2026,1028.04,1333.39,0,105.28,2026-Q3,,0
+CHN,Private firms,"National Bureau of Statistics, average pay in private firms in urban areas",https://www.stats.gov.cn/english/PressRelease/202605/t20260518_1963740.html,2019,2025,53604,71590,0,125.98,2025,,0
+DEU,Yearly pay per full-time job,"OECD, average annual wages",https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE,2019,2025,43670.06,54839.64,0,102.85,2025,,0
+JPN,"Pay after prices, all ages","Japan's labour ministry, monthly labour survey, real wage index",https://www.e-stat.go.jp/stat-search/files?toukei=00450071&tstat=000001011791,2019,2026,101.19,99.12,1,97.95,2026-Q3,,0
+IND,"Salaried men, 2017–18 to 2023–24","Economic Survey 2024-25, Government of India, chart XII.10",https://www.indiabudget.gov.in/budget2025-26/economicsurvey/doc/eschapter/echap12.pdf,2017-18,2023-24,12665,11858,1,93.63,2023-24,,0
+GBR,Average weekly pay,"Office for National Statistics, average weekly pay",https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kab9/emp,2019,2026,537.75,749.83,0,106.4,2026-Q3,,0
+FRA,Yearly pay per full-time job,"OECD, average annual wages",https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE,2019,2025,38078.28,44303.99,0,100.27,2025,,0
+ITA,Yearly pay per full-time job,"OECD, average annual wages",https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE,2019,2025,30444.17,34732.9,0,95.71,2025,,0
+BRA,Pay from all jobs,"IBGE, usual nominal pay from all jobs",https://sidra.ibge.gov.br/tabela/6390,2019,2026,2284.0,3715.75,0,112.5,2026-Q3,,0
+CHE,The same mix of jobs each year,"Swiss Federal Statistical Office, real pay index",https://www.bfs.admin.ch/news/de/2026-0493,2019,2025,319,321,1,100.63,2025,,0
+IRL,Yearly pay per full-time job,"OECD, average annual wages",https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE,2019,2025,50611.41,63379.4,0,102.62,2025,,0
+AUT,Yearly pay per full-time job,"OECD, average annual wages",https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE,2019,2025,44531.31,58753.57,0,101.54,2025,,0
+NLD,Yearly pay per full-time job,"OECD, average annual wages",https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE,2019,2025,48188.09,61492.13,0,100.73,2025,,0
+ESP,Yearly pay per full-time job,"OECD, average annual wages",https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE,2019,2025,28014.79,35121.11,0,103.03,2025,,0
+PRT,Yearly pay per full-time job,"OECD, average annual wages",https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE,2019,2025,18438.36,25825.88,0,117.34,2025,,0
+SWE,Hourly pay in industry and services,"Eurostat, labour cost index, wages and salaries (lc_lci_r2_q)",https://ec.europa.eu/eurostat/databrowser/view/lc_lci_r2_q/default/table,2019,2026,97.62,121.28,0,98.98,2026-Q3,,1
+POL,Yearly pay per full-time job,"OECD, average annual wages",https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE,2019,2025,58602.68,101247.58,0,115.69,2025,,0

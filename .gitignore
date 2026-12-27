@@ -1,0 +1,37 @@
+# Dependencies and environments (no trailing slash: also matches a symlinked folder)
+node_modules
+.venv/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+
+# Build output and caches
+dist/
+.astro/
+.wrangler/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.tsbuildinfo
+
+# Test and review output
+test-results/
+playwright-report/
+audit-screenshots/
+proofs/
+
+# Downloaded source files (data/raw may be a link) and refresh reports
+data/raw/
+data/raw
+state/stale.json
+state/refresh/
+
+# Stray files
+.DS_Store
+*.part
+actionlint
+
+# India's unit-level survey files: downloaded by hand, not to be passed on
+data/microdata/

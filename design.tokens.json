@@ -1,0 +1,23 @@
+{
+  "name": "Starting Out Atlas",
+  "color": {
+    "canvas": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "text": "#000000",
+    "muted": "#4A505C",
+    "line": "#E6E8EE",
+    "accent": "#091235",
+    "better": "#1F4BD1",
+    "on_accent": "#FFFFFF",
+    "worse": "#EF671C"
+  },
+  "font": {
+    "heading": "\"Instrument Sans\", system-ui, sans-serif",
+    "body": "\"Instrument Sans\", system-ui, sans-serif"
+  },
+  "radius_px": 12,
+  "motion": {
+    "duration_ms": 180,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+  }
+}

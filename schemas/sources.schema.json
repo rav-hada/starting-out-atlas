@@ -1,0 +1,150 @@
+{
+  "$defs": {
+    "RegistryMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "built": {
+          "format": "date",
+          "title": "Built",
+          "type": "string"
+        },
+        "use": {
+          "description": "How this site and its compiled data may be used",
+          "title": "Use",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/RegistrySource"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "built",
+        "use",
+        "sources"
+      ],
+      "title": "RegistryMeta",
+      "type": "object"
+    },
+    "RegistrySource": {
+      "additionalProperties": false,
+      "description": "One source, and on what terms its figures are used here.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "publisher": {
+          "title": "Publisher",
+          "type": "string"
+        },
+        "url": {
+          "pattern": "^https?://",
+          "title": "Url",
+          "type": "string"
+        },
+        "datasets": {
+          "description": "Exact table, series or file ids",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Datasets",
+          "type": "array"
+        },
+        "licence": {
+          "minLength": 3,
+          "title": "Licence",
+          "type": "string"
+        },
+        "licence_url": {
+          "description": "Page that states the terms",
+          "pattern": "^https?://",
+          "title": "Licence Url",
+          "type": "string"
+        },
+        "status": {
+          "description": "open: free reuse with credit. quoted_with_credit: official figures, no open licence stated",
+          "enum": [
+            "open",
+            "share_alike",
+            "non_commercial",
+            "quoted_with_credit",
+            "reference_only"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "latest_period": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Newest period of this source on the site",
+          "title": "Latest Period"
+        },
+        "used_in": {
+          "description": "Files in public/data that show it",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Used In",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "publisher",
+        "url",
+        "datasets",
+        "licence",
+        "licence_url",
+        "status",
+        "used_in"
+      ],
+      "title": "RegistrySource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "public/data/sources.json: every source behind the site, its datasets, licence and newest period.",
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/RegistryMeta"
+    }
+  },
+  "required": [
+    "meta"
+  ],
+  "title": "SourceRegistry",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sources.schema.json"
+}
