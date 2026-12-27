@@ -4,7 +4,9 @@
 
 **Is starting adult life harder today than before 2019?**
 
-**[Read the one-page summary](EXECUTIVE_SUMMARY.md)**: the findings, why to trust them and how they stay current. Code: [rav-hada/starting-out-atlas](https://github.com/rav-hada/starting-out-atlas).
+**[Open the live site](https://atlas.gauravhada.com)** · **[For editors and journalists](#for-editors-and-journalists)** · **[For developers](#for-developers)**
+
+**[Read the one-page summary](EXECUTIVE_SUMMARY.md)**: the findings, why to trust them and how they stay current.
 
 This project is for young adults, recent graduates and their parents. It uses public data to look at finding
 work, pay, prices and homes in 18 economies: the United States, Canada, China, Germany, Japan, India,
@@ -12,7 +14,22 @@ the United Kingdom, France, Italy, Brazil, Switzerland, Ireland, Austria, the Ne
 and Poland. Each one is compared with its own 2019, in people,
 money and time. The site is built in English, German, Spanish, French, Italian and Hindi.
 
-To run the site on your own computer, see [Quick start](#quick-start).
+## For editors and journalists
+
+| You want | Read |
+|---|---|
+| What each number means, its limits, and how to cite it | [Methodology and data sources](docs/METHODOLOGY.md) |
+| The exact dataset behind every series | [Sources](docs/sources.md) |
+| How countries are made comparable, step by step | [Comparability notes](docs/comparability/) |
+| One guide per country: sources, breaks, caveats | [Country guides](docs/countries/README.md) |
+| Licence and terms of every data publisher | [CREDITS.md](CREDITS.md) |
+| To report a wrong or outdated figure | [Data error form](https://github.com/rav-hada/starting-out-atlas/issues/new?template=data_error.yml) |
+
+## For developers
+
+[Quick start](#quick-start) · [Settings](#optional-settings) · [Architecture](ARCHITECTURE.md) ·
+[Development guide](docs/development.md) · [Contributing](CONTRIBUTING.md) ·
+[Issues](https://github.com/rav-hada/starting-out-atlas/issues/new/choose)
 
 ## What is on the site
 
@@ -75,12 +92,13 @@ The exact dataset, coverage and update rhythm of every series are in [docs/sourc
 
 ## How it is built
 
-```
-official source
-  -> pipeline/ (Python) downloads and cleans it
-  -> data/clean/*.csv      one table per series
-  -> public/data/*.json    one file per topic, checked against schemas/
-  -> Astro + React         static pages in dist/, in six languages
+```mermaid
+flowchart LR
+  A["Official sources"] --> B["pipeline/ (Python)<br/>download and check"]
+  H["Hand-saved official files<br/>data/manual/"] --> B
+  B --> C["data/clean/*.csv<br/>one table per series"]
+  C --> D["public/data/*.json<br/>checked against schemas/"]
+  D --> E["Astro + React<br/>static pages in six languages"]
 ```
 
 How it works, with a diagram: [ARCHITECTURE.md](ARCHITECTURE.md).
@@ -93,38 +111,57 @@ How it works, with a diagram: [ARCHITECTURE.md](ARCHITECTURE.md).
 | `data/` | Clean tables, hand-saved files and the refresh schedule |
 | `schemas/` | The shape of each published data file |
 | `public/` | Published data files and fonts |
-| `src/` | The website |
-| `scripts/` | Refresh runner and the macOS schedule |
+| `src/` | The website; words for the six languages in `src/i18n/` |
+| `functions/` | The server for the feedback form (Cloudflare) |
+| `scripts/` | Refresh runner, data-truth gate and the macOS schedule |
 | `tests/` | Pipeline, data-file and browser tests |
-| `docs/` | Documentation and decisions |
+| `docs/` | Methodology, sources, country guides and development notes |
+| `.github/` | Checks on every pull request, the weekly data refresh and issue forms |
 
 ## Quick start
 
 You need macOS or Linux, [Python](https://www.python.org/) 3.13 and [Node.js](https://nodejs.org/) 24
-(22.23.4 or newer works). No API keys are needed.
+(pinned in `.nvmrc`; 22.23.4 or newer works). No API keys are needed.
 
 ```
-npm run setup      # install everything, once
-npm run dev        # run the site locally while editing
-npm run verify     # lint, tests, build and browser tests
-npm run build      # build the site into dist/
-npm run preview    # serve the built site
+nvm use              # Node 24 from .nvmrc
+npm install          # the website only; `npm run setup` also installs Python and test browsers
+npm run dev          # run the site locally while editing (http://localhost:4321)
+npm run verify:data  # the data-truth gate, about 2 seconds
+npm run build        # build the site into dist/
+npm run preview      # serve the built site
+npm run verify       # everything: lint, tests, build and browser tests (needs `npm run setup`)
 ```
-
-A build for a public address needs `SITE_URL` ([the site's public address](docs/development.md#the-sites-public-address)); local work does not.
 
 The data is already in the repository, so you do not need to download anything to see the site. Rebuilding it
 from the sources (`npm run data`) downloads about 0.9 GB the first time.
 
+## Optional settings
+
+Every setting may stay empty for local work. Copy `.env.example` to `.env` (never committed). Names only; never
+commit a value.
+
+| Name | Used by | What it does |
+|---|---|---|
+| `SITE_URL` | Site build | The public address, for canonical links, sitemap and feeds ([details](docs/development.md#the-sites-public-address)) |
+| `PUBLIC_NOINDEX` | Site build | `1` on preview deployments keeps search engines out |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Site build | Public key of the feedback form's robot check; empty means the form says sending is off |
+| `GITHUB_TRIAGE_TOKEN`, `GITHUB_TRIAGE_REPO`, `TURNSTILE_SECRET_KEY` | Feedback server | Secrets stored with `wrangler secret put`, never in a file ([feedback setup](docs/feedback.md)) |
+| `BLS_API_KEY`, `FRED_API_KEY` | Pipeline | Optional free keys that raise download limits |
+| `ENABLE_NHB_RESIDEX` | Pipeline | `1` builds India's city prices (needs the publisher's permission) |
+| `MOSPI_MICRODATA_DIR` | Pipeline | Folder of India's survey files, downloaded by hand |
+
 ## More documentation
 
+- [Methodology and data sources, for editors](docs/METHODOLOGY.md)
 - [Development: data rebuild, checks, automatic refresh](docs/development.md)
+- [Contributing](CONTRIBUTING.md)
 - [Architecture](ARCHITECTURE.md)
 - [Sources](docs/sources.md) and [how countries are made comparable](docs/comparability/)
 - [Country-by-country methodology and data flows](docs/countries/README.md)
 - [Refresh cadence](docs/REFRESH_CADENCE.md)
 - [Page rules](docs/page-template.md)
-- [Decisions](docs/DECISIONS.md) and [roadmap](docs/ROADMAP.md)
+- [Roadmap](docs/ROADMAP.md)
 
 ## Acknowledgements
 
@@ -146,7 +183,7 @@ use, with credit. Any commercial use needs Gaurav Hada's prior written approval.
 | Source data from publishers | Each publisher's own terms, listed in [CREDITS.md](CREDITS.md). Some restrict reuse |
 | Typeface and other third-party software | Their own licences |
 
-To credit the project, copy this line:
+To credit the project, copy this line (a full citation is in [the methodology guide](docs/METHODOLOGY.md#6-how-to-cite-and-reuse)):
 
 ```
 Starting Out Atlas, © 2026 Gaurav Hada, used under CC BY-NC 4.0.

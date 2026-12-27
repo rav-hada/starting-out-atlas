@@ -1,0 +1,82 @@
+name: Data error or outdated figure
+description: A figure on the site looks wrong, or a newer official figure has been published.
+title: "[Data] <country>: <metric>"
+labels: ["data_error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Every figure on the site comes from an official source, so the most useful report links to the official figure you expected.
+        Please leave out personal details.
+  - type: input
+    id: page
+    attributes:
+      label: Page and tab
+      description: Paste the link of the page, or name the page and tab.
+      placeholder: https://atlas.gauravhada.com/getting-paid/ (Pay tab)
+    validations:
+      required: true
+  - type: dropdown
+    id: country
+    attributes:
+      label: Country
+      options:
+        - Austria
+        - Brazil
+        - Canada
+        - China
+        - France
+        - Germany
+        - India
+        - Ireland
+        - Italy
+        - Japan
+        - Netherlands
+        - Poland
+        - Portugal
+        - Spain
+        - Sweden
+        - Switzerland
+        - United Kingdom
+        - United States
+        - Several or all
+    validations:
+      required: true
+  - type: input
+    id: metric
+    attributes:
+      label: Metric
+      description: What the figure measures, as the page names it.
+      placeholder: Real pay against 2019, or young people looking for work per 1,000
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: What the site shows, and what you expected
+      description: Include the period (year, quarter or month) shown next to the figure.
+      placeholder: |
+        Site: 112 (2019 = 100), year to Q2 2026
+        Expected: 109, from the agency's release of ...
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source link
+      description: The statistics office, central bank or other official page with the figure you expected.
+      placeholder: https://ec.europa.eu/eurostat/...
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options:
+        - The figure is wrong
+        - A newer official figure is out
+        - The period or label is wrong
+        - The source or definition is described wrongly
+        - Something else
+    validations:
+      required: true

@@ -58,8 +58,8 @@ them. The other declared breaks sit on pay, graduate or education inputs and do 
 1. **The ILO's long-term series for Canada is wrong for our purpose.** It has no "24 months or more"
    band: its "12 months or more" equals "12 to 24 months", and longer spells sit under "duration unknown".
    Youth long-term jobless in 2019: ILO 4,700, Statistics Canada 10,400; 2025: 16,900 against 40,300.
-   `data/clean/long_jobless.csv`, `public/data/getting-a-job.json` and the 21 Dec note in
-   `docs/DECISIONS.md` still carry the ILO figures. Every other country's ILO series has both bands.
+   `data/clean/long_jobless.csv` and `public/data/getting-a-job.json` still carry
+   the ILO figures. Every other country's ILO series has both bands.
 2. **The ILO's NEET for Japan is about half** what the Statistics Bureau's tables give (31 against 59 per
    1,000 in 2019). Young people keeping house are the likely omission (unverified). We drop the ILO series.
 3. **Japan's jobless rise at 2018 is partly definitional** (search window), hence the break flag.

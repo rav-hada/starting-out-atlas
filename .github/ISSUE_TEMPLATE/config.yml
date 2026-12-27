@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Methodology and data sources
+    url: https://github.com/rav-hada/starting-out-atlas/blob/main/docs/METHODOLOGY.md
+    about: How each figure is defined, its limits, and how to cite the atlas.
+  - name: Live site
+    url: https://atlas.gauravhada.com
+    about: Starting Out Atlas.

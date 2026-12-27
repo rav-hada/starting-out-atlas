@@ -68,7 +68,7 @@ source: `data/manual/source_licences.json`. Definitions, examples and routes tes
 **Ages:** ILOSTAT labels these 15–24, but the US survey starts at 16 (ILO note C6:1058); the step files say 16 to 24 for the US.
 **Breaks in series:** the ILO flags a survey change for the US in 2020 and 2025 (`obs_status` B). The pipeline keeps the flag (`break_in_series` in `long_jobless.csv`) and writes it as a note on that year in the step file, so the 2019→2025 headline carries the caveat. Series that end before 2019 (Japan jobless over a year, China NEET) are left out of the step files.
 
-**One survey per country** (AGENTS.md rule 4): ILOSTAT often has several surveys for one country. The pipeline keeps the survey with the most observations and records it in `long_jobless.csv` (`ilo_source`): USA `BA:453` (Current Population Survey), CAN `BA:147` (Labour Force Survey), DEU `BA:2242`, FRA `BA:148`, ITA `BA:2238`, CHE `BA:253`, GBR `BA:666` (in these clean tables only), JPN `BA:259`, BRA `BX:6355`.
+**One survey per country:** ILOSTAT often has several surveys for one country. The pipeline keeps the survey with the most observations and records it in `long_jobless.csv` (`ilo_source`): USA `BA:453` (Current Population Survey), CAN `BA:147` (Labour Force Survey), DEU `BA:2242`, FRA `BA:148`, ITA `BA:2238`, CHE `BA:253`, GBR `BA:666` (in these clean tables only), JPN `BA:259`, BRA `BX:6355`.
 
 ## Step 2 — Getting a real job
 
@@ -101,7 +101,7 @@ NY Fed rates are already 12-month moving averages, so the step file takes each y
 | Youth pay index, 2019 = 100 | ILOSTAT median hourly pay `EAR_EHRM_SEX_AGE_NB_A` at 15–24 where 2019 exists; Japan BSWS; Germany has no 2019 figure | `comparable_step3_paid.csv` | Not China; UK and Germany lack a 2019 youth-pay year | Yearly |
 | Consumer prices (kept for real-pay calculations) | World Bank `FP.CPI.TOTL` | `cpi.csv` | All 18 countries; USA ends 2024 | Yearly |
 
-The NY Fed wage file has no unit column. The pipeline reads its values as constant dollars of the latest year (2025). This is inferred, not confirmed: it is the only reading under which the derived rent share matches the 36 and 37 cents recorded in `docs/DECISIONS.md`. Unverified against an NY Fed methods note. The World Bank CPI has no 2025 value for the USA, which is why BLS CPI-U is used for this one calculation. BLS did not collect October 2025 prices (federal shutdown); the pipeline uses the BLS published annual average for 2025.
+The NY Fed wage file has no unit column. The pipeline reads its values as constant dollars of the latest year (2025). This is inferred, not confirmed: it is the only reading under which the derived rent share matches the 36 and 37 cents recorded in the project's decision log. Unverified against an NY Fed methods note. The World Bank CPI has no 2025 value for the USA, which is why BLS CPI-U is used for this one calculation. BLS did not collect October 2025 prices (federal shutdown); the pipeline uses the BLS published annual average for 2025.
 
 ## Step 4 — Getting a life
 

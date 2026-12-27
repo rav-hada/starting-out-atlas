@@ -1,0 +1,53 @@
+name: Bug report
+description: Something on the site does not work or looks broken.
+title: "[Bug] <short description>"
+labels: ["ui_bug"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page link
+      placeholder: https://atlas.gauravhada.com/getting-paid/
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: iPhone 15, Safari 18 · or Windows 11, Chrome 131
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Site language
+      options:
+        - English
+        - Deutsch
+        - Español
+        - Français
+        - Italiano
+        - हिन्दी (Hindi)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the Can I buy? tab
+        2. Choose Germany, Hamburg
+        3. Drag the savings slider to the right
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot or recording
+      description: Optional. Drag an image here.

@@ -1,0 +1,42 @@
+name: Country or city request
+description: Ask for a new country on the site, or a new city in the "Can I buy?" calculator.
+title: "[Request] <country or city>"
+labels: ["country_request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A country or city is added only when official, openly published figures exist for it.
+        How countries are chosen: [Which countries are in, and why](https://github.com/rav-hada/starting-out-atlas/blob/main/docs/countries/INCLUSION_PRINCIPLES.md).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What would you like added?
+      options:
+        - A new country
+        - A city in "Can I buy?"
+        - A missing measure for a country already on the site
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Country and city
+      placeholder: Denmark, or Munich (Germany)
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official statistical source
+      description: Links to the statistics office, central bank, public register or open-data portal that publishes the figures. For a city, the official price or rent figure.
+      placeholder: |
+        Statistics Denmark, table ... : youth unemployment by age
+        Danmarks Nationalbank: new mortgage rates
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it would help
+      description: Optional. Who would use it, and for what.

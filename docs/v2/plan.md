@@ -2,7 +2,7 @@
 
 One contract for every source: `pipeline/adapters/__init__.py`. Read it first.
 
-House rules (all packages): `AGENTS.md`. No tool or model names in code, docs or commits. Every number has an official or
+House rules (all packages): no tool or model names in code, docs or commits. Every number has an official or
 openly licensed source (never Zillow, Freddie Mac or a copy of them); record the routes tried in the module's docstring;
 add the licence to `data/manual/source_licences.json`. A figure that cannot be found is left out and named, never guessed.
 

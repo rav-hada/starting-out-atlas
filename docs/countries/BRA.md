@@ -172,7 +172,7 @@ The automated workflow (`.github/workflows/refresh-data.yml`) runs **every Monda
 - **Estimate flags (`estimate=1`):** `rent_index_2019` (chained monthly changes), `rent_squeeze_index_2019`, `house_price_index_2019`, `housing_squeeze_index_2019`, `payment_index_2019`, `payment_squeeze_index_2019`, `grads_in_nongrad_jobs_per_100` and `_people`, and `youth_hourly_pay_ppp`.
 - **Two pay counts differ in magnitude, not direction:** Primary pay covers employees aged 25–34 (main job, 2025: `+7.2%` real); the second count covers all jobs aged 14+ (`2026-Q3`: `+12.5%` real).
 - **Urban-only consumer prices & rents:** IPCA covers urban families in 16 areas earning 1 to 40 minimum wages; rural households are excluded.
-- **Demographic shift:** Head counts fall faster than counts per 1,000 because the 15–24 population shrank after 2019 (`docs/DECISIONS.md`). Compare per 1,000.
+- **Demographic shift:** Head counts fall faster than counts per 1,000 because the 15–24 population shrank after 2019. Compare per 1,000.
 - **Census household definition:** `ibge_census` counts children and stepchildren of the household head, missing a young adult who heads a household containing a parent, as well as daughters-in-law and sons-in-law. No 2019 baseline exists.
 - **Coverage limits:** No open-jobs count, no city rent levels, no city house prices, no tax/take-home model, excluded from "Can I buy?".
 - **Licences (`data/manual/source_licences.json`):** IBGE sources (`cpi_bra`, `ibge_ipca`, `ibge_pnadc`, `ibge_census`, `pay_bra`) are `quoted_with_credit` (no named open licence; Internet Archive copy checked); Banco Central do Brasil `bcb_sgs` is **`share_alike` (ODbL)**; ILOSTAT is CC BY 4.0; OECD and BIS are open with attribution; IMF Article IV is `quoted_with_credit`.

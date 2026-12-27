@@ -61,11 +61,8 @@ Then:
 - **Walk the live build** at 390, 768 and 1280: tap, drag and lift every control, and look at the layout.
 - **A real finger on an iPhone simulator** for sliders, scrolling over charts and typing with the on-screen keyboard. Emulators cannot prove these: Playwright has no touch drag for WebKit (those drags are events made in the page), its WebKit leaves a mouse behind after a tap, it shows no on-screen keyboard and it cannot open a list's picker.
 
-## Memory
-`MEMORY.md` is the short cold-start index for a fresh session, derived from `state/episodes.jsonl` by a memory tool kept outside this repository; set `MEMORY_DREAM_BIN` to its path. Log what changed with its `set`, `add` or `retire`, then run `dream --apply`; never edit `MEMORY.md` by hand. Pytest checks its format and the cold-start questions in `state/memory_eval_questions.json` everywhere, and runs the read-only `dream --check` drift gate when `MEMORY_DREAM_BIN` is set (not on CI). A full `pipeline/build.py` run then ends with a `dream --apply` that never fails the build; with the variable unset the step is skipped silently.
-
 ## Automatic refresh
-`npm run refresh-data` downloads every source, rebuilds, reviews the changes and runs every check. Options: `-- --dry-run`, `-- --skip-browser`, `-- --discard-raw`. `.github/workflows/refresh-data.yml` runs it every Monday and on demand, and opens a pull request only when every check passes; it never pushes to `main`. A failed run changes no data. Files saved by hand go in with `npm run refresh:local -- --add <file>`, through the same checks. The workflow does not deploy the site: that needs maintainer approval (AGENTS.md rule 7). Details: [how the refresh behaves](#how-the-refresh-behaves).
+`npm run refresh-data` downloads every source, rebuilds, reviews the changes and runs every check. Options: `-- --dry-run`, `-- --skip-browser`, `-- --discard-raw`. `.github/workflows/refresh-data.yml` runs it every Monday and on demand, and opens a pull request only when every check passes; it never pushes to `main`. A failed run changes no data. Files saved by hand go in with `npm run refresh:local -- --add <file>`, through the same checks. The workflow does not deploy the site: that needs maintainer approval. Details: [how the refresh behaves](#how-the-refresh-behaves).
 
 ## How the refresh behaves
 `npm run refresh-data` starts `scripts/auto_refresh.py`. The overview is in [ARCHITECTURE.md](../ARCHITECTURE.md).
