@@ -56,9 +56,9 @@ QUARTERS_SHOWN = 4  # the newest quarters kept besides 2019
 
 LIBRARY = "https://www.reinfolib.mlit.go.jp/in-api/api-aur/aur/"
 API = "https://www.reinfolib.mlit.go.jp/ex-api/external/XIT001"
-# The key the library's public pages send with every request from a browser (seen in its page script, 27 Dec 2026).
-# Used only by a hand-run refresh of the saved files (MLIT_SITE_DOWNLOAD=1), never by the weekly refresh.
-SITE_KEY = "6da659233e9c4d3b9daaedfb22c750d9"
+# A hand-run refresh of the saved files (MLIT_SITE_DOWNLOAD=1) may pass the key the library's public pages send from a
+# browser in MLIT_SITE_KEY. It is not kept in the code, and the weekly refresh never uses it.
+SITE_KEY = os.environ.get("MLIT_SITE_KEY", "")
 CONDO = "Pre-owned Condominiums, etc."
 
 # City shown -> (prefecture code, municipality codes of its wards, Retail Price Survey area code)
