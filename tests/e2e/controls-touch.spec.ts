@@ -160,7 +160,7 @@ test("early taps before JS hydration replay once for tabs and the Flip button", 
     addEventListener("click", (e) => { if (!e.isTrusted && (e.target as Element).closest("button")) w.made++; }, true);
   });
   await page.route("**/*.js", async (route) => {
-    await new Promise((done) => setTimeout(done, 700));
+    await new Promise((done) => setTimeout(done, process.env.CI ? 3_000 : 700)); // a slow runner needs longer to tap first
     await route.continue();
   });
   const made = () => page.evaluate(() => (window as unknown as { made: number }).made);
