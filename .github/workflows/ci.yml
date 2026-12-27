@@ -94,6 +94,8 @@ jobs:
       - name: Build
         env:
           SITE_URL: ${{ vars.SITE_URL }}   # the public address, when there is one
+          # Cloudflare's public always-pass test key, so the feedback form is on as on the live site; tests stand in for the check.
+          PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
         run: npm run build
       - name: Browser gate (five screen sizes, touch and mouse)
         run: |

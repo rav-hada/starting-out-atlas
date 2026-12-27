@@ -115,7 +115,9 @@ describe.runIf(HAS_DIST || process.env.REQUIRE_DIST === "1")("built dist/ static
 
     const description = metaContent(html, "name", "description");
     expect(description && description.length).toBeGreaterThan(20);
-    expect(metaContent(html, "name", "robots")).toBe("noindex");
+    // Indexable unless the build set PUBLIC_NOINDEX=1 (a preview); the not-found page never is.
+    if (process.env.PUBLIC_NOINDEX === "1" || p.file.includes("404")) expect(metaContent(html, "name", "robots")).toBe("noindex");
+    else expect(metaContent(html, "name", "googlebot")).toContain("index, follow");
     expect(metaContent(html, "property", "og:title")).toBe(p.title);
     expect(metaContent(html, "property", "og:description")).toBe(description);
     expect(metaContent(html, "property", "og:type")).toBe("website");

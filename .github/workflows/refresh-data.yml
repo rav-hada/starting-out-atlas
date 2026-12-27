@@ -208,6 +208,7 @@ jobs:
         if: startsWith(matrix.gate, 'browser-')
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+          PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA   # Cloudflare's public test key: the feedback form on, as live
           GATE: ${{ matrix.gate }}
         shell: bash
         run: |

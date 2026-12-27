@@ -85,7 +85,8 @@ export async function checkTab(page: Page, id: string, words: number, { firstRow
           smallest: Math.min(...words.filter((e) => !drawn(e)).map(size)),
           // The one exception to 16px: tick, legend and end labels drawn inside the trend chart, never below 13px (14px in a chart from 460px wide). tests/e2e/layout.spec.ts checks these.
           chart: Math.min(16, ...words.filter(drawn).map(size)),
-          words: (spot as HTMLElement).innerText.trim().split(/\s+/).length,
+          // The "Report an error" card beside it is a tool, not reading: its words do not count.
+          words: (spot as HTMLElement).innerText.trim().split(/\s+/).length - [...spot.querySelectorAll<HTMLElement>("[data-report-card]")].reduce((n, r) => n + (r.innerText.trim() ? r.innerText.trim().split(/\s+/).length : 0), 0),
           fact: spot.querySelector("[data-fact-text]")!.getBoundingClientRect().bottom + window.scrollY,
           top: card!.top + window.scrollY, bottom: card!.bottom + window.scrollY,
         };

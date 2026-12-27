@@ -134,7 +134,7 @@ test("unpriced India clears pending state when typed, JPN falls back to DEU, and
   if (!india.cities.some(hasPrice)) {
     await choose(country, "IND");
     await choose(city, "Bengaluru");
-    await expect(box.locator("[data-soon]")).toHaveText(EN.t.flip.pills.pendingSource("NHB"));
+    await expect(box.locator("[data-soon]")).toHaveText(EN.t.flip.pills.pendingSource(EN.t.publishers.nhb_residex));
     await expect(box.locator("[data-verdict]")).toHaveText("Type the home’s price");
     await expect(box.locator("[data-reach]")).toBeVisible();
     await expect(box.getByRole("button", { name: "Cheaper cities", exact: true })).toHaveCount(0);

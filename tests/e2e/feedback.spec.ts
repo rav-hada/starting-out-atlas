@@ -174,6 +174,8 @@ test("mocked Turnstile handles refusal without losing note and posts once on dou
 
 test("narrow phone 320: Flip Card report prefills GBR, compact widget fits, and Back closes drawer", { tag: "@phone" }, async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
+  // A build with the site key loads the robot check at the first form: stand in for it from the start.
+  await page.route("https://challenges.cloudflare.com/**", (route) => route.fulfill({ contentType: "application/javascript", body: robot }));
   await open(page, "/");
   const card = page.locator('[data-panel="job-hunting"]');
   await choose(card.locator("[data-country-select]"), "GBR");
@@ -185,6 +187,7 @@ test("narrow phone 320: Flip Card report prefills GBR, compact widget fits, and 
 
   await openTab(page, "open-jobs");
   await connected(page, []);
+  await page.evaluate(() => { const w = window as unknown as { robot?: { log: string[] } }; if (w.robot) w.robot.log = []; });
   await openForm(page, report(page, "open-jobs"));
   await expect.poll(() => log(page)).toEqual(["render"]);
   expect(await robotOptions(page)).toEqual(["test-key", "feedback", "en", "light", "compact"]);
