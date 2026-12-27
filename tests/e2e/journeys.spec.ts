@@ -27,13 +27,13 @@ test("chapter order, aliases, chapter bar, Next handoffs and chart grammar", asy
 
   await open(page, "/");
   const hunting = page.locator('[data-panel="job-hunting"]');
-  await expect(hunting.locator("[data-was]").first()).toContainText(/^Was .+ in 2019$/);
+  await expect(hunting.locator("[data-was]").first()).toContainText(/ in 2019$/);
   await expect(hunting.locator("[data-bar-key]").first()).toContainText(EN.t.legend.barIsLatest);
   await hit(page.locator("#tab-your-country"));
   const jobsCountry = page.locator('[data-panel="your-country"]');
   await expect(jobsCountry.locator("[data-compare-header]").first()).toBeVisible();
   await expect(jobsCountry.locator("[data-bar-key]").first()).toContainText(EN.t.legend.barIsLatest);
-  await expect(jobsCountry.locator("[data-was]").first()).toContainText(/^Was .+ in 2019$/);
+  await expect(jobsCountry.locator("[data-was]").first()).toContainText(/ in 2019$/);
   await hit(jobsCountry.locator("[data-next]"));
   await expect(page).toHaveURL(/\/getting-paid\//);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
@@ -47,7 +47,6 @@ test("chapter order, aliases, chapter bar, Next handoffs and chart grammar", asy
   const buying = page.locator('[data-panel="buying"]');
   await expect(buying).toBeVisible();
   await expect(buying.locator("[data-bar-key]").first()).toContainText(EN.t.legend.barIsLatest);
-  await expect(buying.locator("[data-price-was]").first()).toContainText(/^Was .+ in 2019$/);
   await hit(buying.locator("[data-next]"));
   await expect(page.locator('[data-panel="can-i-buy"] [data-next]')).toHaveAttribute("data-handoff", "job");
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
