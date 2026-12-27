@@ -16,7 +16,7 @@ import { currencyName, currencyPrefix } from "@/lib/currency";
 import type { HomeFile, StepFile } from "@/lib/data";
 import {
   HORIZON, RISE, afterRise, assess, cash, cityStart, countryOf, exampleBuyer, homePublishers, nearbyCities, ownership, payRule, profileOf, rateFor, rateMarks, receipt, roughly, rule,
-  sizeFor, typed as written, typicalRent, usualRunning, verdict, waiting, wholeHome, withTerms, yearsToWin, savingsReturn, hasPrice, savingsOf, earnKinds, takeHomeRegion, taxRegion, wholeCountry, PLANS,
+  exampleSize, grossFor, homeSize, sizeFor, startSize, takeHome, typed as written, typicalRent, usualRunning, verdict, waiting, wholeHome, withTerms, yearsToWin, savingsReturn, hasPrice, savingsOf, earnKinds, takeHomeRegion, taxRegion, wholeCountry, PLANS,
   type Assessment, type City, type Country, type Earn, type HomeInput, type HomeIso, type PayChoice, type Plan,
 } from "@/lib/home";
 import { lessMotion, swap, toTop, useFlipList } from "@/lib/motion";
@@ -28,12 +28,14 @@ import { asDigits, useKept } from "@/lib/kept";
 import { useScrub } from "@/lib/scrub";
 import { cn } from "@/lib/utils";
 
-type Field = "price" | "pay" | "savings" | "monthly" | "rent" | "second" | "debts" | "running";
+/** `net`: the pay typed after tax, where the reader picked "After tax"; the pay before tax is worked out from it. */
+type Field = "price" | "pay" | "net" | "savings" | "monthly" | "rent" | "second" | "debts" | "running";
+type Basis = "gross" | "net";
 /** `young`: a US or UK pay box starts from the national young-adult figure, not the city's own. */
 type Mine = Partial<Record<Field | "city", string>> & { rate?: number; years?: number; repay?: number; young?: boolean; plan?: Plan };
 type Kind = HomeFile["meta"]["sources"][number]["kind"];
 type View = "rent" | "time" | "near";
-const AMOUNTS: Field[] = ["price", "pay", "savings", "monthly", "rent", "second", "debts", "running"];
+const AMOUNTS: Field[] = ["price", "pay", "net", "savings", "monthly", "rent", "second", "debts", "running"];
 
 /** A city as this language calls it; the data's name stays its id. */
 const cityName = ({ t }: Lang, name: string) => (t.cities as Record<string, string>)[name] ?? name;
@@ -45,6 +47,32 @@ type TestNums = { points: string; years: string; repay: string };
 const ownWords = <T,>(by: Record<string, T | undefined>, iso: string, fallback: T): T => by[iso] ?? fallback;
 /** A publisher still to give permission, by its full name: the pipeline names it by its initials ("NHB"). */
 const publisherName = (L: Lang, source: string | null | undefined) => (!source || source === "NHB" ? L.t.publishers.nhb_residex : source);
+
+/** What the city's price buys, in the words of the source that sizes it: one short line under the price. */
+function homeSizeLine(L: Lang, c: Country, city: City, place: string): string {
+  const w = L.t.buy.homeSize;
+  // Never "71" at the end of one line and "m²" on the next.
+  const m2 = (n: number) => L.t.units.squareMetres(L.f.num(Math.round(n))).replace(" ", "\u00a0");
+  const z = homeSize(c, city);
+  if (!z) return wholeHome(city) ? w.none : w.noneExample(m2(exampleSize(city)));
+  const year = z.period_label.match(/\d{4}/g)?.at(-1) ?? z.period_label;
+  const rooms = z.rooms ? L.f.num(z.rooms) : null;
+  switch (z.kind) {
+    case "owner_homes": return w.ownerHomes(rooms, L.f.num(z.bedrooms ?? 0), year);
+    case "certified_homes": return w.certifiedHomes(m2(z.sqm!), place, year);
+    case "sold_mean": return w.soldMean(m2(z.sqm!), year);
+    case "sold_median": return w.soldMedian(m2(z.sqm!), rooms, year);
+    case "owner_homes_england": return w.ownerHomesEngland(m2(z.sqm!), year);
+    case "all_homes": return w.allHomes(L.t.units.squareMetres(z.band_sqm!.map((n) => L.f.num(n)).join("–")).replace(" ", "\u00a0"), place, year);
+    case "flats": return w.flats(rooms ?? "", place, year);
+  }
+}
+
+/** "75 m² flat", with the size the price box starts from where the source gives the size of the flats sold. */
+const homeNameOf = (L: Lang, city: City) => {
+  const name = L.t.buy.home[city.unit as keyof Lang["t"]["buy"]["home"]];
+  return name && startSize(city) !== exampleSize(city) ? name.replace(new RegExp(`\\b${exampleSize(city)}\\b`), L.f.num(Math.round(startSize(city)))) : name;
+};
 
 /** A typed amount once the reader leaves its box: grouped the way its country writes it, 1,00,000. What cannot be read stays. */
 function tidy(L: Lang, iso: HomeIso, text: string | undefined): string | undefined {
@@ -425,6 +453,8 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   const [typed, setTyped] = useKept<Partial<Record<HomeIso, Mine>>>("buy-typed", {}, (all) =>
     Object.fromEntries(Object.entries(all).map(([at, mine = {}]) => [at, { ...mine, ...Object.fromEntries(AMOUNTS.filter((id) => mine[id] !== undefined).map((id) => [id, asDigits(L.f.read, mine[id])])) }])));
   const mine = typed[iso] ?? {};
+  // Before or after tax: one choice for every country and city, so it stays when either changes.
+  const [basis, setBasis] = useKept<Basis>("buy-pay-basis", "gross");
   const put = (change: Mine) => setTyped({ ...typed, [iso]: { ...mine, ...change } });
   const profile = profileOf(iso);
   const { prefix: heroPrefix, wide: wideHeroPrefix } = currencyPrefix(iso);
@@ -433,8 +463,14 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   const earn: Earn = earnKinds(c).includes(earnKept) ? earnKept : earnKinds(c)[0] ?? earnKept;
   const choice: PayChoice = mine.young ? "young" : "city";
   const plan = profile.hasStudentLoans ? mine.plan : undefined;
-  const from = { typedPay: mine.pay ? L.f.read(mine.pay, true) : null, choice, plan };
   const city = c.cities.find((x) => x.name === (mine.city ?? exampleBuyer(L, c).city))!;
+  const taxAt = { city, plan };
+  // One typed pay, before or after tax, shown in whichever box is open. Typed after tax, the engine gets the lowest pay
+  // before tax that leaves it (grossFor), and is otherwise unchanged.
+  const netTyped = mine.net === undefined ? null : L.f.read(mine.net, true);
+  const typedGross = mine.pay !== undefined ? L.f.read(mine.pay, true) : netTyped === null ? null : grossFor(c, netTyped, taxAt);
+  const payTyped = mine.pay !== undefined || mine.net !== undefined;
+  const from = { typedPay: typedGross, choice, plan };
   const example = exampleBuyer(L, c, { ...from, city });
   const typical = cityStart(city);
   // No official price here: nothing is answered until the reader types one.
@@ -442,7 +478,7 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   const listed = c.cities.some(hasPrice);
   const plain = (n: number) => written(L, iso, n);
   const money = (n: number) => cash(L, iso, n);
-  const homeName = words.home[city.unit as keyof typeof words.home];
+  const homeName = homeNameOf(L, city);
   if (!homeName) throw new Error(`No words for the kind of home ${city.unit}`);
   const place = placeOf(L, iso, city);
   const whole = wholeCountry(c);
@@ -455,7 +491,9 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
 
   // An emptied box goes back to its example or sourced figure, so the answer always stands on something shown.
   const price = mine.price === undefined ? typical.price || null : L.f.read(mine.price);
-  const pay = L.f.read(mine.pay ?? example.pay, true);
+  const pay = payTyped ? typedGross : L.f.read(example.pay, true);
+  const afterTax = basis === "net";
+  const payNet = pay === null ? null : Math.round(takeHome(c, pay, taxAt));
   const savings = L.f.read(mine.savings ?? example.savings, true);
   const monthly = L.f.read(mine.monthly ?? example.monthly, true);
   const second = mine.second === undefined ? 0 : L.f.read(mine.second, true);
@@ -466,21 +504,33 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   const average = cityStart(city).rent;
   const cityRent = !price ? null : profile.rentScaleMode === "uk_two_bed_average" || profile.rentScaleMode === "city_average" ? average && Math.round(average) : typicalRent(city, price);
   const rent = mine.rent === undefined ? cityRent : L.f.read(mine.rent);
-  const start: Record<Field, string> = { ...example, price: priced ? plain(typical.price) : "", rent: cityRent === null ? "" : plain(cityRent), second: "0", debts: "0", running: plain(estimate) };
-  const value: Record<Field, number | null> = { price, pay, savings, monthly, rent, second, debts, running };
+  const start: Record<Field, string> = { ...example, net: plain(Math.round(takeHome(c, L.f.read(example.pay, true) ?? 0, taxAt))), price: priced ? plain(typical.price) : "", rent: cityRent === null ? "" : plain(cityRent), second: "0", debts: "0", running: plain(estimate) };
+  const value: Record<Field, number | null> = { price, pay, net: netTyped, savings, monthly, rent, second, debts, running };
   const wrong = (id: Field) => value[id] === null && !((id === "rent" || id === "price") && mine[id] === undefined);
   const exPayNum = L.f.read(example.pay, true) ?? 1e3;
   // A pay far above a month's example is most likely a year's pay typed in the monthly box: offer a twelfth of it.
-  const yearly = mine.pay !== undefined && pay !== null && pay > 4 * exPayNum ? Math.round(pay / 12) : null;
-  const nudges: Partial<Record<Field, ReactNode>> = yearly === null ? {} : {
-    pay: (
-      <button type="button" data-yearly-pay className="text-left underline decoration-1 underline-offset-4 hover:text-ink" onClick={() => put({ pay: plain(yearly) })}>
+  const exNetNum = L.f.read(start.net, true) ?? exPayNum;
+  const yearly = afterTax
+    ? (netTyped !== null && netTyped > 4 * exNetNum ? Math.round(netTyped / 12) : null)
+    : (payTyped && pay !== null && pay > 4 * exPayNum ? Math.round(pay / 12) : null);
+  const payId: Field = afterTax ? "net" : "pay";
+  const nudges: Partial<Record<Field, ReactNode>> = yearly !== null ? {
+    [payId]: (
+      <button type="button" data-yearly-pay className="text-left underline decoration-1 underline-offset-4 hover:text-ink" onClick={() => put({ [payId]: plain(yearly), [payId === "net" ? "pay" : "net"]: undefined })}>
         {words.isYear(money(yearly))}
       </button>
     ),
-  };
+  } : {};
+  // The pay typed in the other box, worked out for this one; typing in one box lets the other go.
+  const textOf = (id: Field) => id === "pay" && mine.pay === undefined && mine.net !== undefined && pay !== null ? plain(pay)
+    : id === "net" && mine.net === undefined && mine.pay !== undefined && payNet !== null ? plain(payNet) : mine[id];
+  const other: Partial<Record<Field, Field>> = { pay: "net", net: "pay" };
   const amount = (id: Field, label: string, className?: string, grouped?: boolean, slider?: ReactNode) => (
-    <Amount iso={iso} id={id} label={label} text={mine[id]} start={start[id]} bad={wrong(id)} put={(v) => put({ [id]: v })} className={className} grouped={grouped} slider={slider} nudge={nudges[id]} />
+    <Amount iso={iso} id={id} label={label} text={textOf(id)} start={start[id]} bad={wrong(id)} put={(v) => {
+      // Leaving a box that only shows the other box's pay, worked out, keeps what was typed.
+      if (mine[id] === undefined && v === textOf(id)) return;
+      put({ [id]: v, ...(other[id] ? { [other[id]]: undefined } : {}) });
+    }} className={className} grouped={grouped} slider={slider} nudge={nudges[id]} />
   );
   const tilt = useMetallicTilt(2);
   const exSavNum = L.f.read(example.savings, true) ?? 1e4;
@@ -495,6 +545,8 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   const priceMax = upTo(typical.price * 3, priceStep);
   const payStep = sliderStep(firstPay);
   const payMax = upTo(firstPay * 4, payStep);
+  const netMax = upTo(takeHome(c, payMax, taxAt), payStep);
+
   const savStep = sliderStep(Math.max(firstSaved, typical.price * 0.1));
   const savMax = upTo(Math.max(typical.price * 0.6, firstSaved * 5), savStep);
 
@@ -508,13 +560,14 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   // Until a price is typed: the dearest home this pay and these savings allow today.
   const reach = unpriced && buyer ? assess(c, { ...buyer, price: 0, running: ownRunning }).most : null;
   // While pay and savings are the example's, the verdict says whose they are.
-  const untouched = (["pay", "savings", "second", "debts"] as const).every((f) => mine[f] === undefined);
+  const untouched = (["pay", "net", "savings", "second", "debts"] as const).every((f) => mine[f] === undefined);
+
   const v = a && verdict(L, iso, a, untouched);
 
   const whose = whosePay(L, c, city, choice);
-  const greyed = mine.pay === undefined && mine.savings === undefined ? words.greyBoth(whose)
+  const greyed = !payTyped && mine.savings === undefined ? words.greyBoth(whose)
     : mine.savings === undefined ? words.greySavings
-    : mine.pay === undefined ? words.greyPay(whose) : null;
+    : !payTyped ? words.greyPay(whose) : null;
   const size = price ? sizeFor(L, city, price) : null;
   const typicalSaid = priced
     ? profile.priceSourceKind === "owners"
@@ -534,9 +587,11 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   };
   // In another city, whatever is still the example is that city's: its own pay, taxes and savings.
   const there = (x: City): Partial<HomeInput> => {
-    const ex = exampleBuyer(L, c, { ...from, city: x });
+    // Typed after tax, the pay before tax is worked out with that city's taxes, and its example savings follow it.
+    const grossThere = mine.net !== undefined && netTyped !== null ? grossFor(c, netTyped, { city: x, plan }) ?? pay! : null;
+    const ex = exampleBuyer(L, c, { ...from, typedPay: grossThere ?? from.typedPay, city: x });
     return {
-      ...(mine.pay === undefined ? { pay: L.f.read(ex.pay, true)! } : {}),
+      ...(grossThere !== null ? { pay: grossThere } : !payTyped ? { pay: L.f.read(ex.pay, true)! } : {}),
       ...(mine.savings === undefined ? { savings: L.f.read(ex.savings, true)! } : {}),
       ...(mine.monthly === undefined ? { monthly: L.f.read(ex.monthly, true) } : {}),
     };
@@ -560,7 +615,7 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
       kicker: `03 ${L.t.pages.home}`,
       city: place,
       country: nameOf(L, iso),
-      homeLabel: mine.price === undefined ? words.home[city.unit as keyof typeof words.home] : words.customHome(place),
+      homeLabel: mine.price === undefined ? homeName : words.customHome(place),
       price: money(price),
       period: city.period_label ?? c.rate?.period_label ?? "",
       verdict: v.title,
@@ -587,7 +642,7 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
       ],
       stub: [
         { name: words.field.price, value: money(price) },
-        mine.pay === undefined ? { name: words.ticket.pay, value: money(pay ?? exPayNum), line: whose } : { name: words.field.pay, value: money(pay ?? exPayNum) },
+        !payTyped ? { name: words.ticket.pay, value: money(pay ?? exPayNum), line: whose } : { name: words.field.pay, value: money(pay ?? exPayNum) },
         mine.savings === undefined ? { name: words.ticket.savings, value: money(savings ?? exSavNum), line: words.ticket.yearSaved } : { name: words.field.savings, value: money(savings ?? exSavNum) },
       ],
       footer: `${L.t.common.sources(homePublishers(L, c, [city], plan))}`,
@@ -720,21 +775,44 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
                 />
               </div>
             )}
+            {priced && mine.price === undefined && <p className="text-note text-pretty text-ink-muted" data-home-size>{homeSizeLine(L, c, city, place)}</p>}
             {wrong("price") && <p id="price-help" role="alert" className={cn("self-start text-note", WRONG)}><AlertIcon /><span>{words.writeLike(start.price || plain(profile.priceErrorFallback))}</span></p>}
           </div>
         </div>
 
         <div className="sheet-money">
-          {amount("pay", words.field.pay, LINED, true, (
-            <Range
-              label={words.adjust(words.field.pay)}
-              min={0}
-              max={payMax}
-              step={payStep}
-              value={Math.min(payMax, Math.max(0, pay ?? exPayNum))}
-              said={money(pay ?? exPayNum)}
-              set={(val) => put({ pay: plain(Math.round(val)) })}
-            />
+          {amount(payId, afterTax ? words.field.net : words.field.pay, LINED, true, (
+            <div>
+              {afterTax ? (
+                <Range
+                  label={words.adjust(words.field.net)}
+                  min={0}
+                  max={netMax}
+                  step={payStep}
+                  value={Math.min(netMax, Math.max(0, netTyped ?? payNet ?? exNetNum))}
+                  said={money(netTyped ?? payNet ?? exNetNum)}
+                  set={(val) => put({ net: plain(Math.round(val)), pay: undefined })}
+                />
+              ) : (
+                <Range
+                  label={words.adjust(words.field.pay)}
+                  min={0}
+                  max={payMax}
+                  step={payStep}
+                  value={Math.min(payMax, Math.max(0, pay ?? exPayNum))}
+                  said={money(pay ?? exPayNum)}
+                  set={(val) => put({ pay: plain(Math.round(val)), net: undefined })}
+                />
+              )}
+              {afterTax && pay !== null && <p className="text-note text-ink-muted" data-before-tax>{words.beforeTaxIs(money(pay))}</p>}
+              <Segmented
+                label={words.payBasis.label}
+                options={[{ id: "gross", label: words.payBasis.gross }, { id: "net", label: words.payBasis.net }]}
+                value={basis}
+                pick={setBasis}
+                className="mt-1"
+              />
+            </div>
           ))}
           {amount("savings", words.field.savings, LINED, true, (
             <Range
@@ -787,8 +865,8 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
                 { id: "city", label: words.startCity(place, city.pay.period_label) },
                 { id: "young", label: words.startYoung({ nation: words.shortNation[profile.shortNationKey], ages: c.typical_pay.age.replace("-", "–"), year: c.typical_pay.period_label }) },
               ]}
-              value={(mine.pay === undefined ? choice : "") as PayChoice}
-              pick={(id) => put({ pay: undefined, young: id === "young" })}
+              value={(!payTyped ? choice : "") as PayChoice}
+              pick={(id) => put({ pay: undefined, net: undefined, young: id === "young" })}
               className="min-w-0 @min-[600px]/sheet:flex-1 @min-[600px]/sheet:py-0!"
             />
           </div>
@@ -1019,6 +1097,9 @@ function NearView({ c, iso, city, price, priced, near, already, loanFits, untouc
   const here = { name: city.name, price, away: "" };
   const rows = [here, ...near.cities];
   const period = (name: string) => c.cities.find((x) => x.name === name)!.period_label!;
+  // Untyped, each row is its own city's typical home; where those differ in size, each row says its size.
+  const rowSizes = rows.map((x) => startSize(c.cities.find((y) => y.name === x.name)!));
+  const sizeNote = (i: number) => (!priced && new Set(rowSizes.map(Math.round)).size > 1 ? L.t.units.squareMetres(L.f.num(Math.round(rowSizes[i]))).replace(" ", "\u00a0") : "");
   // Where the dates differ, each city says the year of its price.
   const dated = new Set(rows.map((x) => period(x.name))).size > 1;
   const list = useFlipList();
@@ -1026,7 +1107,9 @@ function NearView({ c, iso, city, price, priced, near, already, loanFits, untouc
   const first = near.cities[0] ? cityName(L, near.cities[0].name) : undefined;
   const others = c.cities.filter((x) => hasPrice(x) && x.name !== city.name).length;
   const place = placeOf(L, iso, city);
-  const what = words.home[city.unit as keyof typeof words.home];
+  // Each city's typical home: where their sizes differ (the flats sold in each French city), no one size is named.
+  const sizes = new Set(c.cities.filter(hasPrice).map(startSize));
+  const what = sizes.size > 1 ? words.home.sek_typical_home : homeNameOf(L, city);
   const row = "choice items-stretch text-left max-sm:py-1 text-row text-ink sm:min-h-[60px]";
   return (
     <>
@@ -1050,7 +1133,7 @@ function NearView({ c, iso, city, price, priced, near, already, loanFits, untouc
               <>
                 <span className="block self-center">
                   <span className={cn(i > 0 && "font-semibold underline decoration-data-base decoration-1 underline-offset-4 group-hover:decoration-ink")}>{cityName(L, x.name)}</span>{" "}
-                  <span className="text-note text-ink-muted">{[x.away, dated && period(x.name).slice(-4)].filter(Boolean).join(" · ")}</span>
+                  <span className="text-note text-ink-muted">{[x.away, sizeNote(i), dated && period(x.name).slice(-4)].filter(Boolean).join(" · ")}</span>
                 </span>
                 <Bar name={cityName(L, x.name)} value={x.price} max={max} fill={FILL[i ? "better" : "same"]} text={cash(L, iso, x.price)} />
               </>

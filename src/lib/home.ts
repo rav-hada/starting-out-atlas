@@ -6,7 +6,7 @@
  */
 import type { Lang } from "../i18n/lang";
 import { currencyPrefix } from "./currency";
-import type { HomeFile } from "./data";
+import type { HomeFile, HomeSize } from "./data";
 import { ASIDE_SHARE, SAVED_MONTHS } from "./example";
 import { publisher, round, type Tone } from "./story";
 import { yearsMonths } from "./step3";
@@ -571,6 +571,32 @@ export function takeHome(c: Country, month: number, at: { city?: City; plan?: Pl
   return Math.min(year, net) / 12;
 }
 
+/**
+ * The pay before tax that leaves this take-home pay: the lowest whole amount a month whose take-home reaches it. Take-home
+ * rises with pay except at a few reviewed tax cliffs (data/manual/reviewed_data_faults.json), so a coarse walk finds the
+ * first step that reaches it and halving narrows it down. Null where no pay leaves that much.
+ */
+export function grossFor(c: Country, net: number, at: { city?: City; plan?: Plan } = {}): number | null {
+  if (net <= 0) return 0;
+  const reaches = (gross: number) => takeHome(c, gross, at) >= net;
+  let top = net;
+  while (!reaches(top)) {
+    top *= 2;
+    if (top > net * 1e3) return null;
+  }
+  const step = Math.max(1, top / 512);
+  let low = 0;
+  while (low + step < top && !reaches(low + step)) low += step;
+  let high = Math.min(top, low + step);
+  while (high - low > 0.5) {
+    const mid = (low + high) / 2;
+    if (reaches(mid)) high = mid;
+    else low = mid;
+  }
+  const whole = Math.ceil(high);
+  return reaches(whole - 1) ? whole - 1 : whole;
+}
+
 /** The home the price box starts from. Where a city's price is per m² or sq ft we pick a flat of this size. */
 const START_SIZE: Record<keyof Lang["t"]["buy"]["home"], number> = {
   eur_per_sqm: 75,
@@ -586,13 +612,32 @@ const START_SIZE: Record<keyof Lang["t"]["buy"]["home"], number> = {
   eur_average_home: 1,
   own_typed: 1,
 };
-const sizeOf = (city: City) => START_SIZE[city.unit as keyof typeof START_SIZE];
+/** Where the source gives the size of the flats sold behind a price per m², the box starts from that size. */
+const sizeOf = (city: City) => {
+  const start = START_SIZE[city.unit as keyof typeof START_SIZE];
+  return start > 1 && city.typical_size_sqm ? city.typical_size_sqm : start;
+};
+/** A city's home size in full: the source, kind and period of a size sent once per country are filled in from the first city that carries them. */
+export function homeSize(c: Country, city: City): Required<Pick<HomeSize, "kind" | "period_label" | "source_id">> & HomeSize | null {
+  const z = city.size;
+  if (!z) return null;
+  if (z.source_id && z.kind && z.period_label) return z as Required<Pick<HomeSize, "kind" | "period_label" | "source_id">> & HomeSize;
+  const first = c.cities.find((x) => x.size?.source_id)?.size;
+  if (!first?.kind || !first.period_label || !first.source_id) return null;
+  return { ...z, kind: first.kind, period_label: first.period_label, source_id: first.source_id };
+}
+
+/** The example size where no official one is published. */
+export const exampleSize = (city: City) => START_SIZE[city.unit as keyof typeof START_SIZE];
 /** What a typical price is rounded to: ₹10,000 in India, ¥100,000 in Japan, 1,000 of the currency elsewhere. */
 const priceStepOf = (city: City) => (city.unit === "inr_per_sqft_carpet" ? 10_000 : city.unit.startsWith("jpy_") ? 100_000 : 1_000);
 /** False where there is no official price we may show. */
 export const hasPrice = (city: City) => city.value != null;
 /** True where the data prices a whole home, so there is no size to pick. */
 export const wholeHome = (city: City) => sizeOf(city) === 1;
+
+/** The m² (or sq ft) of the home the price box starts from; 1 where the data prices a whole home. */
+export const startSize = (city: City) => sizeOf(city);
 
 /** What the city sets: the typical price and rent of one home. The price is 0 and the rent null where no source was found. */
 export function cityStart(city: City) {
@@ -618,7 +663,8 @@ export function typicalRent(city: City, price: number): number | null {
  * estimate. Rounded like a typical price, or to three figures where it is small, and never to nothing.
  */
 export function scaledPrice(price: number, from: City, to: City): number {
-  const v = (price * cityStart(to).price) / cityStart(from).price;
+  // By the price per m² where prices are per m²: the typical sizes of the two cities may differ, the home does not.
+  const v = startSize(from) === startSize(to) ? (price * cityStart(to).price) / cityStart(from).price : (price * to.value!) / from.value!;
   const usual = priceStepOf(to);
   const step = Math.max(1, Math.min(usual, 10 ** (Math.floor(Math.log10(v)) - 2)));
   return Math.max(1, round(v / step) * step);
@@ -961,7 +1007,8 @@ export function nearbyCities(L: Lang, c: Country, input: Omit<HomeInput, "price"
   const miles = profileOf(c.iso3).distanceUnit === "miles";
   const typed = input.price;
   const all = c.cities
-    .filter((x) => x.name !== input.city.name && hasPrice(x) && hasPrice(input.city) && cityStart(x).price < cityStart(input.city).price)
+    // Untyped, each city's typical home; typed, the same home everywhere, so cheaper by the price per m².
+    .filter((x) => x.name !== input.city.name && hasPrice(x) && hasPrice(input.city) && (typed === undefined ? cityStart(x).price < cityStart(input.city).price : x.value! < input.city.value!))
     .map((city) => ({ city, price: typed === undefined ? cityStart(city).price : scaledPrice(typed, input.city, city) }))
     .filter((x) => typed === undefined || x.price < typed)
     .map(({ city, price }) => {
@@ -1079,7 +1126,7 @@ export function homePublishers(L: Lang, c: Country, cities: City[], plan?: Plan)
   const taxes = new Set<string | undefined>(cities.map((x) => taxRegion(c, x)));
   const points = new Set(cities.map((x) => takeHomeRegion(c, x)));
   const ids = [
-    ...cities.flatMap((x) => [x.source_id, x.rent?.source_id, x.costs?.source_id, x.pay?.source_id]),
+    ...cities.flatMap((x) => [x.source_id, homeSize(c, x)?.source_id, x.rent?.source_id, x.costs?.source_id, x.pay?.source_id]),
     c.rate?.source_id, c.typical_pay.source_id,
     ...c.tax_bands
       .filter((b) => (b.kind === "student_loan" ? b.region === plan : b.kind === "income_tax" ? taxes.has(b.region || undefined) : !b.region || cities.some((x) => x.region === b.region)))

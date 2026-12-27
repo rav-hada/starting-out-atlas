@@ -26,6 +26,7 @@ from collections import defaultdict
 from . import own_currency as own
 from .metric import metric, period as metric_period
 from .sources import (census_homes, deutschlandatlas, eu_west, geonames, german_boards, home_prices, home_rates, home_rents,
+                      home_sizes,
                       housing_aut_pol, housing_can, housing_esp, housing_ita, housing_jpn, housing_prt, housing_stretch,
                       india_property, india_tax, mortgage_rates, nbs_wages, oecd_wages, ons_rents, savings_returns,
                       take_home, uk_home, uk_more_tax, uk_pay, youth_pay)
@@ -188,6 +189,21 @@ def _year_avg(rows, year: int) -> float | None:
     return sum(vals) / len(vals) if vals else None
 
 
+def _size(p: dict) -> dict:
+    """What the home behind a price is like, in the words of its source (pipeline/sources/home_sizes.py)."""
+    out = {"kind": home_sizes.KIND[p["size_source_id"]], "source_id": p["size_source_id"],
+           "period_label": _period_label(p["size_date"]), "clean_table": "data/clean/home_prices.csv"}
+    if p.get("avg_size_sqm") not in ("", None):
+        out["sqm"] = float(p["avg_size_sqm"])
+    if p.get("typical_rooms") not in ("", None):
+        out["rooms"] = float(p["typical_rooms"])
+    if p.get("typical_bedrooms") not in ("", None):
+        out["bedrooms"] = int(float(p["typical_bedrooms"]))
+    if p.get("size_band_sqm"):
+        out["band_sqm"] = [int(x) for x in p["size_band_sqm"].split("-")]
+    return out
+
+
 def _period_label(date: str) -> str:
     months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
               "November", "December"]
@@ -295,7 +311,10 @@ def make(t: dict[str, list[dict]], built: str, sources: list[dict]) -> dict:
                 cities.append(c)
                 continue
             last = ps[-1]
-            sized = [float(p["avg_size_sqm"]) for p in ps if p["avg_size_sqm"] not in ("", None)]
+            # A source that gives the size on its own price rows (Italy, Japan) sizes them even from last-good rows.
+            sized = [p if p.get("size_source_id") else {**p, "size_source_id": p["source_id"], "size_date": p["date"]}
+                     for p in ps if p.get("size_source_id")
+                     or (p["source_id"] in home_sizes.KIND and p.get("avg_size_sqm") not in ("", None))]
             estimate = str(last.get("estimate")) == "1"
             base_state = states.get(city, last["state"])
             city_region = f"{base_state}/{city}" if f"{base_state}/{city}" in duties else base_state
@@ -311,8 +330,13 @@ def make(t: dict[str, list[dict]], built: str, sources: list[dict]) -> dict:
             if b is not None:
                 c["value_2019"] = round(b)
                 used |= {p["source_id"] for p in ps if p["date"].startswith("2019")}
+            if sized:
+                c["size"] = _size(sized[-1])
+                used.add(sized[-1]["size_source_id"])
             if last["unit"].endswith("_per_sqm"):
-                c["typical_size_sqm"] = round(sized[-1]) if sized else None
+                # The price box starts from the size of the flats sold behind the price, where it is published.
+                sold = sized and c["size"]["kind"].startswith("sold_")
+                c["typical_size_sqm"] = round(c["size"]["sqm"], 2) if sold else None
             if rent := rents.get((iso, city)):
                 since, label = _city_period(rent["date"], rent["source_id"])
                 c["rent"] = {"value": float(rent["value"]), "unit": rent["unit"], "period_label": label,
@@ -454,7 +478,7 @@ _ALL = (home_rates.SOURCES + home_prices.SOURCES + home_rents.SOURCES + uk_home.
         + housing_ita.SOURCES + housing_jpn.SOURCES
         + [mortgage_rates.SOURCES[k] for k in ("bcb_sgs", "pboc_mpr")] + [nbs_wages.SOURCE] + uk_more_tax.SOURCES + savings_returns.SOURCES
         + housing_esp.SOURCES + housing_prt.SOURCES + housing_can.SOURCES + housing_aut_pol.SOURCES
-        + housing_stretch.SOURCES
+        + housing_stretch.SOURCES + home_sizes.SOURCES
         + [mortgage_rates.SOURCES["fhfa_nmdb"], deutschlandatlas.SOURCE, ons_rents.SOURCE, india_tax.SOURCE,
            census_homes.SOURCE, uk_pay.SOURCE_AGE, uk_pay.SOURCE_CITY, oecd_wages.SOURCE,
            *(youth_pay.SOURCES[iso] for iso in TYPICAL_AGE if iso in youth_pay.SOURCES), india_property.DUTY_SOURCE,

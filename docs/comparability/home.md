@@ -193,8 +193,17 @@ A starting figure the reader types over, not a statistic to compare across count
 | Poland | No openly reachable machine-readable market rent was found: the reader types one | — |
 | Sweden | None: Statistics Sweden publishes rent only per m², and its flat prices give no flat size, so the reader types a rent | Routes kept for later: `BO0406E/BO0406Tab01` (regulated rent per m², CC0) |
 
-The page starts from 75 m² (Germany, Switzerland, Spain, Poland), 600 sq ft inside the walls (India, our choice), the
-typical home (US, Canada), the typical first home (UK) or typical flat (Sweden). When the reader types a price, the
+The page starts from the mean size of flats sold where the source gives it (Berlin, 71 m² in 2025) or the middle flat
+sold in each French city (geo-DVF, 42 to 61 m² in 2025), the average flat sold in each Italian city (Revenue Agency
+observatory) and the middle flat sold in each Japanese city (land ministry transaction library), else 75 m² (the other German cities, Switzerland, Spain,
+Portugal, Austria, Poland), 600 sq ft inside the walls (India, our choice), the typical home (US, Canada), the typical
+first home (UK) or typical flat (Sweden). One line under the price says what it buys, from `pipeline/sources/home_sizes.py`:
+rooms and bedrooms of owners' homes (US, Census ACS B25021 and B25042; Canada, bedrooms, Census 2021), the mean floor
+area of all energy-rated homes (Ireland, CSO EBQ03, not only first-time buyers'), owners' homes across England (English
+Housing Survey Annex Table 1.6, not split for first-time buyers), the floor-area class of the middle home of all homes
+(Netherlands, CBS 83704NED) and the rooms of the middle flat in the city itself (Sweden, SCB BO0104T09). Where nothing
+official was found the line says so. Cheaper cities compares each city's typical home; a typed price is carried to
+other cities by the price per m², so it stays the same home. When the reader types a price, the
 rent moves in proportion only where the source scales with size (not UK, Spain, Portugal, Canada or Austria, which
 show the stated benchmark rent).
 

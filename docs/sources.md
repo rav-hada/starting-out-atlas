@@ -27,6 +27,8 @@ the United States, Switzerland, India (with `ENABLE_NHB_RESIDEX`), Spain, Portug
 the Netherlands, France and Ireland. Every other country (Italy, Brazil, China, Japan) opens as the whole country: the
 reader types a price, and the verdict uses that country's pay, tax, loan rate and rules (`pipeline/own_currency.py`).
 Japan has no official home-loan rate that may be reproduced, so the reader types the rate too.
+What the home behind each price is like (size, rooms or bedrooms) comes from one source per country, named with the
+homes it describes in `pipeline/sources/home_sizes.py` (routes tried there) and `docs/comparability/home.md`.
 Only official statistics, central banks, public registers and open data are used (27 Dec 2026). Licences, one entry per
 source: `data/manual/source_licences.json`. Definitions, examples and routes tested: `docs/comparability/home.md`.
 

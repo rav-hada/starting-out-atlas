@@ -777,6 +777,41 @@ A past 10-year return of equity funds, after costs (Spain, Portugal, Austria, Po
 </details>
 
 <details>
+<summary><strong>What the home behind each city price is like</strong></summary>
+
+**[US Census Bureau, American Community Survey: rooms and bedrooms of owner-occupied homes](<https://www.census.gov/programs-surveys/acs/data/summary-file.html>)** (tables B25021, B25042)\
+Typical rooms and bedrooms of homes their owners live in, 30 metro areas.\
+[Terms: free for use and re-use by the public](https://www.census.gov/about/policies/open-gov.html)
+
+**[Statistics Canada, Census 2021: owner households by number of bedrooms](<https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810025601>)**\
+Bedrooms of the middle owner home in five cities.\
+[Terms: Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence)
+
+**[Central Statistics Office Ireland, mean floor area of homes with an energy rating, table EBQ03](<https://data.cso.ie/table/EBQ03>)**\
+Average floor area of all energy-rated homes in four Irish cities.\
+[Terms: Creative Commons Attribution 4.0 International](https://www.cso.ie/en/aboutus/lgdp/csodatapolicies/copyrightpolicy/)
+
+**[Etalab, geo-DVF: the French open register of property sales, one row per sale](<https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees>)**\
+Size and rooms of the middle flat sold in six French cities.\
+[Terms: Licence Ouverte / Open Licence 2.0](https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees)
+
+**[English Housing Survey 2025-26, Annex Table 1.6: stock profile of dwellings](<https://www.gov.uk/government/collections/english-housing-survey>)**\
+Average floor area of homes their owners live in, England. Source: Ministry of Housing, Communities and Local Government.\
+[Terms: Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+
+**[Statistics Netherlands (CBS), homes by floor area and municipality, table 83704NED](<https://opendata.cbs.nl/statline/#/CBS/nl/dataset/83704NED>)**\
+The floor-area class of the middle home in five Dutch cities.\
+[Terms: CC BY 4.0](https://www.cbs.nl/en-gb/about-us/website/copyright)
+
+**[Statistics Sweden, dwellings by size and municipality, table BO0104T09](<https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BO__BO0104__BO0104D/BO0104T09/>)**\
+Rooms of the middle flat in four Swedish cities.\
+[Terms: CC0](https://www.scb.se/en/About-us/about-the-website-and-terms-of-use/open-data-api/)
+
+The mean living area of flats sold in Berlin comes from the Berlin valuation board's report, credited above.
+
+</details>
+
+<details>
 <summary><strong>Places</strong></summary>
 
 **[GeoNames](<https://www.geonames.org/>)**\

@@ -69,6 +69,19 @@ export interface Metric {
   /** Where a bar of it starts: 100 for an index against 2019, else 0. */
   axis_baseline: 0 | 100;
 }
+/**
+ * What the home behind a city's price is like; `kind` says which homes its source describes. On the page, a city whose size
+ * comes from the same source as an earlier city's carries only its figures (`homeSize` in home.ts fills in the rest).
+ */
+export interface HomeSize {
+  kind?: "owner_homes" | "certified_homes" | "sold_mean" | "sold_median" | "owner_homes_england" | "all_homes" | "flats";
+  sqm?: number | null;
+  rooms?: number | null;
+  bedrooms?: number | null;
+  band_sqm?: number[] | null;
+  period_label?: string;
+  source_id?: string;
+}
 export type CoverageState = "live" | "pending_permission" | "pending_files" | "partial" | "unavailable";
 export interface Coverage {
   state: CoverageState;
@@ -228,7 +241,7 @@ export interface HomeFile {
     rules_checked: string;
     rules: { rule: string; region?: string | null; value: number; unit: string; estimate: boolean }[];
     /** `whole_country`: no open city price, so the country is one place; it has no position. */
-    cities: { name: string; region: string; unit: string; whole_country?: boolean; value?: number | null; value_2019?: number | null; typical_size_sqm?: number | null; estimate?: boolean; period_label?: string | null; source_id?: string | null; lat?: number; lon?: number; costs?: { property_tax_share: number; property_tax_at_least?: boolean; insurance_year: number; period_label: string; source_id: string } | null; rent?: { value: number; unit: string; period_label: string; source_id: string; metric?: Metric; estimate?: boolean } | null; pay?: { value: number; period_label: string; source_id: string; metric?: Metric } | null }[];
+    cities: { name: string; region: string; unit: string; whole_country?: boolean; value?: number | null; value_2019?: number | null; typical_size_sqm?: number | null; size?: HomeSize | null; estimate?: boolean; period_label?: string | null; source_id?: string | null; lat?: number; lon?: number; costs?: { property_tax_share: number; property_tax_at_least?: boolean; insurance_year: number; period_label: string; source_id: string } | null; rent?: { value: number; unit: string; period_label: string; source_id: string; metric?: Metric; estimate?: boolean } | null; pay?: { value: number; period_label: string; source_id: string; metric?: Metric } | null }[];
   }[];
 }
 

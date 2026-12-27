@@ -395,7 +395,7 @@ export const en = {
     statcan_census_homes: "Statistics Canada", statcan_cmhc_rents: "Statistics Canada and Canada Mortgage and Housing Corporation", ca_tax_law_2026: "Canadian tax law", boc_deposit_rates: "Bank of Canada", ifp_fpcanada_pag: "Canadian financial-planning institutes",
     statistik_at_prices: "Statistics Austria", statistik_at_rents: "Statistics Austria", at_tax_law_2026: "Austrian tax law", ecb_deposit_rates_aut: "European Central Bank",
     nbp_barn: "National Bank of Poland", pl_tax_law_2026: "Polish tax law", ecb_deposit_rates_pol: "European Central Bank",
-    scb_brf_prices: "Statistics Sweden", se_tax_law_2026: "Swedish tax law", ecb_deposit_rates_swe: "European Central Bank", svensk_forsakring_prognos: "Swedish insurance and pensions agencies",
+    scb_brf_prices: "Statistics Sweden", census_acs_rooms: "US Census Bureau", statcan_census_bedrooms: "Statistics Canada", cso_ber_floor_area: "Ireland’s statistics office", geo_dvf: "French property sales register", ehs_stock_profile: "UK housing ministry", cbs_stock_size: "Statistics Netherlands", scb_dwelling_rooms: "Statistics Sweden", se_tax_law_2026: "Swedish tax law", ecb_deposit_rates_swe: "European Central Bank", svensk_forsakring_prognos: "Swedish insurance and pensions agencies",
   },
   /**
    * The countries, in the forms sentences need. `name`: in a list, a row or a menu. `subject`: as who did something
@@ -831,9 +831,22 @@ export const en = {
     /** The labels of the boxes: one line on a phone's half is about 20 characters; two lines are fine. */
     field: {
       price: "Home price", pay: "Monthly pay before tax", savings: "Savings", monthly: "You save each month", rent: "Your rent a month",
-      second: "Second person’s monthly pay before tax", debts: "Other loans you repay each month", running: "Cost of the home each month",
+      second: "Second person’s monthly pay before tax", debts: "Other loans you repay each month", net: "Monthly pay after tax", running: "Cost of the home each month",
     },
     isYear: (month: string) => `Is this a year? = ${month} a month`,
+    payBasis: { label: "Your pay is", gross: "Before tax", net: "After tax" },
+    beforeTaxIs: (money: string) => `≈ ${money} a month before tax`,
+    homeSize: {
+      ownerHomes: (rooms: string | null, bedrooms: string, year: string) => `Owners’ homes here typically have ${rooms ? `${rooms} rooms (kitchen counted), ` : ""}${bedrooms} bedrooms · ${year}`,
+      certifiedHomes: (size: string, place: string, year: string) => `All energy-rated homes in ${place} average ${size}, not only those first-time buyers bought · ${year}`,
+      soldMean: (size: string, year: string) => `Homes sold here in ${year} averaged ${size}; the price is for a home that size`,
+      soldMedian: (size: string, rooms: string | null, year: string) => `Half the flats sold here in ${year} were under ${size}${rooms ? `, typically with ${rooms} rooms besides the kitchen` : ""}; the price is for ${size}`,
+      ownerHomesEngland: (size: string, year: string) => `Owners’ homes in England average ${size}, all owners; no official figure for first-time buyers · ${year}`,
+      allHomes: (size: string, place: string, year: string) => `A typical home in ${place} is ${size}, counting all homes, not only those sold · ${year}`,
+      flats: (rooms: string, place: string, year: string) => `A typical flat in ${place} has ${rooms} rooms and a kitchen · ${year}`,
+      noneExample: (size: string) => `We found no official size for homes sold here; we use ${size} as an example`,
+      none: "We found no official size for homes sold here",
+    },
     writeLike: (like: string) => `Write it in full, like ${like}`,
     rateLike: (like: string) => `Type a yearly rate under 30%, like ${like}`,
     more: "Change monthly saving, second income, debts or loan",

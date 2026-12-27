@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from .. import home
 from ..sources import (census_homes, deutschlandatlas, geonames, german_boards, home_prices, home_rates, home_rents,
-                       housing_aut_pol, housing_can, housing_esp, housing_prt, housing_stretch, india_tax,
+                       home_sizes, housing_aut_pol, housing_can, housing_esp, housing_prt, housing_stretch, india_tax,
                        mortgage_rates, ons_rents, uk_home, uk_rents_like)
 from . import Adapter, Table
 from .take_home import TAX_BANDS
@@ -15,9 +15,11 @@ RATES = Table("home_rates", ("iso3", "date", "rate_pct", "product", "source_id",
               ranges={"rate_pct": (0, 40)})
 RATE_STEPS = Table("home_rate_steps", ("iso3", "date", "loan_share", "rate_pct", "product", "source_id"),
                    ("iso3", "date", "loan_share"), ranges={"loan_share": (1, 100), "rate_pct": (0, 40)})
-PRICES = Table("home_prices", ("iso3", "city", "state", "date", "value", "unit", "avg_size_sqm", "sales", "source_id",
-                               "estimate", "provisional"), ("iso3", "city", "date"),
-               ranges={"value": (500, 20_000_000), "avg_size_sqm": (10, 1000), "sales": (0, 1_000_000)})
+# The size columns describe the home behind each city's newest price (pipeline/sources/home_sizes.py).
+PRICES = Table("home_prices", ("iso3", "city", "state", "date", "value", "unit", *home_sizes.COLUMNS, "sales",
+                               "source_id", "estimate", "provisional"), ("iso3", "city", "date"),
+               ranges={"value": (500, 20_000_000), "avg_size_sqm": (10, 1000), "typical_rooms": (1, 20),
+                       "typical_bedrooms": (0, 10), "sales": (0, 1_000_000)})
 RENTS = Table("home_rents", ("iso3", "city", "date", "value", "unit", "source_id", "estimate", "provisional"),
               ("iso3", "city", "date"),
               ranges={"value": (1, 100_000)})
@@ -91,24 +93,25 @@ def _ca_steps(cache, done):
             for r in home_rates.fetch_ca(cache)]
 
 
-def _price(iso, r, unit, source_id, size="", sales=""):
+def _price(iso, r, unit, source_id, sales=""):
     return {"iso3": iso, "city": r["city"], "state": r["state"], "date": r["date"], "value": r["value"], "unit": unit,
-            "avg_size_sqm": size, "sales": sales, "source_id": source_id, "estimate": 0,
-            "provisional": 0}
+            **home_sizes.BLANK, "sales": sales, "source_id": source_id, "estimate": 0, "provisional": 0}
 
 
-def _us_prices(cache, done):
+def _us_prices(cache):
     return [_price("USA", r, "usd_typical_home", "census_acs_homes") for r in census_homes.fetch_prices(cache)]
 
 
 def _german_boards(cache, done):
-    return [_price("DEU", r, "eur_per_sqm", r["source_id"], r["avg_size"] or "", r["sales"] or "")
-            for r in german_boards.fetch(cache)]
+    return [_price("DEU", r, "eur_per_sqm", r["source_id"], r["sales"] or "") for r in german_boards.fetch(cache)]
 
 
 def _berlin(cache, done):
     r = home_prices.fetch_berlin(cache)
-    return [_price("DEU", r, "eur_per_sqm", "berlin_gaa", r["avg_size"] or "", r["sales"] or "")]
+    row = _price("DEU", r, "eur_per_sqm", "berlin_gaa", r["sales"] or "")
+    if r["avg_size"]:  # the mean living area of the flats sold, from the same report
+        row |= {"avg_size_sqm": r["avg_size"], "size_source_id": "berlin_gaa", "size_date": r["date"]}
+    return [row]
 
 
 def _ch_prices(cache, done):
@@ -116,7 +119,13 @@ def _ch_prices(cache, done):
 
 
 def _gb_prices(cache, done):
-    return [_price("GBR", r, "gbp_first_home", "uk_hpi_ftb") for r in uk_home.fetch_prices(cache)]
+    """England's cities get the mean size of homes their owners live in, England-wide; Wales and Scotland have none."""
+    rows = [_price("GBR", r, "gbp_first_home", "uk_hpi_ftb") for r in uk_home.fetch_prices(cache)]
+
+    def england(cache):
+        size = home_sizes.gbr(cache)
+        return {r["city"]: size for r in rows if r["state"] == "ENG"}
+    return home_sizes.sized(lambda cache: rows, england)(cache, done)
 
 
 def _ecb_rate(iso):
@@ -153,23 +162,26 @@ ADAPTERS = (
     _adapter("ecb_mir:aut", RATES, "AUT", ("ecb_mir",), _ecb_rate("AUT"), 3),
     _adapter("ecb_mir:pol", RATES, "POL", ("ecb_mir",), _ecb_rate("POL"), 3),
     _adapter("ecb_mir:swe", RATES, "SWE", ("ecb_mir",), _ecb_rate("SWE"), 3),
-    _adapter("census_acs_homes:prices", PRICES, "USA", ("census_acs_homes",), _us_prices, 22),
+    _adapter("census_acs_homes:prices", PRICES, "USA", ("census_acs_homes", "census_acs_rooms"),
+             home_sizes.sized(_us_prices, home_sizes.us), 22),
     _adapter("german_boards", PRICES, "DEU", [s["id"] for s in german_boards.SOURCES], _german_boards, 20),
     _adapter("berlin_gaa", PRICES, "DEU", ("berlin_gaa",), _berlin, 17),
     _adapter("swiss_prices", PRICES, "CHE", ("zurich_sales", "geneva_ocstat"), _ch_prices, 17),
-    _adapter("uk_hpi_ftb", PRICES, "GBR", ("uk_hpi_ftb",), _gb_prices, 4),
+    _adapter("uk_hpi_ftb", PRICES, "GBR", ("uk_hpi_ftb", "ehs_stock_profile"), _gb_prices, 4),
     _adapter("mivau_valor_tasado", PRICES, "ESP", ("mivau_valor_tasado",),
              lambda cache, done: [_price("ESP", r, r["unit"], r["source_id"]) for r in housing_esp.fetch_prices(cache)], 9),
     _adapter("ine_prt_sales", PRICES, "PRT", ("ine_prt_sales",),
              lambda cache, done: [_price("PRT", r, r["unit"], r["source_id"]) for r in housing_prt.fetch_prices(cache)], 9),
-    _adapter("statcan_census_homes", PRICES, "CAN", ("statcan_census_homes",),
-             lambda cache, done: [_price("CAN", r, r["unit"], r["source_id"]) for r in housing_can.fetch_prices(cache)], 96),
+    _adapter("statcan_census_homes", PRICES, "CAN", ("statcan_census_homes", "statcan_census_bedrooms"),
+             home_sizes.sized(lambda cache: [_price("CAN", r, r["unit"], r["source_id"]) for r in housing_can.fetch_prices(cache)],
+                    home_sizes.can), 96),
     _adapter("statistik_at_prices", PRICES, "AUT", ("statistik_at_prices",),
              lambda cache, done: [_price("AUT", r, r["unit"], r["source_id"]) for r in housing_aut_pol.fetch_aut_prices(cache)], 20),
     _adapter("nbp_barn", PRICES, "POL", ("nbp_barn",),
              lambda cache, done: [_price("POL", r, r["unit"], r["source_id"]) for r in housing_aut_pol.fetch_pol_prices(cache)], 9),
-    _adapter("scb_brf_prices", PRICES, "SWE", ("scb_brf_prices",),
-             lambda cache, done: [_price("SWE", r, r["unit"], r["source_id"], sales=r["sales"]) for r in housing_stretch.fetch_prices(cache)], 20),
+    _adapter("scb_brf_prices", PRICES, "SWE", ("scb_brf_prices", "scb_dwelling_rooms"),
+             home_sizes.sized(lambda cache: [_price("SWE", r, r["unit"], r["source_id"], sales=r["sales"])
+                                   for r in housing_stretch.fetch_prices(cache)], home_sizes.swe), 20),
     _adapter("census_acs_homes:rents", RENTS, "USA", ("census_acs_homes",),
              _official(lambda: census_homes.fetch_rents), 22),
     _adapter("deutschlandatlas_rents", RENTS, "DEU", ("deutschlandatlas_rents",),

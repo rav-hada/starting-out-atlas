@@ -38,8 +38,9 @@ const YEAR_TO: Record<Code, string> = { en: "year to", de: "Jahr bis", es: "año
 const FIELDS = { period_type: "string", period_label: "string", is_estimate: "boolean", is_provisional: "boolean", unit: "string", axis_baseline: "number" } as const;
 /** A change this small, in percent, may take at most this share of the trend chart's height. */
 export const SMALL = 4;
-/** Bytes an island is sent for each country, with about a tenth to spare. "Can I buy?" grew from five countries to
- * eighteen, fifteen of them with city prices (take-home pay, rules, rates and cities for each): about 9,900 a country. */
+/** Bytes an island is sent for each country, with a little to spare. "Can I buy?" grew from five countries to
+ * eighteen, fifteen of them with city prices (take-home pay, rules, rates and cities for each): about 9,900 a country;
+ * the size of the home behind each city price (December 2026) adds about 150. */
 const ISLAND_BUDGET = { job: 3300, paid: 10500 };
 const BROKEN = /NaN|undefined|Infinity|∞|\[object/;
 export const CLIFF = 0.14;

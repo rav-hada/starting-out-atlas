@@ -167,6 +167,18 @@
           "description": "Average size of flats sold, if published",
           "title": "Typical Size Sqm"
         },
+        "size": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HomeCitySize"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Missing where no official size was found"
+        },
         "rent": {
           "anyOf": [
             {
@@ -447,6 +459,106 @@
         "metric"
       ],
       "title": "HomeCityRent",
+      "type": "object"
+    },
+    "HomeCitySize": {
+      "additionalProperties": false,
+      "description": "What the home behind a city's price is like. `kind` names which homes its source describes.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "owner_homes",
+            "certified_homes",
+            "sold_mean",
+            "sold_median",
+            "owner_homes_england",
+            "all_homes",
+            "flats"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "sqm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mean or median floor area, m\u00b2",
+          "title": "Sqm"
+        },
+        "rooms": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Typical rooms: US with the kitchen, France without, Sweden rooms beside the kitchen",
+          "title": "Rooms"
+        },
+        "bedrooms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Bedrooms of the middle owner home",
+          "title": "Bedrooms"
+        },
+        "band_sqm": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The floor-area class holding the middle home, m\u00b2",
+          "title": "Band Sqm"
+        },
+        "period_label": {
+          "title": "Period Label",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "clean_table": {
+          "const": "data/clean/home_prices.csv",
+          "title": "Clean Table",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "period_label",
+        "source_id",
+        "clean_table"
+      ],
+      "title": "HomeCitySize",
       "type": "object"
     },
     "HomeCountry": {

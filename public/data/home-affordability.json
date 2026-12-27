@@ -753,6 +753,48 @@
     "kind": "official"
    },
    {
+    "id": "census_acs_rooms",
+    "name": "US Census Bureau, American Community Survey: rooms and bedrooms of owner homes",
+    "url": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
+    "kind": "official"
+   },
+   {
+    "id": "statcan_census_bedrooms",
+    "name": "Statistics Canada, Census 2021: owner homes by bedrooms",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810025601",
+    "kind": "official"
+   },
+   {
+    "id": "cso_ber_floor_area",
+    "name": "Central Statistics Office Ireland, floor area of energy-rated homes (EBQ03)",
+    "url": "https://data.cso.ie/table/EBQ03",
+    "kind": "official"
+   },
+   {
+    "id": "geo_dvf",
+    "name": "Etalab, geo-DVF register of property sales",
+    "url": "https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees",
+    "kind": "official"
+   },
+   {
+    "id": "ehs_stock_profile",
+    "name": "English Housing Survey, floor area by tenure (Annex Table 1.6)",
+    "url": "https://www.gov.uk/government/collections/english-housing-survey",
+    "kind": "official"
+   },
+   {
+    "id": "cbs_stock_size",
+    "name": "Statistics Netherlands, homes by floor area (83704NED)",
+    "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/83704NED",
+    "kind": "official"
+   },
+   {
+    "id": "scb_dwelling_rooms",
+    "name": "Statistics Sweden, dwellings by rooms (BO0104T09)",
+    "url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BO__BO0104__BO0104D/BO0104T09/",
+    "kind": "official"
+   },
+   {
     "id": "fhfa_nmdb",
     "name": "US Federal Housing Finance Agency, National Mortgage Database aggregate statistics",
     "url": "https://www.fhfa.gov/data/nmdb",
@@ -1229,6 +1271,14 @@
      "period": "2025",
      "period_label": "2025",
      "estimate": false,
+     "typical_size_sqm": 70.92,
+     "size": {
+      "kind": "sold_mean",
+      "sqm": 70.92,
+      "period_label": "2025",
+      "source_id": "berlin_gaa",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 14.09,
       "unit": "eur_per_sqm",
@@ -2029,6 +2079,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 437632.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2253.0,
       "unit": "gbp_per_month",
@@ -2085,6 +2142,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 165078.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1019.0,
       "unit": "gbp_per_month",
@@ -2141,6 +2205,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 157799.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 982.0,
       "unit": "gbp_per_month",
@@ -2253,6 +2324,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 141950.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 851.0,
       "unit": "gbp_per_month",
@@ -2309,6 +2387,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 163377.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1250.0,
       "unit": "gbp_per_month",
@@ -2421,6 +2506,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 112459.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 846.0,
       "unit": "gbp_per_month",
@@ -2477,6 +2569,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 250869.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1570.0,
       "unit": "gbp_per_month",
@@ -2589,6 +2688,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 159245.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 889.0,
       "unit": "gbp_per_month",
@@ -2645,6 +2751,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 163886.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 916.0,
       "unit": "gbp_per_month",
@@ -2701,6 +2814,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 137790.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1019.0,
       "unit": "gbp_per_month",
@@ -2757,6 +2877,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 305297.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1539.0,
       "unit": "gbp_per_month",
@@ -2813,6 +2940,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 148268.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 900.0,
       "unit": "gbp_per_month",
@@ -2869,6 +3003,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 180729.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1140.0,
       "unit": "gbp_per_month",
@@ -2925,6 +3066,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 193018.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1160.0,
       "unit": "gbp_per_month",
@@ -2981,6 +3129,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 268334.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1403.0,
       "unit": "gbp_per_month",
@@ -3037,6 +3192,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 96967.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 628.0,
       "unit": "gbp_per_month",
@@ -3149,6 +3311,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 371385.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1670.0,
       "unit": "gbp_per_month",
@@ -3205,6 +3374,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 378606.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1615.0,
       "unit": "gbp_per_month",
@@ -3261,6 +3437,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 213313.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1097.0,
       "unit": "gbp_per_month",
@@ -3317,6 +3500,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 177174.0,
+     "size": {
+      "kind": "owner_homes_england",
+      "sqm": 108.0,
+      "period_label": "2025",
+      "source_id": "ehs_stock_profile",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 991.0,
       "unit": "gbp_per_month",
@@ -5904,6 +6094,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 482900.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.2,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2270.0,
       "unit": "usd_per_month",
@@ -5976,6 +6174,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 666900.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 5.9,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2787.0,
       "unit": "usd_per_month",
@@ -6048,6 +6254,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 253800.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.4,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1875.0,
       "unit": "usd_per_month",
@@ -6120,6 +6334,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 253900.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.6,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2195.0,
       "unit": "usd_per_month",
@@ -6192,6 +6414,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 219100.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.5,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1943.0,
       "unit": "usd_per_month",
@@ -6264,6 +6494,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 446300.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 7.4,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2562.0,
       "unit": "usd_per_month",
@@ -6336,6 +6574,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 263700.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.9,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1810.0,
       "unit": "usd_per_month",
@@ -6408,6 +6654,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 315400.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 5.4,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2645.0,
       "unit": "usd_per_month",
@@ -6480,6 +6734,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 247200.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 7.2,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2086.0,
       "unit": "usd_per_month",
@@ -6552,6 +6814,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 482700.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.6,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2475.0,
       "unit": "usd_per_month",
@@ -6624,6 +6894,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 283500.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.2,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2195.0,
       "unit": "usd_per_month",
@@ -6696,6 +6974,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 940900.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.0,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 3267.0,
       "unit": "usd_per_month",
@@ -6768,6 +7054,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 378500.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.1,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2337.0,
       "unit": "usd_per_month",
@@ -6840,6 +7134,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 191800.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.5,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1575.0,
       "unit": "usd_per_month",
@@ -6912,6 +7214,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 503000.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.5,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2666.0,
       "unit": "usd_per_month",
@@ -6984,6 +7294,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 284500.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 7.2,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1924.0,
       "unit": "usd_per_month",
@@ -7056,6 +7374,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 619300.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.0,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 3056.0,
       "unit": "usd_per_month",
@@ -7128,6 +7454,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 224300.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 5.9,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2240.0,
       "unit": "usd_per_month",
@@ -7200,6 +7534,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 437800.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 7.0,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2603.0,
       "unit": "usd_per_month",
@@ -7272,6 +7614,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 313200.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 7.1,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2036.0,
       "unit": "usd_per_month",
@@ -7344,6 +7694,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 233900.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.7,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2008.0,
       "unit": "usd_per_month",
@@ -7416,6 +7774,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 318400.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.3,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2121.0,
       "unit": "usd_per_month",
@@ -7488,6 +7854,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 255500.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.3,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2213.0,
       "unit": "usd_per_month",
@@ -7560,6 +7934,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 197600.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.3,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1679.0,
       "unit": "usd_per_month",
@@ -7632,6 +8014,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 408600.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.4,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2283.0,
       "unit": "usd_per_month",
@@ -7704,6 +8094,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 434400.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.2,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2349.0,
       "unit": "usd_per_month",
@@ -7776,6 +8174,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 313100.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.0,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2118.0,
       "unit": "usd_per_month",
@@ -7848,6 +8254,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 165900.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.7,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1445.0,
       "unit": "usd_per_month",
@@ -7920,6 +8334,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 285100.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 6.6,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2016.0,
       "unit": "usd_per_month",
@@ -7992,6 +8414,14 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 285600.0,
+     "size": {
+      "kind": "owner_homes",
+      "rooms": 7.0,
+      "bedrooms": 3,
+      "period_label": "2025",
+      "source_id": "census_acs_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2015.0,
       "unit": "usd_per_month",
@@ -12102,6 +12532,13 @@
      "period": "2021",
      "period_label": "2021",
      "estimate": false,
+     "size": {
+      "kind": "owner_homes",
+      "bedrooms": 3,
+      "period_label": "2021",
+      "source_id": "statcan_census_bedrooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1913.0,
       "unit": "cad_per_month",
@@ -12139,6 +12576,13 @@
      "period": "2021",
      "period_label": "2021",
      "estimate": false,
+     "size": {
+      "kind": "owner_homes",
+      "bedrooms": 3,
+      "period_label": "2021",
+      "source_id": "statcan_census_bedrooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1391.0,
       "unit": "cad_per_month",
@@ -12176,6 +12620,13 @@
      "period": "2021",
      "period_label": "2021",
      "estimate": false,
+     "size": {
+      "kind": "owner_homes",
+      "bedrooms": 3,
+      "period_label": "2021",
+      "source_id": "statcan_census_bedrooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1867.0,
       "unit": "cad_per_month",
@@ -12213,6 +12664,13 @@
      "period": "2021",
      "period_label": "2021",
      "estimate": false,
+     "size": {
+      "kind": "owner_homes",
+      "bedrooms": 3,
+      "period_label": "2021",
+      "source_id": "statcan_census_bedrooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2046.0,
       "unit": "cad_per_month",
@@ -12250,6 +12708,13 @@
      "period": "2021",
      "period_label": "2021",
      "estimate": false,
+     "size": {
+      "kind": "owner_homes",
+      "bedrooms": 3,
+      "period_label": "2021",
+      "source_id": "statcan_census_bedrooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2419.0,
       "unit": "cad_per_month",
@@ -13185,6 +13650,13 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 2520000.0,
+     "size": {
+      "kind": "flats",
+      "rooms": 2.0,
+      "period_label": "2025",
+      "source_id": "scb_dwelling_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "lat": 57.71,
      "lon": 11.97,
      "source_id": "scb_brf_prices",
@@ -13208,6 +13680,13 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 1700000.0,
+     "size": {
+      "kind": "flats",
+      "rooms": 2.0,
+      "period_label": "2025",
+      "source_id": "scb_dwelling_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "lat": 55.61,
      "lon": 13.0,
      "source_id": "scb_brf_prices",
@@ -13231,6 +13710,13 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 2950000.0,
+     "size": {
+      "kind": "flats",
+      "rooms": 2.0,
+      "period_label": "2025",
+      "source_id": "scb_dwelling_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "lat": 59.33,
      "lon": 18.07,
      "source_id": "scb_brf_prices",
@@ -13254,6 +13740,13 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 1923000.0,
+     "size": {
+      "kind": "flats",
+      "rooms": 2.0,
+      "period_label": "2025",
+      "source_id": "scb_dwelling_rooms",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "lat": 59.86,
      "lon": 17.64,
      "source_id": "scb_brf_prices",
@@ -13807,6 +14300,15 @@
      "period": "2026-06",
      "period_label": "June 2026",
      "estimate": false,
+     "typical_size_sqm": 52.0,
+     "size": {
+      "kind": "sold_median",
+      "sqm": 52.0,
+      "rooms": 2.0,
+      "period_label": "2025",
+      "source_id": "geo_dvf",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 15.99,
       "unit": "eur_per_sqm",
@@ -13844,6 +14346,15 @@
      "period": "2026-06",
      "period_label": "June 2026",
      "estimate": false,
+     "typical_size_sqm": 49.0,
+     "size": {
+      "kind": "sold_median",
+      "sqm": 49.0,
+      "rooms": 2.0,
+      "period_label": "2025",
+      "source_id": "geo_dvf",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 15.76,
       "unit": "eur_per_sqm",
@@ -13881,6 +14392,15 @@
      "period": "2026-06",
      "period_label": "June 2026",
      "estimate": false,
+     "typical_size_sqm": 61.0,
+     "size": {
+      "kind": "sold_median",
+      "sqm": 61.0,
+      "rooms": 3.0,
+      "period_label": "2025",
+      "source_id": "geo_dvf",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 16.57,
       "unit": "eur_per_sqm",
@@ -13918,6 +14438,15 @@
      "period": "2026-06",
      "period_label": "June 2026",
      "estimate": true,
+     "typical_size_sqm": 60.0,
+     "size": {
+      "kind": "sold_median",
+      "sqm": 60.0,
+      "rooms": 3.0,
+      "period_label": "2025",
+      "source_id": "geo_dvf",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 16.3,
       "unit": "eur_per_sqm",
@@ -13955,6 +14484,15 @@
      "period": "2026-06",
      "period_label": "June 2026",
      "estimate": false,
+     "typical_size_sqm": 42.0,
+     "size": {
+      "kind": "sold_median",
+      "sqm": 42.0,
+      "rooms": 2.0,
+      "period_label": "2025",
+      "source_id": "geo_dvf",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 32.13,
       "unit": "eur_per_sqm",
@@ -13992,6 +14530,15 @@
      "period": "2026-06",
      "period_label": "June 2026",
      "estimate": false,
+     "typical_size_sqm": 55.0,
+     "size": {
+      "kind": "sold_median",
+      "sqm": 55.0,
+      "rooms": 3.0,
+      "period_label": "2025",
+      "source_id": "geo_dvf",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 13.98,
       "unit": "eur_per_sqm",
@@ -14211,6 +14758,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 248271.0,
+     "size": {
+      "kind": "certified_homes",
+      "sqm": 94.0,
+      "period_label": "July to September 2026",
+      "source_id": "cso_ber_floor_area",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1730.9,
       "unit": "eur_per_month",
@@ -14249,6 +14803,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 342583.0,
+     "size": {
+      "kind": "certified_homes",
+      "sqm": 116.0,
+      "period_label": "July to September 2026",
+      "source_id": "cso_ber_floor_area",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2165.02,
       "unit": "eur_per_month",
@@ -14287,6 +14848,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 248306.0,
+     "size": {
+      "kind": "certified_homes",
+      "sqm": 108.0,
+      "period_label": "July to September 2026",
+      "source_id": "cso_ber_floor_area",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1885.03,
       "unit": "eur_per_month",
@@ -14325,6 +14893,13 @@
      "period_label": "October 2026",
      "estimate": false,
      "value_2019": 174667.0,
+     "size": {
+      "kind": "certified_homes",
+      "sqm": 106.0,
+      "period_label": "July to September 2026",
+      "source_id": "cso_ber_floor_area",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1773.72,
       "unit": "eur_per_month",
@@ -14544,7 +15119,14 @@
      "period_label": "2025",
      "estimate": true,
      "value_2019": 2809.0,
-     "typical_size_sqm": 87.0,
+     "typical_size_sqm": 87.4,
+     "size": {
+      "kind": "sold_mean",
+      "sqm": 87.4,
+      "period_label": "2025",
+      "source_id": "omi_report",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 13.02,
       "unit": "eur_per_sqm",
@@ -14583,7 +15165,14 @@
      "period_label": "2025",
      "estimate": true,
      "value_2019": 2787.0,
-     "typical_size_sqm": 99.0,
+     "typical_size_sqm": 98.8,
+     "size": {
+      "kind": "sold_mean",
+      "sqm": 98.8,
+      "period_label": "2025",
+      "source_id": "omi_report",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 13.92,
       "unit": "eur_per_sqm",
@@ -14622,7 +15211,14 @@
      "period_label": "2025",
      "estimate": true,
      "value_2019": 2009.0,
-     "typical_size_sqm": 94.0,
+     "typical_size_sqm": 93.8,
+     "size": {
+      "kind": "sold_mean",
+      "sqm": 93.8,
+      "period_label": "2025",
+      "source_id": "omi_report",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 7.26,
       "unit": "eur_per_sqm",
@@ -14661,7 +15257,14 @@
      "period_label": "2025",
      "estimate": true,
      "value_2019": 3860.0,
-     "typical_size_sqm": 80.0,
+     "typical_size_sqm": 80.5,
+     "size": {
+      "kind": "sold_mean",
+      "sqm": 80.5,
+      "period_label": "2025",
+      "source_id": "omi_report",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 17.17,
       "unit": "eur_per_sqm",
@@ -14700,7 +15303,14 @@
      "period_label": "2025",
      "estimate": true,
      "value_2019": 2200.0,
-     "typical_size_sqm": 95.0,
+     "typical_size_sqm": 95.1,
+     "size": {
+      "kind": "sold_mean",
+      "sqm": 95.1,
+      "period_label": "2025",
+      "source_id": "omi_report",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 7.65,
       "unit": "eur_per_sqm",
@@ -14739,7 +15349,14 @@
      "period_label": "2025",
      "estimate": true,
      "value_2019": 1204.0,
-     "typical_size_sqm": 108.0,
+     "typical_size_sqm": 107.8,
+     "size": {
+      "kind": "sold_mean",
+      "sqm": 107.8,
+      "period_label": "2025",
+      "source_id": "omi_report",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 5.71,
       "unit": "eur_per_sqm",
@@ -14778,7 +15395,14 @@
      "period_label": "2025",
      "estimate": true,
      "value_2019": 2756.0,
-     "typical_size_sqm": 94.0,
+     "typical_size_sqm": 93.6,
+     "size": {
+      "kind": "sold_mean",
+      "sqm": 93.6,
+      "period_label": "2025",
+      "source_id": "omi_report",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 13.51,
       "unit": "eur_per_sqm",
@@ -14817,7 +15441,14 @@
      "period_label": "2025",
      "estimate": true,
      "value_2019": 2128.0,
-     "typical_size_sqm": 83.0,
+     "typical_size_sqm": 82.9,
+     "size": {
+      "kind": "sold_mean",
+      "sqm": 82.9,
+      "period_label": "2025",
+      "source_id": "omi_report",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 9.44,
       "unit": "eur_per_sqm",
@@ -15012,6 +15643,13 @@
      "estimate": false,
      "value_2019": 342116.0,
      "typical_size_sqm": 60.0,
+     "size": {
+      "kind": "sold_median",
+      "sqm": 60.0,
+      "period_label": "April to June 2026",
+      "source_id": "mlit_reinfolib",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1513.0,
       "unit": "jpy_per_sqm",
@@ -15051,6 +15689,13 @@
      "estimate": false,
      "value_2019": 551586.0,
      "typical_size_sqm": 60.0,
+     "size": {
+      "kind": "sold_median",
+      "sqm": 60.0,
+      "period_label": "April to June 2026",
+      "source_id": "mlit_reinfolib",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2269.0,
       "unit": "jpy_per_sqm",
@@ -15090,6 +15735,13 @@
      "estimate": false,
      "value_2019": 311250.0,
      "typical_size_sqm": 60.0,
+     "size": {
+      "kind": "sold_median",
+      "sqm": 60.0,
+      "period_label": "April to June 2026",
+      "source_id": "mlit_reinfolib",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1676.0,
       "unit": "jpy_per_sqm",
@@ -15128,7 +15780,14 @@
      "period_label": "April to June 2026",
      "estimate": false,
      "value_2019": 430852.0,
-     "typical_size_sqm": 52.0,
+     "typical_size_sqm": 52.5,
+     "size": {
+      "kind": "sold_median",
+      "sqm": 52.5,
+      "period_label": "April to June 2026",
+      "source_id": "mlit_reinfolib",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1823.0,
       "unit": "jpy_per_sqm",
@@ -15168,6 +15827,13 @@
      "estimate": false,
      "value_2019": 321936.0,
      "typical_size_sqm": 65.0,
+     "size": {
+      "kind": "sold_median",
+      "sqm": 65.0,
+      "period_label": "April to June 2026",
+      "source_id": "mlit_reinfolib",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1577.0,
       "unit": "jpy_per_sqm",
@@ -15207,6 +15873,13 @@
      "estimate": false,
      "value_2019": 450186.0,
      "typical_size_sqm": 50.0,
+     "size": {
+      "kind": "sold_median",
+      "sqm": 50.0,
+      "period_label": "April to June 2026",
+      "source_id": "mlit_reinfolib",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1932.0,
       "unit": "jpy_per_sqm",
@@ -15246,6 +15919,13 @@
      "estimate": false,
      "value_2019": 214620.0,
      "typical_size_sqm": 70.0,
+     "size": {
+      "kind": "sold_median",
+      "sqm": 70.0,
+      "period_label": "April to June 2026",
+      "source_id": "mlit_reinfolib",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 1282.0,
       "unit": "jpy_per_sqm",
@@ -15285,6 +15965,13 @@
      "estimate": false,
      "value_2019": 880556.0,
      "typical_size_sqm": 35.0,
+     "size": {
+      "kind": "sold_median",
+      "sqm": 35.0,
+      "period_label": "April to June 2026",
+      "source_id": "mlit_reinfolib",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 3060.0,
       "unit": "jpy_per_sqm",
@@ -15324,6 +16011,13 @@
      "estimate": false,
      "value_2019": 463571.0,
      "typical_size_sqm": 55.0,
+     "size": {
+      "kind": "sold_median",
+      "sqm": 55.0,
+      "period_label": "April to June 2026",
+      "source_id": "mlit_reinfolib",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 2127.0,
       "unit": "jpy_per_sqm",
@@ -15557,6 +16251,16 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 484995.0,
+     "size": {
+      "kind": "all_homes",
+      "band_sqm": [
+       50,
+       75
+      ],
+      "period_label": "2026",
+      "source_id": "cbs_stock_size",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 594.0,
       "unit": "eur_per_month",
@@ -15595,6 +16299,16 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 308793.0,
+     "size": {
+      "kind": "all_homes",
+      "band_sqm": [
+       75,
+       100
+      ],
+      "period_label": "2026",
+      "source_id": "cbs_stock_size",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 538.0,
       "unit": "eur_per_month",
@@ -15633,6 +16347,16 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 282910.0,
+     "size": {
+      "kind": "all_homes",
+      "band_sqm": [
+       75,
+       100
+      ],
+      "period_label": "2026",
+      "source_id": "cbs_stock_size",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 504.0,
       "unit": "eur_per_month",
@@ -15671,6 +16395,16 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 324838.0,
+     "size": {
+      "kind": "all_homes",
+      "band_sqm": [
+       75,
+       100
+      ],
+      "period_label": "2026",
+      "source_id": "cbs_stock_size",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 550.0,
       "unit": "eur_per_month",
@@ -15709,6 +16443,16 @@
      "period_label": "2025",
      "estimate": false,
      "value_2019": 379770.0,
+     "size": {
+      "kind": "all_homes",
+      "band_sqm": [
+       75,
+       100
+      ],
+      "period_label": "2026",
+      "source_id": "cbs_stock_size",
+      "clean_table": "data/clean/home_prices.csv"
+     },
      "rent": {
       "value": 625.0,
       "unit": "eur_per_month",

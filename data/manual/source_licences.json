@@ -2548,6 +2548,77 @@
    "licence_url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7191.htm",
    "status": "reference_only",
    "checked": "2026-12-27"
+  },
+  "cbs_stock_size": {
+   "publisher": "Statistics Netherlands (CBS)",
+   "datasets": [
+    "83704NED"
+   ],
+   "licence": "Creative Commons Attribution 4.0 International",
+   "licence_url": "https://www.cbs.nl/en-gb/about-us/website/copyright",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "census_acs_rooms": {
+   "publisher": "US Census Bureau",
+   "datasets": [
+    "B25021",
+    "B25042"
+   ],
+   "licence": "US Census Bureau open data: free for use and re-use by the public",
+   "licence_url": "https://www.census.gov/about/policies/open-gov.html",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "cso_ber_floor_area": {
+   "publisher": "Central Statistics Office, Ireland",
+   "datasets": [
+    "EBQ03"
+   ],
+   "licence": "Creative Commons Attribution 4.0 International",
+   "licence_url": "https://www.cso.ie/en/aboutus/lgdp/csodatapolicies/copyrightpolicy/",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "ehs_stock_profile": {
+   "publisher": "Ministry of Housing, Communities and Local Government",
+   "datasets": [
+    "English Housing Survey 2025-26, Annex Table 1.6"
+   ],
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "geo_dvf": {
+   "publisher": "Etalab (DINUM), from the DGFiP open register of property sales (DVF)",
+   "datasets": [
+    "geo-DVF, one file per department and year"
+   ],
+   "licence": "Licence Ouverte / Open Licence 2.0",
+   "licence_url": "https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "scb_dwelling_rooms": {
+   "publisher": "Statistics Sweden (SCB)",
+   "datasets": [
+    "BO0104T09"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://www.scb.se/en/About-us/about-the-website-and-terms-of-use/open-data-api/",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "statcan_census_bedrooms": {
+   "publisher": "Statistics Canada",
+   "datasets": [
+    "98-10-0256-01 (number of bedrooms)"
+   ],
+   "licence": "Statistics Canada Open Licence",
+   "licence_url": "https://www.statcan.gc.ca/en/reference/licence",
+   "status": "open",
+   "checked": "2026-12-27"
   }
  }
 }

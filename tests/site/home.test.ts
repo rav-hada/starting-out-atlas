@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { loadHome } from "../../src/lib/data";
 import {
-  RISE, afterRise, assess, buyingCosts, cityStart, countryOf, exampleBuyer, homePublishers, largestLoan, monthlyPayment, nearbyCities, ownership, rateFor, receipt, runningCosts, sizeFor, takeHome,
+  RISE, afterRise, assess, buyingCosts, cityStart, countryOf, exampleBuyer, grossFor, homePublishers, largestLoan, monthlyPayment, nearbyCities, ownership, rateFor, receipt, runningCosts, sizeFor, takeHome,
   typicalRent, usualRunning, verdict, waiting, withTerms, yearsToWin, hasPrice, savingsReturn, startPay, takeHomeRegion, type City, type Country, type HomeIso,
   profileOf,
 } from "../../src/lib/home";
@@ -81,6 +81,18 @@ describe("The example person", () => {
 });
 
 describe("Take-home pay", () => {
+  it("typed after tax, gives the lowest pay before tax that leaves it, cliffs included", () => {
+    for (const c of home.countries) for (const city of sampleCities(c)) {
+      for (const share of [0.5, 1, 2, 4]) {
+        const net = Math.round(takeHome(c, startPay(c, city) * share, { city }));
+        const gross = grossFor(c, net, { city })!;
+        expect(takeHome(c, gross, { city })).toBeGreaterThanOrEqual(net);
+        // Not a coin less reaches it, nor anything lower down, below a cliff.
+        for (const below of [gross - 1, gross * 0.75, gross * 0.5]) expect(takeHome(c, below, { city })).toBeLessThan(net);
+      }
+    }
+  });
+
   it("United Kingdom: 4,000 a month, by hand", () => {
     // 48,000 a year: 20% above 12,570 and 8% National Insurance above 12,584.
     expect(takeHome(C("GBR"), 4_000)).toBeCloseTo((48_000 - 0.2 * (48_000 - 12_570) - 0.08 * (48_000 - 12_584)) / 12, 1);

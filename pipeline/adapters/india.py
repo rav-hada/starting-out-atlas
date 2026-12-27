@@ -5,7 +5,7 @@ for whoever compares years of those series. None is linked by its publisher exce
 """
 from __future__ import annotations
 
-from ..sources import home_prices, india_property
+from ..sources import home_prices, home_sizes, india_property
 from . import Adapter, Break, Switch, Table
 from .home import PRICES
 
@@ -29,7 +29,7 @@ BREAKS = (
 
 ADAPTERS = (
     Adapter("nhb_residex", PRICES, ("IND",), tuple(s for s in home_prices.SOURCES if s["id"] == "nhb_residex"),
-            lambda cache, done: india_property.residex_prices(cache), 9,
+            lambda cache, done: [{**r, **home_sizes.BLANK} for r in india_property.residex_prices(cache)], 9,
             breaks=(Break("IND", "2025-Q2", "RESIDEX starts a new base (2024-25). The bank's 2017-18 base, which holds "
                                             "2019, is not linked to it.", False),),
             switch=SWITCH, optional=True),

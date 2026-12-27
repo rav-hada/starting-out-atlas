@@ -119,7 +119,7 @@ export function slimHome(home: HomeFile): WireHomeFile {
   const used = new Set(
     home.countries.flatMap((c) => [
       c.rate?.source_id, c.typical_pay.source_id, ...c.tax_bands.map((b) => b.source_id), ...c.take_home.map((h) => h.source_id),
-      ...c.savings_returns.map((r) => r.source_id), ...c.cities.flatMap((x) => [x.source_id, x.rent?.source_id, x.costs?.source_id, x.pay?.source_id]),
+      ...c.savings_returns.map((r) => r.source_id), ...c.cities.flatMap((x) => [x.source_id, x.size?.source_id, x.rent?.source_id, x.costs?.source_id, x.pay?.source_id]),
     ]),
   );
   return {
@@ -139,8 +139,12 @@ export function slimHome(home: HomeFile): WireHomeFile {
         // A region's date and source are the same on all its points, so its first point alone carries them.
         take_home: takeHome.map((h, i) => (takeHome.findIndex((x) => x.region === h.region) === i ? only(h, "region", "gross", "net", "period_label", "source_id") : only(h, "region", "gross", "net"))),
         rules: c.rules.map((r) => only(r, "rule", "region", "value", "unit", "estimate")),
-        cities: c.cities.map((x) => ({
+        cities: c.cities.map((x, i) => ({
           ...only(x, "name", "region", "unit", "whole_country", "value", "value_2019", "typical_size_sqm", "estimate", "period_label", "source_id", "lat", "lon"),
+          // A size from the same source as an earlier city's sends only its figures.
+          size: x.size && (c.cities.slice(0, i).some((y) => y.size?.source_id === x.size!.source_id)
+            ? only(x.size, "sqm", "rooms", "bedrooms", "band_sqm")
+            : only(x.size, "kind", "sqm", "rooms", "bedrooms", "band_sqm", "period_label", "source_id")),
           rent: x.rent && only(x.rent, "value", "unit", "period_label", "source_id", "metric", "estimate"),
           costs: x.costs && only(x.costs, "property_tax_share", "property_tax_at_least", "insurance_year", "period_label", "source_id"),
           pay: x.pay && only(x.pay, "value", "period_label", "source_id", "metric"),

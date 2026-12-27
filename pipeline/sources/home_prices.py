@@ -45,6 +45,7 @@ FIRST_YEAR = 2019
 BERLIN_REPORT = ("https://www.berlin.de/gutachterausschuss/_assets/amarktinformationen/amarktanalyse/"
                  "04-03-010-{yy}00.pdf")  # report {yy}/{yy+1} covers sales in 20{yy}
 BERLIN_LINE = re.compile(r"mittlerer\s+Kaufpreis\s+für\s+Eigentumswohnungen\s+([\d.]+)\s*€/m²")
+BERLIN_SIZE = re.compile(r"mittlere\s+Wohnfläche[^0-9]{0,120}?beträgt\s+(\d{2,3},\d{1,2})\s*m²")
 ZURICH_URL = ("https://data.stadt-zuerich.ch/dataset/bau_hae_preis_stockwerkeigentum_stadtquartier_od5157/"
               "download/BAU515OD5157.csv")
 GENEVA_URL = "https://statistique.ge.ch/statistique/tel/domaines/05/05_05/T_05_05_1_4_04.xlsx"
@@ -79,12 +80,14 @@ def _is_pdf(body: bytes) -> None:
 
 def parse_berlin(pdf: bytes, year: int) -> dict:
     """Berlin's yearly average sale price per m2 of flats, from the report's summary pages."""
-    for page in PdfReader(io.BytesIO(pdf)).pages[:30]:
-        m = BERLIN_LINE.search(page.extract_text() or "")
-        if m:
-            return {"city": "Berlin", "state": "BE", "date": str(year), "value": int(m.group(1).replace(".", "")),
-                    "avg_size": None, "sales": None}
-    raise ValueError("Berlin report: no 'mittlerer Kaufpreis für Eigentumswohnungen' line in the first 30 pages")
+    pages = [page.extract_text() or "" for page in PdfReader(io.BytesIO(pdf)).pages]
+    price = next((m for text in pages[:30] if (m := BERLIN_LINE.search(text))), None)
+    if not price:
+        raise ValueError("Berlin report: no 'mittlerer Kaufpreis für Eigentumswohnungen' line in the first 30 pages")
+    # The mean living area of the same flats, in the chapter on flats: "Die mittlere Wohnfläche ... beträgt 70,92 m²".
+    size = next((m for text in pages if (m := BERLIN_SIZE.search(text))), None)
+    return {"city": "Berlin", "state": "BE", "date": str(year), "value": int(price.group(1).replace(".", "")),
+            "avg_size": float(size.group(1).replace(",", ".")) if size else None, "sales": None}
 
 
 def fetch_berlin(cache, today: date | None = None) -> dict:

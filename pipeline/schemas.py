@@ -516,6 +516,21 @@ class HomeSavingsReturn(Strict):
     source_id: str
 
 
+class HomeCitySize(Strict):
+    """What the home behind a city's price is like. `kind` names which homes its source describes."""
+    kind: Literal["owner_homes", "certified_homes", "sold_mean", "sold_median", "owner_homes_england", "all_homes",
+                  "flats"]
+    sqm: float | None = Field(default=None, gt=0, description="Mean or median floor area, m²")
+    rooms: float | None = Field(default=None, gt=0, description="Typical rooms: US with the kitchen, France without, "
+                                "Sweden rooms beside the kitchen")
+    bedrooms: int | None = Field(default=None, ge=0, description="Bedrooms of the middle owner home")
+    band_sqm: list[int] | None = Field(default=None, min_length=2, max_length=2,
+                                       description="The floor-area class holding the middle home, m²")
+    period_label: str
+    source_id: str
+    clean_table: Literal["data/clean/home_prices.csv"]
+
+
 class HomeCity(Strict):
     name: str
     region: str
@@ -529,6 +544,7 @@ class HomeCity(Strict):
     estimate: bool = Field(default=False, description="True when we worked the figure out as a sales-weighted mean of the office's own averages")
     value_2019: float | None = Field(default=None, gt=0)
     typical_size_sqm: float | None = Field(default=None, gt=0, description="Average size of flats sold, if published")
+    size: HomeCitySize | None = Field(default=None, description="Missing where no official size was found")
     rent: HomeCityRent | None = Field(default=None, description="Missing where no source was found")
     pay: HomeCityPay | None = Field(default=None, description="United States and United Kingdom: pay in the same place")
     costs: HomeCityCosts | None = Field(default=None, description="United States only")

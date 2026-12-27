@@ -1923,6 +1923,127 @@
       "published": "when a law or guideline changes",
       "watch": [],
       "hand": "Re-read the linked Dutch, French and Irish rules, then edit OWN_RULES in pipeline/own_currency.py."
+    },
+    {
+      "id": "census_acs_rooms",
+      "name": "US Census Bureau, American Community Survey: rooms and bedrooms of owner homes by metro area (B25021, B25042)",
+      "cadence": "annual",
+      "fetch": "api",
+      "published": "September for the year before",
+      "due_months": 22,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "size_date",
+          "where": {
+            "size_source_id": "census_acs_rooms"
+          }
+        }
+      ]
+    },
+    {
+      "id": "statcan_census_bedrooms",
+      "name": "Statistics Canada, Census 2021: owner households by bedrooms (98-10-0256-01)",
+      "cadence": "five_yearly",
+      "fetch": "api",
+      "published": "after each Census",
+      "due_months": 96,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "size_date",
+          "where": {
+            "size_source_id": "statcan_census_bedrooms"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cso_ber_floor_area",
+      "name": "CSO Ireland EBQ03: mean floor area of energy-rated homes by county",
+      "cadence": "quarterly",
+      "fetch": "api",
+      "published": "about two months after the quarter",
+      "due_months": 6,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "size_date",
+          "where": {
+            "size_source_id": "cso_ber_floor_area"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geo_dvf",
+      "name": "France, geo-DVF register of property sales, one row per sale",
+      "cadence": "annual",
+      "fetch": "file",
+      "published": "twice a year, April and October",
+      "due_months": 20,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "size_date",
+          "where": {
+            "size_source_id": "geo_dvf"
+          }
+        }
+      ],
+      "note": "The full year before is read once its file is out; the URL holds the year."
+    },
+    {
+      "id": "ehs_stock_profile",
+      "name": "English Housing Survey, Annex Table 1.6: mean floor area by tenure",
+      "cadence": "annual",
+      "fetch": "file",
+      "published": "November or December for the survey year",
+      "due_months": 14,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "size_date",
+          "where": {
+            "size_source_id": "ehs_stock_profile"
+          }
+        }
+      ],
+      "note": "The file address changes each year: when due, put the new chapter 1 annex address in pipeline/sources/home_sizes.py (EHS_URL)."
+    },
+    {
+      "id": "cbs_stock_size",
+      "name": "Statistics Netherlands 83704NED: homes by floor area and municipality",
+      "cadence": "annual",
+      "fetch": "api",
+      "published": "spring, stock at 1 January",
+      "due_months": 16,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "size_date",
+          "where": {
+            "size_source_id": "cbs_stock_size"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scb_dwelling_rooms",
+      "name": "Statistics Sweden BO0104T09: dwellings by rooms and municipality",
+      "cadence": "annual",
+      "fetch": "api",
+      "published": "May for the year before",
+      "due_months": 20,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "size_date",
+          "where": {
+            "size_source_id": "scb_dwelling_rooms"
+          }
+        }
+      ]
     }
   ]
 }

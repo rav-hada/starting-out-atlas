@@ -2729,6 +2729,112 @@
     ]
    },
    {
+    "id": "census_acs_rooms",
+    "name": "US Census Bureau, American Community Survey: rooms and bedrooms of owner homes",
+    "publisher": "US Census Bureau",
+    "url": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
+    "datasets": [
+     "B25021",
+     "B25042"
+    ],
+    "licence": "US Census Bureau open data: free for use and re-use by the public",
+    "licence_url": "https://www.census.gov/about/policies/open-gov.html",
+    "status": "open",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "statcan_census_bedrooms",
+    "name": "Statistics Canada, Census 2021: owner homes by bedrooms",
+    "publisher": "Statistics Canada",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810025601",
+    "datasets": [
+     "98-10-0256-01 (number of bedrooms)"
+    ],
+    "licence": "Statistics Canada Open Licence",
+    "licence_url": "https://www.statcan.gc.ca/en/reference/licence",
+    "status": "open",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "cso_ber_floor_area",
+    "name": "Central Statistics Office Ireland, floor area of energy-rated homes (EBQ03)",
+    "publisher": "Central Statistics Office, Ireland",
+    "url": "https://data.cso.ie/table/EBQ03",
+    "datasets": [
+     "EBQ03"
+    ],
+    "licence": "Creative Commons Attribution 4.0 International",
+    "licence_url": "https://www.cso.ie/en/aboutus/lgdp/csodatapolicies/copyrightpolicy/",
+    "status": "open",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "geo_dvf",
+    "name": "Etalab, geo-DVF register of property sales",
+    "publisher": "Etalab (DINUM), from the DGFiP open register of property sales (DVF)",
+    "url": "https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees",
+    "datasets": [
+     "geo-DVF, one file per department and year"
+    ],
+    "licence": "Licence Ouverte / Open Licence 2.0",
+    "licence_url": "https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees",
+    "status": "open",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ehs_stock_profile",
+    "name": "English Housing Survey, floor area by tenure (Annex Table 1.6)",
+    "publisher": "Ministry of Housing, Communities and Local Government",
+    "url": "https://www.gov.uk/government/collections/english-housing-survey",
+    "datasets": [
+     "English Housing Survey 2025-26, Annex Table 1.6"
+    ],
+    "licence": "Open Government Licence v3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "status": "open",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "cbs_stock_size",
+    "name": "Statistics Netherlands, homes by floor area (83704NED)",
+    "publisher": "Statistics Netherlands (CBS)",
+    "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/83704NED",
+    "datasets": [
+     "83704NED"
+    ],
+    "licence": "Creative Commons Attribution 4.0 International",
+    "licence_url": "https://www.cbs.nl/en-gb/about-us/website/copyright",
+    "status": "open",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "scb_dwelling_rooms",
+    "name": "Statistics Sweden, dwellings by rooms (BO0104T09)",
+    "publisher": "Statistics Sweden (SCB)",
+    "url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BO__BO0104__BO0104D/BO0104T09/",
+    "datasets": [
+     "BO0104T09"
+    ],
+    "licence": "CC0",
+    "licence_url": "https://www.scb.se/en/About-us/about-the-website-and-terms-of-use/open-data-api/",
+    "status": "open",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
     "id": "deutschlandatlas_rents",
     "name": "Deutschlandatlas, asking rents by district",
     "publisher": "Bundesministerium für Wohnen, Stadtentwicklung und Bauwesen (Deutschlandatlas); data table published by Statistisches Bundesamt",
