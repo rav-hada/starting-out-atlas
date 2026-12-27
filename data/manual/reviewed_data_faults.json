@@ -269,6 +269,62 @@
    "lower_gross": 11999.0,
    "upper_gross": 12000.0,
    "why": "Pittsburgh's local services tax starts"
+  },
+  {
+   "iso3": "AUT",
+   "region": "",
+   "lower_gross": 7715.0,
+   "upper_gross": 7716.0,
+   "why": "Austria: earnings above the marginal-employment limit (EUR 551.10 a month, 14 payments; ASVG s.5(2)) pay full employee social insurance from the first euro"
+  },
+  {
+   "iso3": "AUT",
+   "region": "",
+   "lower_gross": 31150.0,
+   "upper_gross": 31151.0,
+   "why": "Austria: the employee unemployment-insurance rate steps from 0% to 1% above EUR 2,225 a month (AMPFG s.2a, 2026 limits), charged on the whole pay"
+  },
+  {
+   "iso3": "AUT",
+   "region": "",
+   "lower_gross": 33978.0,
+   "upper_gross": 33979.0,
+   "why": "Austria: the employee unemployment-insurance rate steps from 1% to 2% above EUR 2,427 a month (AMPFG s.2a, 2026 limits), charged on the whole pay"
+  },
+  {
+   "iso3": "AUT",
+   "region": "",
+   "lower_gross": 36820.0,
+   "upper_gross": 36821.0,
+   "why": "Austria: the employee unemployment-insurance rate steps from 2% to 2.95% above EUR 2,630 a month (AMPFG s.2a, 2026 limits), charged on the whole pay"
+  },
+  {
+   "iso3": "AUT",
+   "region": "W",
+   "lower_gross": 7715.0,
+   "upper_gross": 7716.0,
+   "why": "Austria: earnings above the marginal-employment limit (EUR 551.10 a month, 14 payments; ASVG s.5(2)) pay full employee social insurance from the first euro"
+  },
+  {
+   "iso3": "AUT",
+   "region": "W",
+   "lower_gross": 31150.0,
+   "upper_gross": 31151.0,
+   "why": "Austria: the employee unemployment-insurance rate steps from 0% to 1% above EUR 2,225 a month (AMPFG s.2a, 2026 limits), charged on the whole pay"
+  },
+  {
+   "iso3": "AUT",
+   "region": "W",
+   "lower_gross": 33978.0,
+   "upper_gross": 33979.0,
+   "why": "Austria: the employee unemployment-insurance rate steps from 1% to 2% above EUR 2,427 a month (AMPFG s.2a, 2026 limits), charged on the whole pay"
+  },
+  {
+   "iso3": "AUT",
+   "region": "W",
+   "lower_gross": 36820.0,
+   "upper_gross": 36821.0,
+   "why": "Austria: the employee unemployment-insurance rate steps from 2% to 2.95% above EUR 2,630 a month (AMPFG s.2a, 2026 limits), charged on the whole pay"
   }
  ],
  "no_series": [

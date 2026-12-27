@@ -6,7 +6,8 @@ from __future__ import annotations
 
 from .. import home
 from ..sources import (census_homes, deutschlandatlas, geonames, german_boards, home_prices, home_rates, home_rents,
-                       india_tax, mortgage_rates, ons_rents, uk_home, uk_rents_like)
+                       housing_aut_pol, housing_can, housing_esp, housing_prt, housing_stretch, india_tax,
+                       mortgage_rates, ons_rents, uk_home, uk_rents_like)
 from . import Adapter, Table
 from .take_home import TAX_BANDS
 
@@ -117,6 +118,14 @@ def _gb_prices(cache, done):
     return [_price("GBR", r, "gbp_first_home", "uk_hpi_ftb") for r in uk_home.fetch_prices(cache)]
 
 
+def _ecb_rate(iso):
+    return lambda cache, done: _rates(iso, mortgage_rates.SERIES[iso][1], mortgage_rates.fetch(cache, iso), "ecb_mir")
+
+
+def _rent_rows(rows):
+    return [{k: {"estimate": 0, "provisional": 0, **r}[k] for k in RENTS.columns} for r in rows]
+
+
 def _us_costs(cache, done):
     """Needs the metro names, so it comes after the prices."""
     metros = dict.fromkeys((r["city"], r["state"].split("-")[0]) for r in done["home_prices"] if r["iso3"] == "USA")
@@ -138,17 +147,42 @@ ADAPTERS = (
     _adapter("boc_rates", RATES, "CAN", ("boc_rates",), _ca_rate, 4),
     _adapter("boe_rates:by_loan_share", RATE_STEPS, "GBR", ("boe_rates",), _gb_steps, 3),
     _adapter("boc_rates:by_loan_share", RATE_STEPS, "CAN", ("boc_rates",), _ca_steps, 4),
+    _adapter("ecb_mir:esp", RATES, "ESP", ("ecb_mir",), _ecb_rate("ESP"), 3),
+    _adapter("ecb_mir:prt", RATES, "PRT", ("ecb_mir",), _ecb_rate("PRT"), 3),
+    _adapter("ecb_mir:aut", RATES, "AUT", ("ecb_mir",), _ecb_rate("AUT"), 3),
+    _adapter("ecb_mir:pol", RATES, "POL", ("ecb_mir",), _ecb_rate("POL"), 3),
+    _adapter("ecb_mir:swe", RATES, "SWE", ("ecb_mir",), _ecb_rate("SWE"), 3),
     _adapter("census_acs_homes:prices", PRICES, "USA", ("census_acs_homes",), _us_prices, 22),
     _adapter("german_boards", PRICES, "DEU", [s["id"] for s in german_boards.SOURCES], _german_boards, 20),
     _adapter("berlin_gaa", PRICES, "DEU", ("berlin_gaa",), _berlin, 17),
     _adapter("swiss_prices", PRICES, "CHE", ("zurich_sales", "geneva_ocstat"), _ch_prices, 17),
     _adapter("uk_hpi_ftb", PRICES, "GBR", ("uk_hpi_ftb",), _gb_prices, 4),
+    _adapter("mivau_valor_tasado", PRICES, "ESP", ("mivau_valor_tasado",),
+             lambda cache, done: [_price("ESP", r, r["unit"], r["source_id"]) for r in housing_esp.fetch_prices(cache)], 9),
+    _adapter("ine_prt_sales", PRICES, "PRT", ("ine_prt_sales",),
+             lambda cache, done: [_price("PRT", r, r["unit"], r["source_id"]) for r in housing_prt.fetch_prices(cache)], 9),
+    _adapter("statcan_census_homes", PRICES, "CAN", ("statcan_census_homes",),
+             lambda cache, done: [_price("CAN", r, r["unit"], r["source_id"]) for r in housing_can.fetch_prices(cache)], 96),
+    _adapter("statistik_at_prices", PRICES, "AUT", ("statistik_at_prices",),
+             lambda cache, done: [_price("AUT", r, r["unit"], r["source_id"]) for r in housing_aut_pol.fetch_aut_prices(cache)], 20),
+    _adapter("nbp_barn", PRICES, "POL", ("nbp_barn",),
+             lambda cache, done: [_price("POL", r, r["unit"], r["source_id"]) for r in housing_aut_pol.fetch_pol_prices(cache)], 9),
+    _adapter("scb_brf_prices", PRICES, "SWE", ("scb_brf_prices",),
+             lambda cache, done: [_price("SWE", r, r["unit"], r["source_id"], sales=r["sales"]) for r in housing_stretch.fetch_prices(cache)], 20),
     _adapter("census_acs_homes:rents", RENTS, "USA", ("census_acs_homes",),
              _official(lambda: census_homes.fetch_rents), 22),
     _adapter("deutschlandatlas_rents", RENTS, "DEU", ("deutschlandatlas_rents",),
              _official(lambda: deutschlandatlas.fetch), 22),
     _adapter("bfs_rents", RENTS, "CHE", ("bfs_rents",), _official(lambda: home_rents.fetch_ch), 30),
     _adapter("ons_pipr", RENTS, "GBR", (ons_rents.SOURCE["id"],), _official(lambda: lambda cache: uk_rents_like.home_rents(uk_rents_like.fetch(cache))), 4),
+    _adapter("mivau_serpavi", RENTS, "ESP", ("mivau_serpavi",),
+             lambda cache, done: _rent_rows(housing_esp.fetch_rents(cache)), 36),
+    _adapter("ine_prt_rents", RENTS, "PRT", ("ine_prt_rents",),
+             lambda cache, done: _rent_rows(housing_prt.fetch_rents(cache)), 9),
+    _adapter("statcan_cmhc_rents", RENTS, "CAN", ("statcan_cmhc_rents",),
+             lambda cache, done: _rent_rows(housing_can.fetch_rents(cache)), 20),
+    _adapter("statistik_at_rents", RENTS, "AUT", ("statistik_at_rents",),
+             lambda cache, done: _rent_rows(housing_aut_pol.fetch_aut_rents(cache)), 20),
     _adapter("uk_taxes", TAX_BANDS, "GBR",
              ("uk_income_tax", "uk_national_insurance", "uk_stamp_duty", "wales_ltt", "scotland_lbtt"),
              lambda cache, done: uk_home.fetch_taxes(cache), 17),

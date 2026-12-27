@@ -245,7 +245,13 @@ PRICE = {"USA": ("$", "each city with its suburbs, median value of owned homes a
          "IND": ("₹", "average bank valuation of flats, per sq ft of floor area inside the walls"),
          "NLD": ("€", "average sale price of existing homes, whole home"),
          "FRA": ("€", "median sale price of flats, per m² (Marseille: our sales-weighted mean of its districts)"),
-         "IRL": ("€", "median price first-time buyers paid, rolling 12 months, whole home")}
+         "IRL": ("€", "median price first-time buyers paid, rolling 12 months, whole home"),
+         "ESP": ("€", "appraised value of free-market homes, per m²"),
+         "PRT": ("€", "middle sale price of homes over the past 12 months, per m²"),
+         "CAN": ("C$", "middle value of owned homes as their owners report it, whole home (2021 census)"),
+         "AUT": ("€", "middle sale price of flats from the land register, per m²"),
+         "POL": ("zł ", "average transaction price of resale flats, per m²"),
+         "SWE": ("SEK ", "middle sale price of tenant-owned flats, whole home")}
 RATE_NOTE = {"GBR": "A smaller deposit costs more: the tool uses the bank's own figure for each size of deposit.",
              "CHE": "This is the average of the rates banks advertise; the agreed rate can be lower.",
              "IND": "Specialist housing lenders are not included; the figure is provisional."}

@@ -20,7 +20,7 @@ import json
 from datetime import date, datetime, timedelta
 
 from ..config import MANUAL
-from . import xlsx_read
+from . import (housing_aut_pol, housing_can, housing_esp, housing_prt, housing_stretch, xlsx_read)
 
 SOURCES = [
     {"id": "ecb_deposit_rates", "name": "European Central Bank, bank interest rates on household term deposits, Germany",
@@ -43,6 +43,10 @@ SOURCES = [
      "url": "https://www.estv2.admin.ch/stp/berichte/stp-berichte-2023-20231122-de.pdf"},
     {"id": "epfo_interest_rate", "name": "Press Information Bureau, India: Employees' Provident Fund interest rate",
      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2234502&reg=48&lang=2"},
+    *(s for s in (*housing_esp.SOURCES, *housing_prt.SOURCES, *housing_can.SOURCES, *housing_aut_pol.SOURCES,
+                    *housing_stretch.SOURCES)
+      if s["id"].startswith(("ecb_deposit_rates_", "boc_deposit_rates"))
+      or s["id"] in ("esma_costs_perf_2025", "ifp_fpcanada_pag", "svensk_forsakring_prognos")),
 ]
 ECB_URL = ("https://data-api.ecb.europa.eu/service/data/MIR/M.DE.B.L22.A.R.A.2250.EUR.N"
            "?format=csvdata&lastNObservations=12")
@@ -105,6 +109,9 @@ def fetch_deposits(cache) -> list[dict]:
     workbook = sorted(MANUAL.glob(RBI_GLOB))[-1]
     return [parse_ecb(cache.text(ECB_URL, "savings_ecb.csv")), parse_boe(cache.text(BOE_URL, "savings_boe.csv")),
             parse_snb(cache.text(SNB_URL, "savings_snb.csv")), parse_rbi(workbook.read_bytes()),
+            housing_esp.fetch_deposit(cache), *housing_prt.fetch_deposits(cache),
+            housing_can.fetch_deposit(cache), housing_aut_pol.fetch_aut_deposit(cache),
+            housing_aut_pol.fetch_pol_deposit(cache), housing_stretch.fetch_deposit(cache),
             *(r for r in manual_rows() if r["kind"] == "savings_account")]
 
 

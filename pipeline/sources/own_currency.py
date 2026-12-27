@@ -15,8 +15,8 @@ Take-home pay, a single employee without children:
   art. 18). City caps and floors on the contribution base are not modelled, so the result is an estimate.
 
 Starting pay (a month, before tax), where no young-adult series is already in home_pay.csv:
-- OECD Taxing Wages: the average full-time wage, all ages (AW, tax year 2025). Used for AUT, CAN, FRA, IRL, ITA,
-  POL, PRT. A young person usually earns less: the reader types their own.
+- OECD Taxing Wages: the average full-time wage, all ages (AW, tax year 2025). Used for FRA, IRL and ITA. A young person
+  usually earns less: the reader types their own.
 - Brazil: IBGE SIDRA table 5437, variable 5932, ages 25 to 39: average usual monthly earnings from the main job,
   newest quarter. Works: JSON, no key.
 - China: National Bureau of Statistics, average wage in urban non-private units (nbs_wages.py), all ages.
@@ -34,7 +34,7 @@ import json
 from .take_home import points, progressive
 
 YEAR = 2025  # the tax year of the newest Taxing Wages edition
-OECD = ("AUT", "CAN", "ESP", "FRA", "IRL", "ITA", "JPN", "NLD", "POL", "PRT", "SWE")
+OECD = ("FRA", "IRL", "ITA", "JPN", "NLD")
 OECD_URL = ("https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP,/"
             "{iso}.GWE+NWE.XDC.S_C0....?startPeriod={year}&endPeriod={year}&format=csv")
 LEVELS = (50, 67, 75, 100, 125, 150, 167, 200, 250)  # percent of the average wage

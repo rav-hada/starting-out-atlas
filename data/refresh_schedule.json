@@ -113,6 +113,9 @@
           },
           "by_country": true
         }
+      ],
+      "covers": [
+        "oecd_wages:home_pay"
       ]
     },
     {
@@ -402,7 +405,12 @@
         }
       ],
       "covers": [
-        "bundesbank"
+        "bundesbank",
+        "ecb_mir:esp",
+        "ecb_mir:prt",
+        "ecb_mir:aut",
+        "ecb_mir:pol",
+        "ecb_mir:swe"
       ]
     },
     {
@@ -663,7 +671,9 @@
     {
       "id": "home_rules",
       "name": "Lending rules, taxes and buying costs",
-      "yearly": 1, "checked": "2026-12-26", "cadence": "when_changed",
+      "yearly": 1,
+      "checked": "2026-12-26",
+      "cadence": "when_changed",
       "fetch": "manual_code",
       "published": "when a law or guideline changes",
       "watch": [],
@@ -682,7 +692,35 @@
         "doj_agents",
         "bwo_rules",
         "niti_housing",
-        "schufa"
+        "schufa",
+        "bde_hipotecas",
+        "es_rd_716_2009",
+        "es_ley_5_2019",
+        "es_notary_tariff",
+        "es_registry_tariff",
+        "es_itp_ct",
+        "es_itp_vc",
+        "es_itp_an",
+        "es_itp_pv_bizkaia",
+        "es_ine_hipotecas",
+        "bdp_macroprudential_2026",
+        "pt_cimt_2026",
+        "pt_imposto_selo",
+        "pt_imt_jovem",
+        "pt_casa_pronta",
+        "osfi_b20",
+        "cmhc_debt_ratios",
+        "ca_mortgage_reforms_2024",
+        "on_ltt",
+        "toronto_mltt",
+        "bc_ptt",
+        "ab_land_titles",
+        "fma_wik_2025",
+        "at_grestg_ggg",
+        "knf_rec_s",
+        "pl_pcc_tax",
+        "sfs_2026_226",
+        "lantmateriet_stamp_duty"
       ]
     },
     {
@@ -718,7 +756,7 @@
           }
         }
       ],
-      "note": "Kept for Canada; no sourced city prices yet, so Canada is not in the tool."
+      "note": "Used by Can I buy? for Canada (Census 2021 median city prices and CMHC rents added)."
     },
     {
       "id": "uk_hpi_ftb",
@@ -740,7 +778,9 @@
     {
       "id": "uk_taxes",
       "name": "UK income tax, National Insurance and purchase tax bands (GOV.UK, Wales, Scotland)",
-      "yearly": 4, "checked": "2026-12-26", "cadence": "annual",
+      "yearly": 4,
+      "checked": "2026-12-26",
+      "cadence": "annual",
       "fetch": "page",
       "published": "new rates each April",
       "due_months": 17,
@@ -782,7 +822,9 @@
     {
       "id": "india_income_tax",
       "name": "India income tax bands, new regime",
-      "yearly": 4, "checked": "2026-12-26", "cadence": "when_changed",
+      "yearly": 4,
+      "checked": "2026-12-26",
+      "cadence": "when_changed",
       "fetch": "manual_code",
       "published": "with the Union Budget, each February",
       "watch": [],
@@ -973,7 +1015,9 @@
     {
       "id": "de_tax_law_2026",
       "name": "German tax and social insurance rules",
-      "yearly": 1, "checked": "2026-12-26", "cadence": "when_changed",
+      "yearly": 1,
+      "checked": "2026-12-26",
+      "cadence": "when_changed",
       "fetch": "manual_code",
       "published": "each January",
       "due_months": null,
@@ -991,7 +1035,9 @@
     {
       "id": "us_tax_2026",
       "name": "US federal, state and city tax rules",
-      "yearly": 1, "checked": "2026-12-26", "cadence": "annual",
+      "yearly": 1,
+      "checked": "2026-12-26",
+      "cadence": "annual",
       "fetch": "manual_code",
       "published": "each January",
       "due_months": null,
@@ -1009,7 +1055,9 @@
     {
       "id": "estv_tax_calculator",
       "name": "Swiss Federal Tax Administration: tax calculator results",
-      "yearly": 1, "checked": "2026-12-26", "cadence": "annual",
+      "yearly": 1,
+      "checked": "2026-12-26",
+      "cadence": "annual",
       "fetch": "manual_code",
       "published": "early each year",
       "due_months": null,
@@ -1027,7 +1075,9 @@
     {
       "id": "scottish_income_tax",
       "name": "GOV.UK: Scottish income tax and student loan repayment",
-      "yearly": 4, "checked": "2026-12-26", "cadence": "annual",
+      "yearly": 4,
+      "checked": "2026-12-26",
+      "cadence": "annual",
       "fetch": "page",
       "published": "each April",
       "due_months": null,
@@ -1064,7 +1114,13 @@
         "boe_deposit_rates",
         "snb_deposit_rates",
         "rbi_deposit_rates",
-        "fdic_national_rates"
+        "fdic_national_rates",
+        "ecb_deposit_rates_es",
+        "ecb_deposit_rates_prt",
+        "boc_deposit_rates",
+        "ecb_deposit_rates_aut",
+        "ecb_deposit_rates_pol",
+        "ecb_deposit_rates_swe"
       ]
     },
     {
@@ -1087,7 +1143,10 @@
         "fca_projection_rate",
         "philadelphia_fed_spf",
         "estv_return_estimate",
-        "epfo_interest_rate"
+        "epfo_interest_rate",
+        "esma_costs_perf_2025",
+        "ifp_fpcanada_pag",
+        "svensk_forsakring_prognos"
       ],
       "hand": "Re-check each assumption in data/manual/savings_assumptions.json against its linked page."
     },
@@ -1103,7 +1162,9 @@
     {
       "id": "india_stamp_duty",
       "name": "India stamp duty and registration fees by state",
-      "yearly": 4, "checked": "2026-12-26", "cadence": "annual",
+      "yearly": 4,
+      "checked": "2026-12-26",
+      "cadence": "annual",
       "fetch": "manual_code",
       "published": "when a state changes them",
       "due_months": null,
@@ -1236,8 +1297,353 @@
       "hand": "Optional: download the survey files with a free login, then run npm run refresh:local (docs/v2/india.md). It writes data/manual/mospi_summary/."
     },
     {
+      "id": "mivau_valor_tasado",
+      "name": "Spain MIVAU, appraised value of free-market homes (>25,000 inhabitants)",
+      "cadence": "quarterly",
+      "fetch": "file",
+      "published": "about 3 months after the quarter",
+      "due_months": 9,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "date",
+          "where": {
+            "source_id": "mivau_valor_tasado"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mivau_serpavi",
+      "name": "Spain MIVAU SERPAVI, tax-return median rents",
+      "cadence": "annual",
+      "fetch": "file",
+      "published": "annually, with a tax-filing lag",
+      "due_months": 36,
+      "watch": [
+        {
+          "table": "home_rents.csv",
+          "time": "date",
+          "where": {
+            "source_id": "mivau_serpavi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ine_prt_sales",
+      "name": "Portugal INE, median sale price per m2 of family dwellings (0012234)",
+      "cadence": "quarterly",
+      "fetch": "api",
+      "published": "about 3 months after the quarter",
+      "due_months": 9,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "date",
+          "where": {
+            "source_id": "ine_prt_sales"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ine_prt_rents",
+      "name": "Portugal INE, median rent per m2 of new leases (0014696)",
+      "cadence": "quarterly",
+      "fetch": "api",
+      "published": "about 3 months after the quarter",
+      "due_months": 9,
+      "watch": [
+        {
+          "table": "home_rents.csv",
+          "time": "date",
+          "where": {
+            "source_id": "ine_prt_rents"
+          }
+        }
+      ]
+    },
+    {
+      "id": "statcan_census_homes",
+      "name": "Canada Statistics Canada, Census 2021 dwelling values (98-10-0256-01)",
+      "cadence": "five_yearly",
+      "fetch": "api",
+      "published": "after each Census",
+      "due_months": 96,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "date",
+          "where": {
+            "source_id": "statcan_census_homes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "statcan_cmhc_rents",
+      "name": "Canada CMHC / Statistics Canada, Rental Market Survey rents (34-10-0133-01)",
+      "cadence": "annual",
+      "fetch": "api",
+      "published": "autumn/winter each year",
+      "due_months": 20,
+      "watch": [
+        {
+          "table": "home_rents.csv",
+          "time": "date",
+          "where": {
+            "source_id": "statcan_cmhc_rents"
+          }
+        }
+      ]
+    },
+    {
+      "id": "statistik_at_prices",
+      "name": "Austria Statistik Austria, Immobilien-Durchschnittspreise",
+      "cadence": "annual",
+      "fetch": "file",
+      "published": "May for the year before",
+      "due_months": 20,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "date",
+          "where": {
+            "source_id": "statistik_at_prices"
+          }
+        }
+      ]
+    },
+    {
+      "id": "statistik_at_rents",
+      "name": "Austria Statistik Austria, Mikrozensus Wohnen (Vienna net rents)",
+      "cadence": "annual",
+      "fetch": "file",
+      "published": "spring for the year before",
+      "due_months": 20,
+      "watch": [
+        {
+          "table": "home_rents.csv",
+          "time": "date",
+          "where": {
+            "source_id": "statistik_at_rents"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nbp_barn",
+      "name": "Poland NBP, BaRN residential real estate prices",
+      "cadence": "quarterly",
+      "fetch": "file",
+      "published": "about 2 months after the quarter",
+      "due_months": 9,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "date",
+          "where": {
+            "source_id": "nbp_barn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scb_brf_prices",
+      "name": "Sweden SCB, tenant-owned flat prices (BO0501C)",
+      "cadence": "annual",
+      "fetch": "api",
+      "published": "spring for the year before",
+      "due_months": 20,
+      "watch": [
+        {
+          "table": "home_prices.csv",
+          "time": "date",
+          "where": {
+            "source_id": "scb_brf_prices"
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_tax_law_2026",
+      "name": "Spain income tax and social security rules, 2026",
+      "yearly": 1,
+      "checked": "2026-12-27",
+      "cadence": "annual",
+      "fetch": "manual_code",
+      "published": "each January",
+      "due_months": null,
+      "watch": [
+        {
+          "table": "home_take_home.csv",
+          "time": "year",
+          "where": {
+            "source_id": "es_tax_law_2026"
+          }
+        }
+      ],
+      "hand": "Update the year's scales and ceilings in pipeline/sources/housing_esp.py."
+    },
+    {
+      "id": "pt_tax_law_2026",
+      "name": "Portugal income tax and social security rules, 2026",
+      "yearly": 1,
+      "checked": "2026-12-27",
+      "cadence": "annual",
+      "fetch": "manual_code",
+      "published": "with the State Budget / decree-laws",
+      "due_months": null,
+      "watch": [
+        {
+          "table": "home_take_home.csv",
+          "time": "year",
+          "where": {
+            "source_id": "pt_tax_law_2026"
+          }
+        }
+      ],
+      "hand": "Update the year's brackets and IAS/SMN in pipeline/sources/housing_prt.py."
+    },
+    {
+      "id": "ca_transfer_tax_2026",
+      "name": "Canada provincial and city property transfer tax brackets, 2026",
+      "covers": [
+        "on_ltt",
+        "toronto_mltt",
+        "bc_ptt",
+        "montreal_mutation",
+        "ab_land_titles"
+      ],
+      "yearly": 1,
+      "checked": "2026-12-27",
+      "cadence": "annual",
+      "fetch": "manual_code",
+      "published": "when a province or city changes its brackets (Montreal indexes them each January)",
+      "due_months": null,
+      "watch": [
+        {
+          "table": "home_tax_bands.csv",
+          "time": "period",
+          "where": {
+            "source_id": "on_ltt"
+          }
+        },
+        {
+          "table": "home_tax_bands.csv",
+          "time": "period",
+          "where": {
+            "source_id": "toronto_mltt"
+          }
+        },
+        {
+          "table": "home_tax_bands.csv",
+          "time": "period",
+          "where": {
+            "source_id": "bc_ptt"
+          }
+        },
+        {
+          "table": "home_tax_bands.csv",
+          "time": "period",
+          "where": {
+            "source_id": "montreal_mutation"
+          }
+        },
+        {
+          "table": "home_tax_bands.csv",
+          "time": "period",
+          "where": {
+            "source_id": "ab_land_titles"
+          }
+        }
+      ],
+      "hand": "Update LTT_BRACKETS in pipeline/sources/housing_can.py from each official page; Montreal's thresholds change every January."
+    },
+    {
+      "id": "ca_tax_law_2026",
+      "name": "Canada federal and provincial income tax rules, 2026",
+      "yearly": 1,
+      "checked": "2026-12-27",
+      "cadence": "annual",
+      "fetch": "manual_code",
+      "published": "each January",
+      "due_months": null,
+      "watch": [
+        {
+          "table": "home_take_home.csv",
+          "time": "year",
+          "where": {
+            "source_id": "ca_tax_law_2026"
+          }
+        }
+      ],
+      "hand": "Update the year's brackets and CPP/EI caps in pipeline/sources/housing_can.py."
+    },
+    {
+      "id": "at_tax_law_2026",
+      "name": "Austria income tax and social insurance rules, 2026",
+      "yearly": 1,
+      "checked": "2026-12-27",
+      "cadence": "annual",
+      "fetch": "manual_code",
+      "published": "each January",
+      "due_months": null,
+      "watch": [
+        {
+          "table": "home_take_home.csv",
+          "time": "year",
+          "where": {
+            "source_id": "at_tax_law_2026"
+          }
+        }
+      ],
+      "hand": "Update the year's brackets and SV caps in pipeline/sources/housing_aut_pol.py."
+    },
+    {
+      "id": "pl_tax_law_2026",
+      "name": "Poland income tax and social insurance rules, 2026",
+      "yearly": 1,
+      "checked": "2026-12-27",
+      "cadence": "annual",
+      "fetch": "manual_code",
+      "published": "each January",
+      "due_months": null,
+      "watch": [
+        {
+          "table": "home_take_home.csv",
+          "time": "year",
+          "where": {
+            "source_id": "pl_tax_law_2026"
+          }
+        }
+      ],
+      "hand": "Update the year's PIT/ZUS/NFZ parameters in pipeline/sources/housing_aut_pol.py."
+    },
+    {
+      "id": "se_tax_law_2026",
+      "name": "Sweden income tax rules, 2026",
+      "yearly": 1,
+      "checked": "2026-12-27",
+      "cadence": "annual",
+      "fetch": "manual_code",
+      "published": "each January",
+      "due_months": null,
+      "watch": [
+        {
+          "table": "home_take_home.csv",
+          "time": "year",
+          "where": {
+            "source_id": "se_tax_law_2026"
+          }
+        }
+      ],
+      "hand": "Update the year's PBB, municipal tax average, and thresholds in pipeline/sources/housing_stretch.py."
+    },
+    {
       "id": "oecd_taxing_wages",
-      "name": "OECD Taxing Wages: gross and take-home pay at each pay level, 11 countries",
+      "name": "OECD Taxing Wages: gross and take-home pay at each pay level, 5 countries",
       "cadence": "annual",
       "fetch": "api",
       "published": "each April or May for the year before",

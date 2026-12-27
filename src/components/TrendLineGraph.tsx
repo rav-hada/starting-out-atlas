@@ -159,7 +159,7 @@ export function TrendLineGraph({ model, activeIndex, onActiveChange }: TrendLine
   }, [model.id, axisFontSize]);
 
   // Collision-aware top legend (stacks cleanly on narrow screens, fixed per model+width so scrubbing never jumps).
-  let baselineText = baselineFormatted !== null ? t.flip.baselineLegend(baselineYear, baselineFormatted) : null;
+  let baselineText = baselineFormatted !== null ? t.flip.baselineLegend(baselineYear, model.heroUnit ? `${baselineFormatted} ${model.heroUnit}` : baselineFormatted) : null;
   if (baselineText && viewW < 340 && formatCompactValue && baselineValue !== null && 22 + estTextW(baselineText, axisFontSize) > viewW - 6) {
     baselineText = t.flip.baselineLegend(baselineYear, formatCompactValue(baselineValue));
   }
@@ -402,6 +402,7 @@ export function TrendLineGraph({ model, activeIndex, onActiveChange }: TrendLine
         <div className="trend-readout" data-trend-readout>
           <div className="trend-readnum dot-line">
             <strong className={valSizeClass} data-trend-value>{displayPoint.formattedValue}</strong>
+            {model.heroUnit && <span className="trend-unit" data-trend-unit>{"\u00a0"}{model.heroUnit}</span>}
             <span className="dot-gap"> </span>
             <span className="trend-period-unit">
               <span aria-hidden="true" className="dot trend-dot">· </span>
@@ -430,6 +431,7 @@ export function TrendLineGraph({ model, activeIndex, onActiveChange }: TrendLine
         <div className="trend-readout is-sizer" aria-hidden="true">
           <div className="trend-readnum dot-line">
             <strong className={valSizeClass}>{sizer.longestVal}</strong>
+            {model.heroUnit && <span className="trend-unit">{"\u00a0"}{model.heroUnit}</span>}
             <span className="dot-gap"> </span>
             <span className="trend-period-unit">
               <span aria-hidden="true" className="dot trend-dot">· </span>
@@ -455,7 +457,7 @@ export function TrendLineGraph({ model, activeIndex, onActiveChange }: TrendLine
         aria-valuemin={0}
         aria-valuemax={validIndices.length - 1}
         aria-valuenow={Math.max(0, validIndices.indexOf(displayIdx))}
-        aria-valuetext={`${displayPoint.readoutPeriod}: ${displayPoint.formattedValue ?? ""}${displayPoint.deltaLabel ? `, ${displayPoint.deltaLabel}` : ""}`}
+        aria-valuetext={`${displayPoint.readoutPeriod}: ${displayPoint.formattedValue ?? ""}${model.heroUnit ? ` ${model.heroUnit}` : ""}${displayPoint.deltaLabel ? `, ${displayPoint.deltaLabel}` : ""}`}
         {...scrubHandlers}
         onPointerLeave={(e) => {
           if (e.pointerType === "mouse") onActiveChange(null);

@@ -438,14 +438,15 @@ class HomeRule(Strict):
     rule: str
     region: str | None = Field(default=None, description="State code when the rule differs by state")
     value: float = Field(ge=0)
-    unit: Literal["percent", "years", "times", "chf", "usd", "gbp", "inr", "eur"]
+    unit: Literal["percent", "years", "times", "chf", "usd", "gbp", "inr", "eur", "cad", "sek"]
     estimate: bool = Field(description="True for a typical value, false for a rule set in law or regulation")
     source: str = Field(min_length=20, description="Where the rule is set down")
 
 
 class HomeCityRent(Strict):
     value: float = Field(gt=0)
-    unit: Literal["usd_per_month", "gbp_per_month", "eur_per_month", "eur_per_sqm", "chf_3_rooms", "inr_per_sqft"] = Field(description="A month: whole home, per m2 or sq ft, or a 3-room flat")
+    unit: Literal["usd_per_month", "gbp_per_month", "eur_per_month", "eur_per_sqm", "cad_per_month", "sek_per_sqm",
+                  "chf_3_rooms", "inr_per_sqft"] = Field(description="A month: whole home, per m2 or sq ft, or a 3-room flat")
     period_label: str
     source_id: str
     clean_table: Literal["data/clean/home_rents.csv"]
@@ -476,10 +477,10 @@ class HomeCityCosts(Strict):
 
 class HomeTaxBand(Strict):
     """A `surcharge` row (India) raises the income tax itself by `rate` percent when taxable income is above `over`, with
-    marginal relief. Other bands apply to the part above `over`, except India's stamp duty and registration: the rate of the row with the
-    largest `over` below the price applies to the whole price."""
+    marginal relief. Other bands apply to the part above `over`, except India's stamp duty and registration and Portugal's
+    `stamp_duty_flat`: the rate of the row with the largest `over` below the price applies to the whole price."""
     kind: Literal["income_tax", "national_insurance", "student_loan", "stamp_duty", "stamp_duty_first",
-                  "stamp_first_limit", "registration", "surcharge"]
+                  "stamp_first_limit", "stamp_duty_flat", "registration", "surcharge"]
     region: str | None = Field(default=None, description="Nation, state or student-loan plan; none means everywhere")
     over: float = Field(ge=0, description="The amount above which this row applies, a year or of the price")
     rate: float = Field(ge=0, le=70)
@@ -519,8 +520,8 @@ class HomeCity(Strict):
     name: str
     region: str
     unit: Literal["usd_typical_home", "gbp_first_home", "eur_first_home", "eur_average_home", "eur_per_sqm",
-                  "inr_per_sqft_carpet", "chf_per_sqm", "own_typed"] = Field(
-        description="own_typed: no open city price, the reader types one")
+                  "cad_median_home", "pln_per_sqm", "sek_typical_home", "inr_per_sqft_carpet", "chf_per_sqm",
+                  "own_typed"] = Field(description="own_typed: no open city price, the reader types one")
     whole_country: bool = Field(default=False, description="The whole country as one place: no open city price exists")
     value: float | None = Field(default=None, gt=0, description="Missing where no official price may be shown")
     period: str | None = None

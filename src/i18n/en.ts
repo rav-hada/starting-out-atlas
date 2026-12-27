@@ -390,6 +390,12 @@ export const en = {
     uk_national_insurance: "GOV.UK", uk_stamp_duty: "GOV.UK", wales_ltt: "Welsh Government", scotland_lbtt: "Scottish Government", ons_pipr: "UK statistics office", india_income_tax: "India’s tax department", 
     census_acs_homes: "US Census Bureau", mhlw_openings: "Japan’s labour ministry", estat_bsws: "Japan’s labour ministry", census_hvs: "US Census Bureau", deutschlandatlas_rents: "Deutschlandatlas", nrw_boards: "North Rhine-Westphalia valuation boards", hamburg_board: "Hamburg valuation board", brandenburg_board: "Brandenburg valuation boards", luebeck_board: "Lübeck valuation board", mospi_plfs_cities: "India’s statistics office",
     bls_cps_earnings: "US Bureau of Labor Statistics", ons_ashe6: "UK statistics office", ons_ashe8: "UK statistics office", ba_entgelt: "German employment agency", bfs_lse: "Swiss statistics office", cbs_income: "Statistics Netherlands", scb_salary: "Statistics Sweden", ine_eaes: "Spain’s statistics office", fhfa_nmdb: "US Federal Housing Finance Agency", bcb_sgs: "Central Bank of Brazil", pboc_mpr: "People’s Bank of China", de_tax_law_2026: "German tax law", us_tax_2026: "US tax offices", estv_tax_calculator: "Swiss Federal Tax Administration", scottish_income_tax: "GOV.UK", uk_student_loans: "GOV.UK", ecb_deposit_rates: "European Central Bank", boe_deposit_rates: "Bank of England", snb_deposit_rates: "Swiss National Bank", rbi_deposit_rates: "Reserve Bank of India", fdic_national_rates: "US deposit insurer", bmf_fund_example: "German Finance Ministry", fca_projection_rate: "UK financial regulator", philadelphia_fed_spf: "Federal Reserve Bank of Philadelphia", estv_return_estimate: "Swiss Federal Tax Administration", epfo_interest_rate: "Indian government", india_stamp_duty: "Indian state registration offices", statat_vpi: "Statistics Austria", gus_cpi: "Statistics Poland", mospi_plfs: "India’s statistics office",
+    mivau_valor_tasado: "Spain’s housing ministry", mivau_serpavi: "Spain’s housing ministry", es_tax_law_2026: "Spanish tax law", ecb_deposit_rates_es: "European Central Bank", esma_costs_perf_2025: "European securities regulator",
+    ine_prt_sales: "Statistics Portugal", ine_prt_rents: "Statistics Portugal", pt_tax_law_2026: "Portuguese tax law", pt_cimt_2026: "Portuguese tax law", on_ltt: "Ontario Ministry of Finance", toronto_mltt: "City of Toronto", bc_ptt: "Government of British Columbia", montreal_mutation: "City of Montreal", ab_land_titles: "Government of Alberta", ecb_deposit_rates_prt: "European Central Bank",
+    statcan_census_homes: "Statistics Canada", statcan_cmhc_rents: "Statistics Canada and Canada Mortgage and Housing Corporation", ca_tax_law_2026: "Canadian tax law", boc_deposit_rates: "Bank of Canada", ifp_fpcanada_pag: "Canadian financial-planning institutes",
+    statistik_at_prices: "Statistics Austria", statistik_at_rents: "Statistics Austria", at_tax_law_2026: "Austrian tax law", ecb_deposit_rates_aut: "European Central Bank",
+    nbp_barn: "National Bank of Poland", pl_tax_law_2026: "Polish tax law", ecb_deposit_rates_pol: "European Central Bank",
+    scb_brf_prices: "Statistics Sweden", se_tax_law_2026: "Swedish tax law", ecb_deposit_rates_swe: "European Central Bank", svensk_forsakring_prognos: "Swedish insurance and pensions agencies",
   },
   /**
    * The countries, in the forms sentences need. `name`: in a list, a row or a menu. `subject`: as who did something
@@ -778,10 +784,13 @@ export const en = {
   buy: {
     heading: "Can you buy this home?",
     /** The home a city's price stands for. `whole` says it is a whole home, not a size we picked. */
-    home: { eur_per_sqm: "75 m² flat", chf_per_sqm: "75 m² flat", inr_per_sqft_carpet: "600 sq ft flat", usd_typical_home: "typical home", gbp_first_home: "typical first home", eur_first_home: "typical first home", eur_average_home: "average home", own_typed: "home" },
+    home: { eur_per_sqm: "75 m² flat", chf_per_sqm: "75 m² flat", pln_per_sqm: "75 m² flat", inr_per_sqft_carpet: "600 sq ft flat", usd_typical_home: "typical home", gbp_first_home: "typical first home", eur_first_home: "typical first home", eur_average_home: "average home", own_typed: "home", cad_median_home: "typical home", sek_typical_home: "typical flat" },
     costsAbout: (home: string, city: string, price: string, period: string) => `${capital(an(home))} in ${city} costs about ${price} (${period}).`,
-    /** US prices are what owners say, city with suburbs: never "costs". */
+    aroundAbout: (home: string, city: string, price: string, period: string) => `${capital(an(home))} in and around ${city} costs about ${price} (${period}).`,
+    /** US and Canadian prices are what owners say, city with suburbs: never "costs". */
     ownersSay: (city: string, price: string, period: string) => `Owners around ${city} value a typical home at about ${price} (${period}).`,
+    /** Spanish prices are bank/official appraisals, not deed sale prices. */
+    appraisedSay: (home: string, city: string, price: string, period: string) => `Appraisers valued a ${home} in ${city} at about ${price} (${period}).`,
     /** Indian prices are lenders' valuations, never sale prices. */
     lendersSay: (home: string, city: string, price: string, period: string) => `Lenders valued a ${home} in ${city}, inside the walls, at about ${price} (${period}).`,
     homeOf: (price: string, city: string, size: string | null) => `A home of ${price} in ${city}${size ? `, about ${size}` : ""}.`,
@@ -793,6 +802,8 @@ export const en = {
     whoseCity: (p: { city: string; year: string; usa: boolean }) => `full-time pay ${p.usa ? "around" : "in"} ${p.city}, all ages (${p.year})`,
     /** `from` is null where the figure is for everyone up to an age. */
     whoseNation: (p: { where: string; from: string | null; to: string; year: string }) => `full-time pay ${p.where}, ${p.from ? `ages ${p.from}–${p.to}` : `ages up to ${p.to}`} (${p.year})`,
+    whoseNationAnyHours: (p: { where: string; from: string; to: string; year: string }) => `average pay ${p.where}, ages ${p.from}–${p.to}, part-time and part-year work counted (${p.year})`,
+    whoseNationAll: (p: { where: string; year: string }) => `average full-time pay ${p.where}, all ages (${p.year})`,
     whoseIndia: (year: string) => `average salaried pay in big cities, all ages (${year})`,
     whoseAll: (p: { where: string; year: string }) => `average full-time pay ${p.where}, all ages (${p.year})`,
     /** The one-tap choice of where a US or UK pay starts: two short buttons. */
@@ -859,6 +870,7 @@ export const en = {
     noLoan: "No loan needed",
     savingsCover: "your savings cover it",
     swissTest: (counted: string, limit: string) => `the bank tests a higher rate, ${counted} a month; it usually stops at ${limit}`,
+    canTest: (counted: string, limit: string) => `the bank tests a higher rate, ${counted} a month; it usually stops at ${limit}`,
     stopAt: (limit: string) => `banks usually stop at ${limit}`,
     cashNeeded: "Cash needed",
     cashStill: "Cash you still need",
@@ -904,7 +916,7 @@ export const en = {
     rentDiff: (diff: string, less: boolean) => `Renting costs ${diff} a month ${less ? "less" : "more"} than buying`,
     rentLine: (p: {
       city: string; currency: string; loan: boolean; usa: boolean;
-      against: "yours" | "average" | "asking_same_size" | "three_bed_bills" | "three_rooms" | "renters_pay" | "new_tenancies";
+      against: "yours" | "average" | "asking_same_size" | "three_bed_bills" | "three_rooms" | "all_leases" | "new_leases" | "two_bed_cma" | "net_stock" | "renters_pay" | "new_tenancies";
       scaled: boolean;
       /** When the city's rent was counted. */
       period: string;
@@ -918,10 +930,15 @@ export const en = {
         three_rooms: "rent for 3 rooms",
         renters_pay: "what renting households in the city pay, the middle figure after any housing benefit",
         new_tenancies: "the average rent of new tenancies",
+        all_leases: `the middle rent on tax returns for existing and new leases (${p.period})`,
+        new_leases: `the middle rent per m² on new lease contracts (${p.period})`,
+        two_bed_cma: `the average rent of a two-bedroom apartment in the metro area (${p.period})`,
+        net_stock: `the average net rent across all rentals, including public and co-op housing (${p.period})`,
       }[p.against];
       return `Cost a month in ${p.city}, in ${p.currency}: ${costs} against ${against}${p.scaled ? ", scaled to your price" : ""}.`;
     },
     noRent: (city: string) => `We found no official rent figure for ${city}.`,
+    noRentWhy: { SWE: "Statistics Sweden publishes rent only per square metre, and its flat prices give no flat size, so type the rent you would pay." } as Partial<Record<string, string>>,
     /** The two bars' names, one word. */
     buyRow: "Buy",
     rentRow: "Rent",
@@ -948,6 +965,12 @@ export const en = {
       USA: { fund: "forecasters’ view of US shares over 10 years", account: "the average 12-month deposit" },
       CHE: { fund: "the tax office’s estimate for fund units", account: "the average two-year deposit" },
       IND: { fund: "the Employees’ Provident Fund rate: mostly bonds, not shares", account: "the average new term deposit" },
+      ESP: { fund: "EU retail equity funds’ 10-year average after costs", account: "the average new term deposit" },
+      PRT: { fund: "EU retail equity funds’ 10-year average after costs", account: "the average new term deposit" },
+      CAN: { fund: "Canadian financial planners’ long-run equity guide", account: "the average one-year guaranteed deposit" },
+      AUT: { fund: "EU retail equity funds’ 10-year average after costs", account: "the average new term deposit" },
+      POL: { fund: "EU retail equity funds’ 10-year average after costs", account: "the average new term deposit up to 1 year" },
+      SWE: { fund: "Sweden’s pension-forecast standard for global shares", account: "the average new term deposit up to 1 year" },
     },
     wins: (p: { counting: boolean; rise: string; years: number | null; yearsText: string; horizon: string }) => {
       const start = p.counting ? "Counting buying fees and what your savings could earn, if" : "If";
@@ -990,8 +1013,8 @@ export const en = {
     ticket: { pay: "Example pay", savings: "Example savings", yearSaved: "one year of take-home pay" },
     nearYours: (p: { currency: string; dated: boolean; city: string }) =>
       `Your price, and what a home like it would cost elsewhere: scaled by each city’s typical price${p.dated ? " in the year shown" : ""}, in ${p.currency}. Straight-line distance from ${p.city}.`,
-    nearTypical: (p: { by: "owners" | "lenders" | null; home: string; whole: boolean; currency: string; dated: boolean; city: string }) =>
-      `${p.by === "owners" ? "What owners say a typical home is worth, city with suburbs" : p.by === "lenders" ? `Lenders’ valuation of ${an(p.home)}` : `${p.whole ? "Price" : "Typical price"} of ${an(p.home)}`}, in ${p.currency}${p.dated ? ", in the year shown" : ""}. Straight-line distance from ${p.city}.`,
+    nearTypical: (p: { by: "owners" | "lenders" | "appraised" | null; home: string; whole: boolean; currency: string; dated: boolean; city: string }) =>
+      `${p.by === "owners" ? "What owners say a typical home is worth, city with suburbs" : p.by === "lenders" ? `Lenders’ valuation of ${an(p.home)}` : p.by === "appraised" ? `Appraised value of ${an(p.home)}` : `${p.whole ? "Price" : "Typical price"} of ${an(p.home)}`}, in ${p.currency}${p.dated ? ", in the year shown" : ""}. Straight-line distance from ${p.city}.`,
     footNote: "Bank limit, take-home pay and upkeep are estimates, not an offer",
     footTitle: "How this is worked out",
 
@@ -1004,6 +1027,12 @@ export const en = {
       USA: (city: string) => `The payment on a 30-year loan, plus ${city}’s property tax and insurance. The bank does not count upkeep.`,
       CHE: (_: string, rate: string) => `Swiss banks do not test today’s rate. They count ${rate} interest, or yours if higher, plus upkeep and paying back part of the loan.`,
       IND: () => "The payment on the loan.",
+      ESP: () => "The payment on the loan against take-home pay, following the central bank’s prudence guideline.",
+      PRT: () => "The payment on the loan against take-home pay, under the central bank’s 2026 limit.",
+      CAN: (_: string, rate: string, n: { points: string; years: string; repay: string }) => `Canadian banks stress-test the payment at ${n.points} percentage points above your rate, or at least ${rate}.`,
+      AUT: () => "The payment on the loan against take-home pay, following the regulator’s 2025 benchmark.",
+      POL: (_: string, __: string, n: { points: string; years: string; repay: string }) => `The payment on the loan against take-home pay, tested over at most ${n.years} years under the regulator’s guideline.`,
+      SWE: (_: string, __: string, n: { points: string; years: string; repay: string }) => `The interest plus ${n.repay} of the loan paid back each year, the legal minimum for a large loan.`,
       IRL: () => "Irish banks look at the size of the loan against your yearly pay before tax: first-time buyers may usually borrow up to 4 times it.",
       own: () => "The payment on the loan, repaid in equal monthly amounts.",
     },
@@ -1036,7 +1065,7 @@ export const en = {
     liveTitle: "What is left to live on",
     liveBands: (period: string) => `worked out from the ${period} tax bands`,
     liveOecd: (period: string) => `estimated from the tax rules of ${period}`,
-    liveBut: { IND: ", before provident fund payments", CHE: ", before workplace pension payments", GBR: ", before pension payments. Scottish cities use Scotland’s income tax", USA: ", before health insurance. State and city income taxes where the city is are counted", DEU: "" },
+    liveBut: { IND: ", before provident fund payments", CHE: ", before workplace pension payments", GBR: ", before pension payments. Scottish cities use Scotland’s income tax", USA: ", before health insurance. State and city income taxes where the city is are counted", DEU: "", ESP: ". Regional income tax scales apply; Bilbao uses Bizkaia’s schedule", PRT: ". Standard adult scale; youth tax relief and receipt credits are left out", CAN: ". Federal and provincial income taxes and payroll contributions are counted", AUT: ". Vienna’s housing contribution is included", POL: ". Standard adult scale (over age 26); under-26 tax exemption is left out", SWE: ". Average municipal and regional tax rate applied" },
     liveOn: (how: string, but: string) => `For food, heating, transport and everything else. Take-home pay is for a single person without children, ${how}${but}.`,
     secondTaxed: "A second pay is taxed on its own.",
     costIs: (usa: boolean) => `The cost of the home is ${usa ? "property tax, insurance and upkeep" : "upkeep only, 1% of the price a year"}, an estimate, unless you type your own.`,
@@ -1097,6 +1126,10 @@ export const en = {
       GBR: "The city’s rent: the average rent of a two-bedroom home. A typical first home is often bigger.",
       USA: "The city’s rent: the middle rent, bills included, that tenants now pay for a three-bedroom home.",
       CHE: "The city’s rent: typical for recent tenants.",
+      ESP: "The city’s rent: the middle rent declared on tax returns for existing and new flat leases (all contracts together, not only new lets).",
+      PRT: "The city’s rent: the middle rent per m² on new lease contracts over the past 12 months.",
+      CAN: "The city’s rent: the average rent of a two-bedroom apartment in the metro area (Ottawa includes Gatineau).",
+      AUT: "The city’s rent: the average net rent per m² across all rentals in Vienna, including municipal and co-op housing (excluding operating costs). Separate official rents for Graz and Linz are not published. Someone renting on the open market today usually pays more.",
     },
     sourcesTitle: "Every figure, its source and date",
     row: {
@@ -1105,6 +1138,7 @@ export const en = {
       rate: "Loan rate",
       lendersValue: (city: string) => `Lenders’ valuation in ${city}, inside the walls`,
       ownersValue: (city: string) => `Home value in and around ${city}, as owners estimate it`,
+      appraisedValue: (city: string) => `Appraised home value in ${city}`,
       pay: (who: string) => `Typical pay: ${who}`,
       cityPay: (city: string) => `Middle full-time pay in ${city}, all ages`,
       studentLoan: (plan: string) => `${plan} student loan repayment`,
@@ -1131,6 +1165,8 @@ export const en = {
       times: (n: string) => `${n} times`,
     },
     /** The bank rules and buying costs the sums use, named as a person would. */
+    /** Where a country's fixed buying fee is not legal work. */
+    rulesFor: { PRT: { buying_fees: "Deed and land registry fee, one-stop service" }, SWE: { buying_fees: "Housing association transfer and pledge fees" }, CAN: { buying_fees: "Legal, title insurance and closing costs" } } as Partial<Record<string, Record<string, string>>>,
     rules: {
       buying_cost_share: "Taxes and fees when buying, of the price", starter_price_limit: "Buyers under 35 pay no transfer tax on a first home up to",
       max_payment_share_net: "Most the loan may take of take-home pay", max_payment_share_gross: "Most the home may take of pay before tax",
@@ -1140,6 +1176,10 @@ export const en = {
       agent_share: "Agent, of the price", closing_cost_share: "Fees when buying, of the price", stamp_duty_registration_share: "Stamp duty and registration, of the price",
       max_loan_share_upto_30l: "Largest loan up to ₹30 lakh, of the price", max_loan_share_30l_75l: "Largest loan of ₹30 to 75 lakh, of the price", max_loan_share_over_75l: "Largest loan above ₹75 lakh, of the price",
       price_rent_growth: "Yearly rise in prices and rents", savings_return: "Yearly return on savings", selling_cost_share: "Cost of selling, of the price",
+      stamp_duty_share: "Acquisition stamp duty, of the price", registry_share: "Land registry fee, of the price",
+      mortgage_lien_share: "Mortgage lien registration fee, of the loan", notary_share: "Notary and contract fee, of the price",
+     
+      max_loan_years_upto_35: "Longest loan term (age 35 or under)", max_loan_years_over_35: "Longest loan term (over age 35)",
     },
     undated: "no date on the official page",
     dateNote: "The date on a bank rule is when we last checked it. The wording and source of each rule are under “Bank rules and buying costs” at the foot of this page.",
@@ -1228,7 +1268,7 @@ export const enPages = {
     same: { label: "About the same", text: "On the rent and home charts: changed by about 1% or less. The small bars there show the exact direction." },
     canIBuy: (pending: boolean) => ({
       label: "Can I buy?",
-      text: `The loan is the price plus taxes and fees, minus your savings, once the deposit is saved. The price and the loan rate are assumed to stay the same while you save. Take-home pay is for a single person without children: worked out from the tax bands in the UK and India, and read between pay levels worked from each country’s tax rules in Germany, the United States and Switzerland. Taxes on buying in England and Scotland are for a first-time buyer; Wales has no discount for one. Scottish pay is taxed with Scotland’s bands. A UK student loan is taken off only if you pick one. In Switzerland the loan must fall to two thirds of the price within 15 years; the rest can stay. US property tax and insurance are what owners in each city’s area typically paid in 2025. US home prices are the middle value owners give for their own home, city with suburbs (2025). German prices are average sale prices from official valuation boards. ${pending ? "India’s city home prices are still being built: the National Housing Bank (NHB) has to confirm that we may show its official figures. Until then you type the price; state stamp duty and registration are added, some of them estimates." : "Indian city prices are National Housing Bank (NHB) lenders’ valuations per square foot inside the walls; state stamp duty and registration are added, some of them estimates."} Dutch, French and Irish city prices come from their statistics offices and France’s open register of home sales. Where no open official city price exists, you type the price; pay, tax and, except in Japan, the loan rate are still that country’s own, while the lending limits and buying costs are our own assumption, marked as such.`,
+      text: `The loan is the price plus taxes and fees, minus your savings, once the deposit is saved. The price and the loan rate are assumed to stay the same while you save. Take-home pay is for a single person without children: worked out from the tax bands in the UK and India, and read between pay levels worked from each country’s tax rules in Germany, the United States, Switzerland, Spain, Portugal, Canada, Austria, Poland and Sweden. Taxes on buying in England and Scotland are for a first-time buyer; Wales has no discount for one. Scottish pay is taxed with Scotland’s bands. A UK student loan is taken off only if you pick one. In Switzerland the loan must fall to two thirds of the price within 15 years; the rest can stay. US property tax and insurance are what owners in each city’s area typically paid in 2025. US home prices are the middle value owners give for their own home, city with suburbs (2025). German prices are average sale prices from official valuation boards. ${pending ? "India’s city home prices are still being built: the National Housing Bank (NHB) has to confirm that we may show its official figures. Until then you type the price; state stamp duty and registration are added, some of them estimates." : "Indian city prices are National Housing Bank (NHB) lenders’ valuations per square foot inside the walls; state stamp duty and registration are added, some of them estimates."} City prices in Spain, Portugal, Canada, Austria, Poland and Sweden come from their statistics offices, Spain’s housing ministry and Poland’s central bank; Dutch, French and Irish ones from their statistics offices and France’s open register of home sales. Where no open official city price exists, you type the price; pay, tax and, except in Japan, the loan rate are still that country’s own, while the lending limits and buying costs are our own assumption, marked as such.`,
     }),
     rateUp: { label: "If the rate goes up", text: "What is still owed when the fixed years end, paid off over the years that remain, at a rate two points higher. It is a test, not a forecast." },
     rentOrBuy: { label: "Rent or buy", text: "Left out: income tax on either side, house-management fees and moving costs. The rise in prices and the return on savings are assumptions, not forecasts; a small change moves the answer by years." },
@@ -1596,6 +1636,72 @@ export const enPages = {
     "Dutch transfer tax (Wet op belastingen van rechtsverkeer, art. 14): 2% on a home the buyer will live in",
     "Dutch transfer tax, starters' exemption 2026 (art. 15, first paragraph, under p): a buyer under 35 pays none on a first home worth up to €555,000",
     "employees aged 25 to 34, mean monthly salary at full time, times 12",
+    "Act on Tax on Civil Law Transactions (art. 7): 2% transfer tax on secondary-market purchases. First-time buyers are exempt under art. 9 pkt 17 since 31 August 2023; primary-market purchases carry VAT instead",
+    "Andalusia property transfer tax on resale homes: 7% (reduced 3.5% exists for qualifying under-35 buyers up to price caps)",
+    "Assumption: prices and rents rise with the Bank of Canada's 2% inflation-control target midpoint",
+    "Assumption: prices and rents rise with the National Bank of Poland's continuous inflation target (2.5%)",
+    "Assumption: prices and rents rise with the Riksbank inflation target of 2% a year",
+    "Assumption: prices and rents rise with the euro-area central bank inflation goal (2%)",
+    "Assumption: prices and rents rise with the euro-area inflation goal (2%)",
+    "Assumption: typical Austrian seller estate-agent commission (3% plus 20% VAT)",
+    "Assumption: typical Canadian seller brokerage commission and legal costs, about 5% of the price",
+    "Assumption: typical estate-agent fee paid by the seller in Poland (no statutory rate)",
+    "Assumption: typical estate-agent fee paid by the seller in Spain (about 3-5% plus VAT; no statutory rate)",
+    "Assumption: typical estate-agent fee paid by the seller when selling",
+    "Assumption: typical estate-agent fee paid by the seller when selling (no statutory rate)",
+    "Assumption: typical legal, title insurance and closing disbursements (about CAD 1,500)",
+    "Assumption: upkeep allowance of 1% of price a year (tenant-owned flats also pay a monthly association fee)",
+    "Austrian mortgages mix fixed and variable terms; the European Central Bank rate shown covers all fixation periods",
+    "Banco de España prudence guideline: monthly debt payments (mortgage plus other debts) should stay within 30-35% of net monthly income; no statutory cap applies",
+    "Banco de Portugal macroprudential guideline: average new-loan maturity convergence target of 30 years. Maximum allowed maturity is 40 years for borrowers aged 35 or under and 35 years for borrowers over 35 (Recommendation n. 1/2026)",
+    "Banco de Portugal, Macroprudential Recommendation n. 1/2026 (effective 1 August 2026): limit on debt payments lowered from 50% to 45% of net monthly income, with up to 10% of new lending volume per half-year permitted above the limit as documented exceptions",
+    "Banco de Portugal, Macroprudential Recommendation n. 1/2026: loans of at most 90% of the home's value for a main residence (80% for other purposes), measured on the lower of purchase price and bank valuation",
+    "Banco de Portugal, Macroprudential Recommendation n. 1/2026: maximum maturity of 35 years where the oldest borrower is over 35",
+    "Banco de Portugal, Macroprudential Recommendation n. 1/2026: maximum maturity of 40 years where the oldest borrower is aged 35 or under",
+    "Bank of Canada rate shown is for residential mortgages fixed for 5 years and over",
+    "Bizkaia (Basque Country) property transfer tax on residential homes: 4% (2.5% reduced rate exists for qualifying main homes/families)",
+    "Buyer's purchase-deed notary fee (Real Decreto 1426/1989), land registry fee (Real Decreto 1427/1989), paperwork agency and appraisal under Law 5/2019 (the bank pays the loan deed, its registry, paperwork agency and stamp duty); typically about 1.0-1.5% of the price",
+    "Canada Mortgage and Housing Corporation insured-mortgage limit: gross debt service (principal, interest at the qualifying rate, property tax, heating and 50% of condo fees) at most 39% of gross household income. We count only the loan payment at the test rate, so with property tax and heating the real limit is lower",
+    "Canada Mortgage and Housing Corporation insured-mortgage limit: total debt service (housing costs plus all other debts) at most 44% of gross household income",
+    "Casa Pronta one-stop deed service (Institute of Registries and Notary) statutory fee: EUR 700 for purchase plus mortgage registration (EUR 375 for purchase only), single property; does not include bank appraisal or mortgage arrangement fees",
+    "Catalonia property transfer tax on resale homes, by slices of the price: 10% up to EUR 600,000 (11% EUR 600,000-900,000, 12% EUR 900,000-1,500,000, 13% over EUR 1,500,000; reduced 5% exists for qualifying under-35 buyers)",
+    "Comunidad de Madrid property transfer tax on resale homes: 6% (a 10% rebate on tax applies for main homes up to EUR 250,000, not modelled)",
+    "Comunitat Valenciana property transfer tax on resale homes: 9% from 1 June 2026 (Law 5/2025; 11% over EUR 1,000,000; reduced 6% exists for qualifying under-35 buyers)",
+    "Equivalent linear term at the statutory 2% annual amortisation above 70% of the home's value (no statutory final maturity; amortisation drops to 1% between 50% and 70% and to 0% at or below 50%)",
+    "Austrian Financial Market Authority, Circular 02/2025 on home lending: supervisory maximum maturity benchmark of 35 years",
+    "Austrian Financial Market Authority, Circular 02/2025 on home lending (26 June 2025, after the binding home-lending regulation expired on 30 June 2025): non-binding supervisory benchmark of 40% debt-service-to-net-income (including 13th/14th salaries); banks may deviate with documented credit assessment",
+    "Federal insured-mortgage purchase price cap (raised from CAD 1.0M to CAD 1.5M effective Dec 15, 2024)",
+    "Court Fees Act (Gerichtsgebührengesetz), tariff item 9 lit. b Z 1: 1.1% land-register ownership entry fee (temporary main-home exemption expired 30 June 2026); a 1.2% lien fee also applies on any mortgage registered",
+    "Court Fees Act (Gerichtsgebührengesetz), tariff item 9 lit. b Z 4: 1.2% land-register mortgage lien fee on the registered lien amount (temporary main-home exemption expired 30 June 2026)",
+    "Real Estate Transfer Tax Act 1987 (Grunderwerbsteuergesetz) s.7: standard real estate transfer tax of 3.5% of the purchase price",
+    "National Statistics Institute, mortgage statistics (2025-2026): about 63-64% of new residential mortgages are fixed-rate for the full term; the European Central Bank rate shown covers all fixations",
+    "National Statistics Institute, mortgage statistics (2025-2026): average term of newly originated residential mortgages is about 25 years (up to 30 years standard maximum)",
+    "Immobilienmaklerverordnung maximum buyer commission above EUR 48,448.52: 3% plus 20% VAT = 3.6% (when an agent is involved)",
+    "Stamp duty (Imposto do Selo, General Stamp Duty Table item 1.1): 0.8% on acquisition price (or the property's tax value if higher). Exempt up to EUR 330,539 for eligible first-home buyers aged 35 or under under the young buyers' relief (IMT Jovem; Decreto-Lei n. 48-A/2024, Lei n. 73-A/2025). Separate 0.6% stamp duty on mortgage principal (>5 yr) is not included in the acquisition share",
+    "In Spain the seller normally pays the estate-agent commission on resale homes; no statutory fee is imposed on buyers",
+    "Polish Financial Supervision Authority, Recommendation S (7.2): recommended repayment term and mandatory creditworthiness-test cap of 25 years (contracts may run up to 35 years, but affordability must still pass on a 25-year schedule)",
+    "Polish Financial Supervision Authority, Recommendation S (Resolution 242/2023): loans standardly capped at 80% of the home's value (20% deposit); 90% (10% deposit) allowed only with additional collateral or insurance for the portion above 80%",
+    "Polish Financial Supervision Authority, Recommendation S: prudential guideline on debt payments against income, typically 40-50% of net income tested with an interest-rate stress buffer; we use 40% conservatively",
+    "Lag (2026:226) om begränsning av bostadskrediter § 4 (in force 1 April 2026): loans for buying a home may cover at most 90% of market value (raised from 85%; top-ups capped at 80% under § 5)",
+    "Lag (2026:226) § 7: loans above 70% of market value must be repaid by at least 2% a year (1% between 50% and 70%); the former extra 1% debt-to-income surcharge above 4.5 times gross pay was repealed on 1 April 2026",
+    "Lantmäteriet lagfart stamp duty for freehold houses (småhus) only: 1.5% of price (or tax value if higher) plus 825 SEK fee; does not apply to tenant-owned flats",
+    "Lantmäteriet pantbrev stamp duty for new mortgage deeds on freehold houses (småhus) only: 2.0% of new deed amount plus 375 SEK fee; does not apply to tenant-owned flats",
+    "Maximum notary tariff under Ministry of Justice Regulation of 28 June 2004 (Dz.U. 2024 poz. 1566): PLN 1,010 + 0.4% above PLN 60,000 (up to PLN 1,000,000) plus 23% VAT and court registration fees (~0.5% typical estimate)",
+    "Minimum insured down payment on the first CAD 500,000 of the purchase price (Canada Mortgage and Housing Corporation and federal rules)",
+    "Minimum insured down payment on the portion from CAD 500,000 to CAD 1,500,000 (effective Dec 15, 2024)",
+    "Most Swedish home loans carry a 3-month variable rate; the European Central Bank series shown covers all fixation periods",
+    "Office of the Superintendent of Financial Institutions, Guideline B-20 minimum qualifying rate (stress test): 2 percentage points added to the contract rate when contract rate + 2% exceeds 5.25%",
+    "Office of the Superintendent of Financial Institutions, Guideline B-20 minimum qualifying rate (stress test): the greater of the mortgage contract rate plus 2% or the 5.25% floor",
+    "Our assumption: no statutory payment-to-income cap exists in Sweden; banks run a stressed disposable-income test (kvar-att-leva-på). 40% of take-home pay is used as an estimate",
+    "Polish mortgages are variable or periodically fixed (typically 5 years); the European Central Bank rate shown covers all fixation periods",
+    "Portuguese mortgages are predominantly variable or mixed-rate; the European Central Bank rate shown covers all fixation periods",
+    "Real Decreto 716/2009 (implementing Law 2/1981): eligible covered-bond residential mortgages generally lend up to 80% of appraised value, so buyers typically bring a 20% deposit plus buying costs",
+    "Standard 25-year amortization for uninsured/conventional loans; 30 years is available for first-time buyers and new builds on insured mortgages since Dec 15, 2024",
+    "Standard uninsured conventional mortgage down payment of 20%. With mortgage insurance from the Canada Mortgage and Housing Corporation (homes up to CAD 1.5M since Dec 15, 2024): 5% on the first CAD 500,000 and 10% on CAD 500,000 to 1,500,000",
+    "Typical buyer assumption: 20% own funds plus buying costs. Circular 02/2025 of the Austrian Financial Market Authority sets a benchmark of loans up to 90% of the home's value (10% minimum own funds plus buying costs), and Austrian banks commonly ask for 20%",
+    "Typical lawyer/notary contract drafting and escrow fee, about 1.5-2.0% of the price plus 20% VAT; we use 2.0%",
+    "Typical tenant-owned flat (bostadsrätt) association fees in 2026: transfer fee 2.5% of price base amount (1,480 SEK) plus pledge fee 1.0% (592 SEK). No lagfart or pantbrev stamp duty applies to tenant-owned flats",
+    "all-ages full-time equivalent average annual wage, gross",
   ] as const),
 };
 

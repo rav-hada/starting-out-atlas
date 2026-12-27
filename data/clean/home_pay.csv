@@ -1,7 +1,19 @@
 iso3,city,date,age,value,unit,who,source_id,provisional
-AUT,,2025,all,63054,eur_per_year,"average full-time wage, all ages",oecd_taxing_wages,0
+AUT,,2019,all,44531,eur_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+AUT,,2020,all,45154,eur_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+AUT,,2021,all,46905,eur_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+AUT,,2022,all,49246,eur_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+AUT,,2023,all,52801,eur_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+AUT,,2024,all,56745,eur_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+AUT,,2025,all,58754,eur_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
 BRA,,2026-Q3,25-39,43308,brl_per_year,"people aged 25 to 39 with work, average usual monthly earnings from the main job, times 12",ibge_sidra_5437,0
-CAN,,2025,all,92401,cad_per_year,"average full-time wage, all ages",oecd_taxing_wages,0
+CAN,,2019,all,69463,cad_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+CAN,,2020,all,72218,cad_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+CAN,,2021,all,74718,cad_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+CAN,,2022,all,77826,cad_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+CAN,,2023,all,80399,cad_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+CAN,,2024,all,83486,cad_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+CAN,,2025,all,85588,cad_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
 CHE,,2018,under 30,61896,chf_per_year,"employees aged up to 29, median gross monthly pay at full time, times 12",bfs_lse,0
 CHE,,2020,under 30,63036,chf_per_year,"employees aged up to 29, median gross monthly pay at full time, times 12",bfs_lse,0
 CHE,,2022,under 30,64788,chf_per_year,"employees aged up to 29, median gross monthly pay at full time, times 12",bfs_lse,0
@@ -99,8 +111,20 @@ NLD,,2021,25-34,34200,eur_per_year,"people aged 25 to 34 with a wage, part-time 
 NLD,,2022,25-34,36500,eur_per_year,"people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage",cbs_income,0
 NLD,,2023,25-34,39200,eur_per_year,"people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage",cbs_income,0
 NLD,,2024,25-34,41900,eur_per_year,"people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage",cbs_income,1
-POL,,2025,all,105738,pln_per_year,"average full-time wage, all ages",oecd_taxing_wages,0
-PRT,,2025,all,24254,eur_per_year,"average full-time wage, all ages",oecd_taxing_wages,0
+POL,,2019,all,58603,pln_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+POL,,2020,all,61445,pln_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+POL,,2021,all,64488,pln_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+POL,,2022,all,72433,pln_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+POL,,2023,all,82775,pln_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+POL,,2024,all,93228,pln_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+POL,,2025,all,101248,pln_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+PRT,,2019,all,18438,eur_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+PRT,,2020,all,18766,eur_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+PRT,,2021,all,19767,eur_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+PRT,,2022,all,21066,eur_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+PRT,,2023,all,23109,eur_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+PRT,,2024,all,24749,eur_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
+PRT,,2025,all,25826,eur_per_year,"all-ages full-time equivalent average annual wage, gross",oecd_wages,0
 SWE,,2019,25-34,379200,sek_per_year,"employees aged 25 to 34, mean monthly salary at full time, times 12",scb_salary,0
 SWE,,2020,25-34,388800,sek_per_year,"employees aged 25 to 34, mean monthly salary at full time, times 12",scb_salary,0
 SWE,,2021,25-34,398400,sek_per_year,"employees aged 25 to 34, mean monthly salary at full time, times 12",scb_salary,0

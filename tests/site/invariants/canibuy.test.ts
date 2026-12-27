@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { pageLang } from "../../../src/i18n/server";
 import { loadHome } from "../../../src/lib/data";
+import reviewed from "../../../data/manual/reviewed_data_faults.json" with { type: "json" };
 import * as home from "../../../src/lib/home";
 
 import { LANGS } from "./charts";
@@ -60,7 +61,8 @@ describe.each(data.countries)("$iso3", (c) => {
           // India's cess sits on top of the marginal relief, so just above the free limit or a surcharge line 1 more earned costs up to 1.04.
           const slack = c.iso3 === "IND" ? 0.04 * (top / 1200) + 0.01 : 0.01;
           if (!(got >= 0 && got <= pay + 1e-6)) faults.push(`${city.name} pay ${pay}: net ${got}`);
-          if (got < before - slack) faults.push(`${city.name} ${plan} pay ${pay}: net falls ${before} -> ${got}`);
+          const cliff = reviewed.tax_cliffs.some((e) => e.iso3 === c.iso3 && e.lower_gross >= (pay - top / 1200) * 12 && e.lower_gross < pay * 12);
+          if (got < before - slack && !cliff) faults.push(`${city.name} ${plan} pay ${pay}: net falls ${before} -> ${got}`);
           before = got;
         }
       }

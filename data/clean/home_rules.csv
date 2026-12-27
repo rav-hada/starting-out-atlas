@@ -1,12 +1,15 @@
 iso3,rule,region,value,unit,estimate,source
-AUT,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
-AUT,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
-AUT,fix_years,,5,years,1,"Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
-AUT,loan_years,,25,years,1,"Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
-AUT,max_payment_share_net,,35,percent,1,"Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
-AUT,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
-AUT,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
-AUT,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+AUT,agent_share,,3.6,percent,1,"Immobilienmaklerverordnung maximum buyer commission above EUR 48,448.52: 3% plus 20% VAT = 3.6% (when an agent is involved)"
+AUT,deposit_share,,20,percent,1,"Typical buyer assumption: 20% own funds plus buying costs. Circular 02/2025 of the Austrian Financial Market Authority sets a benchmark of loans up to 90% of the home's value (10% minimum own funds plus buying costs), and Austrian banks commonly ask for 20%"
+AUT,fix_years,,0,years,1,Austrian mortgages mix fixed and variable terms; the European Central Bank rate shown covers all fixation periods
+AUT,land_tax_share,,3.5,percent,0,Real Estate Transfer Tax Act 1987 (Grunderwerbsteuergesetz) s.7: standard real estate transfer tax of 3.5% of the purchase price
+AUT,loan_years,,35,years,1,"Austrian Financial Market Authority, Circular 02/2025 on home lending: supervisory maximum maturity benchmark of 35 years"
+AUT,max_payment_share_net,,40,percent,1,"Austrian Financial Market Authority, Circular 02/2025 on home lending (26 June 2025, after the binding home-lending regulation expired on 30 June 2025): non-binding supervisory benchmark of 40% debt-service-to-net-income (including 13th/14th salaries); banks may deviate with documented credit assessment"
+AUT,mortgage_lien_share,,1.2,percent,0,"Court Fees Act (Gerichtsgebührengesetz), tariff item 9 lit. b Z 4: 1.2% land-register mortgage lien fee on the registered lien amount (temporary main-home exemption expired 30 June 2026)"
+AUT,notary_share,,2.0,percent,1,"Typical lawyer/notary contract drafting and escrow fee, about 1.5-2.0% of the price plus 20% VAT; we use 2.0%"
+AUT,price_rent_growth,,2,percent,1,Assumption: prices and rents rise with the euro-area central bank inflation goal (2%)
+AUT,registry_share,,1.1,percent,0,"Court Fees Act (Gerichtsgebührengesetz), tariff item 9 lit. b Z 1: 1.1% land-register ownership entry fee (temporary main-home exemption expired 30 June 2026); a 1.2% lien fee also applies on any mortgage registered"
+AUT,selling_cost_share,,3.6,percent,1,Assumption: typical Austrian seller estate-agent commission (3% plus 20% VAT)
 AUT,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
 BRA,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
 BRA,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
@@ -17,14 +20,19 @@ BRA,price_rent_growth,,3,percent,1,"Assumption: prices and rents rise with the c
 BRA,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
 BRA,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
 BRA,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
-CAN,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
-CAN,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
-CAN,fix_years,,5,years,1,"Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
-CAN,loan_years,,25,years,1,"Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
-CAN,max_payment_share_net,,35,percent,1,"Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
-CAN,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
-CAN,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
-CAN,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+CAN,buying_fees,,1500,cad,1,"Assumption: typical legal, title insurance and closing disbursements (about CAD 1,500)"
+CAN,deposit_share,,20,percent,1,"Standard uninsured conventional mortgage down payment of 20%. With mortgage insurance from the Canada Mortgage and Housing Corporation (homes up to CAD 1.5M since Dec 15, 2024): 5% on the first CAD 500,000 and 10% on CAD 500,000 to 1,500,000"
+CAN,fix_years,,5,years,0,Bank of Canada rate shown is for residential mortgages fixed for 5 years and over
+CAN,insured_price_cap,,1500000,cad,0,"Federal insured-mortgage purchase price cap (raised from CAD 1.0M to CAD 1.5M effective Dec 15, 2024)"
+CAN,loan_years,,25,years,1,"Standard 25-year amortization for uninsured/conventional loans; 30 years is available for first-time buyers and new builds on insured mortgages since Dec 15, 2024"
+CAN,max_debt_share_gross,,44,percent,0,Canada Mortgage and Housing Corporation insured-mortgage limit: total debt service (housing costs plus all other debts) at most 44% of gross household income
+CAN,max_payment_share_gross,,39,percent,0,"Canada Mortgage and Housing Corporation insured-mortgage limit: gross debt service (principal, interest at the qualifying rate, property tax, heating and 50% of condo fees) at most 39% of gross household income. We count only the loan payment at the test rate, so with property tax and heating the real limit is lower"
+CAN,min_deposit_low_tier_share,,5,percent,0,"Minimum insured down payment on the first CAD 500,000 of the purchase price (Canada Mortgage and Housing Corporation and federal rules)"
+CAN,min_deposit_mid_tier_share,,10,percent,0,"Minimum insured down payment on the portion from CAD 500,000 to CAD 1,500,000 (effective Dec 15, 2024)"
+CAN,price_rent_growth,,2,percent,1,Assumption: prices and rents rise with the Bank of Canada's 2% inflation-control target midpoint
+CAN,selling_cost_share,,5,percent,1,"Assumption: typical Canadian seller brokerage commission and legal costs, about 5% of the price"
+CAN,test_rate,,5.25,percent,0,"Office of the Superintendent of Financial Institutions, Guideline B-20 minimum qualifying rate (stress test): the greater of the mortgage contract rate plus 2% or the 5.25% floor"
+CAN,test_rate_buffer,,2.0,percent,0,"Office of the Superintendent of Financial Institutions, Guideline B-20 minimum qualifying rate (stress test): 2 percentage points added to the contract rate when contract rate + 2% exceeds 5.25%"
 CAN,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
 CHE,deposit_share,,20,percent,1,"Typical Swiss bank expectation: own funds of 20% of the price, as banks lend up to 80%"
 CHE,fix_years,,10,years,0,The rate shown is for a mortgage fixed for 10 years
@@ -74,14 +82,19 @@ DEU,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the c
 DEU,selling_cost_share,,3.57,percent,1,Assumption: the seller pays the same agent fee as the buyer
 DEU,stretched_payment_share_net,,40,percent,1,Our assumption: above 40% of take-home pay is too much. No law sets a limit; the regulator BaFin (notice 12/2026) counts 41% of new loans above 40% of income
 DEU,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
-ESP,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
-ESP,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
-ESP,fix_years,,5,years,1,"Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
-ESP,loan_years,,25,years,1,"Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
-ESP,max_payment_share_net,,35,percent,1,"Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
-ESP,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
-ESP,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
-ESP,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+ESP,agent_share,,0.0,percent,1,In Spain the seller normally pays the estate-agent commission on resale homes; no statutory fee is imposed on buyers
+ESP,deposit_share,,20,percent,1,"Real Decreto 716/2009 (implementing Law 2/1981): eligible covered-bond residential mortgages generally lend up to 80% of appraised value, so buyers typically bring a 20% deposit plus buying costs"
+ESP,fix_years,,25,years,1,"National Statistics Institute, mortgage statistics (2025-2026): about 63-64% of new residential mortgages are fixed-rate for the full term; the European Central Bank rate shown covers all fixations"
+ESP,land_tax_share,AN,7.0,percent,0,Andalusia property transfer tax on resale homes: 7% (reduced 3.5% exists for qualifying under-35 buyers up to price caps)
+ESP,land_tax_share,CT,10.0,percent,0,"Catalonia property transfer tax on resale homes, by slices of the price: 10% up to EUR 600,000 (11% EUR 600,000-900,000, 12% EUR 900,000-1,500,000, 13% over EUR 1,500,000; reduced 5% exists for qualifying under-35 buyers)"
+ESP,land_tax_share,MD,6.0,percent,0,"Comunidad de Madrid property transfer tax on resale homes: 6% (a 10% rebate on tax applies for main homes up to EUR 250,000, not modelled)"
+ESP,land_tax_share,PV,4.0,percent,0,Bizkaia (Basque Country) property transfer tax on residential homes: 4% (2.5% reduced rate exists for qualifying main homes/families)
+ESP,land_tax_share,VC,9.0,percent,0,"Comunitat Valenciana property transfer tax on resale homes: 9% from 1 June 2026 (Law 5/2025; 11% over EUR 1,000,000; reduced 6% exists for qualifying under-35 buyers)"
+ESP,loan_years,,25,years,1,"National Statistics Institute, mortgage statistics (2025-2026): average term of newly originated residential mortgages is about 25 years (up to 30 years standard maximum)"
+ESP,max_payment_share_net,,35,percent,1,Banco de España prudence guideline: monthly debt payments (mortgage plus other debts) should stay within 30-35% of net monthly income; no statutory cap applies
+ESP,notary_registry_share,,1.5,percent,1,"Buyer's purchase-deed notary fee (Real Decreto 1426/1989), land registry fee (Real Decreto 1427/1989), paperwork agency and appraisal under Law 5/2019 (the bank pays the loan deed, its registry, paperwork agency and stamp duty); typically about 1.0-1.5% of the price"
+ESP,price_rent_growth,,2,percent,1,Assumption: prices and rents rise with the euro-area inflation goal (2%)
+ESP,selling_cost_share,,3.5,percent,1,Assumption: typical estate-agent fee paid by the seller in Spain (about 3-5% plus VAT; no statutory rate)
 ESP,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
 FRA,buying_cost_share,,7.5,percent,1,Notaires de France: buying an older home costs about 7% to 8% of the price in transfer taxes and notary fees (about 2% to 3% for a new home)
 FRA,deposit_share,,10,percent,1,"Our assumption: French banks usually ask for about 10% of the price as own funds, enough to pay the notary fees"
@@ -151,33 +164,37 @@ NLD,selling_cost_share,,1.5,percent,1,Our assumption: agent fees of about 1.5% o
 NLD,starter_price_limit,,555000,eur,0,"Dutch transfer tax, starters' exemption 2026 (art. 15, first paragraph, under p): a buyer under 35 pays none on a first home worth up to €555,000"
 NLD,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
 NLD,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
-POL,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
-POL,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
-POL,fix_years,,5,years,1,"Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
-POL,loan_years,,25,years,1,"Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
-POL,max_payment_share_net,,35,percent,1,"Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
-POL,price_rent_growth,,2.5,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
-POL,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
-POL,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+POL,deposit_share,,20,percent,0,"Polish Financial Supervision Authority, Recommendation S (Resolution 242/2023): loans standardly capped at 80% of the home's value (20% deposit); 90% (10% deposit) allowed only with additional collateral or insurance for the portion above 80%"
+POL,fix_years,,0,years,1,Polish mortgages are variable or periodically fixed (typically 5 years); the European Central Bank rate shown covers all fixation periods
+POL,land_tax_share,,2.0,percent,0,Act on Tax on Civil Law Transactions (art. 7): 2% transfer tax on secondary-market purchases. First-time buyers are exempt under art. 9 pkt 17 since 31 August 2023; primary-market purchases carry VAT instead
+POL,loan_years,,25,years,0,"Polish Financial Supervision Authority, Recommendation S (7.2): recommended repayment term and mandatory creditworthiness-test cap of 25 years (contracts may run up to 35 years, but affordability must still pass on a 25-year schedule)"
+POL,max_payment_share_net,,40,percent,1,"Polish Financial Supervision Authority, Recommendation S: prudential guideline on debt payments against income, typically 40-50% of net income tested with an interest-rate stress buffer; we use 40% conservatively"
+POL,notary_registry_share,,0.5,percent,1,"Maximum notary tariff under Ministry of Justice Regulation of 28 June 2004 (Dz.U. 2024 poz. 1566): PLN 1,010 + 0.4% above PLN 60,000 (up to PLN 1,000,000) plus 23% VAT and court registration fees (~0.5% typical estimate)"
+POL,price_rent_growth,,2.5,percent,1,Assumption: prices and rents rise with the National Bank of Poland's continuous inflation target (2.5%)
+POL,selling_cost_share,,2.5,percent,1,Assumption: typical estate-agent fee paid by the seller in Poland (no statutory rate)
 POL,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
-PRT,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
-PRT,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
-PRT,fix_years,,5,years,1,"Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
-PRT,loan_years,,25,years,1,"Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
-PRT,max_payment_share_net,,35,percent,1,"Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
-PRT,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
-PRT,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
-PRT,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+PRT,buying_fees,,700,eur,0,"Casa Pronta one-stop deed service (Institute of Registries and Notary) statutory fee: EUR 700 for purchase plus mortgage registration (EUR 375 for purchase only), single property; does not include bank appraisal or mortgage arrangement fees"
+PRT,deposit_share,,10,percent,0,"Banco de Portugal, Macroprudential Recommendation n. 1/2026: loans of at most 90% of the home's value for a main residence (80% for other purposes), measured on the lower of purchase price and bank valuation"
+PRT,fix_years,,0,years,1,Portuguese mortgages are predominantly variable or mixed-rate; the European Central Bank rate shown covers all fixation periods
+PRT,loan_years,,30,years,1,Banco de Portugal macroprudential guideline: average new-loan maturity convergence target of 30 years. Maximum allowed maturity is 40 years for borrowers aged 35 or under and 35 years for borrowers over 35 (Recommendation n. 1/2026)
+PRT,max_loan_years_over_35,,35,years,0,"Banco de Portugal, Macroprudential Recommendation n. 1/2026: maximum maturity of 35 years where the oldest borrower is over 35"
+PRT,max_loan_years_upto_35,,40,years,0,"Banco de Portugal, Macroprudential Recommendation n. 1/2026: maximum maturity of 40 years where the oldest borrower is aged 35 or under"
+PRT,max_payment_share_net,,45,percent,0,"Banco de Portugal, Macroprudential Recommendation n. 1/2026 (effective 1 August 2026): limit on debt payments lowered from 50% to 45% of net monthly income, with up to 10% of new lending volume per half-year permitted above the limit as documented exceptions"
+PRT,price_rent_growth,,2,percent,1,Assumption: prices and rents rise with the euro-area central bank inflation goal (2%)
+PRT,selling_cost_share,,5,percent,1,Assumption: typical estate-agent fee paid by the seller when selling (no statutory rate)
+PRT,stamp_duty_share,,0.8,percent,0,"Stamp duty (Imposto do Selo, General Stamp Duty Table item 1.1): 0.8% on acquisition price (or the property's tax value if higher). Exempt up to EUR 330,539 for eligible first-home buyers aged 35 or under under the young buyers' relief (IMT Jovem; Decreto-Lei n. 48-A/2024, Lei n. 73-A/2025). Separate 0.6% stamp duty on mortgage principal (>5 yr) is not included in the acquisition share"
 PRT,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
-SWE,buying_cost_share,,5,percent,1,"Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
-SWE,deposit_share,,20,percent,1,"Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
-SWE,fix_years,,5,years,1,"Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
-SWE,loan_years,,25,years,1,"Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
-SWE,max_payment_share_net,,35,percent,1,"Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
-SWE,price_rent_growth,,2,percent,1,"Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
-SWE,selling_cost_share,,3,percent,1,Assumption: agent and legal fees of about 3% of the price when selling
-SWE,stretched_payment_share_net,,40,percent,1,"Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
-SWE,upkeep_share,,1,percent,1,Assumption: upkeep costs 1% of the price a year
+SWE,buying_fees,,2072,sek,1,"Typical tenant-owned flat (bostadsrätt) association fees in 2026: transfer fee 2.5% of price base amount (1,480 SEK) plus pledge fee 1.0% (592 SEK). No lagfart or pantbrev stamp duty applies to tenant-owned flats"
+SWE,deposit_share,,10,percent,0,Lag (2026:226) om begränsning av bostadskrediter § 4 (in force 1 April 2026): loans for buying a home may cover at most 90% of market value (raised from 85%; top-ups capped at 80% under § 5)
+SWE,fix_years,,0,years,1,Most Swedish home loans carry a 3-month variable rate; the European Central Bank series shown covers all fixation periods
+SWE,house_land_tax_share,,1.5,percent,0,Lantmäteriet lagfart stamp duty for freehold houses (småhus) only: 1.5% of price (or tax value if higher) plus 825 SEK fee; does not apply to tenant-owned flats
+SWE,house_mortgage_deed_share,,2.0,percent,0,Lantmäteriet pantbrev stamp duty for new mortgage deeds on freehold houses (småhus) only: 2.0% of new deed amount plus 375 SEK fee; does not apply to tenant-owned flats
+SWE,initial_repayment_share,,2,percent,0,Lag (2026:226) § 7: loans above 70% of market value must be repaid by at least 2% a year (1% between 50% and 70%); the former extra 1% debt-to-income surcharge above 4.5 times gross pay was repealed on 1 April 2026
+SWE,loan_years,,50,years,1,Equivalent linear term at the statutory 2% annual amortisation above 70% of the home's value (no statutory final maturity; amortisation drops to 1% between 50% and 70% and to 0% at or below 50%)
+SWE,max_payment_share_net,,40,percent,1,Our assumption: no statutory payment-to-income cap exists in Sweden; banks run a stressed disposable-income test (kvar-att-leva-på). 40% of take-home pay is used as an estimate
+SWE,price_rent_growth,,2,percent,1,Assumption: prices and rents rise with the Riksbank inflation target of 2% a year
+SWE,selling_cost_share,,2.0,percent,1,Assumption: typical estate-agent fee paid by the seller when selling
+SWE,upkeep_share,,1,percent,1,Assumption: upkeep allowance of 1% of price a year (tenant-owned flats also pay a monthly association fee)
 USA,closing_cost_share,,3,percent,1,US consumer regulator CFPB: closing costs are usually 2-5% of the price; we use 3%
 USA,deposit_share,,20,percent,1,"US consumer regulator CFPB: with 20% down, a conventional loan needs no private mortgage insurance"
 USA,fix_years,,30,years,1,The rate of the 30-year fixed mortgage never changes

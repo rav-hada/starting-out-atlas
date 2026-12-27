@@ -345,6 +345,12 @@ export const de: Dictionary = {
     uk_national_insurance: "GOV.UK", uk_stamp_duty: "GOV.UK", wales_ltt: "Walisische Regierung", scotland_lbtt: "Schottische Regierung", ons_pipr: "Britisches Statistikamt", india_income_tax: "Indiens Steuerbehörde", 
     census_acs_homes: "US Census Bureau", mhlw_openings: "Japans Arbeitsministerium", estat_bsws: "Japans Arbeitsministerium", census_hvs: "US Census Bureau", deutschlandatlas_rents: "Deutschlandatlas", nrw_boards: "Gutachterausschüsse Nordrhein-Westfalen", hamburg_board: "Gutachterausschuss Hamburg", brandenburg_board: "Gutachterausschüsse Brandenburg", luebeck_board: "Gutachterausschuss Lübeck", mospi_plfs_cities: "Indiens Statistikamt",
     bls_cps_earnings: "US-Arbeitsstatistikamt", ons_ashe6: "Britisches Statistikamt", ons_ashe8: "Britisches Statistikamt", ba_entgelt: "Bundesagentur für Arbeit", bfs_lse: "Schweizer Bundesamt für Statistik", cbs_income: "Statistikamt der Niederlande", scb_salary: "Statistikamt Schwedens", ine_eaes: "Spaniens Statistikamt", fhfa_nmdb: "US-Wohnungsfinanzaufsicht (FHFA)", bcb_sgs: "Zentralbank Brasiliens", pboc_mpr: "Chinesische Volksbank", de_tax_law_2026: "Deutsches Steuerrecht", us_tax_2026: "US-Steuerbehörden", estv_tax_calculator: "Eidgenössische Steuerverwaltung", scottish_income_tax: "GOV.UK", uk_student_loans: "GOV.UK", ecb_deposit_rates: "Europäische Zentralbank", boe_deposit_rates: "Bank of England", snb_deposit_rates: "Schweizerische Nationalbank", rbi_deposit_rates: "Reserve Bank of India", fdic_national_rates: "US-Einlagensicherung (FDIC)", bmf_fund_example: "Bundesfinanzministerium", fca_projection_rate: "Britische Finanzaufsicht", philadelphia_fed_spf: "Notenbank von Philadelphia", estv_return_estimate: "Eidgenössische Steuerverwaltung", epfo_interest_rate: "Indische Regierung", india_stamp_duty: "Registerämter der indischen Bundesstaaten", statat_vpi: "Statistik Austria", gus_cpi: "Statistikamt Polens", mospi_plfs: "Indiens Statistikamt",
+    mivau_valor_tasado: "Spaniens Wohnungsministerium", mivau_serpavi: "Spaniens Wohnungsministerium", es_tax_law_2026: "Spanisches Steuerrecht", ecb_deposit_rates_es: "Europäische Zentralbank", esma_costs_perf_2025: "Europäische Wertpapieraufsicht",
+    ine_prt_sales: "Statistikamt Portugals", ine_prt_rents: "Statistikamt Portugals", pt_tax_law_2026: "Portugiesisches Steuerrecht", pt_cimt_2026: "Portugiesisches Steuerrecht", on_ltt: "Finanzministerium von Ontario", toronto_mltt: "Stadt Toronto", bc_ptt: "Regierung von British Columbia", montreal_mutation: "Stadt Montreal", ab_land_titles: "Regierung von Alberta", ecb_deposit_rates_prt: "Europäische Zentralbank",
+    statcan_census_homes: "Statistikamt Kanadas", statcan_cmhc_rents: "Statistikamt Kanadas und kanadische Wohnungsbaugesellschaft", ca_tax_law_2026: "Kanadisches Steuerrecht", boc_deposit_rates: "Kanadische Zentralbank", ifp_fpcanada_pag: "Kanadische Finanzplanungsinstitute",
+    statistik_at_prices: "Statistik Austria", statistik_at_rents: "Statistik Austria", at_tax_law_2026: "Österreichisches Steuerrecht", ecb_deposit_rates_aut: "Europäische Zentralbank",
+    nbp_barn: "Polnische Nationalbank", pl_tax_law_2026: "Polnisches Steuerrecht", ecb_deposit_rates_pol: "Europäische Zentralbank",
+    scb_brf_prices: "Statistikamt Schwedens", se_tax_law_2026: "Schwedisches Steuerrecht", ecb_deposit_rates_swe: "Europäische Zentralbank", svensk_forsakring_prognos: "Schwedische Versicherungs- und Rentenstellen",
   },
   countries: {
     USA: { name: "USA", subject: "die USA", object: "die USA", in: "in den USA" },
@@ -369,6 +375,7 @@ export const de: Dictionary = {
   cities: {
     "The Hague": "Den Haag",
     Cologne: "Köln", Munich: "München", Geneva: "Genf", Lucerne: "Luzern", Zurich: "Zürich", Kolkata: "Kalkutta", "New Town Kolkata": "New Town Kalkutta",
+    Seville: "Sevilla", Lisbon: "Lissabon", Vienna: "Wien", Warsaw: "Warschau", Kraków: "Krakau", Wrocław: "Breslau", Gothenburg: "Göteborg",
   },
   money: {
     USD: (_, text) => `${text} Dollar`,
@@ -657,8 +664,10 @@ export const de: Dictionary = {
 
   buy: {
     heading: "Kannst du diese Immobilie kaufen?",
-    home: { eur_per_sqm: "75-m²-Wohnung", chf_per_sqm: "75-m²-Wohnung", inr_per_sqft_carpet: "600-Quadratfuß-Wohnung", usd_typical_home: "typische Immobilie", gbp_first_home: "typische erste Immobilie", eur_first_home: "typische erste Immobilie", eur_average_home: "durchschnittliche Immobilie", own_typed: "Immobilie" },
+    home: { eur_per_sqm: "75-m²-Wohnung", chf_per_sqm: "75-m²-Wohnung", inr_per_sqft_carpet: "600-Quadratfuß-Wohnung", usd_typical_home: "typische Immobilie", gbp_first_home: "typische erste Immobilie", eur_first_home: "typische erste Immobilie", eur_average_home: "durchschnittliche Immobilie", own_typed: "Immobilie", pln_per_sqm: "75-m²-Wohnung", cad_median_home: "typische Immobilie", sek_typical_home: "typische Wohnung" },
     costsAbout: (home, city, price, period) => `Eine ${home} in ${city} kostet etwa ${price} (${period}).`,
+    aroundAbout: (home, city, price, period) => `Eine ${home} in und um ${city} kostet etwa ${price} (${period}).`,
+    appraisedSay: (home, city, price, period) => `Gutachter bewerteten eine ${home} in ${city} mit etwa ${price} (${period}).`,
     lendersSay: (home, city, price, period) => `Kreditgeber bewerteten eine ${home} in ${city}, innerhalb der Wände, mit etwa ${price} (${period}).`,
     ownersSay: (city, price, period) => `Eigentümer in und um ${city} schätzen eine typische Immobilie auf etwa ${price} (${period}).`,
     homeOf: (price, city, size) => `Eine Immobilie für ${price} in ${city}${size ? `, etwa ${size}` : ""}.`,
@@ -668,6 +677,8 @@ export const de: Dictionary = {
     greyPay: (whose) => `Das graue Gehalt ist ein Beispiel: ${whose}.`,
     whoseCity: (p) => `das mittlere Vollzeitgehalt der Menschen, die ${p.usa ? "in und um" : "in"} ${p.city} wohnen, alle Altersgruppen (${p.year})`,
     whoseNation: (p) => `typisches Vollzeitgehalt ${p.where}, ${p.from ? `${p.from} bis ${p.to} Jahre` : `bis ${p.to} Jahre`} (${p.year})`,
+    whoseNationAnyHours: (p) => `Durchschnittsgehalt ${p.where}, ${p.from} bis ${p.to} Jahre, Teilzeit und unterjährige Arbeit mitgezählt (${p.year})`,
+    whoseNationAll: (p) => `mittleres Vollzeitgehalt ${p.where}, alle Altersgruppen (${p.year})`,
     whoseIndia: (year) => `Angestelltengehalt in Großstädten, alle Altersgruppen, Stadtdurchschnitt (${year})`,
     whoseAll: (p) => `durchschnittliches Vollzeitgehalt ${p.where}, alle Altersgruppen (${p.year})`,
     payStart: "Beispielgehalt",
@@ -729,6 +740,7 @@ export const de: Dictionary = {
     noLoan: "Kein Kredit nötig",
     savingsCover: "dein Erspartes reicht",
     swissTest: (counted, limit) => `die Bank prüft mit höherem Zins, ${counted} im Monat; meist ist bei ${limit} Schluss`,
+    canTest: (counted, limit) => `die Bank prüft mit höherem Zins, ${counted} im Monat; meist ist bei ${limit} Schluss`,
     stopAt: (limit) => `Banken gehen meist bis ${limit}`,
     cashNeeded: "Nötige Eigenmittel",
     cashStill: "Dir fehlen noch Eigenmittel",
@@ -776,10 +788,15 @@ export const de: Dictionary = {
         three_rooms: "die Miete für 3 Zimmer",
         renters_pay: "das, was Mieterhaushalte in der Stadt zahlen, der mittlere Wert nach Wohngeld",
         new_tenancies: "die durchschnittliche Miete neuer Mietverträge",
+        all_leases: `die mittlere Miete aus Steuererklärungen für alte und neue Verträge (${p.period})`,
+        new_leases: `die mittlere Miete je m² bei neuen Mietverträgen (${p.period})`,
+        two_bed_cma: `die Durchschnittsmiete einer Wohnung mit zwei Schlafzimmern im Großraum (${p.period})`,
+        net_stock: `die mittlere Nettomiete aller Mietwohnungen inklusive Gemeinde- und Genossenschaftswohnungen (${p.period})`,
       }[p.against];
       return `Kosten im Monat in ${p.city}, in ${p.currency}: ${costs} gegen ${against}${p.scaled ? ", auf deinen Preis umgerechnet" : ""}.`;
     },
     noRent: (city) => `Für ${city} fanden wir keine amtliche Mietangabe.`,
+    noRentWhy: { SWE: "Das Statistikamt Schwedens veröffentlicht Mieten nur pro Quadratmeter, und seine Wohnungspreise nennen keine Wohnungsgröße. Gib deshalb die Miete ein, die du zahlen würdest." },
     buyRow: "Kaufen",
     rentRow: "Mieten",
     buyKey: (loan) => (loan ? "Kaufen: Kredit und laufende Kosten" : "Kaufen: laufende Kosten"),
@@ -802,6 +819,12 @@ export const de: Dictionary = {
       USA: { fund: "Prognose für US-Aktien über 10 Jahre", account: "Durchschnitt für 12 Monate Festgeld" },
       CHE: { fund: "Schätzung der Steuerverwaltung für Fondsanteile", account: "Durchschnitt für zwei Jahre Festgeld" },
       IND: { fund: "Zins des Employees’ Provident Fund: meist Anleihen, keine Aktien", account: "Durchschnitt neuer Festgelder" },
+      ESP: { fund: "10-Jahres-Schnitt europäischer Aktienfonds nach laufenden Kosten", account: "Durchschnitt neuer Festgelder" },
+      PRT: { fund: "10-Jahres-Schnitt europäischer Aktienfonds nach laufenden Kosten", account: "Durchschnitt neuer Festgelder" },
+      CAN: { fund: "Langfrist-Richtwert kanadischer Finanzplaner für Aktien", account: "Durchschnitt einjähriger garantierter Festgelder" },
+      AUT: { fund: "10-Jahres-Schnitt europäischer Aktienfonds nach laufenden Kosten", account: "Durchschnitt neuer Festgelder" },
+      POL: { fund: "10-Jahres-Schnitt europäischer Aktienfonds nach laufenden Kosten", account: "Durchschnitt neuer Festgelder bis 1 Jahr" },
+      SWE: { fund: "schwedischer Standardwert für globale Aktien in Rentenprognosen", account: "Durchschnitt neuer Festgelder bis 1 Jahr" },
     },
     wins: (p) => {
       const start = p.counting ? "Mit Kaufgebühren und möglichem Ertrag aufs Ersparte gerechnet: Wenn" : "Wenn";
@@ -842,7 +865,7 @@ export const de: Dictionary = {
     ticket: { pay: "Beispielgehalt", savings: "Beispiel-Erspartes", yearSaved: "ein Jahr Nettogehalt" },
     nearYours: (p) =>
       `Dein Preis, und was eine ähnliche Immobilie woanders kosten würde: umgerechnet mit dem typischen Preis jeder Stadt${p.dated ? " im genannten Jahr" : ""}, in ${p.currency}. Luftlinie ab ${p.city}.`,
-    nearTypical: (p) => `${p.by === "owners" ? "Wert einer typischen Immobilie laut Eigentümern, Stadt mit Umland" : p.by === "lenders" ? `Bewertung durch Kreditgeber (${p.home})` : `${p.whole ? "Preis" : "Typischer Preis"} (${p.home})`}, in ${p.currency}${p.dated ? ", im genannten Jahr" : ""}. Luftlinie ab ${p.city}.`,
+    nearTypical: (p) => `${p.by === "owners" ? "Wert einer typischen Immobilie laut Eigentümern, Stadt mit Umland" : p.by === "lenders" ? `Bewertung durch Kreditgeber (${p.home})` : p.by === "appraised" ? `Schätzwert (${p.home})` : `${p.whole ? "Preis" : "Typischer Preis"} (${p.home})`}, in ${p.currency}${p.dated ? ", im genannten Jahr" : ""}. Luftlinie ab ${p.city}.`,
     footNote: "Banklimit, Netto und Instandhaltung sind Schätzungen, kein Angebot",
     footTitle: "So wird gerechnet",
 
@@ -854,6 +877,12 @@ export const de: Dictionary = {
       USA: (city) => `Die Rate für einen Kredit über 30 Jahre, plus Grundsteuer und Versicherung in ${city}. Instandhaltung rechnet die Bank nicht mit.`,
       CHE: (_, rate) => `Schweizer Banken prüfen nicht mit dem heutigen Zins. Sie rechnen mit ${rate} Zins (oder deinem, falls höher), plus Instandhaltung und Abzahlen eines Teils.`,
       IND: () => "Die Rate für den Kredit.",
+      ESP: () => "Die Kreditrate im Verhältnis zum Netto, nach der Vorsichtsleitlinie der Zentralbank.",
+      PRT: () => "Die Kreditrate im Verhältnis zum Netto, nach der Grenze der Zentralbank von 2026.",
+      CAN: (_, rate, n) => `Kanadische Banken testen die Rate mit ${n.points} Prozentpunkten über deinem Zins oder mindestens ${rate}.`,
+      AUT: () => "Die Kreditrate im Verhältnis zum Netto, nach dem Richtwert der Finanzaufsicht von 2025.",
+      POL: (_, __, n) => `Die Kreditrate im Verhältnis zum Netto, geprüft über höchstens ${n.years} Jahre nach der Leitlinie der Aufsicht.`,
+      SWE: (_, __, n) => `Zinsen plus ${n.repay} Tilgung des Kredits im Jahr, das gesetzliche Minimum bei einem hohen Kredit.`,
       IRL: () => "Irische Banken vergleichen die Kreditsumme mit deinem Jahresbrutto: Erstkäufer dürfen meist bis zum 4-Fachen leihen.",
       own: () => "Die Rate für den Kredit, in gleichen Monatsraten zurückgezahlt.",
     },
@@ -884,7 +913,7 @@ export const de: Dictionary = {
     liveTitle: "Was zum Leben bleibt",
     liveBands: (period) => `berechnet aus den Steuerstufen ${period}`,
     liveOecd: (period) => `geschätzt aus den Steuerregeln von ${period}`,
-    liveBut: { IND: ", vor Beiträgen zur Altersvorsorge (Provident Fund)", CHE: ", vor Pensionskassenbeiträgen", GBR: ", vor Rentenbeiträgen. Städte in Schottland nutzen Schottlands Einkommensteuer", USA: ", vor Krankenversicherung. Einkommensteuern von Bundesstaat und Stadt sind eingerechnet", DEU: "" },
+    liveBut: { IND: ", vor Beiträgen zur Altersvorsorge (Provident Fund)", CHE: ", vor Pensionskassenbeiträgen", GBR: ", vor Rentenbeiträgen. Städte in Schottland nutzen Schottlands Einkommensteuer", USA: ", vor Krankenversicherung. Einkommensteuern von Bundesstaat und Stadt sind eingerechnet", DEU: "", ESP: ". Es gelten regionale Steuertarife; für Bilbao der Tarif von Bizkaia", PRT: ". Allgemeiner Tarif für Erwachsene; Jugendfreibeträge und Beleggutschriften fehlen", CAN: ". Steuern und Sozialabgaben von Bund und Provinz sind eingerechnet", AUT: ". Der Wiener Wohnbauförderungsbeitrag ist eingerechnet", POL: ". Allgemeiner Tarif (ab 26 Jahren); die Steuerbefreiung unter 26 fehlt", SWE: ". Durchschnittlicher Gemeinde- und Regionssteuersatz angesetzt" },
     liveOn: (how, but) => `Für Essen, Heizen, Fahren und alles andere. Das Netto gilt für eine Person ohne Kinder, ${how}${but}.`,
     secondTaxed: "Ein zweites Gehalt wird einzeln besteuert.",
     costIs: (usa) => `Kosten der Immobilie: ${usa ? "Grundsteuer, Versicherung und Instandhaltung" : "nur Instandhaltung, 1\u00a0% des Preises im Jahr"}, geschätzt, außer du gibst eigene ein.`,
@@ -945,6 +974,10 @@ export const de: Dictionary = {
       GBR: "Miete der Stadt: Durchschnitt für eine Wohnung mit zwei Schlafzimmern. Die erste eigene Immobilie ist oft größer.",
       USA: "Miete der Stadt: mittlere Miete inklusive Nebenkosten, die Mieter jetzt für eine Immobilie mit drei Schlafzimmern zahlen.",
       CHE: "Miete der Stadt: typisch für kürzlich Eingezogene.",
+      ESP: "Miete der Stadt: mittlere Miete aus Steuererklärungen für bestehende und neue Wohnungsverträge zusammen (nicht nur Neuvermietungen).",
+      PRT: "Miete der Stadt: mittlere Miete je m² bei neuen Mietverträgen der letzten 12 Monate.",
+      CAN: "Miete der Stadt: Durchschnittsmiete einer Wohnung mit zwei Schlafzimmern im Großraum (Ottawa inklusive Gatineau).",
+      AUT: "Miete der Stadt: durchschnittliche Nettomiete je m² aller Mietwohnungen in Wien inklusive Gemeinde- und Genossenschaftswohnungen (ohne Betriebskosten). Eigene amtliche Mieten für Graz und Linz gibt es nicht. Wer heute auf dem freien Markt mietet, zahlt meist mehr.",
     },
     sourcesTitle: "Alle Zahlen mit Quelle und Datum",
     row: {
@@ -953,6 +986,7 @@ export const de: Dictionary = {
       rate: "Kreditzins",
       lendersValue: (city) => `Bewertung durch Kreditgeber in ${city}, innerhalb der Wände`,
       ownersValue: (city) => `Wert einer Immobilie in und um ${city}, von Eigentümern geschätzt`,
+      appraisedValue: (city) => `Gutachtlich geschätzter Immobilienwert in ${city}`,
       pay: (who) => `Typisches Gehalt: ${who}`,
       cityPay: (city) => `Mittleres Vollzeitgehalt in ${city}, alle Altersgruppen`,
       studentLoan: (plan) => `Rückzahlung Studienkredit (${plan})`,
@@ -978,6 +1012,7 @@ export const de: Dictionary = {
       none: "Keine",
       times: (n) => `${n}-fach`,
     },
+    rulesFor: { PRT: { buying_fees: "Gebühr für Kaufurkunde und Grundbucheintrag" }, SWE: { buying_fees: "Übertragungs- und Pfandgebühr der Wohnungsgenossenschaft" }, CAN: { buying_fees: "Anwalt, Rechtstitelversicherung und Abschlusskosten" } },
     rules: {
       buying_cost_share: "Steuern und Gebühren beim Kauf, vom Preis", starter_price_limit: "Käufer unter 35 zahlen beim ersten Zuhause keine Grunderwerbsteuer bis",
       max_payment_share_net: "Höchster Anteil der Kreditrate am Netto", max_payment_share_gross: "Höchster Anteil der Wohnkosten am Brutto",
@@ -987,6 +1022,10 @@ export const de: Dictionary = {
       agent_share: "Makler, vom Preis", closing_cost_share: "Gebühren beim Kauf, vom Preis", stamp_duty_registration_share: "Stempelsteuer und Eintragung, vom Preis",
       max_loan_share_upto_30l: "Größter Kredit bis ₹30 Lakh, vom Preis", max_loan_share_30l_75l: "Größter Kredit von ₹30 bis 75 Lakh, vom Preis", max_loan_share_over_75l: "Größter Kredit über ₹75 Lakh, vom Preis",
       price_rent_growth: "Jährlicher Anstieg von Preisen und Mieten", savings_return: "Jährlicher Ertrag aufs Ersparte", selling_cost_share: "Verkaufskosten, vom Preis",
+      stamp_duty_share: "Stempelsteuer beim Kauf, vom Preis", registry_share: "Grundbuchgebühr, vom Preis",
+      mortgage_lien_share: "Gebühr für die Eintragung des Pfandrechts, vom Kredit", notary_share: "Notar- und Vertragsgebühr, vom Preis",
+     
+      max_loan_years_upto_35: "Längste Laufzeit (bis 35 Jahre)", max_loan_years_over_35: "Längste Laufzeit (über 35 Jahre)",
     },
     undated: "ohne Datum auf der amtlichen Seite",
     dateNote: "Das Datum bei einer Bankregel zeigt, wann wir sie zuletzt geprüft haben. Wortlaut und Quelle jeder Regel stehen unten auf der Seite unter „Bankregeln und Kaufkosten“.",
@@ -1508,6 +1547,247 @@ Stempelsteuer und Registergebühren je Bundesstaat.\\
 </details>
 
 <details>
+<summary><strong>„Kann ich kaufen?“ in Spanien, Portugal, Kanada, Österreich, Polen und Schweden</strong></summary>
+
+Stadtpreise und Mieten, Steuer- und Kreditregeln und Sparzinsen für den Wohnungsrechner in diesen sechs Ländern.
+
+**Spanien**
+
+**[Ministerium für Wohnen und Stadtentwicklung, Spanien: geschätzte Wohnungswerte](<https://cdn.transportes.gob.es/estadistica/BoletinOnline2/35103500.xls>)**\\
+Wohnungspreise pro Quadratmeter in den Städten.\\
+[Bedingungen: Nutzung mit Quellenangabe erlaubt (spanisches Gesetz zur Weiterverwendung öffentlicher Daten)](https://datos.gob.es/es/aviso-legal)
+
+**[Ministerium für Wohnen und Stadtentwicklung, Spanien: Mietindex aus Steuererklärungen](<https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP001_01.csv>)**\\
+Mieten in den Städten.\\
+[Bedingungen: Nutzung mit Quellenangabe erlaubt (spanisches Gesetz zur Weiterverwendung öffentlicher Daten)](https://datos.gob.es/es/aviso-legal)
+
+**[Statistikamt Spaniens (INE), jährliche Verdienststrukturerhebung](<https://www.ine.es/jaxiT3/Tabla.htm?t=28201>)**\\
+Gehalt der 25- bis 34-Jährigen, Teilzeit und unterjährige Arbeit mitgezählt. Elaboración propia con datos extraídos del sitio web del INE.\\
+[Bedingungen: CC BY 4.0](https://www.ine.es/dyngs/AYU/index.htm?cid=125)
+
+**[Statistikamt Spaniens (INE), Hypothekenstatistik](<https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736170236&menu=ultiDatos&idp=1254735576757>)**\\
+Wie lange neue Wohnkredite laufen. Elaboración propia con datos extraídos del sitio web del INE.\\
+[Bedingungen: CC BY 4.0](https://www.ine.es/dyngs/AYU/es/index.htm?cid=125)
+
+**[Spanisches Einkommensteuer- und Sozialversicherungsrecht, 2026](<https://www.boe.es/boe/dias/2026/03/31/pdfs/BOE-A-2026-7296.pdf>)**\\
+Nettogehalt.\\
+[Bedingungen: amtlicher Gesetzestext, frei nutzbar](https://www.boe.es/boe/dias/2026/03/31/pdfs/BOE-A-2026-7296.pdf)
+
+**[Europäische Zentralbank, Zinsen für Festgeld von Haushalten, Spanien](<https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.ES.B.L22.A.R.A.2250.EUR.N>)**\\
+Was Erspartes auf dem Bankkonto bringt.\\
+[Bedingungen: frei mit Quellenangabe, Zahlen unverändert](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)
+
+**[Bank von Spanien, Hinweise zu Hypotheken für Bankkunden](<https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/>)**\\
+Welcher Anteil des Nettogehalts für die Kreditrate gehen darf.\\
+[Bedingungen: keine offene Lizenz; Zahl mit Quelle und Link zitiert](https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/)
+
+**[Königliches Dekret 716/2009](<https://www.boe.es/buscar/act.php?id=BOE-A-2009-7352>)**\\
+Die übliche Grenze: Kredit höchstens 80 % des Preises.\\
+[Bedingungen: amtlicher Gesetzestext, frei nutzbar](https://www.boe.es/buscar/act.php?id=BOE-A-2009-7352)
+
+**[Gesetz 5/2019 über Immobilienkreditverträge](<https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814>)**\\
+Wer welche Kosten eines Wohnkredits trägt.\\
+[Bedingungen: amtlicher Gesetzestext, frei nutzbar](https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814)
+
+**[Königliches Dekret 1426/1989, Notargebühren](<https://www.boe.es/buscar/act.php?id=BOE-A-1989-28111>)**\\
+Notargebühren.\\
+[Bedingungen: amtlicher Gesetzestext, frei nutzbar](https://www.boe.es/buscar/act.php?id=BOE-A-1989-28111)
+
+**[Königliches Dekret 1427/1989, Grundbuchgebühren](<https://www.boe.es/buscar/act.php?id=BOE-A-1989-28112>)**\\
+Grundbuchgebühren.\\
+[Bedingungen: amtlicher Gesetzestext, frei nutzbar](https://www.boe.es/buscar/act.php?id=BOE-A-1989-28112)
+
+**[Steuerbehörde Kataloniens, Grunderwerbsteuer](<https://atc.gencat.cat/ca/tributs/itpajd/>)**\\
+Steuer beim Kauf in Barcelona.\\
+[Bedingungen: keine offene Lizenz; Zahl mit Quelle und Link zitiert](https://atc.gencat.cat/ca/tributs/itpajd/)
+
+**[Steuerbehörde Valencias, Grunderwerbsteuer](<https://atv.gva.es/va/>)**\\
+Steuer beim Kauf in Valencia.\\
+[Bedingungen: keine offene Lizenz; Zahl mit Quelle und Link zitiert](https://atv.gva.es/va/)
+
+**[Regionalregierung Andalusiens, Grunderwerbsteuer](<https://www.juntadeandalucia.es/organismos/economiahaciendayfondoseuropeos/areas/tributos-juego/tributos/paginas/impuestos-cedidos-transmisiones.html>)**\\
+Steuer beim Kauf in Sevilla und Málaga.\\
+[Bedingungen: keine offene Lizenz; Zahl mit Quelle und Link zitiert](https://www.juntadeandalucia.es/organismos/economiahaciendayfondoseuropeos/areas/tributos-juego/tributos/paginas/impuestos-cedidos-transmisiones.html)
+
+**[Provinzrat von Bizkaia, Grunderwerbsteuer](<https://www.bizkaia.eus/es/web/bizkaia/impuesto-sobre-transmisiones-patrimoniales-y-actos-juridicos-documentados>)**\\
+Steuer beim Kauf in Bilbao.\\
+[Bedingungen: keine offene Lizenz; Zahl mit Quelle und Link zitiert](https://www.bizkaia.eus/es/web/bizkaia/impuesto-sobre-transmisiones-patrimoniales-y-actos-juridicos-documentados)
+
+**Portugal**
+
+**[Statistikamt Portugals (INE), mittlerer Verkaufspreis pro Quadratmeter](<https://www.ine.pt/xurl/indx/0012234/EN>)**\\
+Wohnungspreise in den Städten, die 12 Monate bis zu jedem Quartal. Fonte: Instituto Nacional de Estatística, IP – Portugal.\\
+[Bedingungen: CC BY 4.0](https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_cont_inst&INST=3585857&xlang=en)
+
+**[Statistikamt Portugals (INE), mittlere Miete pro Quadratmeter neuer Mietverträge](<https://www.ine.pt/xurl/indx/0014696/EN>)**\\
+Mieten in den Städten, die 12 Monate bis zu jedem Quartal. Fonte: Instituto Nacional de Estatística, IP – Portugal.\\
+[Bedingungen: CC BY 4.0](https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_cont_inst&INST=3585857&xlang=en)
+
+**[Portugiesisches Einkommensteuer- und Sozialversicherungsrecht, 2026](<https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs68.aspx>)**\\
+Nettogehalt.\\
+[Bedingungen: amtlicher Gesetzestext, frei nutzbar](https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs68.aspx)
+
+**[Europäische Zentralbank, Zinsen für Festgeld von Haushalten, Portugal](<https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.PT.B.L22.A.R.A.2250.EUR.N>)**\\
+Was Erspartes auf dem Bankkonto bringt.\\
+[Bedingungen: frei mit Quellenangabe, Zahlen unverändert](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)
+
+**[Bank von Portugal, makroprudenzielle Empfehlung 1/2026](<https://www.bportugal.pt/sites/default/files/documents/2026-07/Recomendacao_Macroprudencial_n.1-2026.pdf>)**\\
+Grenzen für Kredit zum Preis, Rate zum Gehalt und Laufzeit.\\
+[Bedingungen: mit Quellenangabe weiterverwendet, keine Lizenz angegeben](https://www.bportugal.pt/sites/default/files/documents/2026-07/Recomendacao_Macroprudencial_n.1-2026.pdf)
+
+**[Steuer- und Zollbehörde Portugals: Gesetz zur Grunderwerbsteuer](<https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimt/Pages/cimt17.aspx>)**\\
+Steuer beim Kauf, nach Preisstufen.\\
+[Bedingungen: amtlicher Gesetzestext, frei nutzbar](https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimt/Pages/cimt17.aspx)
+
+**[Stempelsteuergesetz, Portugal](<https://dre.pt/web/guest/legislacao-consolidada/-/legislation/58157777>)**\\
+Stempelsteuer beim Kauf.\\
+[Bedingungen: amtlicher Gesetzestext, frei nutzbar](https://dre.pt/web/guest/legislacao-consolidada/-/legislation/58157777)
+
+**[Gesetzesdekret 48-A/2024, Entlastung für Käufer bis 35](<https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-a-2024>)**\\
+In den Hinweisen genannt, nicht in der Rechnung.\\
+[Bedingungen: amtlicher Gesetzestext, frei nutzbar](https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-a-2024)
+
+**[Institut für Register und Notariat, Portugal: Kaufurkunde aus einer Hand](<https://justica.gov.pt/Servicos/Casa-pronta>)**\\
+Gebühr für Kaufurkunde und Eintragung.\\
+[Bedingungen: mit Quellenangabe weiterverwendet, keine Lizenz angegeben](https://justica.gov.pt/Servicos/Casa-pronta)
+
+**Kanada**
+
+**[Statistik Kanada, Zensus 2021: Wert eigener Wohnungen](<https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810025601>)**\\
+Wohnungspreise in den Städten: was Eigentümer als Wert ihres Zuhauses nannten. Source: Statistics Canada, table 98-10-0256-01. Reproduced and distributed on an "as is" basis with the permission of Statistics Canada.\\
+[Bedingungen: Offene Lizenz von Statistik Kanada, kommerzielle Nutzung erlaubt](https://www.statcan.gc.ca/en/reference/licence)
+
+**[Statistik Kanada und Kanadische Hypotheken- und Wohnungsbaugesellschaft, Mietmarkterhebung](<https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410013301>)**\\
+Mieten einer Zweizimmerwohnung in den Städten. Source: Statistics Canada, table 34-10-0133-01. Reproduced and distributed on an "as is" basis with the permission of Statistics Canada.\\
+[Bedingungen: Offene Lizenz von Statistik Kanada, kommerzielle Nutzung erlaubt](https://www.statcan.gc.ca/en/reference/licence)
+
+**[Kanadische Steuerbehörde, Revenu Québec und Steuerrecht der Provinzen, 2026](<https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/>)**\\
+Nettogehalt.\\
+[Bedingungen: amtlicher Gesetzestext, frei nutzbar](https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/)
+
+**[Kanadische Zentralbank, Zins für einjährige Einlagen](<https://www.bankofcanada.ca/valet/observations/V80691339/csv>)**\\
+Was Erspartes auf dem Bankkonto bringt.\\
+[Bedingungen: Nutzung mit Quellenangabe](https://www.bankofcanada.ca/terms/)
+
+**[Institut für Finanzplanung und FP Canada, Leitlinien für Prognoseannahmen](<https://institutpf.org/en/projection-assumption-guidelines>)**\\
+Was ein Aktienfonds bringen kann.\\
+[Bedingungen: keine offene Lizenz; Zahl mit Quelle und Link zitiert](https://institutpf.org/en/projection-assumption-guidelines)
+
+**[Aufsichtsbehörde für Finanzinstitute Kanadas, Leitlinie B-20](<https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/minimum-qualifying-rate-uninsured-mortgages>)**\\
+Der höhere Zins, mit dem Banken einen Kredit prüfen.\\
+[Bedingungen: keine offene Lizenz; Zahl mit Quelle und Link zitiert](https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/minimum-qualifying-rate-uninsured-mortgages)
+
+**[Kanadische Hypotheken- und Wohnungsbaugesellschaft, Grenzen für die Schuldenlast](<https://www.cmhc-schl.gc.ca/consumers/home-buying/calculators/affordability-calculator>)**\\
+Welcher Anteil des Gehalts für Wohnen und andere Schulden gehen darf.\\
+[Bedingungen: keine offene Lizenz; Zahl mit Quelle und Link zitiert](https://www.cmhc-schl.gc.ca/consumers/home-buying/calculators/affordability-calculator)
+
+**[Finanzministerium Kanadas, Regeln für versicherte Hypotheken](<https://www.canada.ca/en/department-finance/news/2024/09/government-announces-boldest-mortgage-reforms-in-decades-to-unlock-homeownership-for-more-canadians.html>)**\\
+Anzahlungsregeln für versicherte Kredite.\\
+[Bedingungen: keine offene Lizenz; Zahl mit Quelle und Link zitiert](https://www.canada.ca/en/department-finance/news/2024/09/government-announces-boldest-mortgage-reforms-in-decades-to-unlock-homeownership-for-more-canadians.html)
+
+**[Finanzministerium von Ontario, Grunderwerbsteuer](<https://www.ontario.ca/document/land-transfer-tax>)**\\
+Steuer beim Kauf in Ottawa und Toronto.\\
+[Bedingungen: keine offene Lizenz; Zahl mit Quelle und Link zitiert](https://www.ontario.ca/document/land-transfer-tax)
+
+**[Stadt Toronto, städtische Grunderwerbsteuer](<https://www.toronto.ca/services-payments/property-taxes-utilities/municipal-land-transfer-tax-mltt/>)**\\
+Torontos eigene Steuer beim Kauf.\\
+[Bedingungen: keine offene Lizenz; Zahl mit Quelle und Link zitiert](https://www.toronto.ca/services-payments/property-taxes-utilities/municipal-land-transfer-tax-mltt/)
+
+**[Regierung von British Columbia, Grunderwerbsteuer](<https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax>)**\\
+Steuer beim Kauf in Vancouver.\\
+[Bedingungen: keine offene Lizenz; Zahl mit Quelle und Link zitiert](https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax)
+
+**[Stadt Montreal, Grunderwerbsteuer (Willkommenssteuer)](<https://montreal.ca/articles/comment-sont-calcules-les-droits-sur-les-mutations-immobilieres-9279>)**\\
+Steuer beim Kauf in Montreal.\\
+[Bedingungen: keine offene Lizenz; Zahl mit Quelle und Link zitiert](https://montreal.ca/articles/comment-sont-calcules-les-droits-sur-les-mutations-immobilieres-9279)
+
+**[Regierung von Alberta, Grundbuchgebühren](<https://www.alberta.ca/land-titles-overview>)**\\
+Eintragungsgebühren in Calgary.\\
+[Bedingungen: keine offene Lizenz; Zahl mit Quelle und Link zitiert](https://www.alberta.ca/land-titles-overview)
+
+**Österreich**
+
+**[Statistik Austria, Immobilien-Durchschnittspreise aus dem Grundbuch](<https://www.statistik.at/statistiken/volkswirtschaft-und-oeffentliche-finanzen/preise-und-preisindizes/immobilien-durchschnittspreise>)**\\
+Wohnungspreise pro Quadratmeter in den Städten. Source: STATISTIK AUSTRIA.\\
+[Bedingungen: CC BY 4.0](https://www.statistik.at/ueber-uns/impressum/offene-daten-nutzungsbedingungen)
+
+**[Statistik Austria, Mikrozensus Wohnkosten](<https://www.statistik.at/statistiken/bevoelkerung-und-soziales/wohnen/wohnkosten>)**\\
+Wiens Miete pro Quadratmeter. Source: STATISTIK AUSTRIA.\\
+[Bedingungen: CC BY 4.0](https://www.statistik.at/ueber-uns/impressum/offene-daten-nutzungsbedingungen)
+
+**[Österreichisches Einkommensteuer- und Sozialversicherungsrecht, 2026](<https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570>)**\\
+Nettogehalt.\\
+[Bedingungen: amtlicher Gesetzestext, frei nutzbar](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570)
+
+**[Europäische Zentralbank, Zinsen für Festgeld von Haushalten, Österreich](<https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.AT.B.L22.A.R.A.2250.EUR.N>)**\\
+Was Erspartes auf dem Bankkonto bringt.\\
+[Bedingungen: frei mit Quellenangabe, Zahlen unverändert](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)
+
+**[Finanzmarktaufsicht Österreich, Rundschreiben 02/2025](<https://www.fma.gv.at/en/>)**\\
+Richtwerte für Kredit zum Preis, Rate zum Gehalt und Laufzeit.\\
+[Bedingungen: mit Quellenangabe weiterverwendet, keine Lizenz angegeben](https://www.fma.gv.at/en/)
+
+**[Grunderwerbsteuergesetz und Gerichtsgebührengesetz, Österreich](<https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004531>)**\\
+Steuer und Eintragungsgebühren beim Kauf.\\
+[Bedingungen: amtlicher Gesetzestext, frei nutzbar](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004531)
+
+**Polen**
+
+**[Polnische Nationalbank, Datenbank der Wohnungspreise](<https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx>)**\\
+Wohnungspreise pro Quadratmeter in den Städten.\\
+[Bedingungen: mit Quellenangabe weiterverwendet, keine Lizenz angegeben](https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx)
+
+**[Polnisches Einkommensteuer- und Sozialversicherungsrecht, 2026](<https://www.podatki.gov.pl/pit/>)**\\
+Nettogehalt.\\
+[Bedingungen: amtlicher Gesetzestext, frei nutzbar](https://www.podatki.gov.pl/pit/)
+
+**[Europäische Zentralbank, Zinsen für Festgeld von Haushalten, Polen](<https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.PL.B.L22.F.R.A.2250.PLN.N>)**\\
+Was Erspartes auf dem Bankkonto bringt.\\
+[Bedingungen: frei mit Quellenangabe, Zahlen unverändert](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)
+
+**[Polnische Finanzaufsicht, Empfehlung S](<https://www.knf.gov.pl/>)**\\
+Regeln für Anzahlung, Rate zum Gehalt und Laufzeit.\\
+[Bedingungen: mit Quellenangabe weiterverwendet, keine Lizenz angegeben](https://www.knf.gov.pl/)
+
+**[Finanzministerium Polens, Steuer auf zivilrechtliche Geschäfte](<https://www.podatki.gov.pl/pcc-sd/abc-pcc/zwolnienia-pcc/>)**\\
+Steuer beim Kauf einer gebrauchten Wohnung.\\
+[Bedingungen: amtlicher Gesetzestext, frei nutzbar](https://www.podatki.gov.pl/pcc-sd/abc-pcc/zwolnienia-pcc/)
+
+**Schweden**
+
+**[Statistikamt Schwedens, Verkaufspreise von Genossenschaftswohnungen](<https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BO__BO0501__BO0501C/FastprisBRFRegionAr/>)**\\
+Wohnungspreise in den Städten. Source: Statistics Sweden.\\
+[Bedingungen: CC0, frei nutzbar](https://www.scb.se/en/About-us/about-the-website-and-terms-of-use/open-data-api/)
+
+**[Schwedisches Einkommensteuergesetz, 2026](<https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/>)**\\
+Nettogehalt.\\
+[Bedingungen: amtlicher Gesetzestext, frei nutzbar](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/)
+
+**[Europäische Zentralbank, Zinsen für Festgeld von Haushalten, Schweden](<https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.SE.B.L22.F.R.A.2250.SEK.N>)**\\
+Was Erspartes auf dem Bankkonto bringt.\\
+[Bedingungen: frei mit Quellenangabe, Zahlen unverändert](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)
+
+**[Schwedischer Versicherungsverband und Schwedische Rentenbehörde, Standard für Rentenprognosen](<https://www.svenskforsakring.se/globalassets/rekommendationer/rekommendationer-om-standardiserade-ord-och-berakningar/rekommendation-om-anvandning-av-standard-for-pensionsprognoser_.pdf/>)**\\
+Was ein Aktienfonds bringen kann.\\
+[Bedingungen: keine offene Lizenz; Zahl mit Quelle und Link zitiert](https://www.svenskforsakring.se/globalassets/rekommendationer/rekommendationer-om-standardiserade-ord-och-berakningar/rekommendation-om-anvandning-av-standard-for-pensionsprognoser_.pdf/)
+
+**[Gesetz 2026:226 zur Begrenzung von Wohnkrediten](<https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2026226-om-begransning-av-bostadskrediter_sfs-2026-226/>)**\\
+Regeln für Kredit zum Preis und Tilgung.\\
+[Bedingungen: amtlicher Gesetzestext, frei nutzbar](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2026226-om-begransning-av-bostadskrediter_sfs-2026-226/)
+
+**[Schwedische Vermessungs- und Grundbuchbehörde (Lantmäteriet), Stempelsteuer](<https://www.lantmateriet.se/sv/fastighet-och-mark/kopa-aga-salja-eller-ge-bort/Stampelskatt-och-avgifter/>)**\\
+In den Hinweisen genannt: Genossenschaftswohnungen zahlen keine.\\
+[Bedingungen: keine offene Lizenz; Zahl mit Quelle und Link zitiert](https://www.lantmateriet.se/sv/fastighet-och-mark/kopa-aga-salja-eller-ge-bort/Stampelskatt-och-avgifter/)
+
+**Für mehrere dieser Länder**
+
+**[Europäische Wertpapier- und Marktaufsichtsbehörde, Kosten und Wertentwicklung von Anlageprodukten für Kleinanleger, 2025](<https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf>)**\\
+Eine vergangene 10-Jahres-Rendite von Aktienfonds nach Kosten (Spanien, Portugal, Österreich, Polen).\\
+[Bedingungen: keine offene Lizenz; Zahl mit Quelle und Link zitiert](https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf)
+
+</details>
+
+<details>
 <summary><strong>Orte</strong></summary>
 
 **[GeoNames](<https://www.geonames.org/>)**\\
@@ -1657,7 +1937,7 @@ export const dePages: PagesDictionary = {
     same: { label: "Etwa gleich", text: "In den Miet- und Kauf-Diagrammen: höchstens rund 1\u00a0% Änderung. Die kleinen Balken dort zeigen die genaue Richtung." },
     canIBuy: (pending) => ({
       label: "Kauf-Check",
-      text: `Der Kredit ist der Preis plus Steuern und Gebühren minus Erspartes, sobald das Eigenkapital gespart ist. Wir nehmen an, dass Preis und Zins während des Sparens gleich bleiben. Das Netto gilt für eine Person ohne Kinder: in Großbritannien und Indien aus den Steuerstufen berechnet, in Deutschland, den USA und der Schweiz zwischen Gehaltsstufen abgelesen, die aus den Steuerregeln berechnet sind. Die Kaufsteuern in England und Schottland gelten für Erstkäufer; Wales hat keinen Rabatt für sie. Schottische Gehälter werden mit Schottlands Stufen besteuert. Ein britischer Studienkredit wird nur abgezogen, wenn du einen wählst. In der Schweiz muss der Kredit innerhalb von 15 Jahren auf zwei Drittel des Preises sinken; der Rest darf bleiben. US-Grundsteuer und -Versicherung sind, was Eigentümer in der Region jeder Stadt 2025 typischerweise zahlten. US-Kaufpreise sind der mittlere Wert, den Eigentümer für ihr Zuhause angeben, Stadt mit Umland (2025). Deutsche Preise sind durchschnittliche Verkaufspreise der amtlichen Gutachterausschüsse. ${pending ? "Die Kaufpreise für Indiens Städte bereiten wir noch vor: Die National Housing Bank (NHB) muss erst bestätigen, dass wir ihre amtlichen Zahlen zeigen dürfen. Bis dahin gibst du den Preis ein; Stempelsteuer und Registergebühr des Bundesstaats kommen dazu, teils geschätzt." : "Indiens Städtepreise sind Bewertungen der Kreditgeber laut National Housing Bank (NHB) je Quadratfuß Wohnfläche; Stempelsteuer und Registergebühr des Bundesstaats kommen dazu, teils geschätzt."} Preise in niederländischen, französischen und irischen Städten stammen von den Statistikämtern und Frankreichs offenem Register der Immobilienverkäufe. Wo es keinen offenen amtlichen Städtepreis gibt, gibst du den Preis ein; Lohn, Steuern und, außer in Japan, der Kreditzins sind trotzdem die des Landes; Kreditgrenzen und Kaufnebenkosten sind unsere eigene, so markierte Annahme.`,
+      text: `Der Kredit ist der Preis plus Steuern und Gebühren minus Erspartes, sobald das Eigenkapital gespart ist. Wir nehmen an, dass Preis und Zins während des Sparens gleich bleiben. Das Netto gilt für eine Person ohne Kinder: in Großbritannien und Indien aus den Steuerstufen berechnet, in Deutschland, den USA, der Schweiz, Spanien, Portugal, Kanada, Österreich, Polen und Schweden zwischen Gehaltsstufen abgelesen, die aus den Steuerregeln berechnet sind. Die Kaufsteuern in England und Schottland gelten für Erstkäufer; Wales hat keinen Rabatt für sie. Schottische Gehälter werden mit Schottlands Stufen besteuert. Ein britischer Studienkredit wird nur abgezogen, wenn du einen wählst. In der Schweiz muss der Kredit innerhalb von 15 Jahren auf zwei Drittel des Preises sinken; der Rest darf bleiben. US-Grundsteuer und -Versicherung sind, was Eigentümer in der Region jeder Stadt 2025 typischerweise zahlten. US-Kaufpreise sind der mittlere Wert, den Eigentümer für ihr Zuhause angeben, Stadt mit Umland (2025). Deutsche Preise sind durchschnittliche Verkaufspreise der amtlichen Gutachterausschüsse. ${pending ? "Die Kaufpreise für Indiens Städte bereiten wir noch vor: Die National Housing Bank (NHB) muss erst bestätigen, dass wir ihre amtlichen Zahlen zeigen dürfen. Bis dahin gibst du den Preis ein; Stempelsteuer und Registergebühr des Bundesstaats kommen dazu, teils geschätzt." : "Indiens Städtepreise sind Bewertungen der Kreditgeber laut National Housing Bank (NHB) je Quadratfuß Wohnfläche; Stempelsteuer und Registergebühr des Bundesstaats kommen dazu, teils geschätzt."} Preise in spanischen, portugiesischen, kanadischen, österreichischen, polnischen und schwedischen Städten stammen von den Statistikämtern, Spaniens Wohnungsbauministerium und Polens Zentralbank. Preise in niederländischen, französischen und irischen Städten stammen von den Statistikämtern und Frankreichs offenem Register der Immobilienverkäufe. Wo es keinen offenen amtlichen Städtepreis gibt, gibst du den Preis ein; Lohn, Steuern und, außer in Japan, der Kreditzins sind trotzdem die des Landes; Kreditgrenzen und Kaufnebenkosten sind unsere eigene, so markierte Annahme.`,
     }),
     rateUp: { label: "Wenn der Zins steigt", text: "Was nach Ende der festen Zinsjahre noch offen ist, abbezahlt über die restlichen Jahre, mit einem um zwei Prozentpunkte höheren Zins. Das ist ein Test, keine Prognose." },
     rentOrBuy: { label: "Mieten oder kaufen", text: "Nicht gerechnet: Einkommensteuer auf beiden Seiten, Hausverwaltungsgebühren und Umzugskosten. Preisanstieg und Ertrag aufs Ersparte sind Annahmen, keine Prognosen; eine kleine Änderung verschiebt die Antwort um Jahre." },
@@ -2159,7 +2439,7 @@ export const dePages: PagesDictionary = {
     "Assumption: savings left in the bank earn one point more than prices rise":
       "Annahme: Erspartes auf der Bank bringt einen Prozentpunkt mehr, als die Preise steigen",
     "Assumption: upkeep costs 1% of the price a year":
-      "Annahme: Instandhaltung kostet 1 % des Preises im Jahr",
+      "Annahme: Instandhaltung kostet 1\u00a0% des Preises im Jahr",
     "Legal work, about £1,540 for a buyer (UK government, home buying and selling reform consultation). A survey and lender fees are not included":
       "Anwaltskosten, etwa 1.540 Pfund für Käufer (britische Regierung, Konsultation zur Reform von Kauf und Verkauf). Gutachten und Bankgebühren sind nicht enthalten",
     "fixed-rate loan to buy a home, insured by the government (FHA)":
@@ -2206,5 +2486,137 @@ export const dePages: PagesDictionary = {
       "Statistikamt Schwedens (SCB)",
     "Statistics Poland":
       "Statistikamt Polens (GUS)",
+    "Act on Tax on Civil Law Transactions (art. 7): 2% transfer tax on secondary-market purchases. First-time buyers are exempt under art. 9 pkt 17 since 31 August 2023; primary-market purchases carry VAT instead":
+      "Gesetz über die Steuer auf zivilrechtliche Rechtsgeschäfte (Art. 7): 2\u00a0% Grunderwerbsteuer beim Kauf gebrauchter Immobilien. Wer zum ersten Mal kauft, ist nach Art. 9 pkt 17 seit 31. August 2023 befreit; beim Neubaukauf fällt stattdessen Mehrwertsteuer an",
+    "Andalusia property transfer tax on resale homes: 7% (reduced 3.5% exists for qualifying under-35 buyers up to price caps)":
+      "Grunderwerbsteuer in Andalusien für Gebrauchtimmobilien: 7\u00a0% (ermäßigt 3,5\u00a0% gibt es für berechtigte Käufer unter 35 bis zu Preisgrenzen)",
+    "Assumption: prices and rents rise with the Bank of Canada's 2% inflation-control target midpoint":
+      "Annahme: Preise und Mieten steigen mit dem Mittelpunkt des Inflationsziels der kanadischen Zentralbank (Bank of Canada) von 2\u00a0%",
+    "Assumption: prices and rents rise with the National Bank of Poland's continuous inflation target (2.5%)":
+      "Annahme: Preise und Mieten steigen mit dem dauerhaften Inflationsziel der Polnischen Nationalbank (2,5\u00a0%)",
+    "Assumption: prices and rents rise with the Riksbank inflation target of 2% a year":
+      "Annahme: Preise und Mieten steigen mit dem Inflationsziel der schwedischen Zentralbank (Riksbank) von 2\u00a0% im Jahr",
+    "Assumption: prices and rents rise with the euro-area central bank inflation goal (2%)":
+      "Annahme: Preise und Mieten steigen mit dem Inflationsziel der Zentralbank des Euroraums (2\u00a0%)",
+    "Assumption: prices and rents rise with the euro-area inflation goal (2%)":
+      "Annahme: Preise und Mieten steigen mit dem Inflationsziel des Euroraums (2\u00a0%)",
+    "Assumption: typical Austrian seller estate-agent commission (3% plus 20% VAT)":
+      "Annahme: übliche Maklerprovision für Verkäufer in Österreich (3\u00a0% zuzüglich 20\u00a0% Mehrwertsteuer)",
+    "Assumption: typical Canadian seller brokerage commission and legal costs, about 5% of the price":
+      "Annahme: übliche Maklerprovision und Rechtskosten für Verkäufer in Kanada, etwa 5\u00a0% des Preises",
+    "Assumption: typical estate-agent fee paid by the seller in Poland (no statutory rate)":
+      "Annahme: übliche Maklerprovision, die in Polen der Verkäufer zahlt (kein gesetzlicher Satz)",
+    "Assumption: typical estate-agent fee paid by the seller in Spain (about 3-5% plus VAT; no statutory rate)":
+      "Annahme: übliche Maklerprovision, die in Spanien der Verkäufer zahlt (etwa 3–5\u00a0% zuzüglich Mehrwertsteuer; kein gesetzlicher Satz)",
+    "Assumption: typical estate-agent fee paid by the seller when selling":
+      "Annahme: übliche Maklerprovision, die der Verkäufer beim Verkauf zahlt",
+    "Assumption: typical estate-agent fee paid by the seller when selling (no statutory rate)":
+      "Annahme: übliche Maklerprovision, die der Verkäufer beim Verkauf zahlt (kein gesetzlicher Satz)",
+    "Assumption: typical legal, title insurance and closing disbursements (about CAD 1,500)":
+      "Annahme: übliche Rechtskosten, Versicherung des Eigentumstitels und Auslagen beim Abschluss (etwa 1.500 CAD)",
+    "Assumption: upkeep allowance of 1% of price a year (tenant-owned flats also pay a monthly association fee)":
+      "Annahme: Rücklage für Instandhaltung von 1\u00a0% des Preises im Jahr (bei Genossenschaftswohnungen kommt auch eine monatliche Vereinsgebühr hinzu)",
+    "Austrian mortgages mix fixed and variable terms; the European Central Bank rate shown covers all fixation periods":
+      "Österreichische Wohnkredite mischen feste und variable Zinsen; der gezeigte Zins der Europäischen Zentralbank umfasst alle Zinsbindungen",
+    "Banco de España prudence guideline: monthly debt payments (mortgage plus other debts) should stay within 30-35% of net monthly income; no statutory cap applies":
+      "Vorsichtsleitlinie der spanischen Zentralbank (Banco de España): Die monatlichen Schuldenraten (Wohnkredit plus andere Schulden) sollten innerhalb von 30–35\u00a0% des monatlichen Nettoeinkommens bleiben; eine gesetzliche Obergrenze gilt nicht",
+    "Banco de Portugal macroprudential guideline: average new-loan maturity convergence target of 30 years. Maximum allowed maturity is 40 years for borrowers aged 35 or under and 35 years for borrowers over 35 (Recommendation n. 1/2026)":
+      "Richtlinie der portugiesischen Zentralbank (Banco de Portugal) zur Stabilität des Finanzsystems: Die durchschnittliche Laufzeit neuer Kredite soll sich dem Ziel von 30 Jahren annähern. Die erlaubte Höchstlaufzeit beträgt 40 Jahre für Kreditnehmer bis 35 Jahre und 35 Jahre für Kreditnehmer über 35 (Empfehlung Nr. 1/2026)",
+    "Banco de Portugal, Macroprudential Recommendation n. 1/2026 (effective 1 August 2026): limit on debt payments lowered from 50% to 45% of net monthly income, with up to 10% of new lending volume per half-year permitted above the limit as documented exceptions":
+      "Makroprudenzielle Empfehlung Nr. 1/2026 der portugiesischen Zentralbank (Banco de Portugal) (gültig ab 1. August 2026): Die Grenze für Schuldenraten wurde von 50\u00a0% auf 45\u00a0% des monatlichen Nettoeinkommens gesenkt; bis zu 10\u00a0% des neuen Kreditvolumens je Halbjahr dürfen als dokumentierte Ausnahmen über der Grenze liegen",
+    "Banco de Portugal, Macroprudential Recommendation n. 1/2026: loans of at most 90% of the home's value for a main residence (80% for other purposes), measured on the lower of purchase price and bank valuation":
+      "Makroprudenzielle Empfehlung Nr. 1/2026 der portugiesischen Zentralbank (Banco de Portugal): Kredite von höchstens 90\u00a0% des Immobilienwerts für einen Hauptwohnsitz (80\u00a0% für andere Zwecke), gemessen am niedrigeren Wert aus Kaufpreis und Bewertung der Bank",
+    "Banco de Portugal, Macroprudential Recommendation n. 1/2026: maximum maturity of 35 years where the oldest borrower is over 35":
+      "Makroprudenzielle Empfehlung Nr. 1/2026 der portugiesischen Zentralbank (Banco de Portugal): Höchstlaufzeit von 35 Jahren, wenn die älteste kreditnehmende Person über 35 ist",
+    "Banco de Portugal, Macroprudential Recommendation n. 1/2026: maximum maturity of 40 years where the oldest borrower is aged 35 or under":
+      "Makroprudenzielle Empfehlung Nr. 1/2026 der portugiesischen Zentralbank (Banco de Portugal): Höchstlaufzeit von 40 Jahren, wenn die älteste kreditnehmende Person 35 oder jünger ist",
+    "Bank of Canada rate shown is for residential mortgages fixed for 5 years and over":
+      "Der gezeigte Zins der kanadischen Zentralbank (Bank of Canada) gilt für Wohnkredite mit 5 Jahren Zinsbindung und länger",
+    "Bizkaia (Basque Country) property transfer tax on residential homes: 4% (2.5% reduced rate exists for qualifying main homes/families)":
+      "Grunderwerbsteuer in Bizkaia (Baskenland) für Wohnimmobilien: 4\u00a0% (ermäßigt 2,5\u00a0% gibt es für berechtigte Hauptwohnsitze und Familien)",
+    "Buyer's purchase-deed notary fee (Real Decreto 1426/1989), land registry fee (Real Decreto 1427/1989), paperwork agency and appraisal under Law 5/2019 (the bank pays the loan deed, its registry, paperwork agency and stamp duty); typically about 1.0-1.5% of the price":
+      "Notargebühr des Käufers für den Kaufvertrag (Real Decreto 1426/1989), Grundbuchgebühr (Real Decreto 1427/1989), Büro für den Papierkram und Wertgutachten nach Gesetz 5/2019 (die Bank zahlt die Krediturkunde, deren Grundbucheintrag, das Büro für den Papierkram und die Stempelsteuer darauf); meist etwa 1,0–1,5\u00a0% des Preises",
+    "Canada Mortgage and Housing Corporation insured-mortgage limit: gross debt service (principal, interest at the qualifying rate, property tax, heating and 50% of condo fees) at most 39% of gross household income. We count only the loan payment at the test rate, so with property tax and heating the real limit is lower":
+      "Grenze für versicherte Wohnkredite der staatlichen Wohnungsbaugesellschaft Canada Mortgage and Housing Corporation: Die Wohnkostenquote (Tilgung, Zins zum Prüfzins, Grundsteuer, Heizung und 50\u00a0% der Gebühren für Eigentumswohnungen) darf höchstens 39\u00a0% des Bruttoeinkommens des Haushalts betragen. Wir rechnen nur die Kreditrate zum Prüfzins, mit Grundsteuer und Heizung liegt die echte Grenze also niedriger",
+    "Canada Mortgage and Housing Corporation insured-mortgage limit: total debt service (housing costs plus all other debts) at most 44% of gross household income":
+      "Grenze für versicherte Wohnkredite der staatlichen Wohnungsbaugesellschaft Canada Mortgage and Housing Corporation: Die gesamte Schuldenlast (Wohnkosten plus alle anderen Schulden) darf höchstens 44\u00a0% des Bruttoeinkommens des Haushalts betragen",
+    "Casa Pronta one-stop deed service (Institute of Registries and Notary) statutory fee: EUR 700 for purchase plus mortgage registration (EUR 375 for purchase only), single property; does not include bank appraisal or mortgage arrangement fees":
+      "Gesetzliche Gebühr beim Casa-Pronta-Service, der alles an einer Stelle erledigt (Institut für Register und Notariat): 700 EUR für Kauf und Eintragung des Wohnkredits (375 EUR nur für den Kauf), eine einzelne Immobilie; ohne Gebühren für das Gutachten der Bank oder den Kreditabschluss",
+    "Catalonia property transfer tax on resale homes, by slices of the price: 10% up to EUR 600,000 (11% EUR 600,000-900,000, 12% EUR 900,000-1,500,000, 13% over EUR 1,500,000; reduced 5% exists for qualifying under-35 buyers)":
+      "Grunderwerbsteuer in Katalonien für Gebrauchtimmobilien, gestaffelt nach Teilen des Preises: 10\u00a0% bis 600.000 EUR (11\u00a0% von 600.000 bis 900.000 EUR, 12\u00a0% von 900.000 bis 1.500.000 EUR, 13\u00a0% über 1.500.000 EUR; ermäßigt 5\u00a0% gibt es für berechtigte Käufer unter 35)",
+    "Comunidad de Madrid property transfer tax on resale homes: 6% (a 10% rebate on tax applies for main homes up to EUR 250,000, not modelled)":
+      "Grunderwerbsteuer in der Gemeinschaft Madrid für Gebrauchtimmobilien: 6\u00a0% (für Hauptwohnsitze bis 250.000 EUR gibt es 10\u00a0% Rabatt auf die Steuer, hier nicht berücksichtigt)",
+    "Comunitat Valenciana property transfer tax on resale homes: 9% from 1 June 2026 (Law 5/2025; 11% over EUR 1,000,000; reduced 6% exists for qualifying under-35 buyers)":
+      "Grunderwerbsteuer in der Region Valencia für Gebrauchtimmobilien: 9\u00a0% ab 1. Juni 2026 (Gesetz 5/2025; 11\u00a0% über 1.000.000 EUR; ermäßigt 6\u00a0% gibt es für berechtigte Käufer unter 35)",
+    "Equivalent linear term at the statutory 2% annual amortisation above 70% of the home's value (no statutory final maturity; amortisation drops to 1% between 50% and 70% and to 0% at or below 50%)":
+      "Entsprechende Laufzeit bei gleichmäßiger Tilgung mit den gesetzlichen 2\u00a0% im Jahr über 70\u00a0% des Immobilienwerts (keine gesetzliche Endlaufzeit; die Tilgung sinkt auf 1\u00a0% zwischen 50\u00a0% und 70\u00a0% und auf 0\u00a0% bei höchstens 50\u00a0%)",
+    "Austrian Financial Market Authority, Circular 02/2025 on home lending: supervisory maximum maturity benchmark of 35 years":
+      "Rundschreiben 02/2025 der österreichischen Finanzmarktaufsicht zu Wohnkrediten: Richtwert der Aufsicht von höchstens 35 Jahren Laufzeit",
+    "Austrian Financial Market Authority, Circular 02/2025 on home lending (26 June 2025, after the binding home-lending regulation expired on 30 June 2025): non-binding supervisory benchmark of 40% debt-service-to-net-income (including 13th/14th salaries); banks may deviate with documented credit assessment":
+      "Rundschreiben 02/2025 der österreichischen Finanzmarktaufsicht zu Wohnkrediten (26. Juni 2025, nachdem die verbindliche Verordnung für Wohnkredite am 30. Juni 2025 ausgelaufen ist): unverbindlicher Richtwert der Aufsicht, nach dem die Kreditraten höchstens 40\u00a0% des Nettoeinkommens ausmachen (inklusive 13./14. Gehalt); Banken dürfen mit dokumentierter Bonitätsprüfung abweichen",
+    "Federal insured-mortgage purchase price cap (raised from CAD 1.0M to CAD 1.5M effective Dec 15, 2024)":
+      "Kaufpreisgrenze des Bundes für versicherte Wohnkredite (seit 15. Dezember 2024 von 1,0 Mio. CAD auf 1,5 Mio. CAD erhöht)",
+    "Court Fees Act (Gerichtsgebührengesetz), tariff item 9 lit. b Z 1: 1.1% land-register ownership entry fee (temporary main-home exemption expired 30 June 2026); a 1.2% lien fee also applies on any mortgage registered":
+      "Gerichtsgebührengesetz, Tarifpost 9 lit. b Z 1: 1,1\u00a0% Gebühr für die Eintragung des Eigentums ins Grundbuch (die befristete Befreiung für Hauptwohnsitze lief am 30. Juni 2026 aus); für jedes eingetragene Pfandrecht fallen außerdem 1,2\u00a0% an",
+    "Court Fees Act (Gerichtsgebührengesetz), tariff item 9 lit. b Z 4: 1.2% land-register mortgage lien fee on the registered lien amount (temporary main-home exemption expired 30 June 2026)":
+      "Gerichtsgebührengesetz, Tarifpost 9 lit. b Z 4: 1,2\u00a0% Gebühr für die Eintragung des Pfandrechts ins Grundbuch auf den eingetragenen Betrag (die befristete Befreiung für Hauptwohnsitze lief am 30. Juni 2026 aus)",
+    "Real Estate Transfer Tax Act 1987 (Grunderwerbsteuergesetz) s.7: standard real estate transfer tax of 3.5% of the purchase price":
+      "Grunderwerbsteuergesetz 1987 § 7: allgemeine Grunderwerbsteuer von 3,5\u00a0% des Kaufpreises",
+    "National Statistics Institute, mortgage statistics (2025-2026): about 63-64% of new residential mortgages are fixed-rate for the full term; the European Central Bank rate shown covers all fixations":
+      "Nationales Statistikinstitut, Hypothekenstatistik (2025–2026): etwa 63–64\u00a0% der neuen Wohnkredite sind über die ganze Laufzeit fest verzinst; der gezeigte Zins der Europäischen Zentralbank umfasst alle Zinsbindungen",
+    "National Statistics Institute, mortgage statistics (2025-2026): average term of newly originated residential mortgages is about 25 years (up to 30 years standard maximum)":
+      "Nationales Statistikinstitut, Hypothekenstatistik (2025–2026): Die durchschnittliche Laufzeit neu vergebener Wohnkredite liegt bei etwa 25 Jahren (üblich sind höchstens 30 Jahre)",
+    "Immobilienmaklerverordnung maximum buyer commission above EUR 48,448.52: 3% plus 20% VAT = 3.6% (when an agent is involved)":
+      "Immobilienmaklerverordnung, höchste Käuferprovision über 48.448,52 EUR: 3\u00a0% zuzüglich 20\u00a0% Mehrwertsteuer = 3,6\u00a0% (wenn ein Makler beteiligt ist)",
+    "Stamp duty (Imposto do Selo, General Stamp Duty Table item 1.1): 0.8% on acquisition price (or the property's tax value if higher). Exempt up to EUR 330,539 for eligible first-home buyers aged 35 or under under the young buyers' relief (IMT Jovem; Decreto-Lei n. 48-A/2024, Lei n. 73-A/2025). Separate 0.6% stamp duty on mortgage principal (>5 yr) is not included in the acquisition share":
+      "Stempelsteuer (Imposto do Selo, Tarif der allgemeinen Stempelsteuer, Punkt 1.1): 0,8\u00a0% auf den Kaufpreis (oder den Steuerwert der Immobilie, wenn dieser höher ist). Befreit bis 330.539 EUR sind berechtigte Erstkäufer bis 35 Jahre durch die Steuererleichterung für junge Käufer (IMT Jovem; Decreto-Lei n. 48-A/2024, Lei n. 73-A/2025). Eine eigene Stempelsteuer von 0,6\u00a0% auf die Kreditsumme (über 5 Jahre) ist im Anteil für den Kauf nicht enthalten",
+    "In Spain the seller normally pays the estate-agent commission on resale homes; no statutory fee is imposed on buyers":
+      "In Spanien zahlt beim Verkauf von Gebrauchtimmobilien normalerweise der Verkäufer die Maklerprovision; Käufern wird keine gesetzliche Gebühr auferlegt",
+    "Polish Financial Supervision Authority, Recommendation S (7.2): recommended repayment term and mandatory creditworthiness-test cap of 25 years (contracts may run up to 35 years, but affordability must still pass on a 25-year schedule)":
+      "Empfehlung S der polnischen Finanzaufsichtsbehörde (7.2): empfohlene Rückzahlungsdauer und verbindliche Obergrenze bei der Kreditprüfung von 25 Jahren (Verträge dürfen bis zu 35 Jahre laufen, aber du musst dir die Raten trotzdem bei einem Plan über 25 Jahre leisten können)",
+    "Polish Financial Supervision Authority, Recommendation S (Resolution 242/2023): loans standardly capped at 80% of the home's value (20% deposit); 90% (10% deposit) allowed only with additional collateral or insurance for the portion above 80%":
+      "Empfehlung S der polnischen Finanzaufsichtsbehörde (Beschluss 242/2023): Kredite sind normalerweise auf 80\u00a0% des Immobilienwerts begrenzt (20\u00a0% Eigenkapital); 90\u00a0% (10\u00a0% Eigenkapital) sind nur mit zusätzlicher Sicherheit oder Versicherung für den Teil über 80\u00a0% erlaubt",
+    "Polish Financial Supervision Authority, Recommendation S: prudential guideline on debt payments against income, typically 40-50% of net income tested with an interest-rate stress buffer; we use 40% conservatively":
+      "Empfehlung S der polnischen Finanzaufsichtsbehörde: Vorsichtsleitlinie für Schuldenraten im Verhältnis zum Einkommen, meist 40–50\u00a0% des Nettoeinkommens, geprüft mit einem Puffer für steigende Zinsen; wir nehmen vorsichtig 40\u00a0%",
+    "Lag (2026:226) om begränsning av bostadskrediter § 4 (in force 1 April 2026): loans for buying a home may cover at most 90% of market value (raised from 85%; top-ups capped at 80% under § 5)":
+      "Lag (2026:226) om begränsning av bostadskrediter § 4 (in Kraft seit 1. April 2026): Kredite zum Kauf eines Zuhauses dürfen höchstens 90\u00a0% des Marktwerts decken (von 85\u00a0% angehoben; Aufstockungen sind nach § 5 auf 80\u00a0% begrenzt)",
+    "Lag (2026:226) § 7: loans above 70% of market value must be repaid by at least 2% a year (1% between 50% and 70%); the former extra 1% debt-to-income surcharge above 4.5 times gross pay was repealed on 1 April 2026":
+      "Lag (2026:226) § 7: Kredite über 70\u00a0% des Marktwerts müssen mit mindestens 2\u00a0% im Jahr getilgt werden (1\u00a0% zwischen 50\u00a0% und 70\u00a0%); die frühere zusätzliche Tilgung von 1\u00a0% bei Schulden über dem 4,5-Fachen des Bruttogehalts wurde am 1. April 2026 abgeschafft",
+    "Lantmäteriet lagfart stamp duty for freehold houses (småhus) only: 1.5% of price (or tax value if higher) plus 825 SEK fee; does not apply to tenant-owned flats":
+      "Stempelsteuer der schwedischen Grundbuchbehörde (Lantmäteriet) für die Eigentumseintragung (lagfart), nur für Häuser mit eigenem Grundstück (småhus): 1,5\u00a0% des Preises (oder des Steuerwerts, wenn dieser höher ist) plus 825 SEK Gebühr; gilt nicht für Genossenschaftswohnungen",
+    "Lantmäteriet pantbrev stamp duty for new mortgage deeds on freehold houses (småhus) only: 2.0% of new deed amount plus 375 SEK fee; does not apply to tenant-owned flats":
+      "Stempelsteuer der schwedischen Grundbuchbehörde (Lantmäteriet) für neue Pfandbriefe zum Wohnkredit (pantbrev), nur für Häuser mit eigenem Grundstück (småhus): 2,0\u00a0% des neuen Betrags plus 375 SEK Gebühr; gilt nicht für Genossenschaftswohnungen",
+    "Maximum notary tariff under Ministry of Justice Regulation of 28 June 2004 (Dz.U. 2024 poz. 1566): PLN 1,010 + 0.4% above PLN 60,000 (up to PLN 1,000,000) plus 23% VAT and court registration fees (~0.5% typical estimate)":
+      "Höchste Notargebühr laut Verordnung des Justizministeriums vom 28. Juni 2004 (Dz.U. 2024 poz. 1566): 1.010 PLN + 0,4\u00a0% über 60.000 PLN (bis 1.000.000 PLN) zuzüglich 23\u00a0% Mehrwertsteuer und Gerichtsgebühren für die Eintragung (typische Schätzung rund 0,5\u00a0%)",
+    "Minimum insured down payment on the first CAD 500,000 of the purchase price (Canada Mortgage and Housing Corporation and federal rules)":
+      "Mindest-Eigenkapital mit Versicherung auf die ersten 500.000 CAD des Kaufpreises (Regeln der Canada Mortgage and Housing Corporation und des Bundes)",
+    "Minimum insured down payment on the portion from CAD 500,000 to CAD 1,500,000 (effective Dec 15, 2024)":
+      "Mindest-Eigenkapital mit Versicherung auf den Teil von 500.000 CAD bis 1.500.000 CAD (gültig seit 15. Dezember 2024)",
+    "Most Swedish home loans carry a 3-month variable rate; the European Central Bank series shown covers all fixation periods":
+      "Die meisten schwedischen Wohnkredite haben einen variablen Zins mit 3 Monaten Bindung; die gezeigte Reihe der Europäischen Zentralbank umfasst alle Zinsbindungen",
+    "Office of the Superintendent of Financial Institutions, Guideline B-20 minimum qualifying rate (stress test): 2 percentage points added to the contract rate when contract rate + 2% exceeds 5.25%":
+      "Mindestprüfzins (Stresstest) laut Leitlinie B-20 der kanadischen Finanzaufsicht (Office of the Superintendent of Financial Institutions): 2 Prozentpunkte werden auf den Vertragszins aufgeschlagen, wenn Vertragszins + 2\u00a0% über 5,25\u00a0% liegt",
+    "Office of the Superintendent of Financial Institutions, Guideline B-20 minimum qualifying rate (stress test): the greater of the mortgage contract rate plus 2% or the 5.25% floor":
+      "Mindestprüfzins (Stresstest) laut Leitlinie B-20 der kanadischen Finanzaufsicht (Office of the Superintendent of Financial Institutions): der höhere Wert aus Vertragszins des Wohnkredits plus 2\u00a0% oder der Untergrenze von 5,25\u00a0%",
+    "Our assumption: no statutory payment-to-income cap exists in Sweden; banks run a stressed disposable-income test (kvar-att-leva-på). 40% of take-home pay is used as an estimate":
+      "Unsere Annahme: In Schweden gibt es keine gesetzliche Obergrenze für die Rate im Verhältnis zum Einkommen; Banken prüfen mit einem Stresstest, was vom verfügbaren Einkommen zum Leben bleibt (kvar-att-leva-på). Als Schätzung nehmen wir 40\u00a0% des Nettogehalts",
+    "Polish mortgages are variable or periodically fixed (typically 5 years); the European Central Bank rate shown covers all fixation periods":
+      "Polnische Wohnkredite sind variabel oder für eine Zeit fest verzinst (meist 5 Jahre); der gezeigte Zins der Europäischen Zentralbank umfasst alle Zinsbindungen",
+    "Portuguese mortgages are predominantly variable or mixed-rate; the European Central Bank rate shown covers all fixation periods":
+      "Portugiesische Wohnkredite haben überwiegend variable oder gemischte Zinsen; der gezeigte Zins der Europäischen Zentralbank umfasst alle Zinsbindungen",
+    "Real Decreto 716/2009 (implementing Law 2/1981): eligible covered-bond residential mortgages generally lend up to 80% of appraised value, so buyers typically bring a 20% deposit plus buying costs":
+      "Real Decreto 716/2009 (zur Umsetzung von Gesetz 2/1981): Wohnkredite, mit denen Banken Pfandbriefe absichern dürfen, gehen meist bis zu 80\u00a0% des Schätzwerts, daher bringen Käufer üblicherweise 20\u00a0% Eigenkapital plus Kaufnebenkosten mit",
+    "Standard 25-year amortization for uninsured/conventional loans; 30 years is available for first-time buyers and new builds on insured mortgages since Dec 15, 2024":
+      "Übliche Laufzeit von 25 Jahren bei unversicherten, herkömmlichen Krediten; bei versicherten Wohnkrediten gibt es seit 15. Dezember 2024 auch 30 Jahre für Erstkäufer und Neubauten",
+    "Standard uninsured conventional mortgage down payment of 20%. With mortgage insurance from the Canada Mortgage and Housing Corporation (homes up to CAD 1.5M since Dec 15, 2024): 5% on the first CAD 500,000 and 10% on CAD 500,000 to 1,500,000":
+      "Übliches Eigenkapital von 20\u00a0% bei einem unversicherten, herkömmlichen Wohnkredit. Mit Kreditversicherung der Canada Mortgage and Housing Corporation (Immobilien bis 1,5 Mio. CAD seit 15. Dezember 2024): 5\u00a0% auf die ersten 500.000 CAD und 10\u00a0% auf 500.000 bis 1.500.000 CAD",
+    "Typical buyer assumption: 20% own funds plus buying costs. Circular 02/2025 of the Austrian Financial Market Authority sets a benchmark of loans up to 90% of the home's value (10% minimum own funds plus buying costs), and Austrian banks commonly ask for 20%":
+      "Übliche Annahme für Käufer: 20\u00a0% Eigenmittel plus Kaufnebenkosten. Das Rundschreiben 02/2025 der österreichischen Finanzmarktaufsicht setzt als Richtwert Kredite bis 90\u00a0% des Immobilienwerts (mindestens 10\u00a0% Eigenmittel plus Kaufnebenkosten), und österreichische Banken verlangen oft 20\u00a0%",
+    "Typical lawyer/notary contract drafting and escrow fee, about 1.5-2.0% of the price plus 20% VAT; we use 2.0%":
+      "Übliche Gebühr für Anwalt oder Notar für Vertrag und Treuhandabwicklung, etwa 1,5–2,0\u00a0% des Preises zuzüglich 20\u00a0% Mehrwertsteuer; wir rechnen mit 2,0\u00a0%",
+    "Typical tenant-owned flat (bostadsrätt) association fees in 2026: transfer fee 2.5% of price base amount (1,480 SEK) plus pledge fee 1.0% (592 SEK). No lagfart or pantbrev stamp duty applies to tenant-owned flats":
+      "Übliche Vereinsgebühren für eine Genossenschaftswohnung (bostadsrätt) 2026: Übertragungsgebühr 2,5\u00a0% des Preisbasisbetrags (1.480 SEK) plus Pfandgebühr 1,0\u00a0% (592 SEK). Für Genossenschaftswohnungen fällt keine Stempelsteuer für lagfart oder pantbrev an",
+    "all-ages full-time equivalent average annual wage, gross":
+      "durchschnittliches Bruttojahresgehalt in Vollzeitäquivalenten, alle Altersgruppen",
   },
 };

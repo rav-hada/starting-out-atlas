@@ -1,6 +1,20 @@
 {
  "adapters": [
   {
+   "id": "at_tax_law_2026:take_home",
+   "table": "home_take_home",
+   "countries": [
+    "AUT"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 40,
+   "newest": "2026",
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": "639e0e13843e67c4d6a44624cdc331a78b20288837694147f6a9693d830348ff"
+  },
+  {
    "id": "ba_entgelt:annual",
    "table": "youth_pay_annual",
    "countries": [
@@ -144,19 +158,25 @@
    "id": "bmf_fund_example:share_fund",
    "table": "savings_returns",
    "countries": [
+    "AUT",
+    "CAN",
     "CHE",
     "DEU",
+    "ESP",
     "GBR",
     "IND",
+    "POL",
+    "PRT",
+    "SWE",
     "USA"
    ],
    "enabled": true,
    "switch": null,
-   "rows": 5,
+   "rows": 11,
    "newest": "2026",
    "max_age_months": null,
    "breaks": [],
-   "sha256": "612dbee590f9ff7c964ff99ce2512d08629150e5c80ab340ee2d0a3c09484dea"
+   "sha256": "7e248ae7ccfc1e0dc94fce552327336089967058f1c569a224d0b633acdf7292"
   },
   {
    "id": "boc_rates",
@@ -255,6 +275,34 @@
    "max_age_months": null,
    "breaks": [],
    "sha256": "386fd2416dfcb3b412b9d13c014db9420a0338e9d65a3739133096fd7264705d"
+  },
+  {
+   "id": "ca_tax_law_2026:take_home",
+   "table": "home_take_home",
+   "countries": [
+    "CAN"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 81,
+   "newest": "2026",
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": "446445bf3bbce50776380fc3aba7bc5b9dbdbd262c22f6076fb5830b8de465f3"
+  },
+  {
+   "id": "ca_transfer_tax_2026:tax_bands",
+   "table": "home_tax_bands",
+   "countries": [
+    "CAN"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 27,
+   "newest": "2026",
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": "9842a2d9798e02276f85d805ee6f1c7ef3cec5a74de05fbbd1a4eb3840ceeaf8"
   },
   {
    "id": "carte_loyers",
@@ -470,19 +518,25 @@
    "id": "ecb_deposit_rates:savings_account",
    "table": "savings_returns",
    "countries": [
+    "AUT",
+    "CAN",
     "CHE",
     "DEU",
+    "ESP",
     "GBR",
     "IND",
+    "POL",
+    "PRT",
+    "SWE",
     "USA"
    ],
    "enabled": true,
    "switch": null,
-   "rows": 5,
+   "rows": 11,
    "newest": "2026-12",
    "max_age_months": 6,
    "breaks": [],
-   "sha256": "eb30d2d1031bbb385fba94d1b80f033a222c2b1799136801a106ede2a8779a24"
+   "sha256": "4fdc8e9b67d15985131d3c3eead3c7e631ca560a8f88e5500ceeaf0e761fc094"
   },
   {
    "id": "ecb_deposits_eu_west:savings_account",
@@ -513,6 +567,34 @@
    "max_age_months": 3,
    "breaks": [],
    "sha256": "67ec45a89b018685d84f73d628f1378a7a688c977b902a8dde1a155e5d0b3827"
+  },
+  {
+   "id": "ecb_mir:aut",
+   "table": "home_rates",
+   "countries": [
+    "AUT"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 94,
+   "newest": "2026-10",
+   "max_age_months": 3,
+   "breaks": [],
+   "sha256": "09d5b4c17df044f1da7889800ad2fd3533e22efc9defee6c6f0712e1939868f9"
+  },
+  {
+   "id": "ecb_mir:esp",
+   "table": "home_rates",
+   "countries": [
+    "ESP"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 94,
+   "newest": "2026-10",
+   "max_age_months": 3,
+   "breaks": [],
+   "sha256": "7ffa17f8e1402a6edc00f00bd59bbf9b74647f6c15f19130932308835a9903ed"
   },
   {
    "id": "ecb_mir:mortgage_aut",
@@ -655,34 +737,6 @@
    "sha256": "9e98c32c208dce09563162d1d05197d98d4202bd779c2a868cd1e326caba400f"
   },
   {
-   "id": "ecb_mir:own_currency_AUT",
-   "table": "home_rates",
-   "countries": [
-    "AUT"
-   ],
-   "enabled": true,
-   "switch": null,
-   "rows": 94,
-   "newest": "2026-10",
-   "max_age_months": 3,
-   "breaks": [],
-   "sha256": "09d5b4c17df044f1da7889800ad2fd3533e22efc9defee6c6f0712e1939868f9"
-  },
-  {
-   "id": "ecb_mir:own_currency_ESP",
-   "table": "home_rates",
-   "countries": [
-    "ESP"
-   ],
-   "enabled": true,
-   "switch": null,
-   "rows": 94,
-   "newest": "2026-10",
-   "max_age_months": 3,
-   "breaks": [],
-   "sha256": "7ffa17f8e1402a6edc00f00bd59bbf9b74647f6c15f19130932308835a9903ed"
-  },
-  {
    "id": "ecb_mir:own_currency_FRA",
    "table": "home_rates",
    "countries": [
@@ -739,7 +793,7 @@
    "sha256": "023764bd72771ce3a2b7fbd62602b0b455aafc1fba57b5972c6048d89a2ac6d2"
   },
   {
-   "id": "ecb_mir:own_currency_POL",
+   "id": "ecb_mir:pol",
    "table": "home_rates",
    "countries": [
     "POL"
@@ -753,7 +807,7 @@
    "sha256": "ed4ca198eac34b1fb135f8390ede57f15e6d9a1954a15698bbe9ae8b5fccf0ac"
   },
   {
-   "id": "ecb_mir:own_currency_PRT",
+   "id": "ecb_mir:prt",
    "table": "home_rates",
    "countries": [
     "PRT"
@@ -767,7 +821,7 @@
    "sha256": "5174a7ae410c08604a255166447d63ca3acda63ec17db73b2ac262646a5d5401"
   },
   {
-   "id": "ecb_mir:own_currency_SWE",
+   "id": "ecb_mir:swe",
    "table": "home_rates",
    "countries": [
     "SWE"
@@ -779,6 +833,20 @@
    "max_age_months": 3,
    "breaks": [],
    "sha256": "210c8011542a3cb4cc6af0cab1e04221567f08b64e23227dc057edeca48bad0f"
+  },
+  {
+   "id": "es_tax_law_2026:take_home",
+   "table": "home_take_home",
+   "countries": [
+    "ESP"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 70,
+   "newest": "2026",
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": "23b39ca66cd7c3799ba0771b01c8b93dd8c68754e5dec6e2204d8bf5cac5542c"
   },
   {
    "id": "estat_bsws:annual",
@@ -868,22 +936,28 @@
    "id": "geonames",
    "table": "home_places",
    "countries": [
+    "AUT",
+    "CAN",
     "CHE",
     "DEU",
+    "ESP",
     "FRA",
     "GBR",
     "IND",
     "IRL",
     "NLD",
+    "POL",
+    "PRT",
+    "SWE",
     "USA"
    ],
    "enabled": true,
    "switch": null,
-   "rows": 128,
+   "rows": 154,
    "newest": null,
    "max_age_months": null,
    "breaks": [],
-   "sha256": "587286cc61304e252952f1310393b46e24974b35d746dfbbb5b4efe9e3ee67e7"
+   "sha256": "d196679c55b19d2204ff973e5d133420ed8cdecdeceb78ce69bfd9e6961c6974"
   },
   {
    "id": "german_boards",
@@ -903,19 +977,25 @@
    "id": "home_rules",
    "table": "home_rules",
    "countries": [
+    "AUT",
+    "CAN",
     "CHE",
     "DEU",
+    "ESP",
     "GBR",
     "IND",
+    "POL",
+    "PRT",
+    "SWE",
     "USA"
    ],
    "enabled": true,
    "switch": null,
-   "rows": 70,
+   "rows": 141,
    "newest": null,
    "max_age_months": null,
    "breaks": [],
-   "sha256": "d6dabcca00fee1160543dc61693dca0734df686bd12129e1f8803a8080c87a36"
+   "sha256": "e259335d8502e8aee715111ca0b29aba97ce6e1e68efada4c67b476b6ecb9796"
   },
   {
    "id": "ibge_sidra_5437:home_pay",
@@ -1000,6 +1080,62 @@
    "max_age_months": 36,
    "breaks": [],
    "sha256": "e388b3b69bf17c7e6c0fb31547aeda709fac186b5443caf8582c7003f02ff35d"
+  },
+  {
+   "id": "ine_prt_rents",
+   "table": "home_rents",
+   "countries": [
+    "PRT"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 130,
+   "newest": "2026-Q2",
+   "max_age_months": 9,
+   "breaks": [],
+   "sha256": "a7531be6905dc3eaa08f447bae16282926b09859ddee754039c574669781d32e"
+  },
+  {
+   "id": "ine_prt_sales",
+   "table": "home_prices",
+   "countries": [
+    "PRT"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 135,
+   "newest": "2026-Q2",
+   "max_age_months": 9,
+   "breaks": [],
+   "sha256": "fddc4724fe023ae3cac3eb26cdfdb0c35ffc2b2b593962e2f6b25dec44ede880"
+  },
+  {
+   "id": "mivau_serpavi",
+   "table": "home_rents",
+   "countries": [
+    "ESP"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 31,
+   "newest": "2024",
+   "max_age_months": 36,
+   "breaks": [],
+   "sha256": "e4fb3027e19bddd5d5538a4446ef41fc6242423ddb885a561fd9feec0e591542"
+  },
+  {
+   "id": "mivau_valor_tasado",
+   "table": "home_prices",
+   "countries": [
+    "ESP"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 180,
+   "newest": "2026-Q2",
+   "max_age_months": 9,
+   "breaks": [],
+   "sha256": "4885531486de437e93cfab5ec2ab402cd693d10bc44c65397e243405999ced2f"
   },
   {
    "id": "mospi_hces_2023:home_rents_region",
@@ -1091,6 +1227,20 @@
    "status": "waiting for files"
   },
   {
+   "id": "nbp_barn",
+   "table": "home_prices",
+   "countries": [
+    "POL"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 93,
+   "newest": "2026-Q3",
+   "max_age_months": 9,
+   "breaks": [],
+   "sha256": "c3f752b74f19657bbfa75e416fc4435cb5522ed69cccee394ef1fc2548394a3b"
+  },
+  {
    "id": "nbs_wages:home_pay",
    "table": "home_pay",
    "countries": [
@@ -1129,45 +1279,52 @@
    "id": "oecd_taxing_wages:home_pay",
    "table": "home_pay",
    "countries": [
-    "AUT",
-    "CAN",
     "FRA",
     "IRL",
-    "ITA",
-    "POL",
-    "PRT"
+    "ITA"
    ],
    "enabled": true,
    "switch": null,
-   "rows": 7,
+   "rows": 3,
    "newest": "2025",
    "max_age_months": 24,
    "breaks": [],
-   "sha256": "84ddc1c1b9221779144c51f2192c58fdbc6fc6a209a2dde56acb5f639c977db0"
+   "sha256": "7d52afaed3c0cbaecaf7bc5c90889823b1aa3224ec23a9a4454a9b94a88afee4"
   },
   {
    "id": "oecd_taxing_wages:take_home",
    "table": "home_take_home",
    "countries": [
-    "AUT",
-    "CAN",
-    "ESP",
     "FRA",
     "IRL",
     "ITA",
     "JPN",
-    "NLD",
-    "POL",
-    "PRT",
-    "SWE"
+    "NLD"
    ],
    "enabled": true,
    "switch": null,
-   "rows": 110,
+   "rows": 50,
    "newest": "2025",
    "max_age_months": 24,
    "breaks": [],
-   "sha256": "ff21ee4c6b5b2f8dd8dcfb6615cd94c0addab5125f8db5d2b8bb56a0316f68e5"
+   "sha256": "9ba1567a430aa890990648a11c8751be81b0a393434397a09b7afc529997872d"
+  },
+  {
+   "id": "oecd_wages:home_pay",
+   "table": "home_pay",
+   "countries": [
+    "AUT",
+    "CAN",
+    "POL",
+    "PRT"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 28,
+   "newest": "2025",
+   "max_age_months": 20,
+   "breaks": [],
+   "sha256": "00b42983a656b3124691d83b9dec4a7562d5c6c9cbf8a1b1c537eae41c28175b"
   },
   {
    "id": "ons_ashe6:annual",
@@ -1243,27 +1400,21 @@
    "id": "own_currency_rules",
    "table": "home_rules",
    "countries": [
-    "AUT",
     "BRA",
-    "CAN",
     "CHN",
-    "ESP",
     "FRA",
     "IRL",
     "ITA",
     "JPN",
-    "NLD",
-    "POL",
-    "PRT",
-    "SWE"
+    "NLD"
    ],
    "enabled": true,
    "switch": null,
-   "rows": 119,
+   "rows": 65,
    "newest": null,
    "max_age_months": null,
    "breaks": [],
-   "sha256": "4a6f3dbc3a146166866c533ac58c221c2ba9b864f74def021316c94b4651fbc3"
+   "sha256": "5cfa9eb72f50bb87e79a8abcf0f0945682a0a7963c91d4ce70d8fa3595202baf"
   },
   {
    "id": "pboc_mpr:mortgage_chn",
@@ -1292,6 +1443,48 @@
    "max_age_months": 6,
    "breaks": [],
    "sha256": "bb20832a900ffa2c2cae50158f8a353bba8d24d41554006f41e956c99d2983cf"
+  },
+  {
+   "id": "pl_tax_law_2026:take_home",
+   "table": "home_take_home",
+   "countries": [
+    "POL"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 5,
+   "newest": "2026",
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": "c26e7e0e910a880f846f6536dddf6484cce7ec00c362d91acd450744f0e92791"
+  },
+  {
+   "id": "pt_cimt_2026:tax_bands",
+   "table": "home_tax_bands",
+   "countries": [
+    "PRT"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 7,
+   "newest": "2026",
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": "1670be93e84072eface089f95cd396425da3602a0a0590f42c3d66701918a43d"
+  },
+  {
+   "id": "pt_tax_law_2026:take_home",
+   "table": "home_take_home",
+   "countries": [
+    "PRT"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 15,
+   "newest": "2026",
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": "f051b195e913c89ef0a3462e6f833435c49aa55191863c381258fecde0c15328"
   },
   {
    "id": "rbi_walr",
@@ -1327,6 +1520,20 @@
     }
    ],
    "sha256": "e687fdd456eeeb96e4b24d36e99296c3d233f1ee9da54a433a6440c548b20241"
+  },
+  {
+   "id": "scb_brf_prices",
+   "table": "home_prices",
+   "countries": [
+    "SWE"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 28,
+   "newest": "2025",
+   "max_age_months": 20,
+   "breaks": [],
+   "sha256": "d5e6a96669f1e29df33412f1cfc165b2b4e5963b3d2281c9fe2d1569749b1b74"
   },
   {
    "id": "scb_salary:annual",
@@ -1385,6 +1592,20 @@
    "sha256": "82064f45e34f8f9488ff1df1eed68cd05d3980f8895436996139b989fd198614"
   },
   {
+   "id": "se_tax_law_2026:take_home",
+   "table": "home_take_home",
+   "countries": [
+    "SWE"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 6,
+   "newest": "2026",
+   "max_age_months": null,
+   "breaks": [],
+   "sha256": "05716a9c4ea136e117cf8cf8de9911448614de3f19dd074dd3ce34697676625b"
+  },
+  {
    "id": "snb_rates",
    "table": "home_rates",
    "countries": [
@@ -1411,6 +1632,62 @@
    "max_age_months": 4,
    "breaks": [],
    "sha256": "6f7d7fc2bdb3cdecf7fac2982b55d370d550a7320cc6663c2352f0750fbcd0aa"
+  },
+  {
+   "id": "statcan_census_homes",
+   "table": "home_prices",
+   "countries": [
+    "CAN"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 5,
+   "newest": "2021",
+   "max_age_months": 96,
+   "breaks": [],
+   "sha256": "198b6157c3364c7835b797e6ec7b5411d6ada926c1ead0ed8f5e675f5281bef7"
+  },
+  {
+   "id": "statcan_cmhc_rents",
+   "table": "home_rents",
+   "countries": [
+    "CAN"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 40,
+   "newest": "2026",
+   "max_age_months": 20,
+   "breaks": [],
+   "sha256": "272d33fc08ae260ebbaca8522f8149e6a6c7028456a58b335368aed8b7a1dc03"
+  },
+  {
+   "id": "statistik_at_prices",
+   "table": "home_prices",
+   "countries": [
+    "AUT"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 21,
+   "newest": "2025",
+   "max_age_months": 20,
+   "breaks": [],
+   "sha256": "e83b7b7c7fbe2e509da07ed332741690b4b1386fb46e8da03b88cbf7161e4bf1"
+  },
+  {
+   "id": "statistik_at_rents",
+   "table": "home_rents",
+   "countries": [
+    "AUT"
+   ],
+   "enabled": true,
+   "switch": null,
+   "rows": 7,
+   "newest": "2025",
+   "max_age_months": 20,
+   "breaks": [],
+   "sha256": "e7ea92e7208c892e8188afbe9453b276706f07ccd87e91d35af9ddfc6ddf1c4c"
   },
   {
    "id": "swiss_prices",
@@ -3271,15 +3548,15 @@
   "grad_wages_us": "50da3374474c80bd43c4144f0097397ea37bb798cd139fec378420c4ee1ea31a",
   "grads_us_monthly": "a93511cd54f973665c29e648da4b320a9c0f579972831a94e0767672c3c558d3",
   "home_cities": "08801991690e8c60550c287faf6949ddffefd22eaf924ba21e976dc012c79c98",
-  "home_pay": "5f03e85df2896c1a6f6e5aae6926ea5addb059a2c30abbe083393e5a9932488b",
-  "home_places": "587286cc61304e252952f1310393b46e24974b35d746dfbbb5b4efe9e3ee67e7",
-  "home_prices": "c654e88f4f0b72bad072c62237691fc62aef78dd5bd0e8b331351be5f347e7ea",
+  "home_pay": "ef6f33cb5f497a62c10656fcd5e7a218ad371acdd983843b78e9c10615c04640",
+  "home_places": "d196679c55b19d2204ff973e5d133420ed8cdecdeceb78ce69bfd9e6961c6974",
+  "home_prices": "e1f5b60492963d2e148f259a0703c22afa7a41c0d700c417babca140bb4cf317",
   "home_rate_steps": "26698d05cc11601330b9d252229c23c287099f37749adc57b106e5e489299b95",
   "home_rates": "36615839879f0d57ca9bd93eff88179e8eba8f989efba3d994e94b6098fb908e",
-  "home_rents": "30d3cdd09dd0d2e33a6caf3276ae56db7a1dc5f06e8fd50445e127e7ba699ee1",
-  "home_rules": "223adafe0580580194430e4b31ef703dea794ef81e133b0402e7a7baca180194",
-  "home_take_home": "ed24df31fb00edff930a5c49300ea80c6be71cd45456bb82da356d3b9c0c9848",
-  "home_tax_bands": "79a2250e144098efdf6d15c46196d2cf35897e69f2859610cb7aa8bbeda47634",
+  "home_rents": "521c5ac4bfdf35c1d3e360f9883c356568181773658641e777407c0522c2ec0f",
+  "home_rules": "e1353f87440922d1d3c6a8231b9ac1ce7aba633f3932f3b82908af2bdea8f3ce",
+  "home_take_home": "4198f7ca7b9bba64840c7b5961f00c9ca5a09312711657a726246885b4aad844",
+  "home_tax_bands": "32052b44607e2d7a70dd33a2135c75d69313fcda1bfa84c3383bb57c76ea4b8a",
   "home_us_costs": "63608662fd21c6784fc9b95c67949ecdbdd52f6e735b9d6e28bffd4c06d03fed",
   "india_stamp_duty": "e2039620f3e51d931675e3f3f1429f0a07f1350f301df3ee67f162ddc8d82eae",
   "inflation_counts": "50fc8bb3c5ee321bc100814cd031d1a66ec5e39d161b90326c77bf2f3d7fc3aa",
@@ -3294,7 +3571,7 @@
   "pay_checks": "24bdf7c598c281e246ae3d4a8d93c7baf15dea819df8bc565e644d3feb7d3df6",
   "rent": "f04e9975dca4bcb014a2614f6982226719c20efb3e12806a858e042ee4c4605f",
   "rent_share_us": "4a49bee2dabc346ccc331711d2df301d75531b5895d02e06f18fc94b484fe08e",
-  "savings_returns": "bbf72fd2fc8141f3eaf732576ea4a5c288c6e835596d5499cf4e0e8b350a2deb",
+  "savings_returns": "a8d09a74d85abfbf5a7eb1b575dfc3a0dfb58d6769e3ce96a8add1b584eee296",
   "us_cpi": "aa75b3306791ff4c73d766ed00f4313941206168885ec2217240b4c011d06916",
   "youth_pay_annual": "8a0eeb6cd05ff2720f0052ec78463d1d91837ef9ddf835eddc8e6a64c0e0b8e6"
  },
@@ -3307,15 +3584,15 @@
   "clean/grad_wages_us.csv": "8197fa29d4a6d28da9998af19698729839cd53dc760007a8284bfc158d09f53f",
   "clean/grads_us_monthly.csv": "641f11c680ce5f130b8ce235d064c809c440b5f59374021d4e132e88ff0be873",
   "clean/home_cities.csv": "6b9132ca80b69b116695ecbc5394b5f822d22b0858e6cbfec21506ed2c8e4c20",
-  "clean/home_pay.csv": "deb2b83acf25f4d70845c6fc111c7c79a6f8a42d91e9f22ffad0ef028c770fdb",
-  "clean/home_places.csv": "0ed6414b498ded8f384ca39eda291f505bd23545c7f5c8939663409b3276595c",
-  "clean/home_prices.csv": "b6f916c25fe4508c5e68fd5d6e753fc86242e49807925eb75deb222670263269",
+  "clean/home_pay.csv": "36f8303d1dda83fe5b91351cba7d4522e789f070a6098b56f419339a4090d47a",
+  "clean/home_places.csv": "b22dc05a2f1371a0ba976b871d8fd8e499ba3cda28cc0142c01958b796c103df",
+  "clean/home_prices.csv": "8786f00a1233eb2d14a523e63b6e12a18b37f7487c601b356c16a1db741c5c95",
   "clean/home_rate_steps.csv": "1880a62ec9fc0596ba0ff11d71daf17a22eb6c6daa039f3b0fc438ddc0312fe4",
   "clean/home_rates.csv": "6170395a5420819e9a1a09cfe9f6b6bc88730bad5dd977c84951dc07b9a89519",
-  "clean/home_rents.csv": "3b5a3b1b9334fa8ad6ebd7466dc6737736fa374354253593ffb62ea241b4126c",
-  "clean/home_rules.csv": "7ca8c03d81c0a2991054aeeaa9a3c456ed26ee80680bec3a2a7d5ffc308b9b92",
-  "clean/home_take_home.csv": "aefeee262b660f75ea7d3b66d57521ea9be61984ade3220b88fe851fdc125122",
-  "clean/home_tax_bands.csv": "d610d0085029d7617d344eb03044e28da7e1993c4b2910ed9082ca0d3b6f6f57",
+  "clean/home_rents.csv": "35585b01652810453c1675e1142229742af0693bb72583fb81a11ddcbd0b1bf1",
+  "clean/home_rules.csv": "f1acd854fa528f98b92159420793b47ddce59f58ac12eeb3dd263f9ea30ee1ab",
+  "clean/home_take_home.csv": "5165b79656c30a6e5fce5c558f8287728e99baa2180e082ff94c6c5e708c739d",
+  "clean/home_tax_bands.csv": "f66bb0dcca3368875060d491a4a3681e482dc07ebc3427d047dcbf641bc39d9e",
   "clean/home_us_costs.csv": "ecce16df746b1f23cac45ca9d3e9ade097aa4eb7350fd7dcf539de5651a92dea",
   "clean/india_stamp_duty.csv": "479281d052fd095d69497f094e2b9c5ba723adaa94154809e2b76aeaffeb926e",
   "clean/inflation_counts.csv": "9768351d989467d344039846730684a3b792ff568c1f2dd60100453b3206d3b2",
@@ -3330,23 +3607,23 @@
   "clean/pay_checks.csv": "626a163bbee79b19e188db9a87a58468b7772a3bb0a9abd476e534e06dcbdaff",
   "clean/rent.csv": "b67d9dbeddfab34b0eccda45d6ae67003a8784719bfa879329aaf592d246ef29",
   "clean/rent_share_us.csv": "875adb4ed7270fecc56274045edbfaa40714320526fae0196d8e851ecf6c3f99",
-  "clean/savings_returns.csv": "14c88b45c4ea5e5c71b95c37ef31f038e294a7b1ac89b958c0df38373cd7b6d6",
+  "clean/savings_returns.csv": "3debc58d48dd5b64f7915dbd6cf523db9ee2db1a3b0280479621fa72742d3292",
   "clean/us_cpi.csv": "980f1f0272041021364fa5b778b1c32a034047ee431e6950827caec029ba8f69",
   "clean/youth_pay_annual.csv": "6ebea0af0847d38c97000d312523c98a4da41c68f9209127d00e206c0a47aa61",
   "public/getting-a-job.json": "8b938ca57134df397c5fc781413db452344da98ebd95154468f65b63e6949802",
   "public/getting-a-life.json": "6098790def1b3b889b4e435491af9c1a7d6b76637b8213a22832b65d9189a35a",
   "public/getting-a-real-job.json": "4cafeed9621bfd11817bd5a9bad40e46d55a04dee72fdee140067d0f17feb253",
   "public/getting-paid.json": "1a80b762d1eb533675c583d0af741d1bd8a6e86eb0cf70fb79d2f8df9dd44fc3",
-  "public/glossary.json": "9c7df5f0d426c4d541c7c31ec133ecf1bcf371e54f27324255da018ba6d5f7fd",
-  "public/home-affordability.json": "d6cfd5a9ab9b82cbdb33a5471e03ddb3b118921c9a3247d1b1a81e8b73428f71",
+  "public/glossary.json": "5902ae72908c48b1fa6b2d22b9d40102746db8c4ad157bbdd1ca5fdd2bd3c237",
+  "public/home-affordability.json": "9913be411373251e216125c925bef8d8983ca3cbd9b61584e8c2fc4da21ee511",
   "public/price-checks.json": "ff0482b0be2535508e71283ea4c0b96fdb4367160de8eee017129fc8cefc3576",
-  "public/sources.json": "a59545860390c521aedb3de16b8e201696bb13b7d078c961035871a17bf02206",
+  "public/sources.json": "b0b89e13a13b368cbda6f0c69d4b31946de283b5f2fad9eac70f5af80dbed450",
   "schemas/getting-a-job.schema.json": "54ceebf7b3495634e6cff09b5c9ae58b291b9703eca6839de83f649d240114fc",
   "schemas/getting-a-life.schema.json": "bcee615584ea4bb5c89e2f356eae557f519ec6507025f48f6b1416ad6837b6d2",
   "schemas/getting-a-real-job.schema.json": "a2f4d191e81b14141a962f3b6fa64fabd4ceed18a0e47612640c194074c2e043",
   "schemas/getting-paid.schema.json": "92cb99c2b5d9a24ab88ce04b061fdced998967c8329f45fda5aaae8634fb273f",
   "schemas/glossary.schema.json": "d72ddf49f16d056cf1dc455dce21049d316983f0aa3fc13926cef04f947c016d",
-  "schemas/home-affordability.schema.json": "9161f26ab7dd66e9caed539341b0e46358202fb81e9762ed59353fee0f82994b",
+  "schemas/home-affordability.schema.json": "82af3e337e49d08c17c6ffadf215e029d6a1a1d9d29a2852a5fbd94c697b7481",
   "schemas/price-checks.schema.json": "11ebd8a8c80ae82c84f0cb9711f14ebb197028d2ec51494acabccefe29a0bea4",
   "schemas/sources.schema.json": "d7a9a7afe69c9ac467486ad5d37cad0d5e819ba4916fe21cdd0199c2a89fa4cf"
  }

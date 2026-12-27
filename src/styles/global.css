@@ -3650,6 +3650,14 @@ html[lang="hi"] .deck-shown {
   max-width: 100%;
 }
 
+/* The same unit beside the card back's readout: "41 per 1,000 · 2021". */
+.trend-unit {
+  font-size: 1.0625rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
 /* The unit beside the hero figure: one reading, "41 per 1,000", never a bare number. */
 .flip-hero-unit {
   font-size: clamp(1.125rem, 4.2cqi, 1.625rem);

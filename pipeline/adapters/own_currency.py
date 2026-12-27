@@ -11,8 +11,8 @@ from .home import PRICES, RATES, RENTS, RULES
 from .pay import HOME_PAY
 from .take_home import SAVINGS, TAKE_HOME
 
-ECB = ("AUT", "ESP", "FRA", "IRL", "ITA", "NLD", "POL", "PRT", "SWE")
-AW_PAY = ("AUT", "CAN", "FRA", "IRL", "ITA", "POL", "PRT")  # no national young-adult series in home_pay.csv
+ECB = ("FRA", "IRL", "ITA", "NLD")
+AW_PAY = ("FRA", "IRL", "ITA")  # no national young-adult series in home_pay.csv
 S = {**src.SOURCES, **eu_west.SOURCES, **mortgage_rates.SOURCES, "nbs_wages": nbs_wages.SOURCE}
 
 

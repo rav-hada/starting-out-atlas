@@ -40,7 +40,7 @@ flowchart LR
         J_PAID["public/data/getting-paid.json -> Pay, Inflation, Rent, Buying /getting-paid/"]
         J_CHK["public/data/price-checks.json -> Pay check & CPI notes /getting-paid/"]
         J_DATA["getting-a-real-job.json & getting-a-life.json -> data-only"]
-        J_CIB["Can I buy? /getting-paid/#can-i-buy -> not included"]
+        J_CIB["Can I buy? /getting-paid/#can-i-buy -> 6 cities"]
     end
 
     S_ILO --> P_JOB
@@ -117,20 +117,20 @@ All Spain jobless figures come from INE's Economically Active Population Survey 
 - **Period & windowing:** 2019 annual mean -> year to September 2026 (`2026-Q3`): `112.19` (+12.2% vs 2019; 2025: `110.13`). Covers all existing tenants, not new leases alone.
 - **Pipeline module & transformation:** `oecd_cpi.py` -> `step3_paid.py` (`rent_index_2019`, `comparable: true`; `rent_squeeze_index_2019 = 100 × rent / nominal_pay` = `89.99`, `estimate: true`, `provisional: true`, `comparable: false`).
 - **Companion housing-cost burden:** [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho07a/default/table) `ilc_lvho07a` (EU-SILC, ages 20–29, all households spending >40% of disposable income on housing, including utilities): 10.7 per 100 in 2019 -> 7.1 per 100 in 2025.
-- **City rents:** Not covered. No search for Spanish city rent levels is recorded in the repository.
-- **Why this source was chosen:** OECD `CP041` equals Eurostat HICP for Spain and provides monthly series back to 2019 (`docs/comparability/step3_paid.md`). No alternative source comparison for Spanish city rents is recorded in the repository.
+- **City rents ("Can I buy?", `home_rents.csv`):** Ministry of Housing SERPAVI `VDP001_01.csv` (`mivau_serpavi`): median monthly rent of every tax-declared flat lease, old and new, 6 cities, newest 2024 (2019 in brackets): Madrid €868.80 (€750.00), Barcelona €900.00 (€783.40), Valencia €680.80 (€500.00), Seville €668.30 (€560.00), Málaga €718.30 (€550.00), Bilbao €800.00 (from 2024 only). A starting figure the reader can change.
+- **Why this source was chosen:** OECD `CP041` equals Eurostat HICP for Spain and provides monthly series back to 2019 (`docs/comparability/step3_paid.md`). SERPAVI is the only official city rent level that scripts can read; the routes that failed are in `docs/sources.md`.
 
 ### 5. Home prices, mortgages & "Can I buy?"
 
 - **House prices:** [Bank for International Settlements](https://data.bis.org/topics/RPP) `WS_SPP` `Q.ES.N.628` (nominal residential property prices, national, all dwellings, quality-adjusted, compiled by Eurostat on INE data; API with bulk zip `WS_SPP_csv_flat.zip` fallback in `pipeline/sources/bis_rpp.py`). 2019 -> year to June 2026 (`2026-Q2`): `153.59` (+53.6% vs 2019, `estimate: true`; 2025: `144.82`). `housing_squeeze_index_2019` (`100 × 153.59 / 123.66`) = `124.21` (year to June 2026, `comparable: false`, `estimate: true`, `provisional: true`).
 - **Home-loan rate:** [European Central Bank](https://data.ecb.europa.eu/data/datasets/MIR) `MIR.M.ES.B.A2C.A.R.A.2250.EUR.N` (new home loans to households, all fixation periods, annualised agreed rate, monthly; `pipeline/sources/mortgage_rates.py`). 2019 mean: `1.99%` -> year to September 2026 (`2026-Q3`): `2.80%` (2025: `2.71%`; latest single month October 2026: `3.00%`).
 - **Payment index & payment squeeze:** `pipeline/harmonise/payment.py` & `step3_paid.py` (`_Payment`). Models a constant-deposit 30-year annuity at the period's mean loan rate times the house price index. `payment_index_2019` = `169.18` (+69.2% vs 2019, year to June 2026, `estimate: true`, `comparable: true`). `payment_squeeze_index_2019` (`100 × 169.18 / 123.66`) = `136.81` (+36.8% more of a pay packet, year to June 2026, `estimate: true`, `provisional: true`, `comparable: false`).
-- **City house prices, lending rules & "Can I buy?":** Not covered. Spain is **excluded from `/getting-paid/#can-i-buy`** because no city-level prices, lending rules, buying fees, or take-home pay rules have been collected.
+- **City house prices, lending rules & "Can I buy?":** **Included** (27 Dec 2026) for Madrid, Barcelona, Valencia, Seville, Málaga and Bilbao (`pipeline/sources/housing_esp.py`). Prices: Ministry of Transport and Housing `35103500.xls` table 4 (`mivau_valor_tasado`), appraised value of free-market homes per m², April to June 2026 (2019 average in brackets): Madrid €5,418.4 (€3,255.7), Barcelona €4,601.8 (€3,399.2), Valencia €2,972.8 (€1,438.8), Seville €2,652.3 (€1,692.2), Málaga €3,320.5 (€1,713.2), Bilbao €3,529.3 (€2,492.2). These are bank appraisals, not deed prices. Rules: a 20% deposit (estimate), loan payments within 35% of take-home pay (Bank of Spain guidance, estimate), a 25-year loan, about 1.5% notary and registry fees, and the regional transfer tax on resale homes (Madrid 6%, Catalonia 10% to 13% by slices of the price, Valencia 9%, Andalusia 7%, Bizkaia 4%). Savings: the European Central Bank deposit rate for Spain; the share-fund figure is a past EU average (ESMA, 7.6% a year over 2015 to 2024), so the savings account is shown first.
 - **Why these sources were chosen:** BIS `WS_SPP` is the single selected series for all 18 economies. ECB `MIR` (`A2C.A`, all fixations) gives one definition across ten European countries (`mortgage_rates.py`); the ECB cost-of-borrowing series (`A2C.AM`) was not used because it covers euro-area countries only. No alternative source comparison for Spanish city home prices or lending rules is recorded in the repository.
 
 ### 6. Tax & take-home pay / data-only steps
 
-- **Tax & take-home pay:** Not covered. All pay figures for Spain are before tax. No alternative source comparison is recorded in the repository.
+- **Tax & take-home pay ("Can I buy?" only, `es_tax_law_2026`):** worked out from the 2026 law for a single adult without children: national and regional income tax (Madrid, Catalonia, Valencia, Andalusia, and Bizkaia's own system) plus 6.5% employee social security up to €5,101.20 a month. At €25,103 a year (National Statistics Institute, ages 25 to 34, part-time included, 2024), take-home pay runs from €19,913 (Catalonia) to €20,258 (Bizkaia), within 0.43% of OECD Taxing Wages 2025. Pay in Steps 1 to 4 stays before tax.
 - **Step 2 (`public/data/getting-a-real-job.json`, data-only):**
   - Graduates aged 25–34 in non-degree jobs (`ISCO 4–9`): [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/lfsa_eoqgan/default/table) `lfsa_eoqgan` (`pipeline/sources/eurostat_overqual.py`), 37.1 per 100 (2019) -> 32.5 per 100 (2025). Head count (`× lfsa_egaed`, `estimate: true`): 717,811 -> 797,810.
   - Graduates all ages (15+) in non-degree jobs: ILOSTAT `EMP_TEMP_SEX_OCU_EDU_NB_A` (`ilostat_edu.py`), 37.3 per 100 (3,210,859) in 2019 -> 35.3 per 100 (3,548,299) in 2024.
@@ -170,7 +170,7 @@ The automated refresh (`.github/workflows/refresh-data.yml`, Mondays at 06:17 UT
 - **CPI leaves out owner-occupied housing:** Neither buying a home nor imputed rent enters Spain's CPI, so real pay ignores rising purchase costs.
 - **All-tenant rents:** The rent index reflects existing leases as well as new ones, not market rents facing a newcomer.
 - **Young adults' pay (`ine_eaes`) is single-source:** No second official 25–34 pay count checks INE's `EAES1588`, and no upstream method-change check is recorded.
-- **Coverage exclusions:** No tax/take-home calculation, no city rents, no city house prices, no lending rules or buying fees, and **not included in "Can I buy?"**.
+- **Coverage limits:** "Can I buy?" prices are appraisals; city rents mix old and new leases and stop in 2024; the under-35 transfer-tax reductions and Madrid's main-home rebate are not modelled.
 
 ## How to check it yourself
 

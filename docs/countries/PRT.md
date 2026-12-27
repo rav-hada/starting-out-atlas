@@ -39,7 +39,7 @@ flowchart LR
         J_PAID["public/data/getting-paid.json -> Pay, Inflation, Rent, Buying /getting-paid/"]
         J_CHK["public/data/price-checks.json -> Pay check & CPI notes /getting-paid/"]
         J_DATA["getting-a-real-job.json & getting-a-life.json -> data-only"]
-        J_CIB["Can I buy? /getting-paid/#can-i-buy -> not included"]
+        J_CIB["Can I buy? /getting-paid/#can-i-buy -> 5 cities"]
     end
 
     S_ILO --> P_JOB
@@ -115,20 +115,20 @@ Jobless figures come from Statistics Portugal's (INE) part of the EU Labour Forc
 - **Period & windowing:** 2019 annual mean -> year to September 2026 (`2026-Q3`): `131.18` (+31.2% vs 2019; 2025: `126.30`). Covers all rented homes, existing leases included.
 - **Pipeline module & transformation:** `oecd_cpi.py` -> `step3_paid.py` (`rent_index_2019`, `comparable: true`; `rent_squeeze_index_2019` = `91.74`, `estimate: true`, `provisional: true`, `comparable: false`).
 - **Companion housing-cost burden:** [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho07a/default/table) `ilc_lvho07a` (ages 20–29, households spending >40% of disposable income on housing): 6.7 per 100 (2019) -> 7.4 per 100 (2025).
-- **City rents:** Not covered. No test of Portuguese city rent sources is recorded in the repository.
-- **Why this source was chosen:** OECD `CP041` equals Eurostat HICP for Portugal and runs monthly from 2019 (`docs/comparability/step3_paid.md`). No alternative source comparison for Portuguese city rents is recorded in the repository.
+- **City rents ("Can I buy?", `home_rents.csv`):** Statistics Portugal `0014696` (`ine_prt_rents`, CC BY 4.0): median rent per m² of new lease contracts over the 12 months to each quarter, 5 cities, from 2020 (no 2019 under the 2026 method). Year to June 2026: Lisbon €17.43, Porto €14.48, Faro €10.29, Coimbra €9.44, Braga €8.68 per m² a month.
+- **Why this source was chosen:** OECD `CP041` equals Eurostat HICP for Portugal and runs monthly from 2019 (`docs/comparability/step3_paid.md`). For city rents, `0014696` is the only official series that covers all five cities, Faro included.
 
 ### 5. Home prices, mortgages & "Can I buy?"
 
 - **House prices:** [Bank for International Settlements](https://data.bis.org/topics/RPP) `WS_SPP` `Q.PT.N.628` (nominal, national, all dwellings, based on sales from INE; API with bulk zip fallback in `pipeline/sources/bis_rpp.py`). 2019 -> year to June 2026 (`2026-Q2`): `201.21` (+101.2% vs 2019, `estimate: true`; 2025: `185.96`). `housing_squeeze_index_2019` (`100 × 201.21 / 141.14`) = `142.56` (year to June 2026, `comparable: false`, `estimate: true`, `provisional: true`).
 - **Home-loan rate:** [European Central Bank](https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.PT.B.A2C.A.R.A.2250.EUR.N) `MIR.M.PT.B.A2C.A.R.A.2250.EUR.N` (new home loans to households, all fixation periods, annualised agreed rate, monthly; `pipeline/sources/mortgage_rates.py`). 2019 mean: `1.26%` -> year to September 2026 (`2026-Q3`): `2.90%` (2025: `2.97%`; October 2026: `3.12%`).
 - **Payment index & payment squeeze:** `pipeline/harmonise/payment.py` & `step3_paid.py` (`_Payment`, 30-year annuity at constant deposit share). `payment_index_2019` = `249.53` (+149.5% vs 2019, year to June 2026, `estimate: true`, `comparable: true`). `payment_squeeze_index_2019` (`100 × 249.53 / 141.14`) = `176.79` (+76.8% more of a pay packet, year to June 2026, `estimate: true`, `provisional: true`, `comparable: false`).
-- **City house prices, lending rules & "Can I buy?":** Not covered. Portugal is **excluded from `/getting-paid/#can-i-buy`** because no sourced city prices, lending limits, buying fees, or take-home pay rules are collected.
+- **City house prices, lending rules & "Can I buy?":** **Included** (27 Dec 2026) for Lisbon, Porto, Braga, Coimbra and Faro (`pipeline/sources/housing_prt.py`). Prices: Statistics Portugal `0012234` (`ine_prt_sales`, CC BY 4.0), median sale price per m² of homes over the 12 months to June 2026 (Oct–Dec 2019 in brackets): Lisbon €5,192 (€3,286), Porto €3,631 (€1,856), Faro €3,150 (€1,622), Coimbra €2,295 (€1,254), Braga €2,199 (€949). Rules: Banco de Portugal Recommendation 1/2026 (loans up to 90% of the value, payments at most 45% of take-home pay from 1 August 2026, at most 40 years up to age 35); the property transfer tax (IMT) by slices of the price from the 2026 code (`home_tax_bands.csv`, `pt_cimt_2026`), 0.8% stamp duty and the €700 Casa Pronta deed fee. Typical pay is the OECD all-ages full-time average (€25,826 a year), not a young-adult figure. The share-fund figure is a past EU average (7.6%), so the savings account is shown first.
 - **Why these sources were chosen:** BIS `WS_SPP` is the single selected series for all 18 economies. ECB `MIR` (`A2C.A`) provides one definition across ten European countries (`mortgage_rates.py`). No alternative source comparison for Portuguese city home prices or lending rules is recorded in the repository.
 
 ### 6. Tax & take-home pay / data-only steps
 
-- **Tax & take-home pay:** Not covered. Pay on this page is before tax, except ILOSTAT's young-people hourly pay (`pay.csv`), which records take-home (net) pay. No alternative source comparison is recorded in the repository.
+- **Tax & take-home pay ("Can I buy?" only, `pt_tax_law_2026`):** worked out from the 2026 income tax law (Decreto-Lei 212/2026) for a single adult without children, with the solidarity surcharge, the specific deduction, the minimum-existence rule and 11% social security. At €25,826 a year take-home pay is €19,432.60, the same as OECD Taxing Wages 2025. Pay in Steps 1 to 4 stays before tax, except ILOSTAT's young-people hourly pay, which is take-home.
 - **Step 2 (`public/data/getting-a-real-job.json`, data-only):**
   - Graduates aged 25–34 in non-degree jobs (`ISCO 4–9`): [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/lfsa_eoqgan/default/table) `lfsa_eoqgan` (`eurostat_overqual.py`), 20.4 per 100 (2019) -> 19.1 per 100 (2025); head count (`× lfsa_egaed`, `estimate: true`) 74,338 -> 88,548.
   - Graduates all ages (15+) in non-degree jobs: ILOSTAT `EMP_TEMP_SEX_OCU_EDU_NB_A`, 15.0 per 100 (206,200) in 2019 -> 15.8 per 100 (273,398) in 2024.
@@ -167,7 +167,7 @@ The automated refresh (`.github/workflows/refresh-data.yml`, Mondays at 06:17 UT
 - **Estimates:** `house_price_index_2019`, `housing_squeeze_index_2019`, `rent_squeeze_index_2019`, `payment_index_2019`, `payment_squeeze_index_2019`, `grads_in_nongrad_jobs_people`, and `with_parents_people` all carry `estimate=1`.
 - **CPI and rents:** Portuguese CPI excludes owner-occupied housing and loan interest. The rent index covers all tenants, not new leases alone.
 - **Unreachable live methodology PDF:** `DOCMET_PDF_246_1_0.pdf` (2008 INE methodology) did not answer on 25–26 December 2026 and was read from an Internet Archive copy.
-- **Coverage exclusions:** No tax/take-home calculation, no city rents, no city house prices, no lending rules or buying fees, and **not included in "Can I buy?"**.
+- **Coverage limits:** typical pay covers all ages; the young-buyer reliefs (IRS Jovem, IMT Jovem) and the 0.6% stamp duty on the loan are not modelled; rents start in 2020.
 
 ## How to check it yourself
 

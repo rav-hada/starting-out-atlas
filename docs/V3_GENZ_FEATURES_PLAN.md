@@ -9,7 +9,7 @@ Queued by Gaurav, 27 Dec 2026. **Starts only after v2 is finished and merged to 
 - Before adding tests, an independent review checks each one is necessary and fits the lean suite (`verify:data` + lint/typecheck + a few real-user journeys on WebKit 390×844 touch and Chromium 1280×800). No test bloat.
 - No test for the sake of passing. Craft and real-device checking matter more than test counts.
 - After each change goes live on https://atlas.gauravhada.com, test the live site (WebKit 390×844 touch, Chromium 1280×800), update the public GitHub copy, and keep the licences and credits page current (Gaurav, 27 Dec).
-- No AI or model mentions anywhere. Clean up temp processes, browsers and worktrees. Check in with Gaurav before shipping.
+- No tool attribution in commits or files. Clean up temp processes, browsers and worktrees. Check in with Gaurav before shipping.
 
 ## The four features
 

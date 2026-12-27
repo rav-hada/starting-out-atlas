@@ -479,7 +479,8 @@
     "note": "Read on the Internet Archive copy of 24 December 2026, because the live page refuses scripts.",
     "latest_period": "2025",
     "used_in": [
-     "getting-paid.json"
+     "getting-paid.json",
+     "home-affordability.json"
     ]
    },
    {
@@ -1485,6 +1486,477 @@
     "licence_url": "https://www.pib.gov.in/",
     "status": "quoted_with_credit",
     "latest_period": "2025-26",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ecb_deposit_rates_es",
+    "name": "European Central Bank, bank interest rates on household term deposits, Spain",
+    "publisher": "European Central Bank",
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.ES.B.L22.A.R.A.2250.EUR.N",
+    "datasets": [
+     "MIR.M.ES.B.L22.A.R.A.2250.EUR.N"
+    ],
+    "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+    "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "status": "open",
+    "latest_period": "October 2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "esma_costs_perf_2025",
+    "name": "European Securities and Markets Authority (ESMA), Costs and Performance of EU Retail Investment Products 2025",
+    "publisher": "European Securities and Markets Authority (ESMA)",
+    "url": "https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf",
+    "datasets": [
+     "Costs and Performance of EU Retail Investment Products 2025 (table MR-CP.9)"
+    ],
+    "licence": "EU agency publication (ESMA); single historical figure quoted with citation",
+    "licence_url": "https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf",
+    "status": "quoted_with_credit",
+    "latest_period": "2024",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ecb_deposit_rates_prt",
+    "name": "European Central Bank, bank interest rates on household term deposits, Portugal",
+    "publisher": "European Central Bank",
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.PT.B.L22.A.R.A.2250.EUR.N",
+    "datasets": [
+     "MIR.M.PT.B.L22.A.R.A.2250.EUR.N"
+    ],
+    "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+    "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "status": "open",
+    "latest_period": "October 2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "boc_deposit_rates",
+    "name": "Bank of Canada, chartered bank 1-year GIC posted rate (V80691339)",
+    "publisher": "Bank of Canada",
+    "url": "https://www.bankofcanada.ca/valet/observations/V80691339/csv",
+    "datasets": [
+     "V80691339 (Guaranteed investment certificates, 1-year, weekly)"
+    ],
+    "licence": "Bank of Canada terms: free use and distribution with attribution",
+    "licence_url": "https://www.bankofcanada.ca/terms/",
+    "status": "open",
+    "latest_period": "December 2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ifp_fpcanada_pag",
+    "name": "Institute of Financial Planning & FP Canada, 2026 Projection Assumption Guidelines",
+    "publisher": "Institute of Financial Planning and FP Canada",
+    "url": "https://institutpf.org/en/projection-assumption-guidelines",
+    "datasets": [
+     "2026 Projection Assumption Guidelines"
+    ],
+    "licence": "Quoted single benchmark rate with attribution to published guideline",
+    "licence_url": "https://institutpf.org/en/projection-assumption-guidelines",
+    "status": "quoted_with_credit",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ecb_deposit_rates_aut",
+    "name": "European Central Bank, bank interest rates on household term deposits, Austria",
+    "publisher": "European Central Bank",
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.AT.B.L22.A.R.A.2250.EUR.N",
+    "datasets": [
+     "MIR.M.AT.B.L22.A.R.A.2250.EUR.N"
+    ],
+    "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+    "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "status": "open",
+    "latest_period": "October 2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ecb_deposit_rates_pol",
+    "name": "European Central Bank, bank interest rates on household term deposits up to 1 year, Poland",
+    "publisher": "European Central Bank",
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.PL.B.L22.F.R.A.2250.PLN.N",
+    "datasets": [
+     "MIR.M.PL.B.L22.F.R.A.2250.PLN.N"
+    ],
+    "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+    "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "status": "open",
+    "latest_period": "October 2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ecb_deposit_rates_swe",
+    "name": "European Central Bank, bank interest rates on household term deposits (up to 1 year), Sweden",
+    "publisher": "European Central Bank",
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.SE.B.L22.F.R.A.2250.SEK.N",
+    "datasets": [
+     "MIR.M.SE.B.L22.F.R.A.2250.SEK.N"
+    ],
+    "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+    "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "status": "open",
+    "latest_period": "October 2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "svensk_forsakring_prognos",
+    "name": "Svensk Försäkring and Pensionsmyndigheten, Standard för pensionsprognoser (PM59003 1.0, 2022)",
+    "publisher": "Svensk Försäkring / Pensionsmyndigheten",
+    "url": "https://www.svenskforsakring.se/globalassets/rekommendationer/rekommendationer-om-standardiserade-ord-och-berakningar/rekommendation-om-anvandning-av-standard-for-pensionsprognoser_.pdf/",
+    "datasets": [
+     "Standard för pensionsprognoser (PM59003 1.0, May 2022)"
+    ],
+    "licence": "Industry/agency guideline; single assumption quoted with credit",
+    "licence_url": "https://www.svenskforsakring.se/globalassets/rekommendationer/rekommendationer-om-standardiserade-ord-och-berakningar/rekommendation-om-anvandning-av-standard-for-pensionsprognoser_.pdf/",
+    "status": "quoted_with_credit",
+    "latest_period": "2022",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "mivau_valor_tasado",
+    "name": "Ministry of Housing and Urban Agenda (MIVAU), appraised value of free-market homes (>25,000 inhabitants)",
+    "publisher": "Ministerio de Vivienda y Agenda Urbana (MIVAU), Spain",
+    "url": "https://cdn.transportes.gob.es/estadistica/BoletinOnline2/35103500.xls",
+    "datasets": [
+     "35103500.xls (Tabla 4: Valor tasado medio de vivienda libre, municipios >25,000 habitantes)"
+    ],
+    "licence": "Spanish public-sector reuse framework: Ley 37/2007 and Real Decreto 1495/2011 (commercial and non-commercial reuse permitted with attribution)",
+    "licence_url": "https://datos.gob.es/es/aviso-legal",
+    "status": "open",
+    "latest_period": "2026-Q2",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "mivau_serpavi",
+    "name": "Ministry of Housing and Urban Agenda (MIVAU), SERPAVI tax-return rental reference database",
+    "publisher": "Ministerio de Vivienda y Agenda Urbana (MIVAU), Spain",
+    "url": "https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP001_01.csv",
+    "datasets": [
+     "VDP001_01.csv (SERPAVI tax-return rental reference database, COLECTIVA/PRECIO/MEDIANA)"
+    ],
+    "licence": "Spanish public-sector reuse framework: Ley 37/2007 and Real Decreto 1495/2011 (commercial and non-commercial reuse permitted with attribution)",
+    "licence_url": "https://datos.gob.es/es/aviso-legal",
+    "status": "open",
+    "latest_period": "2024",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "es_tax_law_2026",
+    "name": "Spanish tax and social security law (AEAT IRPF, Bizkaia foral IRPF, Orden PJC/297/2026), 2026",
+    "publisher": "Kingdom of Spain (BOE, AEAT, Diputación Foral de Bizkaia)",
+    "url": "https://www.boe.es/boe/dias/2026/03/31/pdfs/BOE-A-2026-7296.pdf",
+    "datasets": [
+     "Ley 35/2006 IRPF",
+     "Orden PJC/297/2026",
+     "Norma Foral 13/2013 (Bizkaia)"
+    ],
+    "licence": "Official Spanish legislation published in the BOE (public official texts)",
+    "licence_url": "https://www.boe.es/boe/dias/2026/03/31/pdfs/BOE-A-2026-7296.pdf",
+    "status": "open",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ine_prt_sales",
+    "name": "Statistics Portugal (INE), median sale price per m2 of family dwellings, last 12 months (0012234)",
+    "publisher": "Instituto Nacional de Estatistica (Statistics Portugal)",
+    "url": "https://www.ine.pt/xurl/indx/0012234/EN",
+    "datasets": [
+     "0012234 (Median value of dwellings sales in the last 12 months, Methodology 2022, EUR/m2, NUTS 2024)"
+    ],
+    "licence": "CC BY 4.0",
+    "licence_url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_cont_inst&INST=3585857&xlang=en",
+    "status": "open",
+    "latest_period": "2026-Q2",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ine_prt_rents",
+    "name": "Statistics Portugal (INE), median rent per m2 of new lease contracts, last 12 months (0014696)",
+    "publisher": "Instituto Nacional de Estatistica (Statistics Portugal)",
+    "url": "https://www.ine.pt/xurl/indx/0014696/EN",
+    "datasets": [
+     "0014696 (Median house rental value of new lease agreements in the last 12 months, 2026 Methodology, EUR/m2, NUTS 2024)"
+    ],
+    "licence": "CC BY 4.0",
+    "licence_url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_cont_inst&INST=3585857&xlang=en",
+    "status": "open",
+    "latest_period": "year to Jun 2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "pt_cimt_2026",
+    "name": "Autoridade Tributaria, IMT Code Art. 17 (mainland HPP and IMT Jovem, Lei n. 73-A/2025)",
+    "publisher": "Autoridade Tributaria e Aduaneira",
+    "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimt/Pages/cimt17.aspx",
+    "datasets": [
+     "CIMT Art. 17 (Lei n. 73-A/2025)"
+    ],
+    "licence": "Portuguese official legislation and administrative codes (free public access, source cited)",
+    "licence_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimt/Pages/cimt17.aspx",
+    "status": "open",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "statcan_census_homes",
+    "name": "Statistics Canada, Census 2021: owner-estimated value of dwelling (table 98-10-0256-01)",
+    "publisher": "Statistics Canada",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810025601",
+    "datasets": [
+     "98-10-0256-01"
+    ],
+    "licence": "Statistics Canada Open Licence",
+    "licence_url": "https://www.statcan.gc.ca/en/reference/licence",
+    "status": "open",
+    "latest_period": "2021",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "statcan_cmhc_rents",
+    "name": "Statistics Canada / CMHC, Rental Market Survey: average rents (table 34-10-0133-01)",
+    "publisher": "Statistics Canada / Canada Mortgage and Housing Corporation",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410013301",
+    "datasets": [
+     "34-10-0133-01"
+    ],
+    "licence": "Statistics Canada Open Licence",
+    "licence_url": "https://www.statcan.gc.ca/en/reference/licence",
+    "status": "open",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "on_ltt",
+    "name": "Ontario Ministry of Finance, Land Transfer Tax",
+    "publisher": "Ontario Ministry of Finance",
+    "url": "https://www.ontario.ca/document/land-transfer-tax",
+    "datasets": [
+     "Ontario Land Transfer Tax brackets"
+    ],
+    "licence": "Official provincial tax schedule; rates cited with link",
+    "licence_url": "https://www.ontario.ca/document/land-transfer-tax",
+    "status": "quoted_with_credit",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "toronto_mltt",
+    "name": "City of Toronto, Municipal Land Transfer Tax (MLTT) rates and fees",
+    "publisher": "City of Toronto",
+    "url": "https://www.toronto.ca/services-payments/property-taxes-utilities/municipal-land-transfer-tax-mltt/",
+    "datasets": [
+     "Municipal Land Transfer Tax (MLTT) brackets"
+    ],
+    "licence": "Official municipal tax schedule; rates cited with link",
+    "licence_url": "https://www.toronto.ca/services-payments/property-taxes-utilities/municipal-land-transfer-tax-mltt/",
+    "status": "quoted_with_credit",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "bc_ptt",
+    "name": "Province of British Columbia, Property Transfer Tax",
+    "publisher": "Province of British Columbia",
+    "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax",
+    "datasets": [
+     "Property Transfer Tax brackets"
+    ],
+    "licence": "Official provincial tax schedule; rates cited with link",
+    "licence_url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax",
+    "status": "quoted_with_credit",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "montreal_mutation",
+    "name": "City of Montreal, how property transfer duties are calculated (2026 brackets)",
+    "publisher": "City of Montreal",
+    "url": "https://montreal.ca/articles/comment-sont-calcules-les-droits-sur-les-mutations-immobilieres-9279",
+    "datasets": [
+     "Property transfer duty brackets, 2026"
+    ],
+    "licence": "Official municipal tax schedule; rates cited with link",
+    "licence_url": "https://montreal.ca/articles/comment-sont-calcules-les-droits-sur-les-mutations-immobilieres-9279",
+    "status": "quoted_with_credit",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ab_land_titles",
+    "name": "Government of Alberta, Land Titles fees and procedures",
+    "publisher": "Government of Alberta",
+    "url": "https://www.alberta.ca/land-titles-overview",
+    "datasets": [
+     "Land Titles transfer and mortgage registration fees"
+    ],
+    "licence": "Official provincial fee schedule; rates cited with link",
+    "licence_url": "https://www.alberta.ca/land-titles-overview",
+    "status": "quoted_with_credit",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "statistik_at_prices",
+    "name": "Statistik Austria, Immobilien-Durchschnittspreise (land-register median flat prices)",
+    "publisher": "Statistik Austria",
+    "url": "https://www.statistik.at/statistiken/volkswirtschaft-und-oeffentliche-finanzen/preise-und-preisindizes/immobilien-durchschnittspreise",
+    "datasets": [
+     "SonderauswertungImmobilienDurchschnittspreise.ods",
+     "20260528Immobiliendurchschnittspreise2025.pdf (Tabelle 2)"
+    ],
+    "licence": "Statistics Austria terms: commercial and non-commercial reuse with STATISTIK AUSTRIA cited (CC BY 4.0 / open data)",
+    "licence_url": "https://www.statistik.at/ueber-uns/impressum/offene-daten-nutzungsbedingungen",
+    "status": "open",
+    "latest_period": "2025",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "statistik_at_rents",
+    "name": "Statistik Austria, Mikrozensus Wohnen (average net rents of main-rental flats)",
+    "publisher": "Statistik Austria",
+    "url": "https://www.statistik.at/statistiken/bevoelkerung-und-soziales/wohnen/wohnkosten",
+    "datasets": [
+     "ergebnisse_im_ueberblick_wohnkosten_Mikrozensus.ods (Tabelle_3)"
+    ],
+    "licence": "Statistics Austria terms: commercial and non-commercial reuse with STATISTIK AUSTRIA cited (CC BY 4.0 / open data)",
+    "licence_url": "https://www.statistik.at/ueber-uns/impressum/offene-daten-nutzungsbedingungen",
+    "status": "open",
+    "latest_period": "2025",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "nbp_barn",
+    "name": "Narodowy Bank Polski, BaRN residential real estate price database",
+    "publisher": "Narodowy Bank Polski (NBP)",
+    "url": "https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx",
+    "datasets": [
+     "ceny_mieszkan.xlsx (Rynek wtorny, Ceny transakcyjne)"
+    ],
+    "licence": "Reused with attribution, no stated licence (nbp.pl terms pages show a bot check; tried 2026-12-27)",
+    "licence_url": "https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx",
+    "status": "quoted_with_credit",
+    "latest_period": "2026-Q3",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "at_tax_law_2026",
+    "name": "Austrian income tax and social insurance law, 2026 (EStG 1988, ASVG)",
+    "publisher": "Republic of Austria (RIS)",
+    "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570",
+    "datasets": [
+     "EStG 1988 §33/§67",
+     "ASVG/ÖGK 2026"
+    ],
+    "licence": "Official Austrian legislation (public official texts)",
+    "licence_url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570",
+    "status": "open",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "pl_tax_law_2026",
+    "name": "Polish personal income tax and social insurance law, 2026 (PIT, ZUS, NFZ)",
+    "publisher": "Republic of Poland (Ministry of Finance)",
+    "url": "https://www.podatki.gov.pl/pit/",
+    "datasets": [
+     "PIT scale 2026",
+     "ZUS employee contributions 2026",
+     "NFZ health contribution 2026"
+    ],
+    "licence": "Official Polish tax legislation and guidance (public official texts)",
+    "licence_url": "https://www.podatki.gov.pl/pit/",
+    "status": "open",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "scb_brf_prices",
+    "name": "Statistics Sweden (SCB), BO0501C/FastprisBRFRegionAr: median sale price of tenant-owned flats (metro regions / Uppsala county)",
+    "publisher": "Statistics Sweden (SCB)",
+    "url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BO__BO0501__BO0501C/FastprisBRFRegionAr/",
+    "datasets": [
+     "BO0501C FastprisBRFRegionAr"
+    ],
+    "licence": "CC0",
+    "licence_url": "https://www.scb.se/en/About-us/about-the-website-and-terms-of-use/open-data-api/",
+    "status": "open",
+    "latest_period": "2025",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "se_tax_law_2026",
+    "name": "Swedish Income Tax Act (Inkomstskattelag 1999:1229, as amended by Lag 2025:1376), 2026",
+    "publisher": "Swedish Parliament (Riksdagen)",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/",
+    "datasets": [
+     "Inkomstskattelag (1999:1229) ch. 63, 65 and 67",
+     "Lag (2025:1376)"
+    ],
+    "licence": "Official Swedish legislation (public official text)",
+    "licence_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/",
+    "status": "open",
+    "latest_period": "2026",
     "used_in": [
      "home-affordability.json"
     ]
@@ -8788,48 +9260,9 @@
      ],
      "latest": "2026-10",
      "estimate": false,
-     "iso3": "AUT",
+     "iso3": "ESP",
      "comparable": true,
      "national_definition": "new home loans to households, all fixation periods (annualised agreed rate)"
-    },
-    {
-     "source_ids": [
-      "bcb_sgs"
-     ],
-     "datasets": [
-      "SGS 20774"
-     ],
-     "latest": "2026-10",
-     "estimate": false,
-     "iso3": "BRA",
-     "comparable": true,
-     "national_definition": "new real-estate loans to households, market and regulated rates, without the inflation or reference-rate adjustment added to the balance"
-    },
-    {
-     "source_ids": [
-      "boc_rates"
-     ],
-     "datasets": [
-      "V122667781"
-     ],
-     "latest": "2026-10",
-     "estimate": false,
-     "iso3": "CAN",
-     "comparable": true,
-     "national_definition": "new uninsured mortgage, rate fixed for 5 years or more"
-    },
-    {
-     "source_ids": [
-      "pboc_mpr"
-     ],
-     "datasets": [
-      "Monetary Policy Report, new personal housing loans"
-     ],
-     "latest": "2026-09",
-     "estimate": false,
-     "iso3": "CHN",
-     "comparable": true,
-     "national_definition": "new personal housing loans (weighted average, quarter's last month)"
     },
     {
      "source_ids": [
@@ -8849,9 +9282,114 @@
      ],
      "latest": "2026-10",
      "estimate": false,
-     "iso3": "ESP",
+     "iso3": "PRT",
      "comparable": true,
      "national_definition": "new home loans to households, all fixation periods (annualised agreed rate)"
+    },
+    {
+     "source_ids": [
+      "boc_rates"
+     ],
+     "datasets": [
+      "V122667781"
+     ],
+     "latest": "2026-10",
+     "estimate": false,
+     "iso3": "CAN",
+     "comparable": true,
+     "national_definition": "new uninsured mortgage, rate fixed for 5 years or more"
+    },
+    {
+     "source_ids": [
+      "ecb_mir"
+     ],
+     "datasets": [
+      "MIR.M.AT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.DE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.ES.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.FR.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.NL.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.PL.B.A2C.A.R.A.2250.PLN.N",
+      "MIR.M.PT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.SE.B.A2C.A.R.A.2250.SEK.N"
+     ],
+     "latest": "2026-10",
+     "estimate": false,
+     "iso3": "AUT",
+     "comparable": true,
+     "national_definition": "new home loans to households, all fixation periods (annualised agreed rate)"
+    },
+    {
+     "source_ids": [
+      "ecb_mir"
+     ],
+     "datasets": [
+      "MIR.M.AT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.DE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.ES.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.FR.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.NL.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.PL.B.A2C.A.R.A.2250.PLN.N",
+      "MIR.M.PT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.SE.B.A2C.A.R.A.2250.SEK.N"
+     ],
+     "latest": "2026-10",
+     "estimate": false,
+     "iso3": "POL",
+     "comparable": true,
+     "national_definition": "new home loans to households, all fixation periods (annualised agreed rate)"
+    },
+    {
+     "source_ids": [
+      "ecb_mir"
+     ],
+     "datasets": [
+      "MIR.M.AT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.DE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.ES.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.FR.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IE.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.IT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.NL.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.PL.B.A2C.A.R.A.2250.PLN.N",
+      "MIR.M.PT.B.A2C.A.R.A.2250.EUR.N",
+      "MIR.M.SE.B.A2C.A.R.A.2250.SEK.N"
+     ],
+     "latest": "2026-10",
+     "estimate": false,
+     "iso3": "SWE",
+     "comparable": true,
+     "national_definition": "new home loans to households, all fixation periods (annualised agreed rate)"
+    },
+    {
+     "source_ids": [
+      "bcb_sgs"
+     ],
+     "datasets": [
+      "SGS 20774"
+     ],
+     "latest": "2026-10",
+     "estimate": false,
+     "iso3": "BRA",
+     "comparable": true,
+     "national_definition": "new real-estate loans to households, market and regulated rates, without the inflation or reference-rate adjustment added to the balance"
+    },
+    {
+     "source_ids": [
+      "pboc_mpr"
+     ],
+     "datasets": [
+      "Monetary Policy Report, new personal housing loans"
+     ],
+     "latest": "2026-09",
+     "estimate": false,
+     "iso3": "CHN",
+     "comparable": true,
+     "national_definition": "new personal housing loans (weighted average, quarter's last month)"
     },
     {
      "source_ids": [
@@ -8938,72 +9476,6 @@
      "latest": "2026-10",
      "estimate": false,
      "iso3": "NLD",
-     "comparable": true,
-     "national_definition": "new home loans to households, all fixation periods (annualised agreed rate)"
-    },
-    {
-     "source_ids": [
-      "ecb_mir"
-     ],
-     "datasets": [
-      "MIR.M.AT.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.DE.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.ES.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.FR.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.IE.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.IT.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.NL.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.PL.B.A2C.A.R.A.2250.PLN.N",
-      "MIR.M.PT.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.SE.B.A2C.A.R.A.2250.SEK.N"
-     ],
-     "latest": "2026-10",
-     "estimate": false,
-     "iso3": "POL",
-     "comparable": true,
-     "national_definition": "new home loans to households, all fixation periods (annualised agreed rate)"
-    },
-    {
-     "source_ids": [
-      "ecb_mir"
-     ],
-     "datasets": [
-      "MIR.M.AT.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.DE.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.ES.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.FR.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.IE.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.IT.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.NL.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.PL.B.A2C.A.R.A.2250.PLN.N",
-      "MIR.M.PT.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.SE.B.A2C.A.R.A.2250.SEK.N"
-     ],
-     "latest": "2026-10",
-     "estimate": false,
-     "iso3": "PRT",
-     "comparable": true,
-     "national_definition": "new home loans to households, all fixation periods (annualised agreed rate)"
-    },
-    {
-     "source_ids": [
-      "ecb_mir"
-     ],
-     "datasets": [
-      "MIR.M.AT.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.DE.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.ES.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.FR.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.IE.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.IT.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.NL.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.PL.B.A2C.A.R.A.2250.PLN.N",
-      "MIR.M.PT.B.A2C.A.R.A.2250.EUR.N",
-      "MIR.M.SE.B.A2C.A.R.A.2250.SEK.N"
-     ],
-     "latest": "2026-10",
-     "estimate": false,
-     "iso3": "SWE",
      "comparable": true,
      "national_definition": "new home loans to households, all fixation periods (annualised agreed rate)"
     }
@@ -9096,14 +9568,88 @@
     },
     {
      "source_ids": [
-      "oecd_taxing_wages"
+      "es_tax_law_2026"
      ],
      "datasets": [
-      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+      "Ley 35/2006 IRPF",
+      "Orden PJC/297/2026",
+      "Norma Foral 13/2013 (Bizkaia)"
      ],
-     "latest": "2025",
+     "latest": "2026",
+     "estimate": false,
+     "iso3": "ESP",
+     "comparable": true
+    },
+    {
+     "source_ids": [
+      "pt_cimt_2026"
+     ],
+     "datasets": [
+      "CIMT Art. 17 (Lei n. 73-A/2025)"
+     ],
+     "latest": "2026",
+     "estimate": false,
+     "iso3": "PRT",
+     "comparable": true
+    },
+    {
+     "source_ids": [
+      "ab_land_titles",
+      "bc_ptt",
+      "on_ltt",
+      "toronto_mltt",
+      "montreal_mutation"
+     ],
+     "datasets": [
+      "Land Titles transfer and mortgage registration fees",
+      "Property Transfer Tax brackets",
+      "Ontario Land Transfer Tax brackets",
+      "Municipal Land Transfer Tax (MLTT) brackets",
+      "Property transfer duty brackets, 2026"
+     ],
+     "latest": "2026",
+     "estimate": false,
+     "iso3": "CAN",
+     "comparable": true
+    },
+    {
+     "source_ids": [
+      "at_tax_law_2026"
+     ],
+     "datasets": [
+      "EStG 1988 §33/§67",
+      "ASVG/ÖGK 2026"
+     ],
+     "latest": "2026",
      "estimate": false,
      "iso3": "AUT",
+     "comparable": true
+    },
+    {
+     "source_ids": [
+      "pl_tax_law_2026"
+     ],
+     "datasets": [
+      "PIT scale 2026",
+      "ZUS employee contributions 2026",
+      "NFZ health contribution 2026"
+     ],
+     "latest": "2026",
+     "estimate": false,
+     "iso3": "POL",
+     "comparable": true
+    },
+    {
+     "source_ids": [
+      "se_tax_law_2026"
+     ],
+     "datasets": [
+      "Inkomstskattelag (1999:1229) ch. 63, 65 and 67",
+      "Lag (2025:1376)"
+     ],
+     "latest": "2026",
+     "estimate": false,
+     "iso3": "SWE",
      "comparable": true
     },
     {
@@ -9121,18 +9667,6 @@
     },
     {
      "source_ids": [
-      "oecd_taxing_wages"
-     ],
-     "datasets": [
-      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
-     ],
-     "latest": "2025",
-     "estimate": false,
-     "iso3": "CAN",
-     "comparable": true
-    },
-    {
-     "source_ids": [
       "cn_tax_law"
      ],
      "datasets": [
@@ -9142,18 +9676,6 @@
      "latest": "2026",
      "estimate": false,
      "iso3": "CHN",
-     "comparable": true
-    },
-    {
-     "source_ids": [
-      "oecd_taxing_wages"
-     ],
-     "datasets": [
-      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
-     ],
-     "latest": "2025",
-     "estimate": false,
-     "iso3": "ESP",
      "comparable": true
     },
     {
@@ -9214,42 +9736,6 @@
      "latest": "2025",
      "estimate": false,
      "iso3": "NLD",
-     "comparable": true
-    },
-    {
-     "source_ids": [
-      "oecd_taxing_wages"
-     ],
-     "datasets": [
-      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
-     ],
-     "latest": "2025",
-     "estimate": false,
-     "iso3": "POL",
-     "comparable": true
-    },
-    {
-     "source_ids": [
-      "oecd_taxing_wages"
-     ],
-     "datasets": [
-      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
-     ],
-     "latest": "2025",
-     "estimate": false,
-     "iso3": "PRT",
-     "comparable": true
-    },
-    {
-     "source_ids": [
-      "oecd_taxing_wages"
-     ],
-     "datasets": [
-      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
-     ],
-     "latest": "2025",
-     "estimate": false,
-     "iso3": "SWE",
      "comparable": true
     }
    ]
@@ -9327,16 +9813,81 @@
     },
     {
      "source_ids": [
-      "oecd_taxing_wages"
+      "ine_eaes"
      ],
      "datasets": [
-      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
+      "Annual Wage Structure Survey, series EAES1588"
+     ],
+     "latest": "2024",
+     "estimate": false,
+     "iso3": "ESP",
+     "comparable": true,
+     "national_definition": "employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings"
+    },
+    {
+     "source_ids": [
+      "oecd_wages"
+     ],
+     "datasets": [
+      "DSD_EARNINGS@AV_AN_WAGE, CHF, current prices"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "PRT",
+     "comparable": true,
+     "national_definition": "all-ages full-time equivalent average annual wage, gross"
+    },
+    {
+     "source_ids": [
+      "oecd_wages"
+     ],
+     "datasets": [
+      "DSD_EARNINGS@AV_AN_WAGE, CHF, current prices"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "CAN",
+     "comparable": true,
+     "national_definition": "all-ages full-time equivalent average annual wage, gross"
+    },
+    {
+     "source_ids": [
+      "oecd_wages"
+     ],
+     "datasets": [
+      "DSD_EARNINGS@AV_AN_WAGE, CHF, current prices"
      ],
      "latest": "2025",
      "estimate": false,
      "iso3": "AUT",
      "comparable": true,
-     "national_definition": "average full-time wage, all ages"
+     "national_definition": "all-ages full-time equivalent average annual wage, gross"
+    },
+    {
+     "source_ids": [
+      "oecd_wages"
+     ],
+     "datasets": [
+      "DSD_EARNINGS@AV_AN_WAGE, CHF, current prices"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "POL",
+     "comparable": true,
+     "national_definition": "all-ages full-time equivalent average annual wage, gross"
+    },
+    {
+     "source_ids": [
+      "scb_salary"
+     ],
+     "datasets": [
+      "AM0110 LonYrkeAlder4A and 4AN, ages 25 to 34"
+     ],
+     "latest": "2025",
+     "estimate": false,
+     "iso3": "SWE",
+     "comparable": true,
+     "national_definition": "employees aged 25 to 34, mean monthly salary at full time, times 12"
     },
     {
      "source_ids": [
@@ -9353,19 +9904,6 @@
     },
     {
      "source_ids": [
-      "oecd_taxing_wages"
-     ],
-     "datasets": [
-      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
-     ],
-     "latest": "2025",
-     "estimate": false,
-     "iso3": "CAN",
-     "comparable": true,
-     "national_definition": "average full-time wage, all ages"
-    },
-    {
-     "source_ids": [
       "nbs_wages"
      ],
      "datasets": [
@@ -9376,19 +9914,6 @@
      "iso3": "CHN",
      "comparable": true,
      "national_definition": "average wage in urban non-private units (state and large firms in towns), all ages"
-    },
-    {
-     "source_ids": [
-      "ine_eaes"
-     ],
-     "datasets": [
-      "Annual Wage Structure Survey, series EAES1588"
-     ],
-     "latest": "2024",
-     "estimate": false,
-     "iso3": "ESP",
-     "comparable": true,
-     "national_definition": "employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings"
     },
     {
      "source_ids": [
@@ -9454,45 +9979,6 @@
      "iso3": "NLD",
      "comparable": true,
      "national_definition": "people aged 25 to 34 with a wage, part-time and part-year included, median yearly wage"
-    },
-    {
-     "source_ids": [
-      "oecd_taxing_wages"
-     ],
-     "datasets": [
-      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
-     ],
-     "latest": "2025",
-     "estimate": false,
-     "iso3": "POL",
-     "comparable": true,
-     "national_definition": "average full-time wage, all ages"
-    },
-    {
-     "source_ids": [
-      "oecd_taxing_wages"
-     ],
-     "datasets": [
-      "OECD.CTP.TPS:DSD_TAX_WAGES_DECOMP@DF_TW_DECOMP, GWE and NWE, single person without children, 2025"
-     ],
-     "latest": "2025",
-     "estimate": false,
-     "iso3": "PRT",
-     "comparable": true,
-     "national_definition": "average full-time wage, all ages"
-    },
-    {
-     "source_ids": [
-      "scb_salary"
-     ],
-     "datasets": [
-      "AM0110 LonYrkeAlder4A and 4AN, ages 25 to 34"
-     ],
-     "latest": "2025",
-     "estimate": false,
-     "iso3": "SWE",
-     "comparable": true,
-     "national_definition": "employees aged 25 to 34, mean monthly salary at full time, times 12"
     }
    ]
   },
@@ -9566,6 +10052,84 @@
      "iso3": "IND",
      "comparable": true,
      "national_definition": "Employees' Provident Fund rate (mostly bonds, not a share fund)"
+    },
+    {
+     "source_ids": [
+      "esma_costs_perf_2025"
+     ],
+     "datasets": [
+      "Costs and Performance of EU Retail Investment Products 2025 (table MR-CP.9)"
+     ],
+     "latest": "2024",
+     "estimate": false,
+     "iso3": "ESP",
+     "comparable": true,
+     "national_definition": "European Union retail equity funds, 10-year average yearly return after ongoing costs (2015-2024)"
+    },
+    {
+     "source_ids": [
+      "esma_costs_perf_2025"
+     ],
+     "datasets": [
+      "Costs and Performance of EU Retail Investment Products 2025 (table MR-CP.9)"
+     ],
+     "latest": "2024",
+     "estimate": false,
+     "iso3": "PRT",
+     "comparable": true,
+     "national_definition": "European Union retail equity funds, 10-year average yearly return after ongoing costs (2015-2024)"
+    },
+    {
+     "source_ids": [
+      "ifp_fpcanada_pag"
+     ],
+     "datasets": [
+      "2026 Projection Assumption Guidelines"
+     ],
+     "latest": "2026",
+     "estimate": false,
+     "iso3": "CAN",
+     "comparable": true,
+     "national_definition": "Canadian equities 10+ year projection assumption, before fees"
+    },
+    {
+     "source_ids": [
+      "esma_costs_perf_2025"
+     ],
+     "datasets": [
+      "Costs and Performance of EU Retail Investment Products 2025 (table MR-CP.9)"
+     ],
+     "latest": "2024",
+     "estimate": false,
+     "iso3": "AUT",
+     "comparable": true,
+     "national_definition": "European Union retail equity funds, 10-year average yearly return after ongoing costs (2015-2024)"
+    },
+    {
+     "source_ids": [
+      "esma_costs_perf_2025"
+     ],
+     "datasets": [
+      "Costs and Performance of EU Retail Investment Products 2025 (table MR-CP.9)"
+     ],
+     "latest": "2024",
+     "estimate": false,
+     "iso3": "POL",
+     "comparable": true,
+     "national_definition": "European Union retail equity funds, 10-year average yearly return after ongoing costs (2015-2024)"
+    },
+    {
+     "source_ids": [
+      "svensk_forsakring_prognos"
+     ],
+     "datasets": [
+      "Standard för pensionsprognoser (PM59003 1.0, May 2022)"
+     ],
+     "latest": "2022",
+     "estimate": false,
+     "iso3": "SWE",
+     "comparable": true,
+     "national_definition": "Pension-forecast standard assumption for global shares, nominal, before fees and tax"
     }
    ]
   },
@@ -9639,6 +10203,84 @@
      "iso3": "IND",
      "comparable": true,
      "national_definition": "new term deposits, average"
+    },
+    {
+     "source_ids": [
+      "ecb_deposit_rates_es"
+     ],
+     "datasets": [
+      "MIR.M.ES.B.L22.A.R.A.2250.EUR.N"
+     ],
+     "latest": "October 2026",
+     "estimate": false,
+     "iso3": "ESP",
+     "comparable": true,
+     "national_definition": "new term deposits of households, average"
+    },
+    {
+     "source_ids": [
+      "ecb_deposit_rates_prt"
+     ],
+     "datasets": [
+      "MIR.M.PT.B.L22.A.R.A.2250.EUR.N"
+     ],
+     "latest": "October 2026",
+     "estimate": false,
+     "iso3": "PRT",
+     "comparable": true,
+     "national_definition": "new term deposits of households, average"
+    },
+    {
+     "source_ids": [
+      "boc_deposit_rates"
+     ],
+     "datasets": [
+      "V80691339 (Guaranteed investment certificates, 1-year, weekly)"
+     ],
+     "latest": "December 2026",
+     "estimate": false,
+     "iso3": "CAN",
+     "comparable": true,
+     "national_definition": "one-year guaranteed investment certificate, chartered banks' posted rate"
+    },
+    {
+     "source_ids": [
+      "ecb_deposit_rates_aut"
+     ],
+     "datasets": [
+      "MIR.M.AT.B.L22.A.R.A.2250.EUR.N"
+     ],
+     "latest": "October 2026",
+     "estimate": false,
+     "iso3": "AUT",
+     "comparable": true,
+     "national_definition": "new term deposits of households, average"
+    },
+    {
+     "source_ids": [
+      "ecb_deposit_rates_pol"
+     ],
+     "datasets": [
+      "MIR.M.PL.B.L22.F.R.A.2250.PLN.N"
+     ],
+     "latest": "October 2026",
+     "estimate": false,
+     "iso3": "POL",
+     "comparable": true,
+     "national_definition": "new term deposits of households (up to 1 year), average"
+    },
+    {
+     "source_ids": [
+      "ecb_deposit_rates_swe"
+     ],
+     "datasets": [
+      "MIR.M.SE.B.L22.F.R.A.2250.SEK.N"
+     ],
+     "latest": "October 2026",
+     "estimate": false,
+     "iso3": "SWE",
+     "comparable": true,
+     "national_definition": "new household term deposits (up to 1 year), average"
     },
     {
      "source_ids": [
@@ -12425,9 +13067,567 @@
    "region": "AP"
   },
   {
+   "iso3": "ESP",
+   "name": "Barcelona",
+   "region": "CT",
+   "price": {
+    "source_ids": [
+     "mivau_valor_tasado"
+    ],
+    "datasets": [
+     "35103500.xls (Tabla 4: Valor tasado medio de vivienda libre, municipios >25,000 habitantes)"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "mivau_serpavi"
+    ],
+    "datasets": [
+     "VDP001_01.csv (SERPAVI tax-return rental reference database, COLECTIVA/PRECIO/MEDIANA)"
+    ],
+    "latest": "2024",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "ESP",
+   "name": "Bilbao",
+   "region": "PV",
+   "price": {
+    "source_ids": [
+     "mivau_valor_tasado"
+    ],
+    "datasets": [
+     "35103500.xls (Tabla 4: Valor tasado medio de vivienda libre, municipios >25,000 habitantes)"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "mivau_serpavi"
+    ],
+    "datasets": [
+     "VDP001_01.csv (SERPAVI tax-return rental reference database, COLECTIVA/PRECIO/MEDIANA)"
+    ],
+    "latest": "2024",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "ESP",
+   "name": "Madrid",
+   "region": "MD",
+   "price": {
+    "source_ids": [
+     "mivau_valor_tasado"
+    ],
+    "datasets": [
+     "35103500.xls (Tabla 4: Valor tasado medio de vivienda libre, municipios >25,000 habitantes)"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "mivau_serpavi"
+    ],
+    "datasets": [
+     "VDP001_01.csv (SERPAVI tax-return rental reference database, COLECTIVA/PRECIO/MEDIANA)"
+    ],
+    "latest": "2024",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "ESP",
+   "name": "Málaga",
+   "region": "AN",
+   "price": {
+    "source_ids": [
+     "mivau_valor_tasado"
+    ],
+    "datasets": [
+     "35103500.xls (Tabla 4: Valor tasado medio de vivienda libre, municipios >25,000 habitantes)"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "mivau_serpavi"
+    ],
+    "datasets": [
+     "VDP001_01.csv (SERPAVI tax-return rental reference database, COLECTIVA/PRECIO/MEDIANA)"
+    ],
+    "latest": "2024",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "ESP",
+   "name": "Seville",
+   "region": "AN",
+   "price": {
+    "source_ids": [
+     "mivau_valor_tasado"
+    ],
+    "datasets": [
+     "35103500.xls (Tabla 4: Valor tasado medio de vivienda libre, municipios >25,000 habitantes)"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "mivau_serpavi"
+    ],
+    "datasets": [
+     "VDP001_01.csv (SERPAVI tax-return rental reference database, COLECTIVA/PRECIO/MEDIANA)"
+    ],
+    "latest": "2024",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "ESP",
+   "name": "Valencia",
+   "region": "VC",
+   "price": {
+    "source_ids": [
+     "mivau_valor_tasado"
+    ],
+    "datasets": [
+     "35103500.xls (Tabla 4: Valor tasado medio de vivienda libre, municipios >25,000 habitantes)"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "mivau_serpavi"
+    ],
+    "datasets": [
+     "VDP001_01.csv (SERPAVI tax-return rental reference database, COLECTIVA/PRECIO/MEDIANA)"
+    ],
+    "latest": "2024",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "PRT",
+   "name": "Braga",
+   "region": "",
+   "price": {
+    "source_ids": [
+     "ine_prt_sales"
+    ],
+    "datasets": [
+     "0012234 (Median value of dwellings sales in the last 12 months, Methodology 2022, EUR/m2, NUTS 2024)"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "ine_prt_rents"
+    ],
+    "datasets": [
+     "0014696 (Median house rental value of new lease agreements in the last 12 months, 2026 Methodology, EUR/m2, NUTS 2024)"
+    ],
+    "latest": "year to Jun 2026",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "PRT",
+   "name": "Coimbra",
+   "region": "",
+   "price": {
+    "source_ids": [
+     "ine_prt_sales"
+    ],
+    "datasets": [
+     "0012234 (Median value of dwellings sales in the last 12 months, Methodology 2022, EUR/m2, NUTS 2024)"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "ine_prt_rents"
+    ],
+    "datasets": [
+     "0014696 (Median house rental value of new lease agreements in the last 12 months, 2026 Methodology, EUR/m2, NUTS 2024)"
+    ],
+    "latest": "year to Jun 2026",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "PRT",
+   "name": "Faro",
+   "region": "",
+   "price": {
+    "source_ids": [
+     "ine_prt_sales"
+    ],
+    "datasets": [
+     "0012234 (Median value of dwellings sales in the last 12 months, Methodology 2022, EUR/m2, NUTS 2024)"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "ine_prt_rents"
+    ],
+    "datasets": [
+     "0014696 (Median house rental value of new lease agreements in the last 12 months, 2026 Methodology, EUR/m2, NUTS 2024)"
+    ],
+    "latest": "year to Jun 2026",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "PRT",
+   "name": "Lisbon",
+   "region": "",
+   "price": {
+    "source_ids": [
+     "ine_prt_sales"
+    ],
+    "datasets": [
+     "0012234 (Median value of dwellings sales in the last 12 months, Methodology 2022, EUR/m2, NUTS 2024)"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "ine_prt_rents"
+    ],
+    "datasets": [
+     "0014696 (Median house rental value of new lease agreements in the last 12 months, 2026 Methodology, EUR/m2, NUTS 2024)"
+    ],
+    "latest": "year to Jun 2026",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "PRT",
+   "name": "Porto",
+   "region": "",
+   "price": {
+    "source_ids": [
+     "ine_prt_sales"
+    ],
+    "datasets": [
+     "0012234 (Median value of dwellings sales in the last 12 months, Methodology 2022, EUR/m2, NUTS 2024)"
+    ],
+    "latest": "2026-Q2",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "ine_prt_rents"
+    ],
+    "datasets": [
+     "0014696 (Median house rental value of new lease agreements in the last 12 months, 2026 Methodology, EUR/m2, NUTS 2024)"
+    ],
+    "latest": "year to Jun 2026",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "CAN",
+   "name": "Calgary",
+   "region": "AB",
+   "price": {
+    "source_ids": [
+     "statcan_census_homes"
+    ],
+    "datasets": [
+     "98-10-0256-01"
+    ],
+    "latest": "2021",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "statcan_cmhc_rents"
+    ],
+    "datasets": [
+     "34-10-0133-01"
+    ],
+    "latest": "2026",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "CAN",
+   "name": "Montreal",
+   "region": "QC",
+   "price": {
+    "source_ids": [
+     "statcan_census_homes"
+    ],
+    "datasets": [
+     "98-10-0256-01"
+    ],
+    "latest": "2021",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "statcan_cmhc_rents"
+    ],
+    "datasets": [
+     "34-10-0133-01"
+    ],
+    "latest": "2026",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "CAN",
+   "name": "Ottawa",
+   "region": "ON",
+   "price": {
+    "source_ids": [
+     "statcan_census_homes"
+    ],
+    "datasets": [
+     "98-10-0256-01"
+    ],
+    "latest": "2021",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "statcan_cmhc_rents"
+    ],
+    "datasets": [
+     "34-10-0133-01"
+    ],
+    "latest": "2026",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "CAN",
+   "name": "Toronto",
+   "region": "ON/Toronto",
+   "price": {
+    "source_ids": [
+     "statcan_census_homes"
+    ],
+    "datasets": [
+     "98-10-0256-01"
+    ],
+    "latest": "2021",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "statcan_cmhc_rents"
+    ],
+    "datasets": [
+     "34-10-0133-01"
+    ],
+    "latest": "2026",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "CAN",
+   "name": "Vancouver",
+   "region": "BC",
+   "price": {
+    "source_ids": [
+     "statcan_census_homes"
+    ],
+    "datasets": [
+     "98-10-0256-01"
+    ],
+    "latest": "2021",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "statcan_cmhc_rents"
+    ],
+    "datasets": [
+     "34-10-0133-01"
+    ],
+    "latest": "2026",
+    "estimate": false
+   }
+  },
+  {
    "iso3": "AUT",
-   "name": "Austria",
-   "region": ""
+   "name": "Graz",
+   "region": "ST",
+   "price": {
+    "source_ids": [
+     "statistik_at_prices"
+    ],
+    "datasets": [
+     "SonderauswertungImmobilienDurchschnittspreise.ods",
+     "20260528Immobiliendurchschnittspreise2025.pdf (Tabelle 2)"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "AUT",
+   "name": "Linz",
+   "region": "OO",
+   "price": {
+    "source_ids": [
+     "statistik_at_prices"
+    ],
+    "datasets": [
+     "SonderauswertungImmobilienDurchschnittspreise.ods",
+     "20260528Immobiliendurchschnittspreise2025.pdf (Tabelle 2)"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "AUT",
+   "name": "Vienna",
+   "region": "W",
+   "price": {
+    "source_ids": [
+     "statistik_at_prices"
+    ],
+    "datasets": [
+     "SonderauswertungImmobilienDurchschnittspreise.ods",
+     "20260528Immobiliendurchschnittspreise2025.pdf (Tabelle 2)"
+    ],
+    "latest": "2025",
+    "estimate": false
+   },
+   "rent": {
+    "source_ids": [
+     "statistik_at_rents"
+    ],
+    "datasets": [
+     "ergebnisse_im_ueberblick_wohnkosten_Mikrozensus.ods (Tabelle_3)"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "POL",
+   "name": "Kraków",
+   "region": "MA",
+   "price": {
+    "source_ids": [
+     "nbp_barn"
+    ],
+    "datasets": [
+     "ceny_mieszkan.xlsx (Rynek wtorny, Ceny transakcyjne)"
+    ],
+    "latest": "2026-Q3",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "POL",
+   "name": "Warsaw",
+   "region": "MZ",
+   "price": {
+    "source_ids": [
+     "nbp_barn"
+    ],
+    "datasets": [
+     "ceny_mieszkan.xlsx (Rynek wtorny, Ceny transakcyjne)"
+    ],
+    "latest": "2026-Q3",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "POL",
+   "name": "Wrocław",
+   "region": "DS",
+   "price": {
+    "source_ids": [
+     "nbp_barn"
+    ],
+    "datasets": [
+     "ceny_mieszkan.xlsx (Rynek wtorny, Ceny transakcyjne)"
+    ],
+    "latest": "2026-Q3",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "SWE",
+   "name": "Gothenburg",
+   "region": "O",
+   "price": {
+    "source_ids": [
+     "scb_brf_prices"
+    ],
+    "datasets": [
+     "BO0501C FastprisBRFRegionAr"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "SWE",
+   "name": "Malmö",
+   "region": "M",
+   "price": {
+    "source_ids": [
+     "scb_brf_prices"
+    ],
+    "datasets": [
+     "BO0501C FastprisBRFRegionAr"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "SWE",
+   "name": "Stockholm",
+   "region": "AB",
+   "price": {
+    "source_ids": [
+     "scb_brf_prices"
+    ],
+    "datasets": [
+     "BO0501C FastprisBRFRegionAr"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
+  },
+  {
+   "iso3": "SWE",
+   "name": "Uppsala",
+   "region": "C",
+   "price": {
+    "source_ids": [
+     "scb_brf_prices"
+    ],
+    "datasets": [
+     "BO0501C FastprisBRFRegionAr"
+    ],
+    "latest": "2025",
+    "estimate": false
+   }
   },
   {
    "iso3": "BRA",
@@ -12435,18 +13635,8 @@
    "region": ""
   },
   {
-   "iso3": "CAN",
-   "name": "Canada",
-   "region": ""
-  },
-  {
    "iso3": "CHN",
    "name": "China",
-   "region": ""
-  },
-  {
-   "iso3": "ESP",
-   "name": "Spain",
    "region": ""
   },
   {
@@ -12833,21 +14023,6 @@
     "latest": "2024",
     "estimate": false
    }
-  },
-  {
-   "iso3": "POL",
-   "name": "Poland",
-   "region": ""
-  },
-  {
-   "iso3": "PRT",
-   "name": "Portugal",
-   "region": ""
-  },
-  {
-   "iso3": "SWE",
-   "name": "Sweden",
-   "region": ""
   }
  ]
 }

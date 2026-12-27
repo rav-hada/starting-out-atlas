@@ -42,7 +42,7 @@ flowchart LR
   subgraph Views["Published JSON & site views"]
     J1["getting-a-job.json -> Jobs /"]
     J2["getting-paid.json & price-checks.json -> Pay, Inflation, Rent, Buying /getting-paid/"]
-    J3["Can I buy? /getting-paid/#can-i-buy (not included)"]
+    J3["Can I buy? /getting-paid/#can-i-buy (5 cities)"]
     J4["getting-a-real-job.json & getting-a-life.json (data-only)"]
   end
 
@@ -70,7 +70,7 @@ flowchart LR
   C5 --> J4
 ```
 
-*`sources.json` records licence terms and dataset metadata for every source ID above. Canada has no sourced city house prices, city rents, tax tables, or lending rules, so it is absent from `home-affordability.json`.*
+*`sources.json` records licence terms and dataset metadata for every source ID above. "Can I buy?" data for Canada is in `home-affordability.json` (`pipeline/sources/housing_can.py`).*
 
 ## Metric-by-metric methodology & source rationale
 
@@ -109,7 +109,7 @@ flowchart LR
 - **Rent index (`rent_index_2019`):** Statistics Canada CPI rent (`statcan`, table `18-10-0004-01`, vector `v41691052`, monthly via WDS `getDataFromVectorsAndLatestNPeriods`, all tenants). Full year 2025: `130.69` (about 31% higher than 2019). Year to September 2026: `134.06` (about 34% higher than 2019).
 - **Rent-to-pay squeeze (`rent_squeeze_index_2019`):** `100 × rent_index / nominal_pay_index` (`estimate=1`, `comparable=1`). Stops at **2025** to match 25–34 pay: `103.51` (about 4% bigger share of pay than in 2019).
 - **National urban asking rent (`data/clean/rent.csv`, `rent_cents_per_young_dollar`):** Statistics Canada experimental table `46-10-0092-01` (average asking and paid rent for a 1-bedroom apartment, all Census Metropolitan Areas, quarterly via WDS). Asking rent averaged `C$1,342.50/mo` in 2019 and `C$1,740/mo` in the four quarters to September 2026. Compared with 15–24 `ILOSTAT` hourly pay × 40 hrs/week (`estimate=1`, `comparable=0`): `40.1` cents per dollar in 2019 and `43.0` cents in 2025.
-- **City rents for "Can I buy?" (`home_rents.csv`):** **None loaded.**
+- **City rents for "Can I buy?" (`home_rents.csv`):** Statistics Canada and the Canada Mortgage and Housing Corporation, table `34-10-0133-01` (`statcan_cmhc_rents`, Open Licence): average rent of a two-bedroom apartment, 5 metro areas, 2026 (2019 in brackets): Toronto C$2,046 (1,562), Vancouver C$2,419 (1,748), Calgary C$1,913 (1,305), Ottawa–Gatineau C$1,867 (1,236), Montreal C$1,391 (855).
 - **Pipeline modules:** `pipeline/sources/statcan.py`, `pipeline/harmonise/step3_paid.py`.
 - **Why chosen over alternatives:** No alternative source comparison is recorded in the repository for Canada's rent series.
 
@@ -120,13 +120,13 @@ flowchart LR
   - Step 3 `mortgage_rates.csv` uses **`V122667781`** (new uninsured mortgages, all terms): 2019 average `3.33%`, 2025 average `4.57%`, year to September 2026 average `4.28%`, October 2026 `4.43%` (`comparable=0` in level).
   - Tool tables `home_rates.csv` / `home_rate_steps.csv` collect **`V122667786`** (uninsured, fixed 5 years and over: 2019 average `3.19%`, October 2026 `4.73%`) and **`V122667780`** (insured, fixed 5 years and over: October 2026 `4.29%`).
 - **Loan payment squeeze (`payment_index_2019`, `payment_squeeze_index_2019`):** 30-year loan payment applied to the BIS house-price index (`pipeline/harmonise/payment.py`, `estimate=1`). Payment index: `135.22` in 2025 and `126.99` in the year to September 2026 (about 27% higher payment than in 2019). Payment squeeze (stops at **2025** to match 25–34 pay): `107.10` (about 7% more of pay than in 2019).
-- **City house prices & lending rules:** **Not covered.**
-- **"Can I buy?" inclusion:** **Not included** in `/getting-paid/#can-i-buy` or `home-affordability.json`. Bank of Canada rates are already collected in `home_rates.csv` and `home_rate_steps.csv`, but no sourced city house prices or lending rules have been added (`docs/comparability/home.md`).
+- **City house prices & lending rules:** Census 2021 table `98-10-0256-01` (`statcan_census_homes`): what owners say their home is worth, median, 5 metro areas: Toronto C$980,000, Vancouver C$1,050,000, Ottawa C$548,000, Calgary C$460,000, Montreal C$416,000 (May 2021, not 2026 sales). Rules: the federal stress test (the higher of your rate plus 2 points or 5.25%), payments at most 39% and all debts at most 44% of gross pay (counted on the loan payment only, without property tax or heating), a 20% deposit without insurance, a 25-year loan, and each province's land transfer tax by slices of the price (Ontario, Toronto's added city tax, British Columbia, Montreal's city schedule, Alberta's registration fee; `home_tax_bands.csv`, `ca_transfer_tax_2026`). Montreal's 2026 bands were read on montreal.ca on 27 Dec 2026. First-time buyer rebates are not subtracted.
+- **"Can I buy?" inclusion:** **Included** (27 Dec 2026) for Toronto, Vancouver, Montreal, Calgary and Ottawa. Typical pay is the OECD all-ages full-time average (C$85,588 a year). The rate is the Bank of Canada's uninsured 5-year-and-over fixed rate.
 - **Why chosen over alternatives:** Bank of Canada Valet CSV works openly with attribution; no alternative source comparison is recorded in the repository for Canadian mortgage rates, city prices, or BIS house prices.
 
 ### 6. Tax & take-home pay / Data-only steps
 
-- **Take-home pay:** **Not covered.** Pay figures for Canada are before tax. No Canadian tax source or calculator has been added.
+- **Take-home pay ("Can I buy?" only, `ca_tax_law_2026`):** worked out from the 2026 federal and provincial law (Ontario, British Columbia, Quebec, Alberta) with pension and employment insurance contributions. At C$85,588 a year: C$64,093 in Ontario, C$65,026 in British Columbia, C$61,219 in Quebec, C$64,442 in Alberta; Ontario matches OECD Taxing Wages 2025 within a cent. Pay in Steps 1 to 4 stays before tax.
 - **Step 2 — Graduates (`getting-a-real-job.json`, data-only):**
   - *LFS microdata (`grads_in_nongrad_jobs_per_100`, `grads_in_nongrad_jobs_people`, `comparable=0`):* Statistics Canada public-use microdata `71M0001X` (`statcan_lfs`, `pipeline/sources/lfs_ca.py`, 12-month average, `NOC_43` split to ISCO 4–9, `estimate=1`). Ages 25–34, **bachelor's degree or higher**: `26.4` per 100 (`445,836`) in 2019 to `27.5` per 100 (`653,679`) in 2025. Marked not comparable because the microdata merges college diplomas with trades certificates, leaving diplomas out.
   - *All-ages (`grads_all_ages_in_nongrad_jobs_per_100`, `comparable=0`):* `26.2` (2019) to `25.2` (2025). *Graduate unemployment (`young_grad_jobless_per_100`, `comparable=1`):* `ILOSTAT` `UNE_DEAP_SEX_AGE_EDU_RT_A` (25–34): `4.7` in 2019 to `6.2` in 2025.
@@ -162,7 +162,7 @@ A scheduled GitHub workflow checks sources **every Monday** and opens a pull req
 - **Experimental city asking rent:** Table `46-10-0092-01` is experimental and measures asking rents for 1-bedroom units in large urban areas (not sitting tenants or rural areas).
 - **LFS graduate jump and narrow degree scope:** `71M0001X` covers bachelor's degrees+ only (omitting college diplomas) and jumped from `24.5` (2023) to `27.4` (2024) across several sales/service groups (cause not checked). Do not mix with the 2021 census (`19.2`).
 - **Missing 2019 & pandemic-year census:** Living with parents is 2021 vs 2016 (no 2019 value, and 2021 fell during the pandemic).
-- **No "Can I buy?" calculator:** Bank of Canada rates exist in `home_rates.csv` and `home_rate_steps.csv`, but Canada lacks sourced city house prices, city rents, tax tables, and lending rules.
+- **"Can I buy?" limits:** city values are owners' own estimates from May 2021; the payment test leaves out property tax and heating, so the real limit is lower; first-time buyer rebates are not subtracted.
 - **Left out of cross-country comparisons (`comparable=0`):** LFS and census graduate measures, mortgage-rate level, `rent_cents_per_young_dollar`, and living with parents aged 20–24.
 - **Minor metadata discrepancy:** `data/manual/source_licences.json` lists `14-10-0204-01` under `pay_can`, whereas `pipeline/sources/pay_second.py` and `data/clean/pay_checks.csv` actually pull `14-10-0203-01`.
 

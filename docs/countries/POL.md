@@ -40,7 +40,7 @@ flowchart LR
         J_PAID["public/data/getting-paid.json -> Pay, Inflation, Rent, Buying /getting-paid/"]
         J_CHK["public/data/price-checks.json -> Pay check & CPI notes /getting-paid/"]
         J_DATA["getting-a-real-job.json & getting-a-life.json -> data-only"]
-        J_CIB["Can I buy? /getting-paid/#can-i-buy -> not included"]
+        J_CIB["Can I buy? /getting-paid/#can-i-buy -> 3 cities"]
     end
 
     S_ILO --> P_JOB
@@ -115,7 +115,7 @@ Jobless figures come from Statistics Poland's Labour Force Survey (BAEL, the Pol
 - **Period & windowing:** 2019 annual mean -> 2025: `152.85`; year to September 2026 (`2026-Q3`): `157.56` (+57.6% vs 2019). Covers all tenants, not new leases alone.
 - **Pipeline module & transformation:** `pipeline/sources/eurostat.py` (`RENT_M_GEOS`, `fetch_rent_monthly`) -> `step3_paid.py` (`rent_index_2019`, `comparable: true`; `rent_squeeze_index_2019` = `84.98`, `estimate: true`, `comparable: false`).
 - **Companion housing-cost burden:** [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho07a/default/table) `ilc_lvho07a` (ages 20–29, households spending >40% of disposable income on housing): 6.1 per 100 (2019) -> 3.8 per 100 (2025).
-- **City rents:** Not covered. No alternative source comparison for Polish city rents is recorded in the repository.
+- **City rents:** Not covered: no official city rent can be read by a script (the National Bank of Poland's pages sit behind a bot check), so in "Can I buy?" the reader types a rent.
 - **Why this source was chosen:** The national rent series carried by OECD stops at December 2025, so Eurostat `prc_hicp_minr` `CP041` is used for Poland (`step3_paid.py`, `eurostat.py`).
 
 ### 5. Home prices, mortgages & "Can I buy?"
@@ -123,12 +123,12 @@ Jobless figures come from Statistics Poland's Labour Force Survey (BAEL, the Pol
 - **House prices:** [Bank for International Settlements](https://data.bis.org/topics/RPP) `WS_SPP` `Q.PL.N.628` (nominal, national, **new and existing flats only**, from Statistics Poland; API with bulk zip fallback in `pipeline/sources/bis_rpp.py`). 2019 -> 2025: `176.95`; year to June 2026 (`2026-Q2`): `182.31` (+82.3% vs 2019, `estimate: true`). `housing_squeeze_index_2019` = `99.85` (`2026-Q2`, `comparable: false`, `estimate: true`).
 - **Home-loan rate:** [European Central Bank](https://data.ecb.europa.eu/data/datasets/MIR) `MIR.M.PL.B.A2C.A.R.A.2250.PLN.N` (new home loans in złoty, all fixation periods, annualised agreed rate, monthly; `pipeline/sources/mortgage_rates.py`). 2019 mean: `4.32%` -> 2025: `6.91%` -> year to September 2026 (`2026-Q3`): `6.06%` (October 2026: `6.01%`). Cross-checked in `mortgage_rates.py` against Narodowy Bank Polski `stopy_proc_pl_srdW.xlsx` sheet `"4 OPN2PLN"` (within 0.2 points a year).
 - **Payment index & payment squeeze:** `pipeline/harmonise/payment.py` & `step3_paid.py` (`_Payment`, 30-year annuity, constant deposit share). `payment_index_2019` = `235.26` (2025) and `225.88` (`2026-Q2`, `estimate: true`). `payment_squeeze_index_2019` (`100 × 225.88 / 182.59`) = `123.71` (`2026-Q2`, `comparable: false`, `estimate: true`).
-- **City house prices, lending rules & "Can I buy?":** Not covered. Poland is **excluded from `/getting-paid/#can-i-buy`** because only the mortgage rate has been collected — no sourced city prices, lending limits, buying fees, or take-home pay rules.
+- **City house prices, lending rules & "Can I buy?":** **Included** (27 Dec 2026) for Warsaw, Kraków and Wrocław (`pipeline/sources/housing_aut_pol.py`). Prices: National Bank of Poland `ceny_mieszkan.xlsx` (`nbp_barn`, reused with attribution, no stated licence), average transaction price of resale flats per m², July to September 2026 (Oct–Dec 2019 in brackets): Warsaw zł17,089 (9,732), Kraków zł15,282 (8,112), Wrocław zł12,778 (7,327). Rules: Polish Financial Supervision Authority Recommendation S (20% deposit, the loan tested over at most 25 years, so the tool offers 15, 20 or 25 years; payments at most 40% of take-home pay, estimate), 2% transfer tax on resale homes and about 0.5% notary fees. Typical pay is the OECD all-ages full-time average (zł101,248 a year). The share-fund figure is a past EU average (7.6%), so the savings account is shown first.
 - **Why these sources were chosen:** BIS `WS_SPP` is the single selected series for all 18 economies. ECB `MIR` (`A2C.A`) gives one definition across ten European countries (`mortgage_rates.py`). No alternative source comparison for Polish city prices or lending rules is recorded in the repository.
 
 ### 6. Tax & take-home pay / data-only steps
 
-- **Tax & take-home pay:** Not covered. Pay on this page is before tax. No alternative source comparison is recorded in the repository.
+- **Tax & take-home pay ("Can I buy?" only, `pl_tax_law_2026`):** worked out from the 2026 law for a single adult aged 26 or over: income tax 12% and 32% with a zł30,000 allowance, social insurance and the 9% health contribution. At zł101,248 a year take-home pay is zł72,980. The zero tax for under-26s is left out. Pay in Steps 1 to 4 stays before tax.
 - **Step 2 (`public/data/getting-a-real-job.json`, data-only):**
   - Graduates aged 25–34 in non-degree jobs (`ISCO 4–9`): [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/lfsa_eoqgan/default/table) `lfsa_eoqgan` (`eurostat_overqual.py`), 24.2 per 100 (2019) -> 21.8 per 100 (2025); head count (`× lfsa_egaed`, `estimate: true`) 486,202 -> 385,337.
   - Graduates all ages (15+) in non-degree jobs: ILOSTAT `EMP_TEMP_SEX_OCU_EDU_NB_A`, 18.8 per 100 (1,107,897) in 2019 -> 20.1 per 100 (1,472,333) in 2025.
@@ -168,7 +168,7 @@ The automated refresh (`.github/workflows/refresh-data.yml`, Mondays at 06:17 UT
 - **All-tenant rents:** HICP `CP041` covers existing leases as well as new ones, not asking rents facing a newcomer.
 - **Estimates:** `house_price_index_2019`, `housing_squeeze_index_2019`, `rent_squeeze_index_2019`, `payment_index_2019`, `payment_squeeze_index_2019`, `grads_in_nongrad_jobs_people`, and `with_parents_people` carry `estimate=1`.
 - **Youth wage ratios use different groups:** OECD's 2018 ratio (15–24 vs 25–54 full-time) and Eurostat SES (under 30 vs all employees) cannot be compared with each other.
-- **Coverage exclusions:** No tax/take-home calculation, no city rents, no city house prices, no lending rules or buying fees, and **not included in "Can I buy?"**.
+- **Coverage limits:** no city rents; typical pay covers all ages; the first-time buyer exemption from transfer tax and the under-26 income tax relief are not applied.
 
 ## How to check it yourself
 

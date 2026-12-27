@@ -79,6 +79,9 @@
             "eur_first_home",
             "eur_average_home",
             "eur_per_sqm",
+            "cad_median_home",
+            "pln_per_sqm",
+            "sek_typical_home",
             "inr_per_sqft_carpet",
             "chf_per_sqm",
             "own_typed"
@@ -408,6 +411,8 @@
             "gbp_per_month",
             "eur_per_month",
             "eur_per_sqm",
+            "cad_per_month",
+            "sek_per_sqm",
             "chf_3_rooms",
             "inr_per_sqft"
           ],
@@ -725,7 +730,9 @@
             "usd",
             "gbp",
             "inr",
-            "eur"
+            "eur",
+            "cad",
+            "sek"
           ],
           "title": "Unit",
           "type": "string"
@@ -884,7 +891,7 @@
     },
     "HomeTaxBand": {
       "additionalProperties": false,
-      "description": "A `surcharge` row (India) raises the income tax itself by `rate` percent when taxable income is above `over`, with\nmarginal relief. Other bands apply to the part above `over`, except India's stamp duty and registration: the rate of the row with the\nlargest `over` below the price applies to the whole price.",
+      "description": "A `surcharge` row (India) raises the income tax itself by `rate` percent when taxable income is above `over`, with\nmarginal relief. Other bands apply to the part above `over`, except India's stamp duty and registration and Portugal's\n`stamp_duty_flat`: the rate of the row with the largest `over` below the price applies to the whole price.",
       "properties": {
         "kind": {
           "enum": [
@@ -894,6 +901,7 @@
             "stamp_duty",
             "stamp_duty_first",
             "stamp_first_limit",
+            "stamp_duty_flat",
             "registration",
             "surcharge"
           ],

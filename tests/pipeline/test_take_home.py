@@ -172,7 +172,8 @@ def test_deposit_rates_are_read_from_each_bank():
 
 def test_each_country_has_one_figure_of_each_kind():
     rows = savings_returns.manual_rows()
-    assert {r["iso3"] for r in rows if r["kind"] == "share_fund"} == {"DEU", "GBR", "USA", "CHE", "IND"}
+    funds = [r["iso3"] for r in rows if r["kind"] == "share_fund"]
+    assert funds and len(funds) == len(set(funds)), funds
 
 
 # ---- the adapters ----

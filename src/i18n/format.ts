@@ -55,6 +55,7 @@ export function makeFormat(locale: string, t: Dictionary) {
     if (/^\d{4}$/.test(period)) return { label: period, kind: "year" };
     throw new Error(`A period in a form the site cannot write: ${period}`);
   };
+  const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const day = (name: string, year: string) => {
     const at = MONTHS.indexOf(name);
@@ -116,10 +117,13 @@ export function makeFormat(locale: string, t: Dictionary) {
     quotes: ({ en: ["“", "”"], de: ["„", "“"], fr: ["«\u00a0", "\u00a0»"], es: ["«", "»"], it: ["“", "”"], hi: ["“", "”"] } as Record<string, [string, string]>)[locale.slice(0, 2)],
     compare: (a: string, b: string) => collator.compare(a, b),
     date: (iso: string) => longDate.format(new Date(iso)),
-    /** The data's "October 2026", "April to June 2026", "2025" and "2026-27". Anything else stops the build. */
+    /** The data's "October 2026", "April to June 2026", "year to Jun 2026", "2025" and "2026-27". Anything else stops the build. */
     period: (label: string) => {
       // "2026-27" is a range too: it never parts at its hyphen.
       if (/^\d{4}(-\d{2})?$/.test(label)) return label.replace("-", "\u2060-\u2060");
+      // A median of the 12 months up to a quarter (Statistics Portugal): "year to Jun 2026".
+      const rolling = /^year to ([A-Z][a-z]{2}) (\d{4})$/.exec(label);
+      if (rolling) return t.period.yearTo(monthName(rolling[2], SHORT_MONTHS.indexOf(rolling[1]) + 1), rolling[2]);
       const m = label.match(/^([A-Z][a-z]+)(?: to ([A-Z][a-z]+))? (\d{4})$/);
       if (!m) throw new Error(`A period in a form the site cannot write: ${label}`);
       const [, from, to, year] = m;

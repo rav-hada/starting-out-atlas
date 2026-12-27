@@ -495,7 +495,8 @@
     "note": "Read on the Internet Archive copy of 24 December 2026, because the live page refuses scripts.",
     "latest_period": "2025",
     "used_in": [
-     "getting-paid.json"
+     "getting-paid.json",
+     "home-affordability.json"
     ]
    },
    {
@@ -1240,6 +1241,352 @@
     ]
    },
    {
+    "id": "bde_hipotecas",
+    "name": "Banco de España, Client Portal: mortgages and prudent debt-service guideline",
+    "publisher": "Banco de España",
+    "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/",
+    "datasets": [
+     "Client Portal: mortgages and prudent debt-service guideline"
+    ],
+    "licence": "Official public guidance; single guideline cited with link",
+    "licence_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/",
+    "status": "quoted_with_credit",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "es_rd_716_2009",
+    "name": "Real Decreto 716/2009, 80% residential mortgage loan-to-value threshold (BOE)",
+    "publisher": "Kingdom of Spain (BOE)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-7352",
+    "datasets": [
+     "Real Decreto 716/2009 (BOE-A-2009-7352)"
+    ],
+    "licence": "Official Spanish legislation published in the BOE (public official texts)",
+    "licence_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-7352",
+    "status": "open",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "es_ley_5_2019",
+    "name": "Ley 5/2019, real estate credit contracts and allocation of mortgage costs (BOE)",
+    "publisher": "Kingdom of Spain (BOE)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+    "datasets": [
+     "Ley 5/2019 (BOE-A-2019-3814)"
+    ],
+    "licence": "Official Spanish legislation published in the BOE (public official texts)",
+    "licence_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+    "status": "open",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "es_notary_tariff",
+    "name": "Real Decreto 1426/1989, statutory notary fee schedule (BOE)",
+    "publisher": "Kingdom of Spain (BOE)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-28111",
+    "datasets": [
+     "Real Decreto 1426/1989 (BOE-A-1989-28111)"
+    ],
+    "licence": "Official Spanish legislation published in the BOE (public official texts)",
+    "licence_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-28111",
+    "status": "open",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "es_registry_tariff",
+    "name": "Real Decreto 1427/1989, statutory property registry fee schedule (BOE)",
+    "publisher": "Kingdom of Spain (BOE)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-28112",
+    "datasets": [
+     "Real Decreto 1427/1989 (BOE-A-1989-28112)"
+    ],
+    "licence": "Official Spanish legislation published in the BOE (public official texts)",
+    "licence_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-28112",
+    "status": "open",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "es_itp_ct",
+    "name": "Agència Tributària de Catalunya, ITP and AJD transfer tax",
+    "publisher": "Agència Tributària de Catalunya",
+    "url": "https://atc.gencat.cat/ca/tributs/itpajd/",
+    "datasets": [
+     "ITP (TPO) residential resale scale"
+    ],
+    "licence": "Official regional tax schedule; rates cited with link",
+    "licence_url": "https://atc.gencat.cat/ca/tributs/itpajd/",
+    "status": "quoted_with_credit",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "es_itp_vc",
+    "name": "Agència Tributària Valenciana (ATV), Generalitat Valenciana",
+    "publisher": "Agència Tributària Valenciana",
+    "url": "https://atv.gva.es/va/",
+    "datasets": [
+     "ITP (TPO) residential resale rate (Law 5/2025)"
+    ],
+    "licence": "Official regional tax schedule; rates cited with link",
+    "licence_url": "https://atv.gva.es/va/",
+    "status": "quoted_with_credit",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "es_itp_an",
+    "name": "Junta de Andalucía, ceded taxes: ITP and AJD",
+    "publisher": "Junta de Andalucía",
+    "url": "https://www.juntadeandalucia.es/organismos/economiahaciendayfondoseuropeos/areas/tributos-juego/tributos/paginas/impuestos-cedidos-transmisiones.html",
+    "datasets": [
+     "ITP (TPO) residential resale rate"
+    ],
+    "licence": "Official regional tax schedule; rates cited with link",
+    "licence_url": "https://www.juntadeandalucia.es/organismos/economiahaciendayfondoseuropeos/areas/tributos-juego/tributos/paginas/impuestos-cedidos-transmisiones.html",
+    "status": "quoted_with_credit",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "es_itp_pv_bizkaia",
+    "name": "Diputación Foral de Bizkaia, ITP and AJD transfer tax",
+    "publisher": "Diputación Foral de Bizkaia",
+    "url": "https://www.bizkaia.eus/es/web/bizkaia/impuesto-sobre-transmisiones-patrimoniales-y-actos-juridicos-documentados",
+    "datasets": [
+     "ITP (TPO) residential resale rate"
+    ],
+    "licence": "Official foral tax schedule; rates cited with link",
+    "licence_url": "https://www.bizkaia.eus/es/web/bizkaia/impuesto-sobre-transmisiones-patrimoniales-y-actos-juridicos-documentados",
+    "status": "quoted_with_credit",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "es_ine_hipotecas",
+    "name": "INE, Estadística de Hipotecas (mortgage term and fixed-rate share)",
+    "publisher": "Instituto Nacional de Estadística (INE), Spain",
+    "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736170236&menu=ultiDatos&idp=1254735576757",
+    "datasets": [
+     "Estadística de Hipotecas"
+    ],
+    "licence": "CC BY 4.0",
+    "licence_url": "https://www.ine.es/dyngs/AYU/es/index.htm?cid=125",
+    "status": "open",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "bdp_macroprudential_2026",
+    "name": "Banco de Portugal, Macroprudential Recommendation n. 1/2026 (LTV, DSTI and maturity limits)",
+    "publisher": "Banco de Portugal",
+    "url": "https://www.bportugal.pt/sites/default/files/documents/2026-07/Recomendacao_Macroprudencial_n.1-2026.pdf",
+    "datasets": [
+     "Recomendacao Macroprudencial n. 1/2026"
+    ],
+    "licence": "Reused with attribution, no stated licence (terms pages on bportugal.pt return HTTP 403 to scripts; tried 2026-12-27)",
+    "licence_url": "https://www.bportugal.pt/sites/default/files/documents/2026-07/Recomendacao_Macroprudencial_n.1-2026.pdf",
+    "status": "quoted_with_credit",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "pt_imposto_selo",
+    "name": "Stamp Duty Code (Lei n. 150/99, TGIS Verba 1.1: 0.8% acquisition duty)",
+    "publisher": "Portuguese Republic (Diario da Republica)",
+    "url": "https://dre.pt/web/guest/legislacao-consolidada/-/legislation/58157777",
+    "datasets": [
+     "Codigo do Imposto do Selo (Lei n. 150/99), TGIS Verba 1.1"
+    ],
+    "licence": "Portuguese official legislation (free public access, source cited)",
+    "licence_url": "https://dre.pt/web/guest/legislacao-consolidada/-/legislation/58157777",
+    "status": "open",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "pt_imt_jovem",
+    "name": "Decreto-Lei n. 48-A/2024, IMT and Stamp Duty exemption for first-home buyers aged 35 or under",
+    "publisher": "Portuguese Republic (Diario da Republica)",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-a-2024",
+    "datasets": [
+     "Decreto-Lei n. 48-A/2024 (updated by Lei n. 73-A/2025)"
+    ],
+    "licence": "Portuguese official legislation (free public access, source cited)",
+    "licence_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-a-2024",
+    "status": "open",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "pt_casa_pronta",
+    "name": "Ministry of Justice / IRN, Casa Pronta one-stop property deed and registration service",
+    "publisher": "Instituto dos Registos e do Notariado (IRN), Ministry of Justice",
+    "url": "https://justica.gov.pt/Servicos/Casa-pronta",
+    "datasets": [
+     "Casa Pronta statutory fee schedule (Decreto-Lei n. 263-A/2007, as amended)"
+    ],
+    "licence": "Reused with attribution, no stated licence (justica.gov.pt terms page did not load (HTTP 517); tried 2026-12-27)",
+    "licence_url": "https://justica.gov.pt/Servicos/Casa-pronta",
+    "status": "quoted_with_credit",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "osfi_b20",
+    "name": "OSFI, minimum qualifying rate for uninsured mortgages (Guideline B-20)",
+    "publisher": "Office of the Superintendent of Financial Institutions (OSFI), Canada",
+    "url": "https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/minimum-qualifying-rate-uninsured-mortgages",
+    "datasets": [
+     "Guideline B-20 minimum qualifying rate"
+    ],
+    "licence": "Official federal supervisory guideline; rules cited with link",
+    "licence_url": "https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/minimum-qualifying-rate-uninsured-mortgages",
+    "status": "quoted_with_credit",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "cmhc_debt_ratios",
+    "name": "CMHC, mortgage debt service ratios (GDS 39%, TDS 44%) and affordability",
+    "publisher": "Canada Mortgage and Housing Corporation (CMHC)",
+    "url": "https://www.cmhc-schl.gc.ca/consumers/home-buying/calculators/affordability-calculator",
+    "datasets": [
+     "GDS 39% and TDS 44% debt service ratios"
+    ],
+    "licence": "Official federal housing agency guidance; ratios cited with link",
+    "licence_url": "https://www.cmhc-schl.gc.ca/consumers/home-buying/calculators/affordability-calculator",
+    "status": "quoted_with_credit",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ca_mortgage_reforms_2024",
+    "name": "Department of Finance Canada, insured mortgage rules (effective Dec 15, 2024)",
+    "publisher": "Department of Finance Canada",
+    "url": "https://www.canada.ca/en/department-finance/news/2024/09/government-announces-boldest-mortgage-reforms-in-decades-to-unlock-homeownership-for-more-canadians.html",
+    "datasets": [
+     "Insured mortgage rules effective 15 December 2024"
+    ],
+    "licence": "Official federal policy announcement; rules cited with link",
+    "licence_url": "https://www.canada.ca/en/department-finance/news/2024/09/government-announces-boldest-mortgage-reforms-in-decades-to-unlock-homeownership-for-more-canadians.html",
+    "status": "quoted_with_credit",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "fma_wik_2025",
+    "name": "Austrian Financial Market Authority (FMA), Circular 02/2025 (WIK-Rundschreiben)",
+    "publisher": "Austrian Financial Market Authority (FMA)",
+    "url": "https://www.fma.gv.at/en/",
+    "datasets": [
+     "Circular 02/2025 (WIK-Rundschreiben)"
+    ],
+    "licence": "Reused with attribution, no stated licence (fma.gv.at Impressum returns HTTP 403 to scripts; tried 2026-12-27)",
+    "licence_url": "https://www.fma.gv.at/en/",
+    "status": "quoted_with_credit",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "at_grestg_ggg",
+    "name": "Austria GrEStG 1987 s.7 (3.5% transfer tax) and GGG TP 9 (1.1% land register, 1.2% lien)",
+    "publisher": "Republic of Austria (RIS)",
+    "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004531",
+    "datasets": [
+     "GrEStG 1987 §7",
+     "GGG TP 9"
+    ],
+    "licence": "Official Austrian legislation (public official texts)",
+    "licence_url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004531",
+    "status": "open",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "knf_rec_s",
+    "name": "Polish Financial Supervision Authority (KNF), Recommendation S (Resolution 242/2023)",
+    "publisher": "Polish Financial Supervision Authority (KNF)",
+    "url": "https://www.knf.gov.pl/",
+    "datasets": [
+     "Recommendation S (Resolution 242/2023)"
+    ],
+    "licence": "Reused with attribution, no stated licence (knf.gov.pl legal note timed out; tried 2026-12-27)",
+    "licence_url": "https://www.knf.gov.pl/",
+    "status": "quoted_with_credit",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "pl_pcc_tax",
+    "name": "Poland Ministry of Finance, PCC exemptions (first-home exemption, art. 9 pkt 17)",
+    "publisher": "Poland Ministry of Finance",
+    "url": "https://www.podatki.gov.pl/pcc-sd/abc-pcc/zwolnienia-pcc/",
+    "datasets": [
+     "Act on Tax on Civil Law Transactions (PCC), art. 7 and art. 9 pkt 17"
+    ],
+    "licence": "Official Polish tax guidance (public official texts)",
+    "licence_url": "https://www.podatki.gov.pl/pcc-sd/abc-pcc/zwolnienia-pcc/",
+    "status": "open",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "sfs_2026_226",
+    "name": "Swedish Parliament (Riksdagen), Lag (2026:226) om begränsning av bostadskrediter (in force 1 April 2026)",
+    "publisher": "Swedish Parliament (Riksdagen)",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2026226-om-begransning-av-bostadskrediter_sfs-2026-226/",
+    "datasets": [
+     "Lag (2026:226) om begränsning av bostadskrediter"
+    ],
+    "licence": "Official Swedish legislation (public official text)",
+    "licence_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2026226-om-begransning-av-bostadskrediter_sfs-2026-226/",
+    "status": "open",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "lantmateriet_stamp_duty",
+    "name": "Lantmäteriet, stamp duty and registration fees for freehold property (lagfart and pantbrev)",
+    "publisher": "Lantmäteriet",
+    "url": "https://www.lantmateriet.se/sv/fastighet-och-mark/kopa-aga-salja-eller-ge-bort/Stampelskatt-och-avgifter/",
+    "datasets": [
+     "Stamp duty (lagfart 1.5%, pantbrev 2.0%) and fixed fees"
+    ],
+    "licence": "Swedish public agency information; single statutory rates quoted with credit",
+    "licence_url": "https://www.lantmateriet.se/sv/fastighet-och-mark/kopa-aga-salja-eller-ge-bort/Stampelskatt-och-avgifter/",
+    "status": "quoted_with_credit",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
     "id": "nrw_boards",
     "name": "Gutachterausschüsse NRW, Grundstücksmarktberichte",
     "publisher": "Gutachterausschüsse für Grundstückswerte in Nordrhein-Westfalen",
@@ -1730,6 +2077,514 @@
     "licence_url": "https://www.pib.gov.in/",
     "status": "quoted_with_credit",
     "latest_period": "2025-26",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ecb_deposit_rates_es",
+    "name": "European Central Bank, bank interest rates on household term deposits, Spain",
+    "publisher": "European Central Bank",
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.ES.B.L22.A.R.A.2250.EUR.N",
+    "datasets": [
+     "MIR.M.ES.B.L22.A.R.A.2250.EUR.N"
+    ],
+    "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+    "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "status": "open",
+    "latest_period": "October 2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "esma_costs_perf_2025",
+    "name": "European Securities and Markets Authority (ESMA), Costs and Performance of EU Retail Investment Products 2025",
+    "publisher": "European Securities and Markets Authority (ESMA)",
+    "url": "https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf",
+    "datasets": [
+     "Costs and Performance of EU Retail Investment Products 2025 (table MR-CP.9)"
+    ],
+    "licence": "EU agency publication (ESMA); single historical figure quoted with citation",
+    "licence_url": "https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf",
+    "status": "quoted_with_credit",
+    "latest_period": "2024",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ecb_deposit_rates_prt",
+    "name": "European Central Bank, bank interest rates on household term deposits, Portugal",
+    "publisher": "European Central Bank",
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.PT.B.L22.A.R.A.2250.EUR.N",
+    "datasets": [
+     "MIR.M.PT.B.L22.A.R.A.2250.EUR.N"
+    ],
+    "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+    "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "status": "open",
+    "latest_period": "October 2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "boc_deposit_rates",
+    "name": "Bank of Canada, chartered bank 1-year GIC posted rate (V80691339)",
+    "publisher": "Bank of Canada",
+    "url": "https://www.bankofcanada.ca/valet/observations/V80691339/csv",
+    "datasets": [
+     "V80691339 (Guaranteed investment certificates, 1-year, weekly)"
+    ],
+    "licence": "Bank of Canada terms: free use and distribution with attribution",
+    "licence_url": "https://www.bankofcanada.ca/terms/",
+    "status": "open",
+    "latest_period": "December 2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ifp_fpcanada_pag",
+    "name": "Institute of Financial Planning & FP Canada, 2026 Projection Assumption Guidelines",
+    "publisher": "Institute of Financial Planning and FP Canada",
+    "url": "https://institutpf.org/en/projection-assumption-guidelines",
+    "datasets": [
+     "2026 Projection Assumption Guidelines"
+    ],
+    "licence": "Quoted single benchmark rate with attribution to published guideline",
+    "licence_url": "https://institutpf.org/en/projection-assumption-guidelines",
+    "status": "quoted_with_credit",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ecb_deposit_rates_aut",
+    "name": "European Central Bank, bank interest rates on household term deposits, Austria",
+    "publisher": "European Central Bank",
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.AT.B.L22.A.R.A.2250.EUR.N",
+    "datasets": [
+     "MIR.M.AT.B.L22.A.R.A.2250.EUR.N"
+    ],
+    "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+    "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "status": "open",
+    "latest_period": "October 2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ecb_deposit_rates_pol",
+    "name": "European Central Bank, bank interest rates on household term deposits up to 1 year, Poland",
+    "publisher": "European Central Bank",
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.PL.B.L22.F.R.A.2250.PLN.N",
+    "datasets": [
+     "MIR.M.PL.B.L22.F.R.A.2250.PLN.N"
+    ],
+    "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+    "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "status": "open",
+    "latest_period": "October 2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ecb_deposit_rates_swe",
+    "name": "European Central Bank, bank interest rates on household term deposits (up to 1 year), Sweden",
+    "publisher": "European Central Bank",
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.SE.B.L22.F.R.A.2250.SEK.N",
+    "datasets": [
+     "MIR.M.SE.B.L22.F.R.A.2250.SEK.N"
+    ],
+    "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+    "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+    "status": "open",
+    "latest_period": "October 2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "svensk_forsakring_prognos",
+    "name": "Svensk Försäkring and Pensionsmyndigheten, Standard för pensionsprognoser (PM59003 1.0, 2022)",
+    "publisher": "Svensk Försäkring / Pensionsmyndigheten",
+    "url": "https://www.svenskforsakring.se/globalassets/rekommendationer/rekommendationer-om-standardiserade-ord-och-berakningar/rekommendation-om-anvandning-av-standard-for-pensionsprognoser_.pdf/",
+    "datasets": [
+     "Standard för pensionsprognoser (PM59003 1.0, May 2022)"
+    ],
+    "licence": "Industry/agency guideline; single assumption quoted with credit",
+    "licence_url": "https://www.svenskforsakring.se/globalassets/rekommendationer/rekommendationer-om-standardiserade-ord-och-berakningar/rekommendation-om-anvandning-av-standard-for-pensionsprognoser_.pdf/",
+    "status": "quoted_with_credit",
+    "latest_period": "2022",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "mivau_valor_tasado",
+    "name": "Ministry of Housing and Urban Agenda (MIVAU), appraised value of free-market homes (>25,000 inhabitants)",
+    "publisher": "Ministerio de Vivienda y Agenda Urbana (MIVAU), Spain",
+    "url": "https://cdn.transportes.gob.es/estadistica/BoletinOnline2/35103500.xls",
+    "datasets": [
+     "35103500.xls (Tabla 4: Valor tasado medio de vivienda libre, municipios >25,000 habitantes)"
+    ],
+    "licence": "Spanish public-sector reuse framework: Ley 37/2007 and Real Decreto 1495/2011 (commercial and non-commercial reuse permitted with attribution)",
+    "licence_url": "https://datos.gob.es/es/aviso-legal",
+    "status": "open",
+    "latest_period": "2026-Q2",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "mivau_serpavi",
+    "name": "Ministry of Housing and Urban Agenda (MIVAU), SERPAVI tax-return rental reference database",
+    "publisher": "Ministerio de Vivienda y Agenda Urbana (MIVAU), Spain",
+    "url": "https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP001_01.csv",
+    "datasets": [
+     "VDP001_01.csv (SERPAVI tax-return rental reference database, COLECTIVA/PRECIO/MEDIANA)"
+    ],
+    "licence": "Spanish public-sector reuse framework: Ley 37/2007 and Real Decreto 1495/2011 (commercial and non-commercial reuse permitted with attribution)",
+    "licence_url": "https://datos.gob.es/es/aviso-legal",
+    "status": "open",
+    "latest_period": "2024",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "es_tax_law_2026",
+    "name": "Spanish tax and social security law (AEAT IRPF, Bizkaia foral IRPF, Orden PJC/297/2026), 2026",
+    "publisher": "Kingdom of Spain (BOE, AEAT, Diputación Foral de Bizkaia)",
+    "url": "https://www.boe.es/boe/dias/2026/03/31/pdfs/BOE-A-2026-7296.pdf",
+    "datasets": [
+     "Ley 35/2006 IRPF",
+     "Orden PJC/297/2026",
+     "Norma Foral 13/2013 (Bizkaia)"
+    ],
+    "licence": "Official Spanish legislation published in the BOE (public official texts)",
+    "licence_url": "https://www.boe.es/boe/dias/2026/03/31/pdfs/BOE-A-2026-7296.pdf",
+    "status": "open",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ine_prt_sales",
+    "name": "Statistics Portugal (INE), median sale price per m2 of family dwellings, last 12 months (0012234)",
+    "publisher": "Instituto Nacional de Estatistica (Statistics Portugal)",
+    "url": "https://www.ine.pt/xurl/indx/0012234/EN",
+    "datasets": [
+     "0012234 (Median value of dwellings sales in the last 12 months, Methodology 2022, EUR/m2, NUTS 2024)"
+    ],
+    "licence": "CC BY 4.0",
+    "licence_url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_cont_inst&INST=3585857&xlang=en",
+    "status": "open",
+    "latest_period": "2026-Q2",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ine_prt_rents",
+    "name": "Statistics Portugal (INE), median rent per m2 of new lease contracts, last 12 months (0014696)",
+    "publisher": "Instituto Nacional de Estatistica (Statistics Portugal)",
+    "url": "https://www.ine.pt/xurl/indx/0014696/EN",
+    "datasets": [
+     "0014696 (Median house rental value of new lease agreements in the last 12 months, 2026 Methodology, EUR/m2, NUTS 2024)"
+    ],
+    "licence": "CC BY 4.0",
+    "licence_url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_cont_inst&INST=3585857&xlang=en",
+    "status": "open",
+    "latest_period": "year to Jun 2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "pt_tax_law_2026",
+    "name": "Portuguese personal income tax (CIRS, Decreto-Lei n. 212/2026) and Social Security law, 2026",
+    "publisher": "Portuguese Republic (Autoridade Tributaria e Aduaneira; Seguranca Social)",
+    "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs68.aspx",
+    "datasets": [
+     "CIRS Art. 68 (Decreto-Lei n. 212/2026)",
+     "CIRS Art. 68-A",
+     "CIRS Art. 25",
+     "CIRS Art. 70",
+     "Portaria n. 480-A/2025/1 (IAS 2026)",
+     "Seguranca Social employee contribution 11%"
+    ],
+    "licence": "Portuguese official legislation and administrative codes (free public access, source cited)",
+    "licence_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs68.aspx",
+    "status": "open",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "pt_cimt_2026",
+    "name": "Autoridade Tributaria, IMT Code Art. 17 (mainland HPP and IMT Jovem, Lei n. 73-A/2025)",
+    "publisher": "Autoridade Tributaria e Aduaneira",
+    "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimt/Pages/cimt17.aspx",
+    "datasets": [
+     "CIMT Art. 17 (Lei n. 73-A/2025)"
+    ],
+    "licence": "Portuguese official legislation and administrative codes (free public access, source cited)",
+    "licence_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimt/Pages/cimt17.aspx",
+    "status": "open",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "statcan_census_homes",
+    "name": "Statistics Canada, Census 2021: owner-estimated value of dwelling (table 98-10-0256-01)",
+    "publisher": "Statistics Canada",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810025601",
+    "datasets": [
+     "98-10-0256-01"
+    ],
+    "licence": "Statistics Canada Open Licence",
+    "licence_url": "https://www.statcan.gc.ca/en/reference/licence",
+    "status": "open",
+    "latest_period": "2021",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "statcan_cmhc_rents",
+    "name": "Statistics Canada / CMHC, Rental Market Survey: average rents (table 34-10-0133-01)",
+    "publisher": "Statistics Canada / Canada Mortgage and Housing Corporation",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410013301",
+    "datasets": [
+     "34-10-0133-01"
+    ],
+    "licence": "Statistics Canada Open Licence",
+    "licence_url": "https://www.statcan.gc.ca/en/reference/licence",
+    "status": "open",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ca_tax_law_2026",
+    "name": "CRA, Revenu Québec, and provincial income tax law, 2026 (ON, BC, QC, AB)",
+    "publisher": "Canada Revenue Agency, Revenu Québec, and provincial finance ministries (ON, BC, AB)",
+    "url": "https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/",
+    "datasets": [
+     "Income Tax Act (Bill C-4), CPP/EI 2026, Taxation Act (QC), QPP/QPIP 2026, provincial statutes"
+    ],
+    "licence": "Statutory public law (parameters transcribed from published schedules)",
+    "licence_url": "https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/",
+    "status": "open",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "on_ltt",
+    "name": "Ontario Ministry of Finance, Land Transfer Tax",
+    "publisher": "Ontario Ministry of Finance",
+    "url": "https://www.ontario.ca/document/land-transfer-tax",
+    "datasets": [
+     "Ontario Land Transfer Tax brackets"
+    ],
+    "licence": "Official provincial tax schedule; rates cited with link",
+    "licence_url": "https://www.ontario.ca/document/land-transfer-tax",
+    "status": "quoted_with_credit",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "toronto_mltt",
+    "name": "City of Toronto, Municipal Land Transfer Tax (MLTT) rates and fees",
+    "publisher": "City of Toronto",
+    "url": "https://www.toronto.ca/services-payments/property-taxes-utilities/municipal-land-transfer-tax-mltt/",
+    "datasets": [
+     "Municipal Land Transfer Tax (MLTT) brackets"
+    ],
+    "licence": "Official municipal tax schedule; rates cited with link",
+    "licence_url": "https://www.toronto.ca/services-payments/property-taxes-utilities/municipal-land-transfer-tax-mltt/",
+    "status": "quoted_with_credit",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "bc_ptt",
+    "name": "Province of British Columbia, Property Transfer Tax",
+    "publisher": "Province of British Columbia",
+    "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax",
+    "datasets": [
+     "Property Transfer Tax brackets"
+    ],
+    "licence": "Official provincial tax schedule; rates cited with link",
+    "licence_url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax",
+    "status": "quoted_with_credit",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "montreal_mutation",
+    "name": "City of Montreal, how property transfer duties are calculated (2026 brackets)",
+    "publisher": "City of Montreal",
+    "url": "https://montreal.ca/articles/comment-sont-calcules-les-droits-sur-les-mutations-immobilieres-9279",
+    "datasets": [
+     "Property transfer duty brackets, 2026"
+    ],
+    "licence": "Official municipal tax schedule; rates cited with link",
+    "licence_url": "https://montreal.ca/articles/comment-sont-calcules-les-droits-sur-les-mutations-immobilieres-9279",
+    "status": "quoted_with_credit",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "ab_land_titles",
+    "name": "Government of Alberta, Land Titles fees and procedures",
+    "publisher": "Government of Alberta",
+    "url": "https://www.alberta.ca/land-titles-overview",
+    "datasets": [
+     "Land Titles transfer and mortgage registration fees"
+    ],
+    "licence": "Official provincial fee schedule; rates cited with link",
+    "licence_url": "https://www.alberta.ca/land-titles-overview",
+    "status": "quoted_with_credit",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "statistik_at_prices",
+    "name": "Statistik Austria, Immobilien-Durchschnittspreise (land-register median flat prices)",
+    "publisher": "Statistik Austria",
+    "url": "https://www.statistik.at/statistiken/volkswirtschaft-und-oeffentliche-finanzen/preise-und-preisindizes/immobilien-durchschnittspreise",
+    "datasets": [
+     "SonderauswertungImmobilienDurchschnittspreise.ods",
+     "20260528Immobiliendurchschnittspreise2025.pdf (Tabelle 2)"
+    ],
+    "licence": "Statistics Austria terms: commercial and non-commercial reuse with STATISTIK AUSTRIA cited (CC BY 4.0 / open data)",
+    "licence_url": "https://www.statistik.at/ueber-uns/impressum/offene-daten-nutzungsbedingungen",
+    "status": "open",
+    "latest_period": "2025",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "statistik_at_rents",
+    "name": "Statistik Austria, Mikrozensus Wohnen (average net rents of main-rental flats)",
+    "publisher": "Statistik Austria",
+    "url": "https://www.statistik.at/statistiken/bevoelkerung-und-soziales/wohnen/wohnkosten",
+    "datasets": [
+     "ergebnisse_im_ueberblick_wohnkosten_Mikrozensus.ods (Tabelle_3)"
+    ],
+    "licence": "Statistics Austria terms: commercial and non-commercial reuse with STATISTIK AUSTRIA cited (CC BY 4.0 / open data)",
+    "licence_url": "https://www.statistik.at/ueber-uns/impressum/offene-daten-nutzungsbedingungen",
+    "status": "open",
+    "latest_period": "2025",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "nbp_barn",
+    "name": "Narodowy Bank Polski, BaRN residential real estate price database",
+    "publisher": "Narodowy Bank Polski (NBP)",
+    "url": "https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx",
+    "datasets": [
+     "ceny_mieszkan.xlsx (Rynek wtorny, Ceny transakcyjne)"
+    ],
+    "licence": "Reused with attribution, no stated licence (nbp.pl terms pages show a bot check; tried 2026-12-27)",
+    "licence_url": "https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx",
+    "status": "quoted_with_credit",
+    "latest_period": "2026-Q3",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "at_tax_law_2026",
+    "name": "Austrian income tax and social insurance law, 2026 (EStG 1988, ASVG)",
+    "publisher": "Republic of Austria (RIS)",
+    "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570",
+    "datasets": [
+     "EStG 1988 §33/§67",
+     "ASVG/ÖGK 2026"
+    ],
+    "licence": "Official Austrian legislation (public official texts)",
+    "licence_url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570",
+    "status": "open",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "pl_tax_law_2026",
+    "name": "Polish personal income tax and social insurance law, 2026 (PIT, ZUS, NFZ)",
+    "publisher": "Republic of Poland (Ministry of Finance)",
+    "url": "https://www.podatki.gov.pl/pit/",
+    "datasets": [
+     "PIT scale 2026",
+     "ZUS employee contributions 2026",
+     "NFZ health contribution 2026"
+    ],
+    "licence": "Official Polish tax legislation and guidance (public official texts)",
+    "licence_url": "https://www.podatki.gov.pl/pit/",
+    "status": "open",
+    "latest_period": "2026",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "scb_brf_prices",
+    "name": "Statistics Sweden (SCB), BO0501C/FastprisBRFRegionAr: median sale price of tenant-owned flats (metro regions / Uppsala county)",
+    "publisher": "Statistics Sweden (SCB)",
+    "url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BO__BO0501__BO0501C/FastprisBRFRegionAr/",
+    "datasets": [
+     "BO0501C FastprisBRFRegionAr"
+    ],
+    "licence": "CC0",
+    "licence_url": "https://www.scb.se/en/About-us/about-the-website-and-terms-of-use/open-data-api/",
+    "status": "open",
+    "latest_period": "2025",
+    "used_in": [
+     "home-affordability.json"
+    ]
+   },
+   {
+    "id": "se_tax_law_2026",
+    "name": "Swedish Income Tax Act (Inkomstskattelag 1999:1229, as amended by Lag 2025:1376), 2026",
+    "publisher": "Swedish Parliament (Riksdagen)",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/",
+    "datasets": [
+     "Inkomstskattelag (1999:1229) ch. 63, 65 and 67",
+     "Lag (2025:1376)"
+    ],
+    "licence": "Official Swedish legislation (public official text)",
+    "licence_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/",
+    "status": "open",
+    "latest_period": "2026",
     "used_in": [
      "home-affordability.json"
     ]

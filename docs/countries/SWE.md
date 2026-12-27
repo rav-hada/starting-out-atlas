@@ -40,7 +40,7 @@ flowchart LR
         J_PAID["public/data/getting-paid.json -> Pay, Inflation, Rent, Buying /getting-paid/"]
         J_CHK["public/data/price-checks.json -> Pay check & CPI notes /getting-paid/"]
         J_DATA["getting-a-real-job.json & getting-a-life.json -> data-only"]
-        J_CIB["Can I buy? /getting-paid/#can-i-buy -> not included"]
+        J_CIB["Can I buy? /getting-paid/#can-i-buy -> 4 areas"]
     end
 
     S_ILO --> P_JOB
@@ -117,7 +117,7 @@ Sweden is one of four economies (with USA, Japan, and the UK) whose primary pay 
 - **Period & windowing:** 2019 annual mean -> 2025: `119.84` (matched to 2025 SCB pay); newest window `2026-Q3`: `123.02` (+23.0% vs 2019). Covers all tenants, not new leases or queue times.
 - **Pipeline module & transformation:** `oecd_cpi.py` -> `step3_paid.py` (`rent_index_2019`, `comparable: true`; `rent_squeeze_index_2019` = `97.86` in 2025, `comparable: true`, `estimate: true`).
 - **Companion housing-cost burden:** [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho07a/default/table) `ilc_lvho07a` (ages 20–29, households spending >40% of disposable income on housing): 14.2 per 100 (2019) -> 15.7 per 100 (2025).
-- **City rents:** Not covered. No alternative source comparison for Swedish city rents is recorded in the repository.
+- **City rents:** Not covered in "Can I buy?": Statistics Sweden publishes rent only per square metre, and its flat prices give no flat size, so a rent could not be matched to the price. The reader types the rent, and the page says why.
 - **Why this source was chosen:** OECD `CP041` equals Eurostat HICP for Sweden and gives monthly actual rentals back to 2019 (`docs/comparability/step3_paid.md`).
 
 ### 5. Home prices, mortgages & "Can I buy?"
@@ -125,12 +125,12 @@ Sweden is one of four economies (with USA, Japan, and the UK) whose primary pay 
 - **House prices:** [Bank for International Settlements](https://data.bis.org/topics/RPP) `WS_SPP` `Q.SE.N.628` (nominal, national, all dwellings, from Statistics Sweden; API with bulk zip fallback in `pipeline/sources/bis_rpp.py`). 2019 -> 2025: `113.84`; year to September 2026 (`2026-Q3`): `117.43` (+17.4% vs 2019, `estimate: true`). `housing_squeeze_index_2019` (`100 × 113.84 / 122.47`) = `92.96` (2025, `comparable: true`, `estimate: true`).
 - **Home-loan rate:** [European Central Bank](https://data.ecb.europa.eu/data/datasets/MIR) `MIR.M.SE.B.A2C.A.R.A.2250.SEK.N` (new home loans to households, all fixation periods, annualised agreed rate, monthly; `pipeline/sources/mortgage_rates.py`). 2019 mean: `1.52%` -> 2025 mean: `2.93%` -> year to September 2026 (`2026-Q3`): `2.76%` (October 2026: `2.86%`). Cross-checked in `mortgage_rates.py` against Statistics Sweden `FM5001C/RantaT04N` (2019 mean 1.66% vs 1.52% here).
 - **Payment index & payment squeeze:** `pipeline/harmonise/payment.py` & `step3_paid.py` (`_Payment`, 30-year annuity, constant deposit share). `payment_index_2019` = `137.48` (2025) and `138.75` (`2026-Q3`, `estimate: true`). `payment_squeeze_index_2019` (`100 × 137.48 / 122.47`) = `112.26` (2025, `comparable: true`, `estimate: true`).
-- **City house prices, lending rules & "Can I buy?":** Not covered. Sweden is **excluded from `/getting-paid/#can-i-buy`** because no city prices, lending limits, buying fees, or take-home pay rules are collected.
+- **City house prices, lending rules & "Can I buy?":** **Included** (27 Dec 2026) for Stockholm, Gothenburg, Malmö and Uppsala (`pipeline/sources/housing_stretch.py`). Prices: Statistics Sweden `BO0501C` (`scb_brf_prices`, CC0), median sale price of a whole tenant-owned flat in 2025 (2019 in brackets): Greater Stockholm SEK 3,500,000 (2,950,000), Greater Gothenburg SEK 2,750,000 (2,520,000), Greater Malmö SEK 2,100,000 (1,700,000), Uppsala county SEK 2,050,000 (1,923,000). These cover the metro area or county, so the page says "in and around". The prices leave out each housing association's own debt and monthly fee. Rules: the 2026 home-loan law (Lag 2026:226): loans up to 90% of the value, and 2% of the first loan repaid each year, so the loan runs 50 years; payments at most 40% of take-home pay (estimate); about SEK 2,072 of association fees. Typical pay: Statistics Sweden, ages 25 to 34, full-time (SEK 464,400 a year).
 - **Why these sources were chosen:** BIS `WS_SPP` is the single selected series for all 18 economies. ECB `MIR` (`A2C.A`) gives one harmonised definition across ten European countries (`mortgage_rates.py`). No alternative source comparison for Swedish city prices or lending rules is recorded in the repository.
 
 ### 6. Tax & take-home pay / data-only steps
 
-- **Tax & take-home pay:** Not covered. All pay figures for Sweden are before tax. No alternative source comparison is recorded in the repository.
+- **Tax & take-home pay ("Can I buy?" only, `se_tax_law_2026`):** worked out from the 2026 income tax law for a single adult: average municipal tax 32.38%, state tax above SEK 660,400 a year, the basic allowance and the earned-income credit. At SEK 464,400 a year take-home pay is SEK 370,935. Pay in Steps 1 to 4 stays before tax.
 - **Step 2 (`public/data/getting-a-real-job.json`, data-only):**
   - Graduates aged 25–34 in non-degree jobs (`ISCO 4–9`): [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/lfsa_eoqgan/default/table) `lfsa_eoqgan` (`eurostat_overqual.py`), 16.6 per 100 (2019) -> 14.5 per 100 (2025); head count (`× lfsa_egaed`, `estimate: true`) 100,812 -> 92,075.
   - Graduates all ages (15+) in non-degree jobs: ILOSTAT `EMP_TEMP_SEX_OCU_EDU_NB_A`, 15.7 per 100 (345,257) in 2019 -> 14.1 per 100 (362,185) in 2024.
@@ -169,7 +169,7 @@ The automated refresh (`.github/workflows/refresh-data.yml`, Mondays at 06:17 UT
 - **Rent-squeeze neutral grey verdict:** Primary 25–34 rent-to-pay (`97.86`, 2025) is slightly below 99 (`down`), while the second count (`99.03`, `2026-Q3`) sits within ±1% of 100 (`same`), leaving the verdict neutral grey under `src/lib/verdict.ts`.
 - **Estimates:** `house_price_index_2019`, `housing_squeeze_index_2019`, `rent_squeeze_index_2019`, `payment_index_2019`, `payment_squeeze_index_2019`, `grads_in_nongrad_jobs_people`, and `with_parents_people` carry `estimate=1`.
 - **All-tenant rents & national home prices:** Neither city-level asking rents/queue times nor Stockholm/Gothenburg house prices are covered.
-- **Coverage exclusions:** No tax/take-home calculation, no city rents, no city house prices, no lending rules or buying fees, and **not included in "Can I buy?"**.
+- **Coverage limits:** no city rents; prices are metro-area figures and lag to 2025; the stepped-down repayment (1% between 50% and 70% of the value) is not modelled.
 
 ## How to check it yourself
 

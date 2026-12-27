@@ -40,6 +40,8 @@ const cityName = ({ t }: Lang, name: string) => (t.cities as Record<string, stri
 /** The place a sentence names: the city, or the country itself where no open city price exists. */
 const placeOf = (L: Lang, iso: string, city: City) => (city.whole_country ? nameOf(L, iso) : cityName(L, city.name));
 /** A country's own wording where it has one; the own-currency wording elsewhere. */
+/** Figures named in a country's loan-test sentence: stress-test points, longest tested term, yearly repayment. */
+type TestNums = { points: string; years: string; repay: string };
 const ownWords = <T,>(by: Record<string, T | undefined>, iso: string, fallback: T): T => by[iso] ?? fallback;
 /** A publisher still to give permission, by its full name: the pipeline names it by its initials ("NHB"). */
 const publisherName = (L: Lang, source: string | null | undefined) => (!source || source === "NHB" ? L.t.publishers.nhb_residex : source);
@@ -133,6 +135,7 @@ function whosePay(L: Lang, c: Country, city: City, choice: PayChoice): string {
   if (profile.salariedPayExample) return words.whoseIndia(year);
   if (c.typical_pay.age === "all") return words.whoseAll({ where: country(L, iso).in, year });
   const [from, to] = c.typical_pay.age.match(/\d+/g)!.length > 1 ? c.typical_pay.age.split("-") : [null, c.typical_pay.age.match(/\d+/)![0]];
+  if (profile.payCountsPartTime && from) return words.whoseNationAnyHours({ where: country(L, iso).in, from, to: to!, year });
   return words.whoseNation({ where: country(L, iso).in, from, to: to!, year });
 }
 
@@ -312,7 +315,19 @@ function Sum({ rows, id }: { rows: [string, string][]; id: string }) {
   );
 }
 
-const START_UNIT: Record<string, "perSquareMetre" | "perSquareFoot" | null> = { eur_per_sqm: "perSquareMetre", chf_per_sqm: "perSquareMetre", inr_per_sqft_carpet: "perSquareFoot", usd_typical_home: null, gbp_first_home: null, eur_first_home: null, eur_average_home: null, own_typed: null };
+const START_UNIT: Record<string, "perSquareMetre" | "perSquareFoot" | null> = {
+  eur_per_sqm: "perSquareMetre",
+  chf_per_sqm: "perSquareMetre",
+  pln_per_sqm: "perSquareMetre",
+  inr_per_sqft_carpet: "perSquareFoot",
+  usd_typical_home: null,
+  gbp_first_home: null,
+  cad_median_home: null,
+  sek_typical_home: null,
+  eur_first_home: null,
+  eur_average_home: null,
+  own_typed: null,
+};
 
 /** Every figure behind the answer, with who published it and when. */
 function Sources({ c, city, iso, sources, plan }: { c: Country; city: City; iso: HomeIso; sources: HomeFile["meta"]["sources"]; plan: Plan | undefined }) {
@@ -326,9 +341,14 @@ function Sources({ c, city, iso, sources, plan }: { c: Country; city: City; iso:
   const unit = (v: number, u: string) => ({ percent: pct(L, v), years: v === 0 ? text.none : words.yearsOption(v, L.f.num(v)), times: text.times(L.f.num(v)), gbp: cash(L, "GBR", v) })[u] ?? cash(L, iso, v);
   const each = START_UNIT[city.unit];
   const stamp = c.tax_bands.find((b) => b.kind.startsWith("stamp") && b.region === city.region);
-  const land = c.rules.find((r) => r.rule === "land_tax_share" && (r.region === city.region || (!r.region && profile.buyingCostsMode === "own_share")));
+  // A region's rate, or the whole country's where it has one rate (Austria, Poland, the Netherlands, Ireland).
+  const land = c.rules.find((r) => r.rule === "land_tax_share" && (r.region === city.region || !r.region));
+  // Canada's and Portugal's tax on buying goes by slices of the price: a province's (Toronto's) own, or the whole country's.
+  const sliced = profile.buyingCostsMode === "can_ltt" || profile.buyingCostsMode === "prt_imt"
+    ? c.tax_bands.find((b) => b.kind === "stamp_duty" && (b.region || undefined) === (profile.buyingCostsMode === "can_ltt" ? city.region : undefined))
+    : undefined;
   const rent = (v: number, u: string) =>
-    u === "chf_3_rooms" ? text.threeRooms(cash(L, iso, v)) : text.aMonth(u === "eur_per_sqm" ? text.perSquareMetre(L.f.withSign("€", L.f.fixed(v, 2))) : u === "inr_per_sqft" ? text.perSquareFoot(cash(L, iso, v)) : cash(L, iso, v));
+    u === "chf_3_rooms" ? text.threeRooms(cash(L, iso, v)) : text.aMonth(u.endsWith("_per_sqm") ? text.perSquareMetre(L.f.withSign(currencyPrefix(iso).prefix, L.f.fixed(v, 2))) : u === "inr_per_sqft" ? text.perSquareFoot(cash(L, iso, v)) : cash(L, iso, v));
   const bands = c.tax_bands.find((b) => b.kind === "income_tax" && (b.region || undefined) === taxRegion(c, city));
   const region = takeHomeRegion(c, city);
   const points = c.take_home.find((h) => (h.region || "") === region);
@@ -339,7 +359,7 @@ function Sources({ c, city, iso, sources, plan }: { c: Country; city: City; iso:
     return steps.length ? [row(text[kind], rates.length > 1 ? text.byPrice(L.f.list(rates)) : rates[0], steps[0].source_id, steps[0].period_label, steps.some((b) => b.estimate) ? "estimate" : undefined)] : [];
   });
   const loan = plan && planBand(c, plan);
-  const priceRowLabel = profile.priceSourceKind === "owners" ? text.ownersValue : profile.priceSourceKind === "lenders" ? text.lendersValue : text.price;
+  const priceRowLabel = profile.priceSourceKind === "owners" ? text.ownersValue : profile.priceSourceKind === "lenders" ? text.lendersValue : profile.priceSourceKind === "appraised" ? text.appraisedValue : text.price;
   const rows = [
     ...(hasPrice(city) ? [row(priceRowLabel(place), each ? text[each](cash(L, iso, city.value!)) : cash(L, iso, city.value!), city.source_id!, city.period_label!, city.estimate ? "estimate" : undefined)] : []),
     // The period already says "provisional" (sayPaid); a rent we averaged over districts says "estimate".
@@ -353,13 +373,14 @@ function Sources({ c, city, iso, sources, plan }: { c: Country; city: City; iso:
     ...(loan ? [row(text.studentLoan(planName(plan!)), text.above(pct(L, loan.rate), cash(L, iso, loan.over)), loan.source_id, loan.period_label)] : []),
     ...fees,
     ...c.savings_returns.map((r) => row(text.earns(words.earnName[r.kind === "fund" ? profile.fundKind : r.kind]), pct(L, r.rate), r.source_id, r.period_label)),
+    ...(sliced ? [row(text.buyTax(place), text.fromBands, sliced.source_id, sliced.period_label)] : []),
     ...(profile.showsBuyerTaxSourceRow ? [row(city.region === "WAL" ? text.buyerTaxWales : text.buyerTax, text.fromBands, stamp!.source_id, stamp!.period_label)] : []),
     ...(city.costs ? [
       row(text.propertyTax(place), text.ofValue(pct(L, city.costs.property_tax_share)), city.costs.source_id, city.costs.period_label, city.costs.property_tax_at_least ? "estimate" : undefined),
       row(text.insurance(place), text.aYear(cash(L, iso, city.costs.insurance_year)), city.costs.source_id, city.costs.period_label, "estimate"),
     ] : []),
   ];
-  const names = words.rules as Record<string, string | undefined>;
+  const names: Record<string, string | undefined> = { ...words.rules, ...words.rulesFor[iso] };
   const rules = [
     ...(land ? [{ what: text.buyTax(place), value: pct(L, land.value), kind: (land.estimate ? "estimate" : "official") as Kind }] : []),
     ...c.rules.filter((r) => names[r.rule]).map((r) => ({ what: names[r.rule]!, value: unit(r.value, r.unit), kind: (r.estimate ? "estimate" : "official") as Kind })),
@@ -392,7 +413,9 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   const iso = (known ? chosen : "DEU") as HomeIso;
   const inputs = useRef<HTMLDivElement>(null);
   const [view, setView] = useKept<View>("buy-view", "rent");
-  const [earnKept, setEarn] = useKept<Earn>("buy-earn", "fund");
+  // Null until the reader picks: a share fund where an official forecast exists, else the savings account.
+  const [picked, setEarn] = useKept<Earn | null>("buy-earn", null);
+  const earnKept: Earn = picked ?? (profileOf(iso).fundIsPastReturn ? "account" : "fund");
   const [shared, setShared] = useState(false);
   const [rateDraft, setRateDraft] = useState("");
   // A typed rate that cannot be read, or is not between 0 and 30%, is marked like any other wrong figure.
@@ -495,7 +518,9 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   const typicalSaid = priced
     ? profile.priceSourceKind === "owners"
       ? words.ownersSay(place, money(typical.price), city.period_label!)
-      : (profile.priceSourceKind === "lenders" ? words.lendersSay : words.costsAbout)(homeName, place, money(typical.price), city.period_label!)
+      : profile.priceSourceKind === "appraised"
+        ? words.appraisedSay(homeName, place, money(typical.price), city.period_label!)
+        : (profile.priceSourceKind === "lenders" ? words.lendersSay : profile.priceCoversArea ? words.aroundAbout : words.costsAbout)(homeName, place, money(typical.price), city.period_label!)
     : "";
 
   // A typed price goes along as the figure listed for that city; otherwise the city's typical price takes over.
@@ -545,8 +570,8 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
       metrics: [
         {
           label: words.loanLabel[a.loan === 0 ? "none" : profile.loanLabelKey],
-          value: a.loan === 0 ? words.noLoan : money(profile.countedCostMode === "swiss_stress_test" ? a.payment : a.counted),
-          note: a.loan === 0 ? words.savingsCover : profile.countedCostMode === "swiss_stress_test" ? words.swissTest(money(a.counted), money(a.limit)) : words.stopAt(money(a.limit)),
+          value: a.loan === 0 ? words.noLoan : money(profile.countedCostMode === "swiss_stress_test" || profile.countedCostMode === "can_stress_test" ? a.payment : a.counted),
+          note: a.loan === 0 ? words.savingsCover : profile.countedCostMode === "swiss_stress_test" ? words.swissTest(money(a.counted), money(a.limit)) : profile.countedCostMode === "can_stress_test" ? words.canTest(money(a.counted), money(a.limit)) : words.stopAt(money(a.limit)),
         },
         {
           label: a.cashOk ? words.cashNeeded : words.cashStill,
@@ -824,9 +849,9 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
             <Figure
               id="pay"
               label={words.loanLabel[a.loan === 0 ? "none" : profile.loanLabelKey]}
-              big={a.loan === 0 ? words.noLoan : money(profile.countedCostMode === "swiss_stress_test" ? a.payment : a.counted)}
+              big={a.loan === 0 ? words.noLoan : money(profile.countedCostMode === "swiss_stress_test" || profile.countedCostMode === "can_stress_test" ? a.payment : a.counted)}
             >
-              {a.loan === 0 ? words.savingsCover : profile.countedCostMode === "swiss_stress_test" ? words.swissTest(money(a.counted), money(a.limit)) : words.stopAt(money(a.limit))}
+              {a.loan === 0 ? words.savingsCover : profile.countedCostMode === "swiss_stress_test" ? words.swissTest(money(a.counted), money(a.limit)) : profile.countedCostMode === "can_stress_test" ? words.canTest(money(a.counted), money(a.limit)) : words.stopAt(money(a.limit))}
             </Figure>
             <Figure id="cash" label={a.cashOk ? words.cashNeeded : words.cashStill} big={money(a.cashOk ? (a.loan === 0 ? price + a.costs : a.need) : a.short)}>
               {words.youHave({ savings: money(savings!), need: a.cashOk ? null : money(a.need), wait: mine.monthly !== undefined && a.months ? waiting(L, a.months) : null })}
@@ -910,7 +935,7 @@ function RentView({ c, iso, city, price, a, rent, cityRent, typed, priced, ownRa
       <Subtitle>
         {rent !== null || cityRent !== null
           ? words.rentLine({ city: place, currency: currencyName(L, c.currency), loan: a.loan > 0, usa: profile.includesCityTaxAndInsurance, against: source, scaled: !typed && !average && priced && profile.rentScaleMode === "scaled_with_price", period: city.rent?.period_label ?? "" })
-          : words.noRent(place)}
+          : [words.noRent(place), words.noRentWhy[iso]].filter(Boolean).join(" ")}
       </Subtitle>
       {a.loan > 0 && <p className="mt-1 text-note text-ink-muted" data-rate-said>{rateText}</p>}
       {field}
@@ -1013,7 +1038,7 @@ function NearView({ c, iso, city, price, priced, near, already, loanFits, untouc
       <Subtitle>
         {!first ? (priced ? words.checkedYours(L.f.num(others), others) : words.checked(what, L.f.num(others), others))
           : priced ? words.nearYours({ currency: currencyName(L, c.currency), dated, city: place })
-          : words.nearTypical({ by: profileOf(iso).priceSourceKind === "typical" ? null : profileOf(iso).priceSourceKind as "owners" | "lenders", home: what, whole: wholeHome(city), currency: currencyName(L, c.currency), dated, city: place })}
+          : words.nearTypical({ by: profileOf(iso).priceSourceKind === "typical" ? null : profileOf(iso).priceSourceKind as "owners" | "lenders" | "appraised", home: what, whole: wholeHome(city), currency: currencyName(L, c.currency), dated, city: place })}
       </Subtitle>
       {first && (
         <div ref={list} className="relative mt-g2">
@@ -1052,6 +1077,10 @@ function Details({ home, c, iso, city, price, a, pay, savings, monthly, second, 
   const payName = r.beforeTax ? words.beforeTax : words.takeHome;
   const money = (n: number) => (n < 0 ? `−${cash(L, iso, -n)}` : cash(L, iso, n));
   const share = (name: string) => pct(L, rule(c, name));
+  // The figures the loan-test sentence names, from the usual rules (not a term or repayment the reader picked).
+  const usual = countryOf(home, iso);
+  const said = (name: string, f: (v: number) => string) => (usual.rules.some((x) => x.rule === name) ? f(rule(usual, name)) : "");
+  const testNums: TestNums = { points: said("test_rate_buffer", (v) => L.f.num(v)), years: said("loan_years", (v) => L.f.num(v)), repay: said("initial_repayment_share", (v) => pct(L, v)) };
   // The US has two limits; name the one that decides.
   const gross = a ? pay! + (second ?? 0) : 0;
   const allDebts = r.debts > 0 && (gross * r.debts) / 100 - (debts ?? 0) < (gross * r.share) / 100;
@@ -1064,7 +1093,7 @@ function Details({ home, c, iso, city, price, a, pay, savings, monthly, second, 
       {a && price && (
         <>
           <Part title={a.loan === 0 ? words.loanTitle : words.testTitle}>
-            <p>{ownWords<(city: string, rate: string) => string>(words.test, iso, words.test.own)(place, profile.countedCostMode === "swiss_stress_test" ? share("test_rate") : "")}</p>
+            <p>{ownWords<(city: string, rate: string, n: TestNums) => string>(words.test, iso, words.test.own)(place, profile.countedCostMode === "swiss_stress_test" || profile.countedCostMode === "can_stress_test" ? share("test_rate") : "", testNums)}</p>
             {r.times > 0 ? <p>{words.timesLimit(L.f.num(r.times), debts! > 0, money(a.limit))}</p>
               : <p>{r.most > r.share ? words.comfortable(pct(L, r.share), pct(L, r.most), payName) : words.mostStop(pct(L, r.share), payName)}{r.debts > 0 && ` ${words.allDebtsMost(pct(L, r.debts))}`}</p>}
             {r.times === 0 && a.loan > 0 && <p data-limit>{allDebts ? words.limitAll({ limit: money(a.limit), share: pct(L, r.debts), pay: payName, debts: money(debts!) }) : words.limitShare({ limit: money(a.limit), share: pct(L, r.share), pay: payName, lessDebts: debts! > 0 && !r.debts })}</p>}

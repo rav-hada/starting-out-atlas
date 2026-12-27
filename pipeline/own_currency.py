@@ -12,8 +12,9 @@ assumption for all such countries, marked as an estimate (estimate = 1) and name
 """
 from __future__ import annotations
 
-# The countries this mode adds to the tool, beside home.SHOWN.
-OWN = ("AUT", "BRA", "CAN", "CHN", "ESP", "FRA", "IRL", "ITA", "JPN", "NLD", "POL", "PRT", "SWE")
+# The countries this mode adds to the tool, beside home.SHOWN. Spain, Portugal, Canada, Austria, Poland and Sweden have
+# their own price, tax and rule adapters, so they are in home.SHOWN instead.
+OWN = ("BRA", "CHN", "FRA", "IRL", "ITA", "JPN", "NLD")
 PRICED = ("NLD", "FRA", "IRL")
 NAMES = {"AUT": "Austria", "BRA": "Brazil", "CAN": "Canada", "CHN": "China", "ESP": "Spain", "FRA": "France",
          "IRL": "Ireland", "ITA": "Italy", "JPN": "Japan", "NLD": "Netherlands", "POL": "Poland", "PRT": "Portugal",

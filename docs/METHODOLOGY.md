@@ -97,8 +97,11 @@ every source (169 recorded): [`data/manual/source_licences.json`](../data/manual
   changes applied to them are official.
 
 ### The "Can I buy?" calculator
-Covers Germany, the United Kingdom, the United States and Switzerland, plus India once the reader types a price. It answers three
-things: can the bank lend it, is the cash there, and what is left each month.
+Covers all 18 countries, each in its own currency. Germany, the United Kingdom, the United States, Switzerland, Spain,
+Portugal, Canada, Austria, Poland, Sweden, the Netherlands, France and Ireland have city prices; India has its cities once
+the reader types a price; Italy, Brazil, China and Japan open as the whole country, with a typed price (and, in Japan, a
+typed loan rate) and a labelled assumption for the lending rules (`pipeline/own_currency.py`). It answers three things:
+can the bank lend it, is the cash there, and what is left each month.
 
 | Assumption | Germany | United Kingdom | United States | Switzerland | India |
 |---|---|---|---|---|---|
@@ -110,6 +113,18 @@ things: can the bank lend it, is the cash there, and what is left each month.
 | Loan rate | ECB average on new loans fixed over 10 years | Bank of England quoted 5-year fix, by deposit size | FHFA average conventional home-purchase rate | Swiss National Bank posted 10-year fix | RBI average new housing loan (floating) |
 | Repayment | 2% of the loan in year one, plus interest | 30 years | 30 years, fixed rate | Down to two thirds of value within 15 years | 20 years |
 | City prices | Valuation boards, € per m² of flat | Land Registry first-time-buyer average | Census: owners' own estimate of home value | Zurich and Geneva median CHF per m² | None by default: reader types a price |
+
+| Assumption | Spain | Portugal | Canada | Austria | Poland | Sweden |
+|---|---|---|---|---|---|---|
+| Take-home pay | 2026 law, national and regional (estimate) | 2026 law (estimate) | 2026 federal and provincial law (estimate) | 2026 law, with the 13th and 14th salaries (estimate) | 2026 law, aged 26 or over (estimate) | 2026 law, average municipal tax (estimate) |
+| Typical pay | Ages 25–34, part-time included | All ages, full-time (OECD) | All ages, full-time (OECD) | All ages, full-time (OECD) | All ages, full-time (OECD) | Ages 25–34, full-time |
+| Bank's limit | Payment at most 35% of take-home pay (Bank of Spain guidance, estimate) | Payment at most 45% of take-home pay (Banco de Portugal, from August 2026) | Stress test at your rate plus 2 points or 5.25%; payment at most 39% of pay before tax, counted without property tax or heating | Payment at most 40% of take-home pay (Financial Market Authority benchmark) | Payment at most 40% of take-home pay (estimate), loan tested over at most 25 years | Payment at most 40% of take-home pay (estimate) |
+| Own money | 20% (estimate) plus buying costs | 10% plus buying costs | 20% without mortgage insurance | 20% (estimate) plus buying costs | 20% plus buying costs | 10% plus fees |
+| Buying costs | Regional transfer tax 4–13%, notary and registry about 1.5% | Property transfer tax by slices of the price, 0.8% stamp duty, €700 deed fee | Provincial land transfer tax by slices (Toronto and Montreal add their own), about C$1,500 legal costs | 3.5% transfer tax, 1.1% registry, 1.2% lien fee on the loan, notary about 2%, agent 3.6% | 2% transfer tax on resale homes, notary about 0.5% | About SEK 2,072 association fees; no stamp duty on tenant-owned flats |
+| Loan rate | European Central Bank average on new loans, all fixations | Same | Bank of Canada uninsured, fixed 5 years and over | European Central Bank average | Same | Same |
+| Repayment | Up to 30 years | Up to 40 years | 25 years | Up to 35 years | Up to 25 years | 2% of the first loan a year (50 years) |
+| City prices | Bank appraisals, € per m² (housing ministry) | Median sale price, € per m², past 12 months | Census 2021: owners' own estimate | Land-register median, € per m² | Central bank, average resale flat price per m² | Median tenant-owned flat price, metro area or county |
+| City rent | All tax-declared leases (2024) | New leases, € per m² | Two-bedroom average | Vienna only, all rentals | Reader types it | Reader types it |
 
 Every figure in the answer is tagged **official**, **market** or **estimate**, with its date. The calculator also shows
 the payment if the rate rises 2 points after the fixed years. Full detail and the source of each rule:
@@ -129,6 +144,9 @@ the payment if the rate rises 2 points after the fixed years. Full detail and th
   Frankfurt, Stuttgart and others) publish none and are not offered.
 - **India's city price index** (National Housing Bank RESIDEX) needs written permission to reuse, so it is off by
   default; Indian readers type their own price. India's loan-to-value caps are checked against secondary sources only.
+- **Spain, Portugal, Canada, Austria, Poland and Sweden** (added 27 Dec 2026): Spanish prices are bank appraisals;
+  Canadian prices are owners' estimates from the 2021 census; Swedish prices cover the metro area; Poland and Sweden have
+  no city rent; first-time and young-buyer tax reliefs are not modelled in any of them.
 - **Rules of thumb are estimates.** Bank affordability limits, closing costs and agent fees are typical values, labelled
   as estimates.
 - **Official revisions happen.** A refreshed figure can differ from one you quoted earlier; quote the period shown.

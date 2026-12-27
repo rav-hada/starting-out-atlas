@@ -177,6 +177,144 @@
     "kind": "market"
    },
    {
+    "id": "bde_hipotecas",
+    "name": "Banco de España, Client Portal: mortgages and prudent debt-service guideline",
+    "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/",
+    "kind": "official"
+   },
+   {
+    "id": "es_rd_716_2009",
+    "name": "Real Decreto 716/2009, 80% residential mortgage loan-to-value threshold (BOE)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-7352",
+    "kind": "official"
+   },
+   {
+    "id": "es_ley_5_2019",
+    "name": "Ley 5/2019, real estate credit contracts and allocation of mortgage costs (BOE)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+    "kind": "official"
+   },
+   {
+    "id": "es_notary_tariff",
+    "name": "Real Decreto 1426/1989, statutory notary fee schedule (BOE)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-28111",
+    "kind": "official"
+   },
+   {
+    "id": "es_registry_tariff",
+    "name": "Real Decreto 1427/1989, statutory property registry fee schedule (BOE)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-28112",
+    "kind": "official"
+   },
+   {
+    "id": "es_itp_ct",
+    "name": "Agència Tributària de Catalunya, ITP and AJD transfer tax",
+    "url": "https://atc.gencat.cat/ca/tributs/itpajd/",
+    "kind": "official"
+   },
+   {
+    "id": "es_itp_vc",
+    "name": "Agència Tributària Valenciana (ATV), Generalitat Valenciana",
+    "url": "https://atv.gva.es/va/",
+    "kind": "official"
+   },
+   {
+    "id": "es_itp_an",
+    "name": "Junta de Andalucía, ceded taxes: ITP and AJD",
+    "url": "https://www.juntadeandalucia.es/organismos/economiahaciendayfondoseuropeos/areas/tributos-juego/tributos/paginas/impuestos-cedidos-transmisiones.html",
+    "kind": "official"
+   },
+   {
+    "id": "es_itp_pv_bizkaia",
+    "name": "Diputación Foral de Bizkaia, ITP and AJD transfer tax",
+    "url": "https://www.bizkaia.eus/es/web/bizkaia/impuesto-sobre-transmisiones-patrimoniales-y-actos-juridicos-documentados",
+    "kind": "official"
+   },
+   {
+    "id": "es_ine_hipotecas",
+    "name": "INE, Estadística de Hipotecas (mortgage term and fixed-rate share)",
+    "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736170236&menu=ultiDatos&idp=1254735576757",
+    "kind": "official"
+   },
+   {
+    "id": "bdp_macroprudential_2026",
+    "name": "Banco de Portugal, Macroprudential Recommendation n. 1/2026 (LTV, DSTI and maturity limits)",
+    "url": "https://www.bportugal.pt/sites/default/files/documents/2026-07/Recomendacao_Macroprudencial_n.1-2026.pdf",
+    "kind": "official"
+   },
+   {
+    "id": "pt_imposto_selo",
+    "name": "Stamp Duty Code (Lei n. 150/99, TGIS Verba 1.1: 0.8% acquisition duty)",
+    "url": "https://dre.pt/web/guest/legislacao-consolidada/-/legislation/58157777",
+    "kind": "official"
+   },
+   {
+    "id": "pt_imt_jovem",
+    "name": "Decreto-Lei n. 48-A/2024, IMT and Stamp Duty exemption for first-home buyers aged 35 or under",
+    "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-a-2024",
+    "kind": "official"
+   },
+   {
+    "id": "pt_casa_pronta",
+    "name": "Ministry of Justice / IRN, Casa Pronta one-stop property deed and registration service",
+    "url": "https://justica.gov.pt/Servicos/Casa-pronta",
+    "kind": "official"
+   },
+   {
+    "id": "osfi_b20",
+    "name": "OSFI, minimum qualifying rate for uninsured mortgages (Guideline B-20)",
+    "url": "https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/minimum-qualifying-rate-uninsured-mortgages",
+    "kind": "official"
+   },
+   {
+    "id": "cmhc_debt_ratios",
+    "name": "CMHC, mortgage debt service ratios (GDS 39%, TDS 44%) and affordability",
+    "url": "https://www.cmhc-schl.gc.ca/consumers/home-buying/calculators/affordability-calculator",
+    "kind": "official"
+   },
+   {
+    "id": "ca_mortgage_reforms_2024",
+    "name": "Department of Finance Canada, insured mortgage rules (effective Dec 15, 2024)",
+    "url": "https://www.canada.ca/en/department-finance/news/2024/09/government-announces-boldest-mortgage-reforms-in-decades-to-unlock-homeownership-for-more-canadians.html",
+    "kind": "official"
+   },
+   {
+    "id": "fma_wik_2025",
+    "name": "Austrian Financial Market Authority (FMA), Circular 02/2025 (WIK-Rundschreiben)",
+    "url": "https://www.fma.gv.at/en/",
+    "kind": "official"
+   },
+   {
+    "id": "at_grestg_ggg",
+    "name": "Austria GrEStG 1987 s.7 (3.5% transfer tax) and GGG TP 9 (1.1% land register, 1.2% lien)",
+    "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004531",
+    "kind": "official"
+   },
+   {
+    "id": "knf_rec_s",
+    "name": "Polish Financial Supervision Authority (KNF), Recommendation S (Resolution 242/2023)",
+    "url": "https://www.knf.gov.pl/",
+    "kind": "official"
+   },
+   {
+    "id": "pl_pcc_tax",
+    "name": "Poland Ministry of Finance, PCC exemptions (first-home exemption, art. 9 pkt 17)",
+    "url": "https://www.podatki.gov.pl/pcc-sd/abc-pcc/zwolnienia-pcc/",
+    "kind": "official"
+   },
+   {
+    "id": "sfs_2026_226",
+    "name": "Swedish Parliament (Riksdagen), Lag (2026:226) om begränsning av bostadskrediter (in force 1 April 2026)",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2026226-om-begransning-av-bostadskrediter_sfs-2026-226/",
+    "kind": "official"
+   },
+   {
+    "id": "lantmateriet_stamp_duty",
+    "name": "Lantmäteriet, stamp duty and registration fees for freehold property (lagfart and pantbrev)",
+    "url": "https://www.lantmateriet.se/sv/fastighet-och-mark/kopa-aga-salja-eller-ge-bort/Stampelskatt-och-avgifter/",
+    "kind": "official"
+   },
+   {
     "id": "nrw_boards",
     "name": "Gutachterausschüsse NRW, Grundstücksmarktberichte",
     "url": "https://www.boris.nrw.de/",
@@ -375,6 +513,192 @@
     "kind": "official"
    },
    {
+    "id": "ecb_deposit_rates_es",
+    "name": "European Central Bank, bank interest rates on household term deposits, Spain",
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.ES.B.L22.A.R.A.2250.EUR.N",
+    "kind": "official"
+   },
+   {
+    "id": "esma_costs_perf_2025",
+    "name": "European Securities and Markets Authority (ESMA), Costs and Performance of EU Retail Investment Products 2025",
+    "url": "https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf",
+    "kind": "official"
+   },
+   {
+    "id": "ecb_deposit_rates_prt",
+    "name": "European Central Bank, bank interest rates on household term deposits, Portugal",
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.PT.B.L22.A.R.A.2250.EUR.N",
+    "kind": "official"
+   },
+   {
+    "id": "boc_deposit_rates",
+    "name": "Bank of Canada, chartered bank 1-year GIC posted rate (V80691339)",
+    "url": "https://www.bankofcanada.ca/valet/observations/V80691339/csv",
+    "kind": "official"
+   },
+   {
+    "id": "ifp_fpcanada_pag",
+    "name": "Institute of Financial Planning & FP Canada, 2026 Projection Assumption Guidelines",
+    "url": "https://institutpf.org/en/projection-assumption-guidelines",
+    "kind": "market"
+   },
+   {
+    "id": "ecb_deposit_rates_aut",
+    "name": "European Central Bank, bank interest rates on household term deposits, Austria",
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.AT.B.L22.A.R.A.2250.EUR.N",
+    "kind": "official"
+   },
+   {
+    "id": "ecb_deposit_rates_pol",
+    "name": "European Central Bank, bank interest rates on household term deposits up to 1 year, Poland",
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.PL.B.L22.F.R.A.2250.PLN.N",
+    "kind": "official"
+   },
+   {
+    "id": "ecb_deposit_rates_swe",
+    "name": "European Central Bank, bank interest rates on household term deposits (up to 1 year), Sweden",
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.SE.B.L22.F.R.A.2250.SEK.N",
+    "kind": "official"
+   },
+   {
+    "id": "svensk_forsakring_prognos",
+    "name": "Svensk Försäkring and Pensionsmyndigheten, Standard för pensionsprognoser (PM59003 1.0, 2022)",
+    "url": "https://www.svenskforsakring.se/globalassets/rekommendationer/rekommendationer-om-standardiserade-ord-och-berakningar/rekommendation-om-anvandning-av-standard-for-pensionsprognoser_.pdf/",
+    "kind": "official"
+   },
+   {
+    "id": "mivau_valor_tasado",
+    "name": "Ministry of Housing and Urban Agenda (MIVAU), appraised value of free-market homes (>25,000 inhabitants)",
+    "url": "https://cdn.transportes.gob.es/estadistica/BoletinOnline2/35103500.xls",
+    "kind": "official"
+   },
+   {
+    "id": "mivau_serpavi",
+    "name": "Ministry of Housing and Urban Agenda (MIVAU), SERPAVI tax-return rental reference database",
+    "url": "https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP001_01.csv",
+    "kind": "official"
+   },
+   {
+    "id": "es_tax_law_2026",
+    "name": "Spanish tax and social security law (AEAT IRPF, Bizkaia foral IRPF, Orden PJC/297/2026), 2026",
+    "url": "https://www.boe.es/boe/dias/2026/03/31/pdfs/BOE-A-2026-7296.pdf",
+    "kind": "official"
+   },
+   {
+    "id": "ine_prt_sales",
+    "name": "Statistics Portugal (INE), median sale price per m2 of family dwellings, last 12 months (0012234)",
+    "url": "https://www.ine.pt/xurl/indx/0012234/EN",
+    "kind": "official"
+   },
+   {
+    "id": "ine_prt_rents",
+    "name": "Statistics Portugal (INE), median rent per m2 of new lease contracts, last 12 months (0014696)",
+    "url": "https://www.ine.pt/xurl/indx/0014696/EN",
+    "kind": "official"
+   },
+   {
+    "id": "pt_tax_law_2026",
+    "name": "Portuguese personal income tax (CIRS, Decreto-Lei n. 212/2026) and Social Security law, 2026",
+    "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs68.aspx",
+    "kind": "official"
+   },
+   {
+    "id": "pt_cimt_2026",
+    "name": "Autoridade Tributaria, IMT Code Art. 17 (mainland HPP and IMT Jovem, Lei n. 73-A/2025)",
+    "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimt/Pages/cimt17.aspx",
+    "kind": "official"
+   },
+   {
+    "id": "statcan_census_homes",
+    "name": "Statistics Canada, Census 2021: owner-estimated value of dwelling (table 98-10-0256-01)",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810025601",
+    "kind": "official"
+   },
+   {
+    "id": "statcan_cmhc_rents",
+    "name": "Statistics Canada / CMHC, Rental Market Survey: average rents (table 34-10-0133-01)",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410013301",
+    "kind": "official"
+   },
+   {
+    "id": "ca_tax_law_2026",
+    "name": "CRA, Revenu Québec, and provincial income tax law, 2026 (ON, BC, QC, AB)",
+    "url": "https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/",
+    "kind": "official"
+   },
+   {
+    "id": "on_ltt",
+    "name": "Ontario Ministry of Finance, Land Transfer Tax",
+    "url": "https://www.ontario.ca/document/land-transfer-tax",
+    "kind": "official"
+   },
+   {
+    "id": "toronto_mltt",
+    "name": "City of Toronto, Municipal Land Transfer Tax (MLTT) rates and fees",
+    "url": "https://www.toronto.ca/services-payments/property-taxes-utilities/municipal-land-transfer-tax-mltt/",
+    "kind": "official"
+   },
+   {
+    "id": "bc_ptt",
+    "name": "Province of British Columbia, Property Transfer Tax",
+    "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax",
+    "kind": "official"
+   },
+   {
+    "id": "montreal_mutation",
+    "name": "City of Montreal, how property transfer duties are calculated (2026 brackets)",
+    "url": "https://montreal.ca/articles/comment-sont-calcules-les-droits-sur-les-mutations-immobilieres-9279",
+    "kind": "official"
+   },
+   {
+    "id": "ab_land_titles",
+    "name": "Government of Alberta, Land Titles fees and procedures",
+    "url": "https://www.alberta.ca/land-titles-overview",
+    "kind": "official"
+   },
+   {
+    "id": "statistik_at_prices",
+    "name": "Statistik Austria, Immobilien-Durchschnittspreise (land-register median flat prices)",
+    "url": "https://www.statistik.at/statistiken/volkswirtschaft-und-oeffentliche-finanzen/preise-und-preisindizes/immobilien-durchschnittspreise",
+    "kind": "official"
+   },
+   {
+    "id": "statistik_at_rents",
+    "name": "Statistik Austria, Mikrozensus Wohnen (average net rents of main-rental flats)",
+    "url": "https://www.statistik.at/statistiken/bevoelkerung-und-soziales/wohnen/wohnkosten",
+    "kind": "official"
+   },
+   {
+    "id": "nbp_barn",
+    "name": "Narodowy Bank Polski, BaRN residential real estate price database",
+    "url": "https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx",
+    "kind": "official"
+   },
+   {
+    "id": "at_tax_law_2026",
+    "name": "Austrian income tax and social insurance law, 2026 (EStG 1988, ASVG)",
+    "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570",
+    "kind": "official"
+   },
+   {
+    "id": "pl_tax_law_2026",
+    "name": "Polish personal income tax and social insurance law, 2026 (PIT, ZUS, NFZ)",
+    "url": "https://www.podatki.gov.pl/pit/",
+    "kind": "official"
+   },
+   {
+    "id": "scb_brf_prices",
+    "name": "Statistics Sweden (SCB), BO0501C/FastprisBRFRegionAr: median sale price of tenant-owned flats (metro regions / Uppsala county)",
+    "url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BO__BO0501__BO0501C/FastprisBRFRegionAr/",
+    "kind": "official"
+   },
+   {
+    "id": "se_tax_law_2026",
+    "name": "Swedish Income Tax Act (Inkomstskattelag 1999:1229, as amended by Lag 2025:1376), 2026",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/",
+    "kind": "official"
+   },
+   {
     "id": "fhfa_nmdb",
     "name": "US Federal Housing Finance Agency, National Mortgage Database aggregate statistics",
     "url": "https://www.fhfa.gov/data/nmdb",
@@ -417,6 +741,12 @@
     "kind": "official"
    },
    {
+    "id": "oecd_wages",
+    "name": "OECD, Average annual wages",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE",
+    "kind": "official"
+   },
+   {
     "id": "bls_cps_earnings",
     "name": "US Bureau of Labor Statistics, Current Population Survey, usual weekly earnings (LEU0252888500)",
     "url": "https://www.bls.gov/cps/earnings.htm",
@@ -441,6 +771,12 @@
     "kind": "official"
    },
    {
+    "id": "scb_salary",
+    "name": "Statistics Sweden, salary structure statistics by age",
+    "url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__AM__AM0110__AM0110A/",
+    "kind": "official"
+   },
+   {
     "id": "estat_bsws",
     "name": "Japan MHLW, Basic Survey on Wage Structure (e-Stat)",
     "url": "https://www.e-stat.go.jp/en/stat-search/files?toukei=00450091&tstat=000001011429",
@@ -450,12 +786,6 @@
     "id": "cbs_income",
     "name": "Statistics Netherlands (CBS), StatLine 84494NED",
     "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84494NED/table",
-    "kind": "official"
-   },
-   {
-    "id": "scb_salary",
-    "name": "Statistics Sweden, salary structure statistics by age",
-    "url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__AM__AM0110__AM0110A/",
     "kind": "official"
    },
    {
@@ -9396,12 +9726,2512 @@
    ]
   },
   {
+   "iso3": "ESP",
+   "name": "Spain",
+   "currency": "EUR",
+   "coverage": {
+    "state": "live"
+   },
+   "rate": {
+    "value": 3.0,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "new home loans to households, all fixation periods (annualised agreed rate)",
+    "value_2019": 1.99,
+    "steps": [],
+    "source_id": "ecb_mir",
+    "clean_table": "data/clean/home_rates.csv",
+    "metric": {
+     "period_type": "month",
+     "period_label": "October 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "percent_a_year",
+     "axis_baseline": 0
+    }
+   },
+   "typical_pay": {
+    "value": 2092.0,
+    "age": "25-34",
+    "who": "employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings",
+    "period_label": "2024",
+    "source_id": "ine_eaes",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2024",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "eur_per_month",
+     "axis_baseline": 0
+    }
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "gross": 15880.0,
+     "net": 14848.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "gross": 17390.0,
+     "net": 15524.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "gross": 20000.0,
+     "net": 16656.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "gross": 21120.0,
+     "net": 17165.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "gross": 22200.0,
+     "net": 17932.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "gross": 25000.0,
+     "net": 19852.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "gross": 40000.0,
+     "net": 29655.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "gross": 62000.0,
+     "net": 42645.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "gross": 67550.0,
+     "net": 46010.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "gross": 315000.0,
+     "net": 181448.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "gross": 500000.0,
+     "net": 275572.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "AN",
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "AN",
+     "gross": 15880.0,
+     "net": 14848.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "AN",
+     "gross": 21120.0,
+     "net": 17202.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "AN",
+     "gross": 25000.0,
+     "net": 19915.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "AN",
+     "gross": 40000.0,
+     "net": 29719.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "AN",
+     "gross": 62000.0,
+     "net": 42709.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "AN",
+     "gross": 67550.0,
+     "net": 46074.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "AN",
+     "gross": 325000.0,
+     "net": 186968.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "AN",
+     "gross": 500000.0,
+     "net": 279495.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "CT",
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "CT",
+     "gross": 15880.0,
+     "net": 14848.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "CT",
+     "gross": 18145.0,
+     "net": 15861.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "CT",
+     "gross": 20000.0,
+     "net": 16642.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "CT",
+     "gross": 21120.0,
+     "net": 17140.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "CT",
+     "gross": 25000.0,
+     "net": 19844.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "CT",
+     "gross": 35000.0,
+     "net": 26317.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "CT",
+     "gross": 40000.0,
+     "net": 29464.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "CT",
+     "gross": 70000.0,
+     "net": 46906.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "CT",
+     "gross": 100000.0,
+     "net": 63590.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "CT",
+     "gross": 165000.0,
+     "net": 98218.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "CT",
+     "gross": 320000.0,
+     "net": 178519.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "CT",
+     "gross": 500000.0,
+     "net": 268303.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "MD",
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "MD",
+     "gross": 15880.0,
+     "net": 14848.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "MD",
+     "gross": 17390.0,
+     "net": 15597.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "MD",
+     "gross": 21120.0,
+     "net": 17357.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "MD",
+     "gross": 25000.0,
+     "net": 20077.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "MD",
+     "gross": 40000.0,
+     "net": 30196.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "MD",
+     "gross": 67550.0,
+     "net": 46771.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "MD",
+     "gross": 325000.0,
+     "net": 192802.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "MD",
+     "gross": 500000.0,
+     "net": 288821.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "PV",
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "PV",
+     "gross": 16062.0,
+     "net": 14988.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "PV",
+     "gross": 22840.0,
+     "net": 18979.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "PV",
+     "gross": 24600.0,
+     "net": 19920.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "PV",
+     "gross": 40000.0,
+     "net": 30287.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "PV",
+     "gross": 45000.0,
+     "net": 33449.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "PV",
+     "gross": 80450.0,
+     "net": 54821.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "PV",
+     "gross": 90000.0,
+     "net": 60264.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "PV",
+     "gross": 150000.0,
+     "net": 92829.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "PV",
+     "gross": 230000.0,
+     "net": 134844.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "PV",
+     "gross": 500000.0,
+     "net": 272214.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "VC",
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "VC",
+     "gross": 15880.0,
+     "net": 14848.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "VC",
+     "gross": 16257.0,
+     "net": 15074.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "VC",
+     "gross": 18145.0,
+     "net": 15951.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "VC",
+     "gross": 18900.0,
+     "net": 16242.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "VC",
+     "gross": 21120.0,
+     "net": 17265.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "VC",
+     "gross": 25000.0,
+     "net": 19998.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "VC",
+     "gross": 35000.0,
+     "net": 26598.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "VC",
+     "gross": 40000.0,
+     "net": 29801.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "VC",
+     "gross": 50000.0,
+     "net": 35765.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "VC",
+     "gross": 67550.0,
+     "net": 45903.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "VC",
+     "gross": 90000.0,
+     "net": 57606.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "VC",
+     "gross": 135000.0,
+     "net": 80320.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "VC",
+     "gross": 215000.0,
+     "net": 119671.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "VC",
+     "gross": 325000.0,
+     "net": 172141.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    },
+    {
+     "region": "VC",
+     "gross": 500000.0,
+     "net": 252709.0,
+     "period_label": "2026",
+     "source_id": "es_tax_law_2026"
+    }
+   ],
+   "savings_returns": [
+    {
+     "kind": "fund",
+     "rate": 7.6,
+     "label": "European Union retail equity funds, 10-year average yearly return after ongoing costs (2015-2024)",
+     "period_label": "2024",
+     "source_id": "esma_costs_perf_2025"
+    },
+    {
+     "kind": "account",
+     "rate": 2.35,
+     "label": "new term deposits of households, average",
+     "period_label": "October 2026",
+     "source_id": "ecb_deposit_rates_es"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "max_payment_share_net",
+     "value": 35.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Banco de España prudence guideline: monthly debt payments (mortgage plus other debts) should stay within 30-35% of net monthly income; no statutory cap applies"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 20.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Real Decreto 716/2009 (implementing Law 2/1981): eligible covered-bond residential mortgages generally lend up to 80% of appraised value, so buyers typically bring a 20% deposit plus buying costs"
+    },
+    {
+     "rule": "loan_years",
+     "value": 25.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "National Statistics Institute, mortgage statistics (2025-2026): average term of newly originated residential mortgages is about 25 years (up to 30 years standard maximum)"
+    },
+    {
+     "rule": "fix_years",
+     "value": 25.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "National Statistics Institute, mortgage statistics (2025-2026): about 63-64% of new residential mortgages are fixed-rate for the full term; the European Central Bank rate shown covers all fixations"
+    },
+    {
+     "rule": "notary_registry_share",
+     "value": 1.5,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Buyer's purchase-deed notary fee (Real Decreto 1426/1989), land registry fee (Real Decreto 1427/1989), paperwork agency and appraisal under Law 5/2019 (the bank pays the loan deed, its registry, paperwork agency and stamp duty); typically about 1.0-1.5% of the price"
+    },
+    {
+     "rule": "agent_share",
+     "value": 0.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "In Spain the seller normally pays the estate-agent commission on resale homes; no statutory fee is imposed on buyers"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "MD",
+     "value": 6.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Comunidad de Madrid property transfer tax on resale homes: 6% (a 10% rebate on tax applies for main homes up to EUR 250,000, not modelled)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "CT",
+     "value": 10.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Catalonia property transfer tax on resale homes, by slices of the price: 10% up to EUR 600,000 (11% EUR 600,000-900,000, 12% EUR 900,000-1,500,000, 13% over EUR 1,500,000; reduced 5% exists for qualifying under-35 buyers)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "VC",
+     "value": 9.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Comunitat Valenciana property transfer tax on resale homes: 9% from 1 June 2026 (Law 5/2025; 11% over EUR 1,000,000; reduced 6% exists for qualifying under-35 buyers)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "AN",
+     "value": 7.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Andalusia property transfer tax on resale homes: 7% (reduced 3.5% exists for qualifying under-35 buyers up to price caps)"
+    },
+    {
+     "rule": "land_tax_share",
+     "region": "PV",
+     "value": 4.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Bizkaia (Basque Country) property transfer tax on residential homes: 4% (2.5% reduced rate exists for qualifying main homes/families)"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the euro-area inflation goal (2%)"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 3.5,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: typical estate-agent fee paid by the seller in Spain (about 3-5% plus VAT; no statutory rate)"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Barcelona",
+     "region": "CT",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 4601.8,
+     "period": "2026-Q2",
+     "period_label": "April to June 2026",
+     "estimate": false,
+     "value_2019": 3399.0,
+     "rent": {
+      "value": 900.0,
+      "unit": "eur_per_month",
+      "period_label": "2024",
+      "source_id": "mivau_serpavi",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2024",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 41.39,
+     "lon": 2.16,
+     "source_id": "mivau_valor_tasado",
+     "metric": {
+      "period_type": "quarter",
+      "period_label": "Apr–Jun 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Bilbao",
+     "region": "PV",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 3529.3,
+     "period": "2026-Q2",
+     "period_label": "April to June 2026",
+     "estimate": false,
+     "value_2019": 2492.0,
+     "rent": {
+      "value": 800.0,
+      "unit": "eur_per_month",
+      "period_label": "2024",
+      "source_id": "mivau_serpavi",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2024",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 43.26,
+     "lon": -2.93,
+     "source_id": "mivau_valor_tasado",
+     "metric": {
+      "period_type": "quarter",
+      "period_label": "Apr–Jun 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Madrid",
+     "region": "MD",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 5418.4,
+     "period": "2026-Q2",
+     "period_label": "April to June 2026",
+     "estimate": false,
+     "value_2019": 3256.0,
+     "rent": {
+      "value": 868.8,
+      "unit": "eur_per_month",
+      "period_label": "2024",
+      "source_id": "mivau_serpavi",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2024",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 40.42,
+     "lon": -3.7,
+     "source_id": "mivau_valor_tasado",
+     "metric": {
+      "period_type": "quarter",
+      "period_label": "Apr–Jun 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Málaga",
+     "region": "AN",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 3320.5,
+     "period": "2026-Q2",
+     "period_label": "April to June 2026",
+     "estimate": false,
+     "value_2019": 1713.0,
+     "rent": {
+      "value": 718.3,
+      "unit": "eur_per_month",
+      "period_label": "2024",
+      "source_id": "mivau_serpavi",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2024",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 36.72,
+     "lon": -4.42,
+     "source_id": "mivau_valor_tasado",
+     "metric": {
+      "period_type": "quarter",
+      "period_label": "Apr–Jun 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Seville",
+     "region": "AN",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 2652.3,
+     "period": "2026-Q2",
+     "period_label": "April to June 2026",
+     "estimate": false,
+     "value_2019": 1692.0,
+     "rent": {
+      "value": 668.3,
+      "unit": "eur_per_month",
+      "period_label": "2024",
+      "source_id": "mivau_serpavi",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2024",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 37.38,
+     "lon": -5.97,
+     "source_id": "mivau_valor_tasado",
+     "metric": {
+      "period_type": "quarter",
+      "period_label": "Apr–Jun 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Valencia",
+     "region": "VC",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 2972.8,
+     "period": "2026-Q2",
+     "period_label": "April to June 2026",
+     "estimate": false,
+     "value_2019": 1439.0,
+     "rent": {
+      "value": 680.8,
+      "unit": "eur_per_month",
+      "period_label": "2024",
+      "source_id": "mivau_serpavi",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2024",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 39.47,
+     "lon": -0.38,
+     "source_id": "mivau_valor_tasado",
+     "metric": {
+      "period_type": "quarter",
+      "period_label": "Apr–Jun 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    }
+   ]
+  },
+  {
+   "iso3": "PRT",
+   "name": "Portugal",
+   "currency": "EUR",
+   "coverage": {
+    "state": "live"
+   },
+   "rate": {
+    "value": 3.12,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "new home loans to households, all fixation periods (annualised agreed rate)",
+    "value_2019": 1.26,
+    "steps": [],
+    "source_id": "ecb_mir",
+    "clean_table": "data/clean/home_rates.csv",
+    "metric": {
+     "period_type": "month",
+     "period_label": "October 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "percent_a_year",
+     "axis_baseline": 0
+    }
+   },
+   "typical_pay": {
+    "value": 2152.0,
+    "age": "all",
+    "who": "all-ages full-time equivalent average annual wage, gross",
+    "period_label": "2025",
+    "source_id": "oecd_wages",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "eur_per_month",
+     "axis_baseline": 0
+    }
+   },
+   "tax_bands": [
+    {
+     "kind": "stamp_duty",
+     "over": 0.0,
+     "rate": 0.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "pt_cimt_2026"
+    },
+    {
+     "kind": "stamp_duty",
+     "over": 106346.0,
+     "rate": 2.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "pt_cimt_2026"
+    },
+    {
+     "kind": "stamp_duty",
+     "over": 145470.0,
+     "rate": 5.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "pt_cimt_2026"
+    },
+    {
+     "kind": "stamp_duty",
+     "over": 198347.0,
+     "rate": 7.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "pt_cimt_2026"
+    },
+    {
+     "kind": "stamp_duty",
+     "over": 330539.0,
+     "rate": 8.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "pt_cimt_2026"
+    },
+    {
+     "kind": "stamp_duty_flat",
+     "over": 660982.0,
+     "rate": 6.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "pt_cimt_2026"
+    },
+    {
+     "kind": "stamp_duty_flat",
+     "over": 1150853.0,
+     "rate": 7.5,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "pt_cimt_2026"
+    }
+   ],
+   "take_home": [
+    {
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2026",
+     "source_id": "pt_tax_law_2026"
+    },
+    {
+     "gross": 10625.0,
+     "net": 9456.0,
+     "period_label": "2026",
+     "source_id": "pt_tax_law_2026"
+    },
+    {
+     "gross": 11250.0,
+     "net": 9961.0,
+     "period_label": "2026",
+     "source_id": "pt_tax_law_2026"
+    },
+    {
+     "gross": 12929.0,
+     "net": 11235.0,
+     "period_label": "2026",
+     "source_id": "pt_tax_law_2026"
+    },
+    {
+     "gross": 14628.0,
+     "net": 12001.0,
+     "period_label": "2026",
+     "source_id": "pt_tax_law_2026"
+    },
+    {
+     "gross": 15886.0,
+     "net": 12671.0,
+     "period_label": "2026",
+     "source_id": "pt_tax_law_2026"
+    },
+    {
+     "gross": 17500.0,
+     "net": 13845.0,
+     "period_label": "2026",
+     "source_id": "pt_tax_law_2026"
+    },
+    {
+     "gross": 22500.0,
+     "net": 17257.0,
+     "period_label": "2026",
+     "source_id": "pt_tax_law_2026"
+    },
+    {
+     "gross": 27676.0,
+     "net": 20643.0,
+     "period_label": "2026",
+     "source_id": "pt_tax_law_2026"
+    },
+    {
+     "gross": 35000.0,
+     "net": 24879.0,
+     "period_label": "2026",
+     "source_id": "pt_tax_law_2026"
+    },
+    {
+     "gross": 42500.0,
+     "net": 28990.0,
+     "period_label": "2026",
+     "source_id": "pt_tax_law_2026"
+    },
+    {
+     "gross": 48415.0,
+     "net": 32432.0,
+     "period_label": "2026",
+     "source_id": "pt_tax_law_2026"
+    },
+    {
+     "gross": 92500.0,
+     "net": 54163.0,
+     "period_label": "2026",
+     "source_id": "pt_tax_law_2026"
+    },
+    {
+     "gross": 112500.0,
+     "net": 63121.0,
+     "period_label": "2026",
+     "source_id": "pt_tax_law_2026"
+    },
+    {
+     "gross": 200000.0,
+     "net": 101669.0,
+     "period_label": "2026",
+     "source_id": "pt_tax_law_2026"
+    }
+   ],
+   "savings_returns": [
+    {
+     "kind": "fund",
+     "rate": 7.6,
+     "label": "European Union retail equity funds, 10-year average yearly return after ongoing costs (2015-2024)",
+     "period_label": "2024",
+     "source_id": "esma_costs_perf_2025"
+    },
+    {
+     "kind": "account",
+     "rate": 2.0,
+     "label": "new term deposits of households, average",
+     "period_label": "October 2026",
+     "source_id": "ecb_deposit_rates_prt"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "max_payment_share_net",
+     "value": 45.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Banco de Portugal, Macroprudential Recommendation n. 1/2026 (effective 1 August 2026): limit on debt payments lowered from 50% to 45% of net monthly income, with up to 10% of new lending volume per half-year permitted above the limit as documented exceptions"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 10.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Banco de Portugal, Macroprudential Recommendation n. 1/2026: loans of at most 90% of the home's value for a main residence (80% for other purposes), measured on the lower of purchase price and bank valuation"
+    },
+    {
+     "rule": "loan_years",
+     "value": 30.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Banco de Portugal macroprudential guideline: average new-loan maturity convergence target of 30 years. Maximum allowed maturity is 40 years for borrowers aged 35 or under and 35 years for borrowers over 35 (Recommendation n. 1/2026)"
+    },
+    {
+     "rule": "max_loan_years_upto_35",
+     "value": 40.0,
+     "unit": "years",
+     "estimate": false,
+     "source": "Banco de Portugal, Macroprudential Recommendation n. 1/2026: maximum maturity of 40 years where the oldest borrower is aged 35 or under"
+    },
+    {
+     "rule": "max_loan_years_over_35",
+     "value": 35.0,
+     "unit": "years",
+     "estimate": false,
+     "source": "Banco de Portugal, Macroprudential Recommendation n. 1/2026: maximum maturity of 35 years where the oldest borrower is over 35"
+    },
+    {
+     "rule": "fix_years",
+     "value": 0.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Portuguese mortgages are predominantly variable or mixed-rate; the European Central Bank rate shown covers all fixation periods"
+    },
+    {
+     "rule": "stamp_duty_share",
+     "value": 0.8,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Stamp duty (Imposto do Selo, General Stamp Duty Table item 1.1): 0.8% on acquisition price (or the property's tax value if higher). Exempt up to EUR 330,539 for eligible first-home buyers aged 35 or under under the young buyers' relief (IMT Jovem; Decreto-Lei n. 48-A/2024, Lei n. 73-A/2025). Separate 0.6% stamp duty on mortgage principal (>5 yr) is not included in the acquisition share"
+    },
+    {
+     "rule": "buying_fees",
+     "value": 700.0,
+     "unit": "eur",
+     "estimate": false,
+     "source": "Casa Pronta one-stop deed service (Institute of Registries and Notary) statutory fee: EUR 700 for purchase plus mortgage registration (EUR 375 for purchase only), single property; does not include bank appraisal or mortgage arrangement fees"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the euro-area central bank inflation goal (2%)"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: typical estate-agent fee paid by the seller when selling (no statutory rate)"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Braga",
+     "region": "",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 2199.0,
+     "period": "2026-Q2",
+     "period_label": "year to Jun 2026",
+     "estimate": false,
+     "value_2019": 949.0,
+     "rent": {
+      "value": 8.68,
+      "unit": "eur_per_sqm",
+      "period_label": "year to Jun 2026",
+      "source_id": "ine_prt_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "four_quarters",
+       "period_label": "year to Jun 2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 41.55,
+     "lon": -8.42,
+     "source_id": "ine_prt_sales",
+     "metric": {
+      "period_type": "four_quarters",
+      "period_label": "year to Jun 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Coimbra",
+     "region": "",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 2295.0,
+     "period": "2026-Q2",
+     "period_label": "year to Jun 2026",
+     "estimate": false,
+     "value_2019": 1254.0,
+     "rent": {
+      "value": 9.44,
+      "unit": "eur_per_sqm",
+      "period_label": "year to Jun 2026",
+      "source_id": "ine_prt_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "four_quarters",
+       "period_label": "year to Jun 2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 40.21,
+     "lon": -8.42,
+     "source_id": "ine_prt_sales",
+     "metric": {
+      "period_type": "four_quarters",
+      "period_label": "year to Jun 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Faro",
+     "region": "",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 3150.0,
+     "period": "2026-Q2",
+     "period_label": "year to Jun 2026",
+     "estimate": false,
+     "value_2019": 1622.0,
+     "rent": {
+      "value": 10.29,
+      "unit": "eur_per_sqm",
+      "period_label": "year to Jun 2026",
+      "source_id": "ine_prt_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "four_quarters",
+       "period_label": "year to Jun 2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 37.02,
+     "lon": -7.93,
+     "source_id": "ine_prt_sales",
+     "metric": {
+      "period_type": "four_quarters",
+      "period_label": "year to Jun 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Lisbon",
+     "region": "",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 5192.0,
+     "period": "2026-Q2",
+     "period_label": "year to Jun 2026",
+     "estimate": false,
+     "value_2019": 3286.0,
+     "rent": {
+      "value": 17.43,
+      "unit": "eur_per_sqm",
+      "period_label": "year to Jun 2026",
+      "source_id": "ine_prt_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "four_quarters",
+       "period_label": "year to Jun 2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 38.73,
+     "lon": -9.15,
+     "source_id": "ine_prt_sales",
+     "metric": {
+      "period_type": "four_quarters",
+      "period_label": "year to Jun 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Porto",
+     "region": "",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 3631.0,
+     "period": "2026-Q2",
+     "period_label": "year to Jun 2026",
+     "estimate": false,
+     "value_2019": 1856.0,
+     "rent": {
+      "value": 14.48,
+      "unit": "eur_per_sqm",
+      "period_label": "year to Jun 2026",
+      "source_id": "ine_prt_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "four_quarters",
+       "period_label": "year to Jun 2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 41.15,
+     "lon": -8.61,
+     "source_id": "ine_prt_sales",
+     "metric": {
+      "period_type": "four_quarters",
+      "period_label": "year to Jun 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    }
+   ]
+  },
+  {
+   "iso3": "CAN",
+   "name": "Canada",
+   "currency": "CAD",
+   "coverage": {
+    "state": "live"
+   },
+   "rate": {
+    "value": 4.73,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "new uninsured mortgage, rate fixed for 5 years or more",
+    "value_2019": 3.19,
+    "steps": [
+     {
+      "loan_share": 80.0,
+      "value": 4.73
+     },
+     {
+      "loan_share": 95.0,
+      "value": 4.29
+     }
+    ],
+    "source_id": "boc_rates",
+    "clean_table": "data/clean/home_rates.csv",
+    "metric": {
+     "period_type": "month",
+     "period_label": "October 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "percent_a_year",
+     "axis_baseline": 0
+    }
+   },
+   "typical_pay": {
+    "value": 7132.0,
+    "age": "all",
+    "who": "all-ages full-time equivalent average annual wage, gross",
+    "period_label": "2025",
+    "source_id": "oecd_wages",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "cad_per_month",
+     "axis_baseline": 0
+    }
+   },
+   "tax_bands": [
+    {
+     "kind": "stamp_duty",
+     "region": "AB",
+     "over": 0.0,
+     "rate": 0.18,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "ab_land_titles"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "BC",
+     "over": 0.0,
+     "rate": 1.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "bc_ptt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "BC",
+     "over": 200000.0,
+     "rate": 2.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "bc_ptt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "BC",
+     "over": 2000000.0,
+     "rate": 3.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "bc_ptt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "BC",
+     "over": 3000000.0,
+     "rate": 5.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "bc_ptt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ON",
+     "over": 0.0,
+     "rate": 0.5,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "on_ltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ON",
+     "over": 55000.0,
+     "rate": 1.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "on_ltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ON",
+     "over": 250000.0,
+     "rate": 1.5,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "on_ltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ON",
+     "over": 400000.0,
+     "rate": 2.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "on_ltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ON",
+     "over": 2000000.0,
+     "rate": 2.5,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "on_ltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ON/Toronto",
+     "over": 0.0,
+     "rate": 1.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "toronto_mltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ON/Toronto",
+     "over": 55000.0,
+     "rate": 2.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "toronto_mltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ON/Toronto",
+     "over": 250000.0,
+     "rate": 3.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "toronto_mltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ON/Toronto",
+     "over": 400000.0,
+     "rate": 4.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "toronto_mltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ON/Toronto",
+     "over": 2000000.0,
+     "rate": 5.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "toronto_mltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ON/Toronto",
+     "over": 3000000.0,
+     "rate": 6.9,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "toronto_mltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ON/Toronto",
+     "over": 4000000.0,
+     "rate": 7.95,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "toronto_mltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ON/Toronto",
+     "over": 5000000.0,
+     "rate": 9.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "toronto_mltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ON/Toronto",
+     "over": 10000000.0,
+     "rate": 10.05,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "toronto_mltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "ON/Toronto",
+     "over": 20000000.0,
+     "rate": 11.1,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "toronto_mltt"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "QC",
+     "over": 0.0,
+     "rate": 0.5,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "montreal_mutation"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "QC",
+     "over": 62900.0,
+     "rate": 1.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "montreal_mutation"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "QC",
+     "over": 315000.0,
+     "rate": 1.5,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "montreal_mutation"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "QC",
+     "over": 552300.0,
+     "rate": 2.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "montreal_mutation"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "QC",
+     "over": 1104700.0,
+     "rate": 2.5,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "montreal_mutation"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "QC",
+     "over": 2136500.0,
+     "rate": 3.5,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "montreal_mutation"
+    },
+    {
+     "kind": "stamp_duty",
+     "region": "QC",
+     "over": 3113000.0,
+     "rate": 4.0,
+     "estimate": false,
+     "period_label": "2026",
+     "source_id": "montreal_mutation"
+    }
+   ],
+   "take_home": [
+    {
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 3500.0,
+     "net": 3443.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 18750.0,
+     "net": 17537.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 20000.0,
+     "net": 18589.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 25000.0,
+     "net": 21833.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 27500.0,
+     "net": 23612.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 36000.0,
+     "net": 29971.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 40000.0,
+     "net": 32814.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 48600.0,
+     "net": 39210.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 50000.0,
+     "net": 40145.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 58523.0,
+     "net": 46354.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 72600.0,
+     "net": 55493.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 75000.0,
+     "net": 56926.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 90000.0,
+     "net": 67197.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 111814.0,
+     "net": 82231.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 120000.0,
+     "net": 87343.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 175000.0,
+     "net": 118095.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 225000.0,
+     "net": 144002.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 270000.0,
+     "net": 166196.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "gross": 600000.0,
+     "net": 319548.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "AB",
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "AB",
+     "gross": 3500.0,
+     "net": 3443.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "AB",
+     "gross": 18750.0,
+     "net": 17537.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "AB",
+     "gross": 20000.0,
+     "net": 18589.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "AB",
+     "gross": 25000.0,
+     "net": 22519.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "AB",
+     "gross": 60000.0,
+     "net": 47691.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "AB",
+     "gross": 80000.0,
+     "net": 60698.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "AB",
+     "gross": 120000.0,
+     "net": 88258.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "AB",
+     "gross": 170000.0,
+     "net": 119966.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "AB",
+     "gross": 195000.0,
+     "net": 134968.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "AB",
+     "gross": 265000.0,
+     "net": 174992.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "AB",
+     "gross": 450000.0,
+     "net": 272255.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "AB",
+     "gross": 600000.0,
+     "net": 350255.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "BC",
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "BC",
+     "gross": 3500.0,
+     "net": 3443.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "BC",
+     "gross": 18750.0,
+     "net": 17537.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "BC",
+     "gross": 20000.0,
+     "net": 18589.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "BC",
+     "gross": 25570.0,
+     "net": 23016.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "BC",
+     "gross": 27785.0,
+     "net": 24687.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "BC",
+     "gross": 45000.0,
+     "net": 36872.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "BC",
+     "gross": 58523.0,
+     "net": 46747.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "BC",
+     "gross": 80000.0,
+     "net": 61157.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "BC",
+     "gross": 110000.0,
+     "net": 82325.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "BC",
+     "gross": 120000.0,
+     "net": 89067.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "BC",
+     "gross": 155000.0,
+     "net": 110342.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "BC",
+     "gross": 190405.0,
+     "net": 131078.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "BC",
+     "gross": 265545.0,
+     "net": 171386.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "BC",
+     "gross": 600000.0,
+     "net": 326950.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 3500.0,
+     "net": 3443.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 18750.0,
+     "net": 17537.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 20000.0,
+     "net": 18589.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 25000.0,
+     "net": 21833.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 27500.0,
+     "net": 23612.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 36000.0,
+     "net": 29971.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 40000.0,
+     "net": 32814.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 48600.0,
+     "net": 39210.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 50000.0,
+     "net": 40145.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 58523.0,
+     "net": 46354.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 72600.0,
+     "net": 55493.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 75000.0,
+     "net": 56926.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 90000.0,
+     "net": 67197.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 111814.0,
+     "net": 82231.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 120000.0,
+     "net": 87343.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 175000.0,
+     "net": 118095.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 225000.0,
+     "net": 144002.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 270000.0,
+     "net": 166196.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "ON",
+     "gross": 600000.0,
+     "net": 319548.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "QC",
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "QC",
+     "gross": 3500.0,
+     "net": 3439.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "QC",
+     "gross": 18750.0,
+     "net": 17465.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "QC",
+     "gross": 20000.0,
+     "net": 18537.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "QC",
+     "gross": 21041.0,
+     "net": 19383.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "QC",
+     "gross": 22083.0,
+     "net": 20153.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "QC",
+     "gross": 60000.0,
+     "net": 45947.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "QC",
+     "gross": 80000.0,
+     "net": 57794.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "QC",
+     "gross": 117045.0,
+     "net": 81184.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "QC",
+     "gross": 155000.0,
+     "net": 101562.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "QC",
+     "gross": 190000.0,
+     "net": 119746.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "QC",
+     "gross": 270000.0,
+     "net": 159256.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    },
+    {
+     "region": "QC",
+     "gross": 600000.0,
+     "net": 313349.0,
+     "period_label": "2026",
+     "source_id": "ca_tax_law_2026"
+    }
+   ],
+   "savings_returns": [
+    {
+     "kind": "fund",
+     "rate": 6.3,
+     "label": "Canadian equities 10+ year projection assumption, before fees",
+     "period_label": "2026",
+     "source_id": "ifp_fpcanada_pag"
+    },
+    {
+     "kind": "account",
+     "rate": 2.45,
+     "label": "one-year guaranteed investment certificate, chartered banks' posted rate",
+     "period_label": "December 2026",
+     "source_id": "boc_deposit_rates"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "max_payment_share_gross",
+     "value": 39.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Canada Mortgage and Housing Corporation insured-mortgage limit: gross debt service (principal, interest at the qualifying rate, property tax, heating and 50% of condo fees) at most 39% of gross household income. We count only the loan payment at the test rate, so with property tax and heating the real limit is lower"
+    },
+    {
+     "rule": "max_debt_share_gross",
+     "value": 44.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Canada Mortgage and Housing Corporation insured-mortgage limit: total debt service (housing costs plus all other debts) at most 44% of gross household income"
+    },
+    {
+     "rule": "test_rate",
+     "value": 5.25,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Office of the Superintendent of Financial Institutions, Guideline B-20 minimum qualifying rate (stress test): the greater of the mortgage contract rate plus 2% or the 5.25% floor"
+    },
+    {
+     "rule": "test_rate_buffer",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Office of the Superintendent of Financial Institutions, Guideline B-20 minimum qualifying rate (stress test): 2 percentage points added to the contract rate when contract rate + 2% exceeds 5.25%"
+    },
+    {
+     "rule": "deposit_share",
+     "value": 20.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Standard uninsured conventional mortgage down payment of 20%. With mortgage insurance from the Canada Mortgage and Housing Corporation (homes up to CAD 1.5M since Dec 15, 2024): 5% on the first CAD 500,000 and 10% on CAD 500,000 to 1,500,000"
+    },
+    {
+     "rule": "min_deposit_low_tier_share",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Minimum insured down payment on the first CAD 500,000 of the purchase price (Canada Mortgage and Housing Corporation and federal rules)"
+    },
+    {
+     "rule": "min_deposit_mid_tier_share",
+     "value": 10.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Minimum insured down payment on the portion from CAD 500,000 to CAD 1,500,000 (effective Dec 15, 2024)"
+    },
+    {
+     "rule": "insured_price_cap",
+     "value": 1500000.0,
+     "unit": "cad",
+     "estimate": false,
+     "source": "Federal insured-mortgage purchase price cap (raised from CAD 1.0M to CAD 1.5M effective Dec 15, 2024)"
+    },
+    {
+     "rule": "loan_years",
+     "value": 25.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Standard 25-year amortization for uninsured/conventional loans; 30 years is available for first-time buyers and new builds on insured mortgages since Dec 15, 2024"
+    },
+    {
+     "rule": "fix_years",
+     "value": 5.0,
+     "unit": "years",
+     "estimate": false,
+     "source": "Bank of Canada rate shown is for residential mortgages fixed for 5 years and over"
+    },
+    {
+     "rule": "buying_fees",
+     "value": 1500.0,
+     "unit": "cad",
+     "estimate": true,
+     "source": "Assumption: typical legal, title insurance and closing disbursements (about CAD 1,500)"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the Bank of Canada's 2% inflation-control target midpoint"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 5.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: typical Canadian seller brokerage commission and legal costs, about 5% of the price"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Calgary",
+     "region": "AB",
+     "unit": "cad_median_home",
+     "whole_country": false,
+     "value": 460000.0,
+     "period": "2021",
+     "period_label": "2021",
+     "estimate": false,
+     "rent": {
+      "value": 1913.0,
+      "unit": "cad_per_month",
+      "period_label": "2026",
+      "source_id": "statcan_cmhc_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "cad_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 51.05,
+     "lon": -114.09,
+     "source_id": "statcan_census_homes",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2021",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "cad_median_home",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Montreal",
+     "region": "QC",
+     "unit": "cad_median_home",
+     "whole_country": false,
+     "value": 416000.0,
+     "period": "2021",
+     "period_label": "2021",
+     "estimate": false,
+     "rent": {
+      "value": 1391.0,
+      "unit": "cad_per_month",
+      "period_label": "2026",
+      "source_id": "statcan_cmhc_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "cad_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 45.51,
+     "lon": -73.59,
+     "source_id": "statcan_census_homes",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2021",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "cad_median_home",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Ottawa",
+     "region": "ON",
+     "unit": "cad_median_home",
+     "whole_country": false,
+     "value": 548000.0,
+     "period": "2021",
+     "period_label": "2021",
+     "estimate": false,
+     "rent": {
+      "value": 1867.0,
+      "unit": "cad_per_month",
+      "period_label": "2026",
+      "source_id": "statcan_cmhc_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "cad_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 45.41,
+     "lon": -75.7,
+     "source_id": "statcan_census_homes",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2021",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "cad_median_home",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Toronto",
+     "region": "ON/Toronto",
+     "unit": "cad_median_home",
+     "whole_country": false,
+     "value": 980000.0,
+     "period": "2021",
+     "period_label": "2021",
+     "estimate": false,
+     "rent": {
+      "value": 2046.0,
+      "unit": "cad_per_month",
+      "period_label": "2026",
+      "source_id": "statcan_cmhc_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "cad_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 43.65,
+     "lon": -79.38,
+     "source_id": "statcan_census_homes",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2021",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "cad_median_home",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Vancouver",
+     "region": "BC",
+     "unit": "cad_median_home",
+     "whole_country": false,
+     "value": 1050000.0,
+     "period": "2021",
+     "period_label": "2021",
+     "estimate": false,
+     "rent": {
+      "value": 2419.0,
+      "unit": "cad_per_month",
+      "period_label": "2026",
+      "source_id": "statcan_cmhc_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2026",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "cad_per_month",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 49.25,
+     "lon": -123.12,
+     "source_id": "statcan_census_homes",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2021",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "cad_median_home",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    }
+   ]
+  },
+  {
    "iso3": "AUT",
    "name": "Austria",
    "currency": "EUR",
    "coverage": {
-    "state": "unavailable",
-    "reason": "no_open_city_prices"
+    "state": "live"
    },
    "rate": {
     "value": 3.71,
@@ -9422,11 +12252,11 @@
     }
    },
    "typical_pay": {
-    "value": 5254.0,
+    "value": 4896.0,
     "age": "all",
-    "who": "average full-time wage, all ages",
+    "who": "all-ages full-time equivalent average annual wage, gross",
     "period_label": "2025",
-    "source_id": "oecd_taxing_wages",
+    "source_id": "oecd_wages",
     "metric": {
      "period_type": "year",
      "period_label": "2025",
@@ -9441,107 +12271,349 @@
     {
      "gross": 0.0,
      "net": 0.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
     },
     {
-     "gross": 31527.0,
-     "net": 25399.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
+     "gross": 7715.0,
+     "net": 7715.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
     },
     {
-     "gross": 42246.0,
-     "net": 30875.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
+     "gross": 7716.0,
+     "net": 6560.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
     },
     {
-     "gross": 47290.0,
-     "net": 33901.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
+     "gross": 20000.0,
+     "net": 17005.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
     },
     {
-     "gross": 63054.0,
-     "net": 42574.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
+     "gross": 27500.0,
+     "net": 23216.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
     },
     {
-     "gross": 78817.0,
-     "net": 50971.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
+     "gross": 31150.0,
+     "net": 25528.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
     },
     {
-     "gross": 94581.0,
-     "net": 59865.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
+     "gross": 31151.0,
+     "net": 25320.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
     },
     {
-     "gross": 105300.0,
-     "net": 66259.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
+     "gross": 33978.0,
+     "net": 26910.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
     },
     {
-     "gross": 126108.0,
-     "net": 78328.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
+     "gross": 33979.0,
+     "net": 26683.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
     },
     {
-     "gross": 157635.0,
-     "net": 96255.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
+     "gross": 36820.0,
+     "net": 28261.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "gross": 36821.0,
+     "net": 28028.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "gross": 40000.0,
+     "net": 29774.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "gross": 45000.0,
+     "net": 32612.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "gross": 50000.0,
+     "net": 35627.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "gross": 55000.0,
+     "net": 38438.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "gross": 97020.0,
+     "net": 60823.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "gross": 105000.0,
+     "net": 65641.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "gross": 150000.0,
+     "net": 91569.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "gross": 200000.0,
+     "net": 119459.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "gross": 405000.0,
+     "net": 228214.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "gross": 500000.0,
+     "net": 277648.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 7715.0,
+     "net": 7715.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 7716.0,
+     "net": 6544.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 20000.0,
+     "net": 16962.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 27500.0,
+     "net": 23157.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 31150.0,
+     "net": 25486.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 31151.0,
+     "net": 25279.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 33978.0,
+     "net": 26864.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 33979.0,
+     "net": 26638.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 36820.0,
+     "net": 28212.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 36821.0,
+     "net": 27979.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 45000.0,
+     "net": 32545.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 52500.0,
+     "net": 37039.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 97020.0,
+     "net": 60698.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 100000.0,
+     "net": 62631.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 150000.0,
+     "net": 91466.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 200000.0,
+     "net": 119355.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 405000.0,
+     "net": 228110.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
+    },
+    {
+     "region": "W",
+     "gross": 500000.0,
+     "net": 277544.0,
+     "period_label": "2026",
+     "source_id": "at_tax_law_2026"
     }
    ],
-   "savings_returns": [],
+   "savings_returns": [
+    {
+     "kind": "fund",
+     "rate": 7.6,
+     "label": "European Union retail equity funds, 10-year average yearly return after ongoing costs (2015-2024)",
+     "period_label": "2024",
+     "source_id": "esma_costs_perf_2025"
+    },
+    {
+     "kind": "account",
+     "rate": 2.6,
+     "label": "new term deposits of households, average",
+     "period_label": "October 2026",
+     "source_id": "ecb_deposit_rates_aut"
+    }
+   ],
    "rules": [
     {
      "rule": "max_payment_share_net",
-     "value": 35.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
-    },
-    {
-     "rule": "stretched_payment_share_net",
      "value": 40.0,
      "unit": "percent",
      "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
+     "source": "Austrian Financial Market Authority, Circular 02/2025 on home lending (26 June 2025, after the binding home-lending regulation expired on 30 June 2025): non-binding supervisory benchmark of 40% debt-service-to-net-income (including 13th/14th salaries); banks may deviate with documented credit assessment"
     },
     {
      "rule": "deposit_share",
      "value": 20.0,
      "unit": "percent",
      "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
+     "source": "Typical buyer assumption: 20% own funds plus buying costs. Circular 02/2025 of the Austrian Financial Market Authority sets a benchmark of loans up to 90% of the home's value (10% minimum own funds plus buying costs), and Austrian banks commonly ask for 20%"
     },
     {
      "rule": "loan_years",
-     "value": 25.0,
+     "value": 35.0,
      "unit": "years",
      "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
+     "source": "Austrian Financial Market Authority, Circular 02/2025 on home lending: supervisory maximum maturity benchmark of 35 years"
+    },
+    {
+     "rule": "land_tax_share",
+     "value": 3.5,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Real Estate Transfer Tax Act 1987 (Grunderwerbsteuergesetz) s.7: standard real estate transfer tax of 3.5% of the purchase price"
+    },
+    {
+     "rule": "registry_share",
+     "value": 1.1,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Court Fees Act (Gerichtsgebührengesetz), tariff item 9 lit. b Z 1: 1.1% land-register ownership entry fee (temporary main-home exemption expired 30 June 2026); a 1.2% lien fee also applies on any mortgage registered"
+    },
+    {
+     "rule": "mortgage_lien_share",
+     "value": 1.2,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Court Fees Act (Gerichtsgebührengesetz), tariff item 9 lit. b Z 4: 1.2% land-register mortgage lien fee on the registered lien amount (temporary main-home exemption expired 30 June 2026)"
+    },
+    {
+     "rule": "notary_share",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Typical lawyer/notary contract drafting and escrow fee, about 1.5-2.0% of the price plus 20% VAT; we use 2.0%"
+    },
+    {
+     "rule": "agent_share",
+     "value": 3.6,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Immobilienmaklerverordnung maximum buyer commission above EUR 48,448.52: 3% plus 20% VAT = 3.6% (when an agent is involved)"
     },
     {
      "rule": "fix_years",
-     "value": 5.0,
+     "value": 0.0,
      "unit": "years",
      "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
+     "source": "Austrian mortgages mix fixed and variable terms; the European Central Bank rate shown covers all fixation periods"
     },
     {
-     "rule": "buying_cost_share",
-     "value": 5.0,
+     "rule": "price_rent_growth",
+     "value": 2.0,
      "unit": "percent",
      "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
+     "source": "Assumption: prices and rents rise with the euro-area central bank inflation goal (2%)"
     },
     {
      "rule": "upkeep_share",
@@ -9552,27 +12624,594 @@
     },
     {
      "rule": "selling_cost_share",
-     "value": 3.0,
+     "value": 3.6,
      "unit": "percent",
      "estimate": true,
-     "source": "Assumption: agent and legal fees of about 3% of the price when selling"
+     "source": "Assumption: typical Austrian seller estate-agent commission (3% plus 20% VAT)"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Graz",
+     "region": "ST",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 3193.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 3000.0,
+     "lat": 47.07,
+     "lon": 15.44,
+     "source_id": "statistik_at_prices",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Linz",
+     "region": "OO",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 3749.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 3554.0,
+     "lat": 48.31,
+     "lon": 14.29,
+     "source_id": "statistik_at_prices",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Vienna",
+     "region": "W",
+     "unit": "eur_per_sqm",
+     "whole_country": false,
+     "value": 5212.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 4217.0,
+     "rent": {
+      "value": 7.9,
+      "unit": "eur_per_sqm",
+      "period_label": "2025",
+      "source_id": "statistik_at_rents",
+      "clean_table": "data/clean/home_rents.csv",
+      "metric": {
+       "period_type": "year",
+       "period_label": "2025",
+       "is_estimate": false,
+       "is_provisional": false,
+       "unit": "eur_per_sqm",
+       "axis_baseline": 0
+      }
+     },
+     "lat": 48.21,
+     "lon": 16.37,
+     "source_id": "statistik_at_prices",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "eur_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    }
+   ]
+  },
+  {
+   "iso3": "POL",
+   "name": "Poland",
+   "currency": "PLN",
+   "coverage": {
+    "state": "live"
+   },
+   "rate": {
+    "value": 6.01,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "new home loans to households, all fixation periods (annualised agreed rate)",
+    "value_2019": 4.32,
+    "steps": [],
+    "source_id": "ecb_mir",
+    "clean_table": "data/clean/home_rates.csv",
+    "metric": {
+     "period_type": "month",
+     "period_label": "October 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "percent_a_year",
+     "axis_baseline": 0
+    }
+   },
+   "typical_pay": {
+    "value": 8437.0,
+    "age": "all",
+    "who": "all-ages full-time equivalent average annual wage, gross",
+    "period_label": "2025",
+    "source_id": "oecd_wages",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "pln_per_month",
+     "axis_baseline": 0
+    }
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2026",
+     "source_id": "pl_tax_law_2026"
+    },
+    {
+     "gross": 38243.0,
+     "net": 30030.0,
+     "period_label": "2026",
+     "source_id": "pl_tax_law_2026"
+    },
+    {
+     "gross": 142543.0,
+     "net": 101130.0,
+     "period_label": "2026",
+     "source_id": "pl_tax_law_2026"
+    },
+    {
+     "gross": 285000.0,
+     "net": 173816.0,
+     "period_label": "2026",
+     "source_id": "pl_tax_law_2026"
+    },
+    {
+     "gross": 650000.0,
+     "net": 383890.0,
+     "period_label": "2026",
+     "source_id": "pl_tax_law_2026"
+    }
+   ],
+   "savings_returns": [
+    {
+     "kind": "fund",
+     "rate": 7.6,
+     "label": "European Union retail equity funds, 10-year average yearly return after ongoing costs (2015-2024)",
+     "period_label": "2024",
+     "source_id": "esma_costs_perf_2025"
+    },
+    {
+     "kind": "account",
+     "rate": 2.98,
+     "label": "new term deposits of households (up to 1 year), average",
+     "period_label": "October 2026",
+     "source_id": "ecb_deposit_rates_pol"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "deposit_share",
+     "value": 20.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Polish Financial Supervision Authority, Recommendation S (Resolution 242/2023): loans standardly capped at 80% of the home's value (20% deposit); 90% (10% deposit) allowed only with additional collateral or insurance for the portion above 80%"
+    },
+    {
+     "rule": "max_payment_share_net",
+     "value": 40.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Polish Financial Supervision Authority, Recommendation S: prudential guideline on debt payments against income, typically 40-50% of net income tested with an interest-rate stress buffer; we use 40% conservatively"
+    },
+    {
+     "rule": "loan_years",
+     "value": 25.0,
+     "unit": "years",
+     "estimate": false,
+     "source": "Polish Financial Supervision Authority, Recommendation S (7.2): recommended repayment term and mandatory creditworthiness-test cap of 25 years (contracts may run up to 35 years, but affordability must still pass on a 25-year schedule)"
+    },
+    {
+     "rule": "land_tax_share",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Act on Tax on Civil Law Transactions (art. 7): 2% transfer tax on secondary-market purchases. First-time buyers are exempt under art. 9 pkt 17 since 31 August 2023; primary-market purchases carry VAT instead"
+    },
+    {
+     "rule": "notary_registry_share",
+     "value": 0.5,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Maximum notary tariff under Ministry of Justice Regulation of 28 June 2004 (Dz.U. 2024 poz. 1566): PLN 1,010 + 0.4% above PLN 60,000 (up to PLN 1,000,000) plus 23% VAT and court registration fees (~0.5% typical estimate)"
+    },
+    {
+     "rule": "fix_years",
+     "value": 0.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Polish mortgages are variable or periodically fixed (typically 5 years); the European Central Bank rate shown covers all fixation periods"
+    },
+    {
+     "rule": "price_rent_growth",
+     "value": 2.5,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: prices and rents rise with the National Bank of Poland's continuous inflation target (2.5%)"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep costs 1% of the price a year"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 2.5,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: typical estate-agent fee paid by the seller in Poland (no statutory rate)"
+    }
+   ],
+   "rules_checked": "December 2026",
+   "cities": [
+    {
+     "name": "Kraków",
+     "region": "MA",
+     "unit": "pln_per_sqm",
+     "whole_country": false,
+     "value": 15282.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 7690.0,
+     "lat": 50.06,
+     "lon": 19.94,
+     "source_id": "nbp_barn",
+     "metric": {
+      "period_type": "quarter",
+      "period_label": "Jul–Sep 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "pln_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Warsaw",
+     "region": "MZ",
+     "unit": "pln_per_sqm",
+     "whole_country": false,
+     "value": 17089.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 9334.0,
+     "lat": 52.23,
+     "lon": 21.01,
+     "source_id": "nbp_barn",
+     "metric": {
+      "period_type": "quarter",
+      "period_label": "Jul–Sep 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "pln_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Wrocław",
+     "region": "DS",
+     "unit": "pln_per_sqm",
+     "whole_country": false,
+     "value": 12778.0,
+     "period": "2026-Q3",
+     "period_label": "July to September 2026",
+     "estimate": false,
+     "value_2019": 6770.0,
+     "lat": 51.1,
+     "lon": 17.03,
+     "source_id": "nbp_barn",
+     "metric": {
+      "period_type": "quarter",
+      "period_label": "Jul–Sep 2026",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "pln_per_sqm",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    }
+   ]
+  },
+  {
+   "iso3": "SWE",
+   "name": "Sweden",
+   "currency": "SEK",
+   "coverage": {
+    "state": "live"
+   },
+   "rate": {
+    "value": 2.86,
+    "period": "2026-10",
+    "period_label": "October 2026",
+    "product": "new home loans to households, all fixation periods (annualised agreed rate)",
+    "value_2019": 1.52,
+    "steps": [],
+    "source_id": "ecb_mir",
+    "clean_table": "data/clean/home_rates.csv",
+    "metric": {
+     "period_type": "month",
+     "period_label": "October 2026",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "percent_a_year",
+     "axis_baseline": 0
+    }
+   },
+   "typical_pay": {
+    "value": 38700.0,
+    "age": "25-34",
+    "who": "employees aged 25 to 34, mean monthly salary at full time, times 12",
+    "period_label": "2025",
+    "source_id": "scb_salary",
+    "metric": {
+     "period_type": "year",
+     "period_label": "2025",
+     "is_estimate": false,
+     "is_provisional": false,
+     "unit": "sek_per_month",
+     "axis_baseline": 0
+    }
+   },
+   "tax_bands": [],
+   "take_home": [
+    {
+     "gross": 0.0,
+     "net": 0.0,
+     "period_label": "2026",
+     "source_id": "se_tax_law_2026"
+    },
+    {
+     "gross": 53872.0,
+     "net": 53872.0,
+     "period_label": "2026",
+     "source_id": "se_tax_law_2026"
+    },
+    {
+     "gross": 191808.0,
+     "net": 164449.0,
+     "period_label": "2026",
+     "source_id": "se_tax_law_2026"
+    },
+    {
+     "gross": 478336.0,
+     "net": 381500.0,
+     "period_label": "2026",
+     "source_id": "se_tax_law_2026"
+    },
+    {
+     "gross": 660400.0,
+     "net": 504587.0,
+     "period_label": "2026",
+     "source_id": "se_tax_law_2026"
+    },
+    {
+     "gross": 3000000.0,
+     "net": 1618704.0,
+     "period_label": "2026",
+     "source_id": "se_tax_law_2026"
+    }
+   ],
+   "savings_returns": [
+    {
+     "kind": "fund",
+     "rate": 6.5,
+     "label": "Pension-forecast standard assumption for global shares, nominal, before fees and tax",
+     "period_label": "2022",
+     "source_id": "svensk_forsakring_prognos"
+    },
+    {
+     "kind": "account",
+     "rate": 1.96,
+     "label": "new household term deposits (up to 1 year), average",
+     "period_label": "October 2026",
+     "source_id": "ecb_deposit_rates_swe"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "deposit_share",
+     "value": 10.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Lag (2026:226) om begränsning av bostadskrediter § 4 (in force 1 April 2026): loans for buying a home may cover at most 90% of market value (raised from 85%; top-ups capped at 80% under § 5)"
+    },
+    {
+     "rule": "initial_repayment_share",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Lag (2026:226) § 7: loans above 70% of market value must be repaid by at least 2% a year (1% between 50% and 70%); the former extra 1% debt-to-income surcharge above 4.5 times gross pay was repealed on 1 April 2026"
+    },
+    {
+     "rule": "max_payment_share_net",
+     "value": 40.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Our assumption: no statutory payment-to-income cap exists in Sweden; banks run a stressed disposable-income test (kvar-att-leva-på). 40% of take-home pay is used as an estimate"
+    },
+    {
+     "rule": "loan_years",
+     "value": 50.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Equivalent linear term at the statutory 2% annual amortisation above 70% of the home's value (no statutory final maturity; amortisation drops to 1% between 50% and 70% and to 0% at or below 50%)"
+    },
+    {
+     "rule": "fix_years",
+     "value": 0.0,
+     "unit": "years",
+     "estimate": true,
+     "source": "Most Swedish home loans carry a 3-month variable rate; the European Central Bank series shown covers all fixation periods"
+    },
+    {
+     "rule": "buying_fees",
+     "value": 2072.0,
+     "unit": "sek",
+     "estimate": true,
+     "source": "Typical tenant-owned flat (bostadsrätt) association fees in 2026: transfer fee 2.5% of price base amount (1,480 SEK) plus pledge fee 1.0% (592 SEK). No lagfart or pantbrev stamp duty applies to tenant-owned flats"
+    },
+    {
+     "rule": "house_land_tax_share",
+     "value": 1.5,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Lantmäteriet lagfart stamp duty for freehold houses (småhus) only: 1.5% of price (or tax value if higher) plus 825 SEK fee; does not apply to tenant-owned flats"
+    },
+    {
+     "rule": "house_mortgage_deed_share",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": false,
+     "source": "Lantmäteriet pantbrev stamp duty for new mortgage deeds on freehold houses (småhus) only: 2.0% of new deed amount plus 375 SEK fee; does not apply to tenant-owned flats"
     },
     {
      "rule": "price_rent_growth",
      "value": 2.0,
      "unit": "percent",
      "estimate": true,
-     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
+     "source": "Assumption: prices and rents rise with the Riksbank inflation target of 2% a year"
+    },
+    {
+     "rule": "upkeep_share",
+     "value": 1.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: upkeep allowance of 1% of price a year (tenant-owned flats also pay a monthly association fee)"
+    },
+    {
+     "rule": "selling_cost_share",
+     "value": 2.0,
+     "unit": "percent",
+     "estimate": true,
+     "source": "Assumption: typical estate-agent fee paid by the seller when selling"
     }
    ],
    "rules_checked": "December 2026",
    "cities": [
     {
-     "name": "Austria",
-     "region": "",
-     "unit": "own_typed",
-     "whole_country": true,
-     "estimate": false
+     "name": "Gothenburg",
+     "region": "O",
+     "unit": "sek_typical_home",
+     "whole_country": false,
+     "value": 2750000.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 2520000.0,
+     "lat": 57.71,
+     "lon": 11.97,
+     "source_id": "scb_brf_prices",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "sek_typical_home",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Malmö",
+     "region": "M",
+     "unit": "sek_typical_home",
+     "whole_country": false,
+     "value": 2100000.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 1700000.0,
+     "lat": 55.61,
+     "lon": 13.0,
+     "source_id": "scb_brf_prices",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "sek_typical_home",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Stockholm",
+     "region": "AB",
+     "unit": "sek_typical_home",
+     "whole_country": false,
+     "value": 3500000.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 2950000.0,
+     "lat": 59.33,
+     "lon": 18.07,
+     "source_id": "scb_brf_prices",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "sek_typical_home",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
+    },
+    {
+     "name": "Uppsala",
+     "region": "C",
+     "unit": "sek_typical_home",
+     "whole_country": false,
+     "value": 2050000.0,
+     "period": "2025",
+     "period_label": "2025",
+     "estimate": false,
+     "value_2019": 1923000.0,
+     "lat": 59.86,
+     "lon": 17.64,
+     "source_id": "scb_brf_prices",
+     "metric": {
+      "period_type": "year",
+      "period_label": "2025",
+      "is_estimate": false,
+      "is_provisional": false,
+      "unit": "sek_typical_home",
+      "axis_baseline": 0
+     },
+     "clean_table": "data/clean/home_prices.csv"
     }
    ]
   },
@@ -9752,196 +13391,6 @@
    ]
   },
   {
-   "iso3": "CAN",
-   "name": "Canada",
-   "currency": "CAD",
-   "coverage": {
-    "state": "unavailable",
-    "reason": "no_open_city_prices"
-   },
-   "rate": {
-    "value": 4.73,
-    "period": "2026-10",
-    "period_label": "October 2026",
-    "product": "new uninsured mortgage, rate fixed for 5 years or more",
-    "value_2019": 3.19,
-    "steps": [
-     {
-      "loan_share": 80.0,
-      "value": 4.73
-     },
-     {
-      "loan_share": 95.0,
-      "value": 4.29
-     }
-    ],
-    "source_id": "boc_rates",
-    "clean_table": "data/clean/home_rates.csv",
-    "metric": {
-     "period_type": "month",
-     "period_label": "October 2026",
-     "is_estimate": false,
-     "is_provisional": false,
-     "unit": "percent_a_year",
-     "axis_baseline": 0
-    }
-   },
-   "typical_pay": {
-    "value": 7700.0,
-    "age": "all",
-    "who": "average full-time wage, all ages",
-    "period_label": "2025",
-    "source_id": "oecd_taxing_wages",
-    "metric": {
-     "period_type": "year",
-     "period_label": "2025",
-     "is_estimate": false,
-     "is_provisional": false,
-     "unit": "cad_per_month",
-     "axis_baseline": 0
-    }
-   },
-   "tax_bands": [],
-   "take_home": [
-    {
-     "gross": 0.0,
-     "net": 0.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 46200.0,
-     "net": 38017.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 61909.0,
-     "net": 48206.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 69301.0,
-     "net": 53009.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 92401.0,
-     "net": 68738.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 115501.0,
-     "net": 84327.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 138601.0,
-     "net": 97418.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 154309.0,
-     "net": 106256.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 184802.0,
-     "net": 122840.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 231002.0,
-     "net": 146432.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    }
-   ],
-   "savings_returns": [],
-   "rules": [
-    {
-     "rule": "max_payment_share_net",
-     "value": 35.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
-    },
-    {
-     "rule": "stretched_payment_share_net",
-     "value": 40.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
-    },
-    {
-     "rule": "deposit_share",
-     "value": 20.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
-    },
-    {
-     "rule": "loan_years",
-     "value": 25.0,
-     "unit": "years",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
-    },
-    {
-     "rule": "fix_years",
-     "value": 5.0,
-     "unit": "years",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
-    },
-    {
-     "rule": "buying_cost_share",
-     "value": 5.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
-    },
-    {
-     "rule": "upkeep_share",
-     "value": 1.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Assumption: upkeep costs 1% of the price a year"
-    },
-    {
-     "rule": "selling_cost_share",
-     "value": 3.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Assumption: agent and legal fees of about 3% of the price when selling"
-    },
-    {
-     "rule": "price_rent_growth",
-     "value": 2.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
-    }
-   ],
-   "rules_checked": "December 2026",
-   "cities": [
-    {
-     "name": "Canada",
-     "region": "",
-     "unit": "own_typed",
-     "whole_country": true,
-     "estimate": false
-    }
-   ]
-  },
-  {
    "iso3": "CHN",
    "name": "China",
    "currency": "CNY",
@@ -10109,187 +13558,6 @@
    "cities": [
     {
      "name": "China",
-     "region": "",
-     "unit": "own_typed",
-     "whole_country": true,
-     "estimate": false
-    }
-   ]
-  },
-  {
-   "iso3": "ESP",
-   "name": "Spain",
-   "currency": "EUR",
-   "coverage": {
-    "state": "unavailable",
-    "reason": "no_open_city_prices"
-   },
-   "rate": {
-    "value": 3.0,
-    "period": "2026-10",
-    "period_label": "October 2026",
-    "product": "new home loans to households, all fixation periods (annualised agreed rate)",
-    "value_2019": 1.99,
-    "steps": [],
-    "source_id": "ecb_mir",
-    "clean_table": "data/clean/home_rates.csv",
-    "metric": {
-     "period_type": "month",
-     "period_label": "October 2026",
-     "is_estimate": false,
-     "is_provisional": false,
-     "unit": "percent_a_year",
-     "axis_baseline": 0
-    }
-   },
-   "typical_pay": {
-    "value": 2092.0,
-    "age": "25-34",
-    "who": "employees aged 25 to 34, part-time and part-year included, mean gross yearly earnings",
-    "period_label": "2024",
-    "source_id": "ine_eaes",
-    "metric": {
-     "period_type": "year",
-     "period_label": "2024",
-     "is_estimate": false,
-     "is_provisional": false,
-     "unit": "eur_per_month",
-     "axis_baseline": 0
-    }
-   },
-   "tax_bands": [],
-   "take_home": [
-    {
-     "gross": 0.0,
-     "net": 0.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 16339.0,
-     "net": 15053.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 21895.0,
-     "net": 17766.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 24509.0,
-     "net": 19597.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 32678.0,
-     "net": 24985.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 40848.0,
-     "net": 30255.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 49018.0,
-     "net": 35085.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 54573.0,
-     "net": 38352.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 65357.0,
-     "net": 44861.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 81696.0,
-     "net": 53928.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    }
-   ],
-   "savings_returns": [],
-   "rules": [
-    {
-     "rule": "max_payment_share_net",
-     "value": 35.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
-    },
-    {
-     "rule": "stretched_payment_share_net",
-     "value": 40.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
-    },
-    {
-     "rule": "deposit_share",
-     "value": 20.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
-    },
-    {
-     "rule": "loan_years",
-     "value": 25.0,
-     "unit": "years",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
-    },
-    {
-     "rule": "fix_years",
-     "value": 5.0,
-     "unit": "years",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
-    },
-    {
-     "rule": "buying_cost_share",
-     "value": 5.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
-    },
-    {
-     "rule": "upkeep_share",
-     "value": 1.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Assumption: upkeep costs 1% of the price a year"
-    },
-    {
-     "rule": "selling_cost_share",
-     "value": 3.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Assumption: agent and legal fees of about 3% of the price when selling"
-    },
-    {
-     "rule": "price_rent_growth",
-     "value": 2.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
-    }
-   ],
-   "rules_checked": "December 2026",
-   "cities": [
-    {
-     "name": "Spain",
      "region": "",
      "unit": "own_typed",
      "whole_country": true,
@@ -11759,549 +15027,6 @@
       "axis_baseline": 0
      },
      "clean_table": "data/clean/home_prices.csv"
-    }
-   ]
-  },
-  {
-   "iso3": "POL",
-   "name": "Poland",
-   "currency": "PLN",
-   "coverage": {
-    "state": "unavailable",
-    "reason": "no_open_city_prices"
-   },
-   "rate": {
-    "value": 6.01,
-    "period": "2026-10",
-    "period_label": "October 2026",
-    "product": "new home loans to households, all fixation periods (annualised agreed rate)",
-    "value_2019": 4.32,
-    "steps": [],
-    "source_id": "ecb_mir",
-    "clean_table": "data/clean/home_rates.csv",
-    "metric": {
-     "period_type": "month",
-     "period_label": "October 2026",
-     "is_estimate": false,
-     "is_provisional": false,
-     "unit": "percent_a_year",
-     "axis_baseline": 0
-    }
-   },
-   "typical_pay": {
-    "value": 8812.0,
-    "age": "all",
-    "who": "average full-time wage, all ages",
-    "period_label": "2025",
-    "source_id": "oecd_taxing_wages",
-    "metric": {
-     "period_type": "year",
-     "period_label": "2025",
-     "is_estimate": false,
-     "is_provisional": false,
-     "unit": "pln_per_month",
-     "axis_baseline": 0
-    }
-   },
-   "tax_bands": [],
-   "take_home": [
-    {
-     "gross": 0.0,
-     "net": 0.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 52869.0,
-     "net": 41930.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 70844.0,
-     "net": 54840.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 79303.0,
-     "net": 60915.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 105738.0,
-     "net": 79900.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 132172.0,
-     "net": 98885.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 158606.0,
-     "net": 115098.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 176582.0,
-     "net": 124905.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 211475.0,
-     "net": 143944.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 264344.0,
-     "net": 172914.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    }
-   ],
-   "savings_returns": [],
-   "rules": [
-    {
-     "rule": "max_payment_share_net",
-     "value": 35.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
-    },
-    {
-     "rule": "stretched_payment_share_net",
-     "value": 40.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
-    },
-    {
-     "rule": "deposit_share",
-     "value": 20.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
-    },
-    {
-     "rule": "loan_years",
-     "value": 25.0,
-     "unit": "years",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
-    },
-    {
-     "rule": "fix_years",
-     "value": 5.0,
-     "unit": "years",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
-    },
-    {
-     "rule": "buying_cost_share",
-     "value": 5.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
-    },
-    {
-     "rule": "upkeep_share",
-     "value": 1.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Assumption: upkeep costs 1% of the price a year"
-    },
-    {
-     "rule": "selling_cost_share",
-     "value": 3.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Assumption: agent and legal fees of about 3% of the price when selling"
-    },
-    {
-     "rule": "price_rent_growth",
-     "value": 2.5,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
-    }
-   ],
-   "rules_checked": "December 2026",
-   "cities": [
-    {
-     "name": "Poland",
-     "region": "",
-     "unit": "own_typed",
-     "whole_country": true,
-     "estimate": false
-    }
-   ]
-  },
-  {
-   "iso3": "PRT",
-   "name": "Portugal",
-   "currency": "EUR",
-   "coverage": {
-    "state": "unavailable",
-    "reason": "no_open_city_prices"
-   },
-   "rate": {
-    "value": 3.12,
-    "period": "2026-10",
-    "period_label": "October 2026",
-    "product": "new home loans to households, all fixation periods (annualised agreed rate)",
-    "value_2019": 1.26,
-    "steps": [],
-    "source_id": "ecb_mir",
-    "clean_table": "data/clean/home_rates.csv",
-    "metric": {
-     "period_type": "month",
-     "period_label": "October 2026",
-     "is_estimate": false,
-     "is_provisional": false,
-     "unit": "percent_a_year",
-     "axis_baseline": 0
-    }
-   },
-   "typical_pay": {
-    "value": 2021.0,
-    "age": "all",
-    "who": "average full-time wage, all ages",
-    "period_label": "2025",
-    "source_id": "oecd_taxing_wages",
-    "metric": {
-     "period_type": "year",
-     "period_label": "2025",
-     "is_estimate": false,
-     "is_provisional": false,
-     "unit": "eur_per_month",
-     "axis_baseline": 0
-    }
-   },
-   "tax_bands": [],
-   "take_home": [
-    {
-     "gross": 0.0,
-     "net": 0.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 12127.0,
-     "net": 10550.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 16250.0,
-     "net": 12859.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 18190.0,
-     "net": 14189.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 24254.0,
-     "net": 18207.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 30317.0,
-     "net": 21876.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 36381.0,
-     "net": 25245.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 40504.0,
-     "net": 27476.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 48508.0,
-     "net": 31985.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 60635.0,
-     "net": 37991.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    }
-   ],
-   "savings_returns": [],
-   "rules": [
-    {
-     "rule": "max_payment_share_net",
-     "value": 35.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
-    },
-    {
-     "rule": "stretched_payment_share_net",
-     "value": 40.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
-    },
-    {
-     "rule": "deposit_share",
-     "value": 20.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
-    },
-    {
-     "rule": "loan_years",
-     "value": 25.0,
-     "unit": "years",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
-    },
-    {
-     "rule": "fix_years",
-     "value": 5.0,
-     "unit": "years",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
-    },
-    {
-     "rule": "buying_cost_share",
-     "value": 5.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
-    },
-    {
-     "rule": "upkeep_share",
-     "value": 1.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Assumption: upkeep costs 1% of the price a year"
-    },
-    {
-     "rule": "selling_cost_share",
-     "value": 3.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Assumption: agent and legal fees of about 3% of the price when selling"
-    },
-    {
-     "rule": "price_rent_growth",
-     "value": 2.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
-    }
-   ],
-   "rules_checked": "December 2026",
-   "cities": [
-    {
-     "name": "Portugal",
-     "region": "",
-     "unit": "own_typed",
-     "whole_country": true,
-     "estimate": false
-    }
-   ]
-  },
-  {
-   "iso3": "SWE",
-   "name": "Sweden",
-   "currency": "SEK",
-   "coverage": {
-    "state": "unavailable",
-    "reason": "no_open_city_prices"
-   },
-   "rate": {
-    "value": 2.86,
-    "period": "2026-10",
-    "period_label": "October 2026",
-    "product": "new home loans to households, all fixation periods (annualised agreed rate)",
-    "value_2019": 1.52,
-    "steps": [],
-    "source_id": "ecb_mir",
-    "clean_table": "data/clean/home_rates.csv",
-    "metric": {
-     "period_type": "month",
-     "period_label": "October 2026",
-     "is_estimate": false,
-     "is_provisional": false,
-     "unit": "percent_a_year",
-     "axis_baseline": 0
-    }
-   },
-   "typical_pay": {
-    "value": 38700.0,
-    "age": "25-34",
-    "who": "employees aged 25 to 34, mean monthly salary at full time, times 12",
-    "period_label": "2025",
-    "source_id": "scb_salary",
-    "metric": {
-     "period_type": "year",
-     "period_label": "2025",
-     "is_estimate": false,
-     "is_provisional": false,
-     "unit": "sek_per_month",
-     "axis_baseline": 0
-    }
-   },
-   "tax_bands": [],
-   "take_home": [
-    {
-     "gross": 0.0,
-     "net": 0.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 278527.0,
-     "net": 229990.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 373226.0,
-     "net": 300105.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 417790.0,
-     "net": 333116.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 557053.0,
-     "net": 430932.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 696317.0,
-     "net": 514409.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 835580.0,
-     "net": 580717.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 930279.0,
-     "net": 625784.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 1114107.0,
-     "net": 713230.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    },
-    {
-     "gross": 1392633.0,
-     "net": 845794.0,
-     "period_label": "2025",
-     "source_id": "oecd_taxing_wages"
-    }
-   ],
-   "savings_returns": [],
-   "rules": [
-    {
-     "rule": "max_payment_share_net",
-     "value": 35.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: the loan payment at most 35% of take-home pay"
-    },
-    {
-     "rule": "stretched_payment_share_net",
-     "value": 40.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: above 40% of take-home pay is too much"
-    },
-    {
-     "rule": "deposit_share",
-     "value": 20.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: own funds of 20% of the price, plus the buying costs"
-    },
-    {
-     "rule": "loan_years",
-     "value": 25.0,
-     "unit": "years",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: a loan over 25 years, repaid in equal monthly amounts"
-    },
-    {
-     "rule": "fix_years",
-     "value": 5.0,
-     "unit": "years",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: the rate stays the same for the first 5 years"
-    },
-    {
-     "rule": "buying_cost_share",
-     "value": 5.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Our assumption, used for every country that sets no such rule: taxes and fees when buying of about 5% of the price; the real figure depends on the region and the home"
-    },
-    {
-     "rule": "upkeep_share",
-     "value": 1.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Assumption: upkeep costs 1% of the price a year"
-    },
-    {
-     "rule": "selling_cost_share",
-     "value": 3.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Assumption: agent and legal fees of about 3% of the price when selling"
-    },
-    {
-     "rule": "price_rent_growth",
-     "value": 2.0,
-     "unit": "percent",
-     "estimate": true,
-     "source": "Assumption: prices and rents rise with the central bank's inflation goal (European Central Bank, Riksbank, Bank of Canada and Bank of Japan 2%, Narodowy Bank Polski 2.5%, Banco Central do Brasil 3%; China: the government's consumer price goal of about 2%)"
-    }
-   ],
-   "rules_checked": "December 2026",
-   "cities": [
-    {
-     "name": "Sweden",
-     "region": "",
-     "unit": "own_typed",
-     "whole_country": true,
-     "estimate": false
     }
    ]
   }

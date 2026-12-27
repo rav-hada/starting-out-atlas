@@ -1905,6 +1905,559 @@
    "licence_url": "https://www.oecd.org/en/about/terms-conditions.html",
    "status": "open",
    "checked": "2026-12-27"
+  },
+  "ine_prt_sales": {
+   "publisher": "Instituto Nacional de Estatistica (Statistics Portugal)",
+   "datasets": [
+    "0012234 (Median value of dwellings sales in the last 12 months, Methodology 2022, EUR/m2, NUTS 2024)"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_cont_inst&INST=3585857&xlang=en",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "ine_prt_rents": {
+   "publisher": "Instituto Nacional de Estatistica (Statistics Portugal)",
+   "datasets": [
+    "0014696 (Median house rental value of new lease agreements in the last 12 months, 2026 Methodology, EUR/m2, NUTS 2024)"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_cont_inst&INST=3585857&xlang=en",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "pt_tax_law_2026": {
+   "publisher": "Portuguese Republic (Autoridade Tributaria e Aduaneira; Seguranca Social)",
+   "datasets": [
+    "CIRS Art. 68 (Decreto-Lei n. 212/2026)",
+    "CIRS Art. 68-A",
+    "CIRS Art. 25",
+    "CIRS Art. 70",
+    "Portaria n. 480-A/2025/1 (IAS 2026)",
+    "Seguranca Social employee contribution 11%"
+   ],
+   "licence": "Portuguese official legislation and administrative codes (free public access, source cited)",
+   "licence_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs68.aspx",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "ecb_deposit_rates_prt": {
+   "publisher": "European Central Bank",
+   "datasets": [
+    "MIR.M.PT.B.L22.A.R.A.2250.EUR.N"
+   ],
+   "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+   "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "bdp_macroprudential_2026": {
+   "publisher": "Banco de Portugal",
+   "datasets": [
+    "Recomendacao Macroprudencial n. 1/2026"
+   ],
+   "licence": "Reused with attribution, no stated licence (terms pages on bportugal.pt return HTTP 403 to scripts; tried 2026-12-27)",
+   "licence_url": "https://www.bportugal.pt/sites/default/files/documents/2026-07/Recomendacao_Macroprudencial_n.1-2026.pdf",
+   "status": "quoted_with_credit",
+   "checked": false
+  },
+  "pt_cimt_2026": {
+   "publisher": "Autoridade Tributaria e Aduaneira",
+   "datasets": [
+    "CIMT Art. 17 (Lei n. 73-A/2025)"
+   ],
+   "licence": "Portuguese official legislation and administrative codes (free public access, source cited)",
+   "licence_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimt/Pages/cimt17.aspx",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "pt_imposto_selo": {
+   "publisher": "Portuguese Republic (Diario da Republica)",
+   "datasets": [
+    "Codigo do Imposto do Selo (Lei n. 150/99), TGIS Verba 1.1"
+   ],
+   "licence": "Portuguese official legislation (free public access, source cited)",
+   "licence_url": "https://dre.pt/web/guest/legislacao-consolidada/-/legislation/58157777",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "pt_imt_jovem": {
+   "publisher": "Portuguese Republic (Diario da Republica)",
+   "datasets": [
+    "Decreto-Lei n. 48-A/2024 (updated by Lei n. 73-A/2025)"
+   ],
+   "licence": "Portuguese official legislation (free public access, source cited)",
+   "licence_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-a-2024",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "pt_casa_pronta": {
+   "publisher": "Instituto dos Registos e do Notariado (IRN), Ministry of Justice",
+   "datasets": [
+    "Casa Pronta statutory fee schedule (Decreto-Lei n. 263-A/2007, as amended)"
+   ],
+   "licence": "Reused with attribution, no stated licence (justica.gov.pt terms page did not load (HTTP 517); tried 2026-12-27)",
+   "licence_url": "https://justica.gov.pt/Servicos/Casa-pronta",
+   "status": "quoted_with_credit",
+   "checked": false
+  },
+  "statcan_census_homes": {
+   "publisher": "Statistics Canada",
+   "datasets": [
+    "98-10-0256-01"
+   ],
+   "licence": "Statistics Canada Open Licence",
+   "licence_url": "https://www.statcan.gc.ca/en/reference/licence",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "statcan_cmhc_rents": {
+   "publisher": "Statistics Canada / Canada Mortgage and Housing Corporation",
+   "datasets": [
+    "34-10-0133-01"
+   ],
+   "licence": "Statistics Canada Open Licence",
+   "licence_url": "https://www.statcan.gc.ca/en/reference/licence",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "ca_tax_law_2026": {
+   "publisher": "Canada Revenue Agency, Revenu Québec, and provincial finance ministries (ON, BC, AB)",
+   "datasets": [
+    "Income Tax Act (Bill C-4), CPP/EI 2026, Taxation Act (QC), QPP/QPIP 2026, provincial statutes"
+   ],
+   "licence": "Statutory public law (parameters transcribed from published schedules)",
+   "licence_url": "https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "boc_deposit_rates": {
+   "publisher": "Bank of Canada",
+   "datasets": [
+    "V80691339 (Guaranteed investment certificates, 1-year, weekly)"
+   ],
+   "licence": "Bank of Canada terms: free use and distribution with attribution",
+   "licence_url": "https://www.bankofcanada.ca/terms/",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "ifp_fpcanada_pag": {
+   "publisher": "Institute of Financial Planning and FP Canada",
+   "datasets": [
+    "2026 Projection Assumption Guidelines"
+   ],
+   "licence": "Quoted single benchmark rate with attribution to published guideline",
+   "licence_url": "https://institutpf.org/en/projection-assumption-guidelines",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "scb_brf_prices": {
+   "publisher": "Statistics Sweden (SCB)",
+   "datasets": [
+    "BO0501C FastprisBRFRegionAr"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://www.scb.se/en/About-us/about-the-website-and-terms-of-use/open-data-api/",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "se_tax_law_2026": {
+   "publisher": "Swedish Parliament (Riksdagen)",
+   "datasets": [
+    "Inkomstskattelag (1999:1229) ch. 63, 65 and 67",
+    "Lag (2025:1376)"
+   ],
+   "licence": "Official Swedish legislation (public official text)",
+   "licence_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "ecb_deposit_rates_swe": {
+   "publisher": "European Central Bank",
+   "datasets": [
+    "MIR.M.SE.B.L22.F.R.A.2250.SEK.N"
+   ],
+   "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+   "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "svensk_forsakring_prognos": {
+   "publisher": "Svensk Försäkring / Pensionsmyndigheten",
+   "datasets": [
+    "Standard för pensionsprognoser (PM59003 1.0, May 2022)"
+   ],
+   "licence": "Industry/agency guideline; single assumption quoted with credit",
+   "licence_url": "https://www.svenskforsakring.se/globalassets/rekommendationer/rekommendationer-om-standardiserade-ord-och-berakningar/rekommendation-om-anvandning-av-standard-for-pensionsprognoser_.pdf/",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "sfs_2026_226": {
+   "publisher": "Swedish Parliament (Riksdagen)",
+   "datasets": [
+    "Lag (2026:226) om begränsning av bostadskrediter"
+   ],
+   "licence": "Official Swedish legislation (public official text)",
+   "licence_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2026226-om-begransning-av-bostadskrediter_sfs-2026-226/",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "lantmateriet_stamp_duty": {
+   "publisher": "Lantmäteriet",
+   "datasets": [
+    "Stamp duty (lagfart 1.5%, pantbrev 2.0%) and fixed fees"
+   ],
+   "licence": "Swedish public agency information; single statutory rates quoted with credit",
+   "licence_url": "https://www.lantmateriet.se/sv/fastighet-och-mark/kopa-aga-salja-eller-ge-bort/Stampelskatt-och-avgifter/",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "mivau_valor_tasado": {
+   "publisher": "Ministerio de Vivienda y Agenda Urbana (MIVAU), Spain",
+   "datasets": [
+    "35103500.xls (Tabla 4: Valor tasado medio de vivienda libre, municipios >25,000 habitantes)"
+   ],
+   "licence": "Spanish public-sector reuse framework: Ley 37/2007 and Real Decreto 1495/2011 (commercial and non-commercial reuse permitted with attribution)",
+   "licence_url": "https://datos.gob.es/es/aviso-legal",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "mivau_serpavi": {
+   "publisher": "Ministerio de Vivienda y Agenda Urbana (MIVAU), Spain",
+   "datasets": [
+    "VDP001_01.csv (SERPAVI tax-return rental reference database, COLECTIVA/PRECIO/MEDIANA)"
+   ],
+   "licence": "Spanish public-sector reuse framework: Ley 37/2007 and Real Decreto 1495/2011 (commercial and non-commercial reuse permitted with attribution)",
+   "licence_url": "https://datos.gob.es/es/aviso-legal",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "es_tax_law_2026": {
+   "publisher": "Kingdom of Spain (BOE, AEAT, Diputación Foral de Bizkaia)",
+   "datasets": [
+    "Ley 35/2006 IRPF",
+    "Orden PJC/297/2026",
+    "Norma Foral 13/2013 (Bizkaia)"
+   ],
+   "licence": "Official Spanish legislation published in the BOE (public official texts)",
+   "licence_url": "https://www.boe.es/boe/dias/2026/03/31/pdfs/BOE-A-2026-7296.pdf",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "ecb_deposit_rates_es": {
+   "publisher": "European Central Bank",
+   "datasets": [
+    "MIR.M.ES.B.L22.A.R.A.2250.EUR.N"
+   ],
+   "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+   "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "esma_costs_perf_2025": {
+   "publisher": "European Securities and Markets Authority (ESMA)",
+   "datasets": [
+    "Costs and Performance of EU Retail Investment Products 2025 (table MR-CP.9)"
+   ],
+   "licence": "EU agency publication (ESMA); single historical figure quoted with citation",
+   "licence_url": "https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "bde_hipotecas": {
+   "publisher": "Banco de España",
+   "datasets": [
+    "Client Portal: mortgages and prudent debt-service guideline"
+   ],
+   "licence": "Official public guidance; single guideline cited with link",
+   "licence_url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "es_rd_716_2009": {
+   "publisher": "Kingdom of Spain (BOE)",
+   "datasets": [
+    "Real Decreto 716/2009 (BOE-A-2009-7352)"
+   ],
+   "licence": "Official Spanish legislation published in the BOE (public official texts)",
+   "licence_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-7352",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "es_ley_5_2019": {
+   "publisher": "Kingdom of Spain (BOE)",
+   "datasets": [
+    "Ley 5/2019 (BOE-A-2019-3814)"
+   ],
+   "licence": "Official Spanish legislation published in the BOE (public official texts)",
+   "licence_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "es_notary_tariff": {
+   "publisher": "Kingdom of Spain (BOE)",
+   "datasets": [
+    "Real Decreto 1426/1989 (BOE-A-1989-28111)"
+   ],
+   "licence": "Official Spanish legislation published in the BOE (public official texts)",
+   "licence_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-28111",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "es_registry_tariff": {
+   "publisher": "Kingdom of Spain (BOE)",
+   "datasets": [
+    "Real Decreto 1427/1989 (BOE-A-1989-28112)"
+   ],
+   "licence": "Official Spanish legislation published in the BOE (public official texts)",
+   "licence_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-28112",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "es_itp_ct": {
+   "publisher": "Agència Tributària de Catalunya",
+   "datasets": [
+    "ITP (TPO) residential resale scale"
+   ],
+   "licence": "Official regional tax schedule; rates cited with link",
+   "licence_url": "https://atc.gencat.cat/ca/tributs/itpajd/",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "es_itp_vc": {
+   "publisher": "Agència Tributària Valenciana",
+   "datasets": [
+    "ITP (TPO) residential resale rate (Law 5/2025)"
+   ],
+   "licence": "Official regional tax schedule; rates cited with link",
+   "licence_url": "https://atv.gva.es/va/",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "es_itp_an": {
+   "publisher": "Junta de Andalucía",
+   "datasets": [
+    "ITP (TPO) residential resale rate"
+   ],
+   "licence": "Official regional tax schedule; rates cited with link",
+   "licence_url": "https://www.juntadeandalucia.es/organismos/economiahaciendayfondoseuropeos/areas/tributos-juego/tributos/paginas/impuestos-cedidos-transmisiones.html",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "es_itp_pv_bizkaia": {
+   "publisher": "Diputación Foral de Bizkaia",
+   "datasets": [
+    "ITP (TPO) residential resale rate"
+   ],
+   "licence": "Official foral tax schedule; rates cited with link",
+   "licence_url": "https://www.bizkaia.eus/es/web/bizkaia/impuesto-sobre-transmisiones-patrimoniales-y-actos-juridicos-documentados",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "es_ine_hipotecas": {
+   "publisher": "Instituto Nacional de Estadística (INE), Spain",
+   "datasets": [
+    "Estadística de Hipotecas"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://www.ine.es/dyngs/AYU/es/index.htm?cid=125",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "osfi_b20": {
+   "publisher": "Office of the Superintendent of Financial Institutions (OSFI), Canada",
+   "datasets": [
+    "Guideline B-20 minimum qualifying rate"
+   ],
+   "licence": "Official federal supervisory guideline; rules cited with link",
+   "licence_url": "https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/minimum-qualifying-rate-uninsured-mortgages",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "cmhc_debt_ratios": {
+   "publisher": "Canada Mortgage and Housing Corporation (CMHC)",
+   "datasets": [
+    "GDS 39% and TDS 44% debt service ratios"
+   ],
+   "licence": "Official federal housing agency guidance; ratios cited with link",
+   "licence_url": "https://www.cmhc-schl.gc.ca/consumers/home-buying/calculators/affordability-calculator",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "ca_mortgage_reforms_2024": {
+   "publisher": "Department of Finance Canada",
+   "datasets": [
+    "Insured mortgage rules effective 15 December 2024"
+   ],
+   "licence": "Official federal policy announcement; rules cited with link",
+   "licence_url": "https://www.canada.ca/en/department-finance/news/2024/09/government-announces-boldest-mortgage-reforms-in-decades-to-unlock-homeownership-for-more-canadians.html",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "on_ltt": {
+   "publisher": "Ontario Ministry of Finance",
+   "datasets": [
+    "Ontario Land Transfer Tax brackets"
+   ],
+   "licence": "Official provincial tax schedule; rates cited with link",
+   "licence_url": "https://www.ontario.ca/document/land-transfer-tax",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "toronto_mltt": {
+   "publisher": "City of Toronto",
+   "datasets": [
+    "Municipal Land Transfer Tax (MLTT) brackets"
+   ],
+   "licence": "Official municipal tax schedule; rates cited with link",
+   "licence_url": "https://www.toronto.ca/services-payments/property-taxes-utilities/municipal-land-transfer-tax-mltt/",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "montreal_mutation": {
+   "publisher": "City of Montreal",
+   "datasets": [
+    "Property transfer duty brackets, 2026"
+   ],
+   "licence": "Official municipal tax schedule; rates cited with link",
+   "licence_url": "https://montreal.ca/articles/comment-sont-calcules-les-droits-sur-les-mutations-immobilieres-9279",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "bc_ptt": {
+   "publisher": "Province of British Columbia",
+   "datasets": [
+    "Property Transfer Tax brackets"
+   ],
+   "licence": "Official provincial tax schedule; rates cited with link",
+   "licence_url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "ab_land_titles": {
+   "publisher": "Government of Alberta",
+   "datasets": [
+    "Land Titles transfer and mortgage registration fees"
+   ],
+   "licence": "Official provincial fee schedule; rates cited with link",
+   "licence_url": "https://www.alberta.ca/land-titles-overview",
+   "status": "quoted_with_credit",
+   "checked": "2026-12-27"
+  },
+  "statistik_at_prices": {
+   "publisher": "Statistik Austria",
+   "datasets": [
+    "SonderauswertungImmobilienDurchschnittspreise.ods",
+    "20260528Immobiliendurchschnittspreise2025.pdf (Tabelle 2)"
+   ],
+   "licence": "Statistics Austria terms: commercial and non-commercial reuse with STATISTIK AUSTRIA cited (CC BY 4.0 / open data)",
+   "licence_url": "https://www.statistik.at/ueber-uns/impressum/offene-daten-nutzungsbedingungen",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "statistik_at_rents": {
+   "publisher": "Statistik Austria",
+   "datasets": [
+    "ergebnisse_im_ueberblick_wohnkosten_Mikrozensus.ods (Tabelle_3)"
+   ],
+   "licence": "Statistics Austria terms: commercial and non-commercial reuse with STATISTIK AUSTRIA cited (CC BY 4.0 / open data)",
+   "licence_url": "https://www.statistik.at/ueber-uns/impressum/offene-daten-nutzungsbedingungen",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "nbp_barn": {
+   "publisher": "Narodowy Bank Polski (NBP)",
+   "datasets": [
+    "ceny_mieszkan.xlsx (Rynek wtorny, Ceny transakcyjne)"
+   ],
+   "licence": "Reused with attribution, no stated licence (nbp.pl terms pages show a bot check; tried 2026-12-27)",
+   "licence_url": "https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx",
+   "status": "quoted_with_credit",
+   "checked": false
+  },
+  "at_tax_law_2026": {
+   "publisher": "Republic of Austria (RIS)",
+   "datasets": [
+    "EStG 1988 §33/§67",
+    "ASVG/ÖGK 2026"
+   ],
+   "licence": "Official Austrian legislation (public official texts)",
+   "licence_url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "pl_tax_law_2026": {
+   "publisher": "Republic of Poland (Ministry of Finance)",
+   "datasets": [
+    "PIT scale 2026",
+    "ZUS employee contributions 2026",
+    "NFZ health contribution 2026"
+   ],
+   "licence": "Official Polish tax legislation and guidance (public official texts)",
+   "licence_url": "https://www.podatki.gov.pl/pit/",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "ecb_deposit_rates_aut": {
+   "publisher": "European Central Bank",
+   "datasets": [
+    "MIR.M.AT.B.L22.A.R.A.2250.EUR.N"
+   ],
+   "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+   "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "ecb_deposit_rates_pol": {
+   "publisher": "European Central Bank",
+   "datasets": [
+    "MIR.M.PL.B.L22.F.R.A.2250.PLN.N"
+   ],
+   "licence": "ESCB statistics reuse policy: free with the source quoted, statistics not modified",
+   "licence_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "fma_wik_2025": {
+   "publisher": "Austrian Financial Market Authority (FMA)",
+   "datasets": [
+    "Circular 02/2025 (WIK-Rundschreiben)"
+   ],
+   "licence": "Reused with attribution, no stated licence (fma.gv.at Impressum returns HTTP 403 to scripts; tried 2026-12-27)",
+   "licence_url": "https://www.fma.gv.at/en/",
+   "status": "quoted_with_credit",
+   "checked": false
+  },
+  "at_grestg_ggg": {
+   "publisher": "Republic of Austria (RIS)",
+   "datasets": [
+    "GrEStG 1987 §7",
+    "GGG TP 9"
+   ],
+   "licence": "Official Austrian legislation (public official texts)",
+   "licence_url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004531",
+   "status": "open",
+   "checked": "2026-12-27"
+  },
+  "knf_rec_s": {
+   "publisher": "Polish Financial Supervision Authority (KNF)",
+   "datasets": [
+    "Recommendation S (Resolution 242/2023)"
+   ],
+   "licence": "Reused with attribution, no stated licence (knf.gov.pl legal note timed out; tried 2026-12-27)",
+   "licence_url": "https://www.knf.gov.pl/",
+   "status": "quoted_with_credit",
+   "checked": false
+  },
+  "pl_pcc_tax": {
+   "publisher": "Poland Ministry of Finance",
+   "datasets": [
+    "Act on Tax on Civil Law Transactions (PCC), art. 7 and art. 9 pkt 17"
+   ],
+   "licence": "Official Polish tax guidance (public official texts)",
+   "licence_url": "https://www.podatki.gov.pl/pcc-sd/abc-pcc/zwolnienia-pcc/",
+   "status": "open",
+   "checked": "2026-12-27"
   }
  }
 }

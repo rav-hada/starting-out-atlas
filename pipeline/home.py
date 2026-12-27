@@ -24,24 +24,26 @@ from __future__ import annotations
 from collections import defaultdict
 
 from . import own_currency as own
-from .metric import metric
-from .sources import (census_homes, deutschlandatlas, geonames, german_boards, home_prices, home_rates, home_rents,
-                      eu_west, india_property, india_tax, mortgage_rates, nbs_wages, ons_rents, savings_returns, take_home,
-                      uk_home, uk_more_tax, uk_pay, youth_pay)
+from .metric import metric, period as metric_period
+from .sources import (census_homes, deutschlandatlas, eu_west, geonames, german_boards, home_prices, home_rates, home_rents,
+                      housing_aut_pol, housing_can, housing_esp, housing_prt, housing_stretch,
+                      india_property, india_tax, mortgage_rates, nbs_wages, oecd_wages, ons_rents, savings_returns,
+                      take_home, uk_home, uk_more_tax, uk_pay, youth_pay)
 from .sources import own_currency as own_sources
 
 TABLES = ("home_rates", "home_rate_steps", "home_prices", "home_rents", "home_take_home", "home_tax_bands",
           "home_us_costs", "home_pay", "home_places", "home_rules", "savings_returns", "home_cities", "india_stamp_duty")
 # The young-adult pay the tool starts from where no city figure exists: the age band each country publishes.
 TYPICAL_AGE = {"GBR": "22-29", "USA": "25-34", "DEU": "25-54", "CHE": "under 30",
+               "ESP": "25-34", "PRT": "all", "CAN": "all", "AUT": "all", "POL": "all", "SWE": "25-34",
                **{iso: own.YOUNG_AGE.get(iso, "all") for iso in own.OWN}}
 AGE_SHOWN = {"under 30": "up to 29"}
 PRICE_UNIT = {"IND": "inr_per_sqft_carpet"}  # of a city listed without a price
 SAVINGS_KINDS = {"share_fund": "fund", "savings_account": "account"}  # the fund is the default, so it comes first
 CURRENCY = {"USA": "USD", "DEU": "EUR", "IND": "INR", "CHE": "CHF", "GBR": "GBP", **own.CURRENCY}
 NAMES = {"USA": "United States", "DEU": "Germany", "IND": "India", "CHE": "Switzerland", "GBR": "United Kingdom", **own.NAMES}
-# Offered only with a sourced loan rate, price and lending limit. Canada's rates are in the clean tables; prices are not.
-SHOWN = ("DEU", "GBR", "USA", "CHE", "IND")
+# Offered only with a sourced loan rate, price and lending limit.
+SHOWN = ("DEU", "GBR", "USA", "CHE", "IND", "ESP", "PRT", "CAN", "AUT", "POL", "SWE")
 # Every country of the site: the rest open in their own currency (pipeline/own_currency.py).
 OWN_CURRENCY = own.OWN  # read inside make(), where `own` is India's own pay
 # Where city prices are listed, and so where each city is placed on the map.
@@ -152,6 +154,26 @@ RULES = [
     ("GBR", "selling_cost_share", "", 2, "percent", 1, "Assumption: agent and legal fees of about 2% of the price when selling"),
     ("CHE", "selling_cost_share", "", 3, "percent", 1, "Typical Swiss agent fee paid by the seller, 2-3% of the price"),
     ("IND", "selling_cost_share", "", 2, "percent", 1, "Assumption: agent fee of 2% when selling; no official figure found"),
+    *housing_esp.RULES,
+    *housing_prt.RULES,
+    *housing_can.RULES,
+    *housing_aut_pol.RULES,
+    ("AUT", "fix_years", "", 0, "years", 1,
+     "Austrian mortgages mix fixed and variable terms; the European Central Bank rate shown covers all fixation periods"),
+    ("AUT", "price_rent_growth", "", 2, "percent", 1,
+     "Assumption: prices and rents rise with the euro-area central bank inflation goal (2%)"),
+    ("AUT", "upkeep_share", "", 1, "percent", 1, "Assumption: upkeep costs 1% of the price a year"),
+    ("AUT", "selling_cost_share", "", 3.6, "percent", 1,
+     "Assumption: typical Austrian seller estate-agent commission (3% plus 20% VAT)"),
+    ("POL", "fix_years", "", 0, "years", 1,
+     "Polish mortgages are variable or periodically fixed (typically 5 years); the European Central Bank rate shown covers "
+     "all fixation periods"),
+    ("POL", "price_rent_growth", "", 2.5, "percent", 1,
+     "Assumption: prices and rents rise with the National Bank of Poland's continuous inflation target (2.5%)"),
+    ("POL", "upkeep_share", "", 1, "percent", 1, "Assumption: upkeep costs 1% of the price a year"),
+    ("POL", "selling_cost_share", "", 2.5, "percent", 1,
+     "Assumption: typical estate-agent fee paid by the seller in Poland (no statutory rate)"),
+    *housing_stretch.RULES,
 ]
 
 def rules_rows() -> list[dict]:
@@ -178,6 +200,14 @@ def _period_label(date: str) -> str:
     return date
 
 
+def _city_period(date: str, source_id: str) -> tuple[str, str]:
+    """(since, label) of a city price or rent. A quarter is that quarter alone, unless its source counts the 12 months
+    up to it (Statistics Portugal), which is then "the year to" that quarter."""
+    if source_id in housing_prt.ROLLING_12M:
+        return "", metric_period(date)[1]
+    return (date if "-Q" in date else ""), _period_label(date)
+
+
 def _rate_quarter(row) -> str:
     """The federal mortgage database is quarterly and dates a quarter by its last month; "" for a monthly rate."""
     return f"{row['date'][:4]}-Q{int(row['date'][5:7]) // 3}" if row["source_id"] == "fhfa_nmdb" else ""
@@ -197,7 +227,15 @@ def _latest_pay(rows: dict, city: str, age: str) -> dict | None:
 # sources list them; other countries by name. Tax bands: by nation, then the kind of tax, then the threshold.
 CITY_ORDER = {"USA": [city for city, _ in census_homes.METROS.values()], "GBR": [c[0] for c in uk_home.CITIES.values()]}
 BAND_REGIONS = ("", "ENG", "WAL", "SCT", "plan2", "plan4", "plan5")
-BAND_KINDS = ("income_tax", "surcharge", "national_insurance", "student_loan", "stamp_duty", "stamp_duty_first", "stamp_first_limit")
+BAND_KINDS = ("income_tax", "surcharge", "national_insurance", "student_loan", "stamp_duty", "stamp_duty_first", "stamp_first_limit",
+              "stamp_duty_flat")
+
+
+def _band_region(region: str | None) -> tuple[int, str]:
+    """UK nations and student-loan plans in their own order, then other regions (Canadian provinces) by name."""
+    return (BAND_REGIONS.index(region or ""), "") if (region or "") in BAND_REGIONS else (len(BAND_REGIONS), region)
+
+
 RULE_ORDER = {(i, r, g): n for n, (i, r, g, *_) in enumerate(RULES)}
 RULE_ORDER |= {(i, r, ""): len(RULES) + n for i in own.OWN for n, r in enumerate(own.RULE_ORDER)}
 
@@ -242,7 +280,9 @@ def make(t: dict[str, list[dict]], built: str, sources: list[dict]) -> dict:
             if p["iso3"] == iso:
                 by_city[p["city"]].append(p)
         states = {r["city"]: r["state"] for r in t["home_cities"] if r["iso3"] == iso}
-        duties = {r["state"] for r in t["india_stamp_duty"]} if iso == "IND" else set()
+        duties = ({r["state"] for r in t["india_stamp_duty"]} if iso == "IND"
+                  else {r["region"] for r in [*rules, *t["home_tax_bands"]] if r["iso3"] == iso and "/" in (r["region"] or "")
+                        and r.get("rule", r.get("kind")) in ("land_tax_share", "stamp_duty")})
         states = {city: f"{state}/{city}" if f"{state}/{city}" in duties else state for city, state in states.items()}
         cities = []
         for city in dict.fromkeys([*by_city, *states]):
@@ -257,10 +297,14 @@ def make(t: dict[str, list[dict]], built: str, sources: list[dict]) -> dict:
             last = ps[-1]
             sized = [float(p["avg_size_sqm"]) for p in ps if p["avg_size_sqm"] not in ("", None)]
             estimate = str(last.get("estimate")) == "1"
-            c = {"name": city, "region": states.get(city, last["state"]), "unit": last["unit"], "value": float(last["value"]),
-                 "period": last["date"], "period_label": _period_label(last["date"]),
+            base_state = states.get(city, last["state"])
+            city_region = f"{base_state}/{city}" if f"{base_state}/{city}" in duties else base_state
+            since, label = _city_period(last["date"], last["source_id"])
+            c = {"name": city, "region": city_region, "unit": last["unit"], "value": float(last["value"]),
+                 "period": last["date"], "period_label": label,
                  "source_id": last["source_id"], "clean_table": "data/clean/home_prices.csv",
-                 "metric": metric(unit=last["unit"], through=last["date"], estimate=estimate, provisional=False)}
+                 "metric": metric(unit=last["unit"], through=last["date"], since=since,
+                                  estimate=estimate, provisional=False)}
             if estimate:
                 c["estimate"] = True
             b = _year_avg(ps, 2019)
@@ -270,12 +314,12 @@ def make(t: dict[str, list[dict]], built: str, sources: list[dict]) -> dict:
             if last["unit"].endswith("_per_sqm"):
                 c["typical_size_sqm"] = round(sized[-1]) if sized else None
             if rent := rents.get((iso, city)):
-                c["rent"] = {"value": float(rent["value"]), "unit": rent["unit"], "period_label": _period_label(rent["date"]),
+                since, label = _city_period(rent["date"], rent["source_id"])
+                c["rent"] = {"value": float(rent["value"]), "unit": rent["unit"], "period_label": label,
                              "source_id": rent["source_id"], "clean_table": "data/clean/home_rents.csv",
-                             "metric": metric(unit=rent["unit"], through=rent["date"],
-                                               since=rent["date"] if "-Q" in rent["date"] else "",  # one quarter
-                                               estimate=rent.get("estimate") in (1, "1"),
-                                               provisional=rent.get("provisional") in (1, "1"))}
+                             "metric": metric(unit=rent["unit"], through=rent["date"], since=since,
+                                              estimate=rent.get("estimate") in (1, "1"),
+                                              provisional=rent.get("provisional") in (1, "1"))}
                 used.add(rent["source_id"])
             if place := places.get((iso, city)):
                 c["lat"], c["lon"] = float(place["lat"]), float(place["lon"])
@@ -304,7 +348,7 @@ def make(t: dict[str, list[dict]], built: str, sources: list[dict]) -> dict:
         bands = [{"kind": b["kind"], "region": b["region"] or None, "over": float(b["over"]), "rate": float(b["rate_pct"]),
                   "period_label": _period_label(b["period"]), "source_id": b["source_id"]} for b in sorted(
             (b for b in t["home_tax_bands"] if b["iso3"] == iso),
-            key=lambda b: (BAND_REGIONS.index(b["region"] or ""), BAND_KINDS.index(b["kind"]), float(b["over"])))]
+            key=lambda b: (_band_region(b["region"]), BAND_KINDS.index(b["kind"]), float(b["over"])))]
         bands += _duty_bands(t, iso)
         used |= {b["source_id"] for b in bands}
         points = sorted((r for r in t["home_take_home"] if r["iso3"] == iso),
@@ -397,15 +441,23 @@ RULE_SOURCES = [
      "url": "https://www.niti.gov.in/sites/default/files/2026-01/A_Comprehensive_Framework_to_Promote_Affordable_Housing.pdf"},
     {"id": "schufa", "name": "SCHUFA, the new score and its classes",
      "url": "https://www.schufa.de/en/scoring-data/new-score/"},
+    *housing_esp.RULE_SOURCES,
+    *housing_prt.RULE_SOURCES,
+    *housing_can.RULE_SOURCES,
+    *housing_aut_pol.RULE_SOURCES,
+    *housing_stretch.RULE_SOURCES,
 ]
 _ALL = (home_rates.SOURCES + home_prices.SOURCES + home_rents.SOURCES + uk_home.SOURCES + RULE_SOURCES
         + german_boards.SOURCES + take_home.SOURCES + list(own_sources.SOURCES.values()) + list(eu_west.SOURCES.values())
         + [mortgage_rates.SOURCES[k] for k in ("bcb_sgs", "pboc_mpr")] + [nbs_wages.SOURCE] + uk_more_tax.SOURCES + savings_returns.SOURCES
+        + housing_esp.SOURCES + housing_prt.SOURCES + housing_can.SOURCES + housing_aut_pol.SOURCES
+        + housing_stretch.SOURCES
         + [mortgage_rates.SOURCES["fhfa_nmdb"], deutschlandatlas.SOURCE, ons_rents.SOURCE, india_tax.SOURCE,
-           census_homes.SOURCE, uk_pay.SOURCE_AGE, uk_pay.SOURCE_CITY,
+           census_homes.SOURCE, uk_pay.SOURCE_AGE, uk_pay.SOURCE_CITY, oecd_wages.SOURCE,
            *(youth_pay.SOURCES[iso] for iso in TYPICAL_AGE if iso in youth_pay.SOURCES), india_property.DUTY_SOURCE,
            geonames.SOURCE])
 SOURCES = list({s["id"]: s for s in _ALL}.values())
 
 # Who publishes it: a public office or central bank, or a company, portal or research group. Everything else is a guide.
-KIND = {**dict.fromkeys((s["id"] for s in SOURCES), "official"), **dict.fromkeys(("schufa", "geonames"), "market")}
+KIND = {**dict.fromkeys((s["id"] for s in SOURCES), "official"),
+        **dict.fromkeys(("schufa", "geonames", "ifp_fpcanada_pag"), "market")}

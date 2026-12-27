@@ -1,11 +1,16 @@
 # Home-affordability tool: what each number means
 
-The tool asks: can you buy this home? It covers Germany, the United Kingdom, the United States, Switzerland and
-India. It needs pay, a price, an interest rate and the rules banks apply. Every sourced figure below is rebuilt by
-`pipeline/home.py` into `data/clean/home_*.csv` and `public/data/home-affordability.json`. Checked 24 Dec 2026; sources replaced on 25 Dec 2026 (official open data only).
+The tool asks: can you buy this home? It covers Germany, the United Kingdom, the United States, Switzerland, India,
+Spain, Portugal, Canada, Austria, Poland and Sweden. It needs pay, a price, an interest rate and the rules banks apply.
+Every sourced figure below is rebuilt by `pipeline/home.py` into `data/clean/home_*.csv` and
+`public/data/home-affordability.json`. Checked 24 Dec 2026; sources replaced on 25 Dec 2026 (official open data only);
+Spain, Portugal, Canada, Austria, Poland and Sweden added on 27 Dec 2026.
 
-Canada's loan rates are collected, but Canada is not offered: there is no sourced city price. A country is offered only
-with a sourced loan rate, price and lending limit. The Netherlands is not in the tool.
+The Netherlands, France and Ireland are not in the tool. Japan is deferred: MLIT Reinfolib requires an API key (HTTP
+401), the e-Stat API requires an application ID (`STATUS: 100`), Bank of Japan `IR04` has no housing-loan series, and
+JHF Flat 35 terms prohibit reproduction without permission. A country is offered only with a sourced loan rate, price and
+lending limit. Single-quarter price and rent snapshots record `period_type="quarter"` and pass their quarter label as
+the period baseline rather than blending quarters into a year.
 
 ## What the reader enters and gets
 
@@ -33,6 +38,8 @@ quarters or years (the page then shows the year), and cities do not price every 
 |---|---|---|
 | US, UK | The chosen city's full-time median, **all ages**, a twelfth of the yearly figure (US Census Bureau; ONS) | National young adults: US 25 to 34 (BLS), UK 22 to 29 (ONS) |
 | Germany, Switzerland | National typical pay: Germany 25 to 54 (Federal Employment Agency), Switzerland under 30 (Federal Statistical Office) | None |
+| Spain, Sweden | National young-adult pay, ages 25 to 34: Spain mean yearly earnings incl. part-time/part-year (INE `ine_eaes`, 2024: €25,103/yr); Sweden mean full-time salary × 12 (SCB `scb_salary`, 2025: 464,400 SEK/yr) | None |
+| Portugal, Canada, Austria, Poland | National full-time equivalent average annual wage, **all ages**, gross (OECD `oecd_wages`, 2025: PRT €25,826, CAN CAD 85,588, AUT €58,754, POL PLN 101,248) | None |
 | India | Average salaried job in cities of over a million, all ages (MoSPI) | None |
 
 Each choice names whose pay, which place and which year. City and national figures are different groups of people, so the
@@ -46,6 +53,12 @@ fifth of it put aside each month.
 | US, Germany, Switzerland | A straight line between pay levels worked from the tax rules for the city ("state/city"), else its state or canton (the first one where a metro area spans two), else the whole country. Above the highest level the last slope goes on; take-home is never above pay. An **estimate** | See `docs/v2/tax.md` |
 | United Kingdom | GOV.UK income tax and National Insurance bands. Scottish cities use Scotland's income tax bands with UK National Insurance. The withdrawal of the tax-free allowance above £100,000 is in both sets of bands | Before pension payments |
 | India | New-regime bands, standard deduction, tax-free limit, surcharge above Rs 50 lakh with marginal relief, and cess on tax and surcharge ([Income Tax Department](https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1); unchanged for tax year 2026-27 per the [Finance Bill 2026 memorandum](https://www.indiabudget.gov.in/doc/memo.pdf)) | Before provident fund payments; salary only |
+| Spain | 2026 IRPF general national + regional scales (`MD`, `CT`, `VC`, `AN`, and `PV`/Bizkaia foral) + 6.50% employee social security to €5,101.20/mo + solidarity surcharge (`BOE-A-2026-7296`) | Standard single adult without children; cross-checked with OECD Taxing Wages 2025 within 0.43% |
+| Portugal | 2026 IRS brackets (Decreto-Lei n. 212/2026, retroactive to 1 Jan 2026), Art. 68-A solidarity surcharge, Art. 25 deduction, Art. 70 minimum-existence abatement, and 11% uncapped Segurança Social | Standard adult scale; IRS Jovem and receipt-dependent Art. 78-B €250 credit excluded |
+| Canada | 2026 federal (Bill C-4) and provincial (`ON`, `BC`, `QC`, `AB`) brackets + CPP/QPP + EI | Single adult without children; Ontario cross-check matches OECD Taxing Wages 2025 within CAD 0.01 |
+| Austria | 2026 EStG §33/§67 brackets + employee social insurance (18.07%, or 18.32% in Vienna incl. +0.25% housing contribution `WBF`) | Standard adult without children; 13th/14th salary taxed under §67 |
+| Poland | 2026 PIT (12%/32%, PLN 30,000 tax-free) + ZUS employee (~13.71%) + 9% NFZ health contribution | Standard adult aged 26+; under-26 zero-PIT exemption excluded |
+| Sweden | 2026 Inkomstskattelag (1999:1229, per Lag 2025:1376): average municipal rate 32.38%, state tax 20% above taxable SEK 643,000, `grundavdrag`, and `jobbskatteavdrag` | Average municipal rate; excludes church, funeral and public-service fees |
 
 **UK student loan.** None by default; Plan 2, Plan 5 or Plan 4 (`home_tax_bands.csv`). Repayment comes out of the first
 person's pay only, never a second person's. It lowers take-home pay, so it changes what is left to live on, the verdict
@@ -66,7 +79,8 @@ The cheaper-cities view is hidden. Without a typed rent, buy or rent asks for on
 | United States | Average contract rate on new conventional home-purchase loans, all terms, quarterly | US Federal Housing Finance Agency, National Mortgage Database | January to March 2026: 6.00% (2019 average 4.33%) |
 | Switzerland | Mean of the rates banks publish for a new mortgage fixed for 10 years, monthly. Posted rates: what a borrower agrees can be lower | Swiss National Bank data portal, cube `zikrepro` | October 2026: 2.09% (2019 average 1.34%) |
 | United Kingdom | Quoted rate, fixed for 5 years, by the share of the price borrowed (60, 75, 90, 95%), monthly. The tool picks the step for the reader's deposit | [Bank of England database](https://www.bankofengland.co.uk/boeapps/database/) | November 2026: 5.17% at 75% (2019 average 1.90%), 5.73% at 95% |
-| Canada (collected, not shown) | New loans, fixed 5 years and over, uninsured and insured, monthly | [Bank of Canada](https://www.bankofcanada.ca/rates/banking-and-financial-statistics/) | October 2026: 4.73% uninsured |
+| Canada | New loans, fixed 5 years and over, uninsured and insured, monthly | [Bank of Canada](https://www.bankofcanada.ca/rates/banking-and-financial-statistics/) | October 2026: 4.73% uninsured, 4.29% insured |
+| Spain, Portugal, Austria, Poland, Sweden | Average rate on new housing loans to households, all fixation periods, monthly | ECB MIR `M.{ES,PT,AT,PL,SE}.B.A2C.A.R.A.2250.{EUR,PLN,SEK}.N` | October 2026: ESP 3.00%, PRT 3.12%, AUT 3.71%, POL 6.01%, SWE 2.86% |
 | India | Weighted average rate on new rupee housing loans, scheduled commercial banks (domestic banks only from April 2020 to April 2021), monthly, provisional; housing finance companies are not in it. The table starts in April 2020, so there is no 2019 rate | [RBI "Lending and Deposit Rates of Scheduled Commercial Banks"](https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64080), Table 9, Housing | October 2026: 7.72% |
 
 ## City prices (`home_prices.csv`)
@@ -80,6 +94,12 @@ The cheaper-cities view is hidden. Without a typed rent, buy or rent asks for on
 | Switzerland, Geneva | Median sale price per m², open-market flats in the city (380 in 2025); flats with controlled prices left out. The file labels the total row "Canton", but the sheet covers the city's sectors and the count is their sum | OCSTAT T 05.05.1.4.04 | 2025: CHF 13,446/m² (2019: 11,102) |
 | United Kingdom | Average price first-time buyers paid, whole home, monthly, 24 cities in Great Britain (no Northern Ireland, so no Belfast) | [HM Land Registry, UK House Price Index](https://www.gov.uk/government/collections/uk-house-price-index-reports), first-time-buyer file | London, October 2026: £458,859 (2019 average £437,632) |
 | India | Composite price of flats of all sizes, rupees per sq ft of carpet area, quarterly. **Off by default**: the RESIDEX site asks for written permission, so it is built only with `ENABLE_NHB_RESIDEX=1`. Without it the committed files list the cities with no price | [National Housing Bank RESIDEX](https://residex.nhbonline.org.in/DashboardBY2024/DashboardBY2024), HPI@Assessment Prices | — |
+| Spain | Official appraised value (`valor tasado`) of free-market dwellings per m², quarterly, 6 cities (Madrid, Barcelona, Valencia, Seville, Málaga, Bilbao); **not** deed sale prices | MIVAU `35103500.xls`, Tabla 4 (Ley 37/2007 / RD 1495/2011) | April–June 2026: Madrid €5,418.4/m² (2019 avg €3,255.7) |
+| Portugal | Median sale price per m² of family dwellings, rolling 12 months ending quarter, 5 cities (Lisbon, Porto, Braga, Coimbra, Faro) | Statistics Portugal `0012234` (CC BY 4.0) | April–June 2026: Lisbon €5,192/m² (2019-Q4 €3,286) |
+| Canada | Median owner-estimated dwelling value, whole home, 5 metro areas (Toronto, Vancouver, Montreal, Calgary, Ottawa); Census 2021 (CHSP rejected: missing QC and 2016-frozen ON assessments) | Statistics Canada Census 2021 `98-10-0256-01` (Open Licence) | 2021: Toronto CAD 980,000; Vancouver CAD 1,050,000 |
+| Austria | Median sale price per m² of flat living space, land register, yearly, 3 cities (Vienna, Graz, Linz) | Statistik Austria `SonderauswertungImmobilienDurchschnittspreise.ods` + press PDF Tabelle 2 (CC BY 4.0) | 2025: Vienna €5,212/m² (2019 €4,217) |
+| Poland | Mean transaction price per m² on the **secondary (existing-stock) market**, quarterly, 3 cities (Warsaw, Kraków, Wrocław) | National Bank of Poland BaRN `ceny_mieszkan.xlsx` (quoted with credit) | July–September 2026: Warsaw PLN 17,089/m² (2019-Q4 PLN 9,732) |
+| Sweden | Median sale price of tenant-owned flats (*bostadsrätter*), whole flat, yearly, 4 metro/county areas (Greater Stockholm, Gothenburg, Malmö; Uppsala county). Excludes association debt and monthly fee | Statistics Sweden `BO0501C/FastprisBRFRegionAr` (CC0) | 2025: Stockholm SEK 3,500,000 (2019 SEK 2,950,000) |
 
 There is no 2019 price for India: the bank's earlier series (base 2017-18) is not linked to the current one.
 
@@ -119,6 +139,14 @@ that counts as high), 10% deposit, 30-year loan (English Housing Survey 2025-26)
 Purchase tax is for a first-time buyer: stamp duty (England, GOV.UK), Land Transaction Tax (Wales, gov.wales, which has
 **no first-time-buyer relief**), Land and Buildings Transaction Tax (Scotland, Scottish Budget 2026 to 2027).
 
+**Added wave 1b lending rules and buying costs (27 Dec 2026):**
+- **Spain:** Banco de España 35% net-income prudence guideline (estimate), 20% deposit (RD 716/2009 80% LTV), 25-year term (INE average), 1.5% buyer notary/registry/gestoría (Law 5/2019), 0% buyer agent, regional resale ITP (`MD` 6%, `CT` 10%, `VC` 9% from 1 Jun 2026, `AN` 7%, `PV`/Bizkaia 4%; standard rates, under-35 reductions noted only).
+- **Portugal:** Banco de Portugal Recommendation n. 1/2026 (effective 1 Aug 2026): **90% LTV max** (10% deposit), **45% DSTI max** (lowered from 50%), **40-year max term for age ≤35 / 35-year max for age >35** (30-year average target). Mainland 2026 standard primary-residence IMT (Lei n. 73-A/2025) + 0.8% acquisition stamp duty + €700 Casa Pronta fee; **IMT Jovem** (≤35 exempt up to €330,539) is noted, not modelled.
+- **Canada:** OSFI Guideline B-20 stress test (`max(contract rate + 2%, 5.25%)`), CMHC GDS 39% / TDS 44% gross-income limits, 20% uninsured deposit (insured tiers 5% to CAD 500k, 10% CAD 500k–1.5M since 15 Dec 2024), 25-year standard amortization (30 yr insured FTB/new builds), CAD 1,500 legal/closing estimate, effective non-FTB transfer-tax shares at 2021 Census medians (`ON` Ottawa 1.36%, `ON/Toronto` 3.28%, `BC` 1.81%, `QC` Montreal 1.05%, `AB` 0.20% Land Titles fees).
+- **Austria:** KIM-V expired 30 Jun 2025; FMA Circular 02/2025 (`WIK-Rundschreiben`) sets soft-law benchmarks (40% net DSTI, 35-year max term, 90% LTV; tool assumes 20% buyer deposit). Costs: 3.5% GrEStG + 1.1% land registry (temporary exemption expired 30 Jun 2026) + 1.2% mortgage lien + 2.0% notary (est.) + 3.6% buyer agent (3% + 20% VAT).
+- **Poland:** KNF Recommendation S (Res. 242/2023): 20% deposit (10% only with extra collateral/insurance), 40% net DSTI estimate, 25-year creditworthiness-test cap. Costs: 2.0% PCC secondary-market tax (first-home exemption since 31 Aug 2023 noted, not applied) + 0.5% notary/registry estimate; inflation target 2.5%.
+- **Sweden:** Lag (2026:226) in force 1 Apr 2026 (replacing FI's FFFS 2016:16): **90% LTV max** (10% deposit, raised from 85%), **≥2%/yr linear repayment above 70% LTV** (1% at 50–70%; former extra 1% DTI surcharge repealed), 40% net-income test estimate (no statutory cap), SEK 2,072 tenant-owned flat association fees (transfer 2.5% + pledge 1.0% of price base amount). Freehold house stamp duties (`lagfart` 1.5%, `pantbrev` 2.0%) are stored separately and not charged on flats.
+
 ## Loan-rate marks, credit scores, stretched budgets, rent or buy (added 23 Dec 2026)
 
 - **Replaced on 25 Dec 2026.** Single bank offers and rates by credit score are gone: no official figure exists for them.
@@ -132,10 +160,17 @@ Purchase tax is for a first-time buyer: stamp duty (England, GOV.UK), Land Trans
   how far it depends on the guess.
 - **Could not be read:** SBI's and Bank of Baroda's rates by score, myFICO's calculator, the New York Times calculator.
 
-**What the renter's savings earn** (added 25 Dec 2026). The reader picks one of two rates from `savings_returns.csv`, each
-shown with what it is and its date, before tax: a share fund (default) or a savings account. The fund rates are official
-assumptions or forecasts, not measured returns, and are not alike across countries. India's "fund" is the Employees'
-Provident Fund rate: mostly bonds, not shares, and the page says so.
+**What the renter's savings earn** (added 25 Dec 2026; expanded 27 Dec 2026). The reader picks one of two rates from
+`savings_returns.csv`, each shown with what it is and its date, before tax: a share fund (default) or a savings account.
+The fund rates are official assumptions, historical 10-year averages or standards, not guaranteed returns, and are not
+alike across countries. India's "fund" is the Employees' Provident Fund rate: mostly bonds, not shares, and the page says
+so. For **Spain, Portugal, Austria and Poland**, no national regulator publishes a forward-looking nominal equity
+return, so the tool cites ESMA's historical EU27 10-year retail equity UCITS geometric mean after ongoing costs
+(2015–2024: **7.6%**). **Canada** cites the 2026 IFP/FP Canada Projection Assumption Guidelines for Canadian equities
+(**6.3%** before fees). **Sweden** cites the 2022 Svensk Försäkring / Pensionsmyndigheten standard for global equities
+(**6.5%** nominal before fees and tax). Deposit accounts use ECB MIR household term deposits (`ESP` 2.35%, `PRT` 2.00%,
+`AUT` 2.60%, `POL` up to 1 yr 2.98%, `SWE` up to 1 yr 1.96%, all Oct 2026) and Bank of Canada 1-yr GIC `V80691339`
+(`CAN` 2.45%, Dec 2026).
 
 **US loan rate.** One national average for new conventional home-purchase loans is used for every US city; the page names
 the months.
@@ -151,10 +186,17 @@ A starting figure the reader types over, not a statistic to compare across count
 | Switzerland | Federal Statistical Office, 2024: average net rent of a 3-room flat, tenant there under two years | The table gives no size: 75 m² is our assumption |
 | United Kingdom | ONS Price Index of Private Rents: average private rent of a **two-bedroom** home, shown as it is (not scaled to a typed price). Scotland by rent area (Edinburgh stands on Lothian, Glasgow on Greater Glasgow) | A first-time buyer's home is often bigger, so this is more likely too low than too high; the page says to type the rent of a like home |
 | India | No official rent in rupees was found: the reader types one | — |
+| Spain | MIVAU SERPAVI `VDP001_01.csv`: median monthly rent on tax returns, `COLECTIVA`/`PRECIO`/`MEDIANA` (2024; Bilbao starts 2024 with no 2019 baseline) | All existing and new leases mixed together; lags to annual 2024 |
+| Portugal | Statistics Portugal `0014696`: median rent per m² on **new** lease contracts, rolling 12 months ending quarter (2020-Q1 to 2026-Q2) | No 2019 under the 2026 methodology |
+| Canada | Statistics Canada / CMHC `34-10-0133-01`: average monthly rent of a 2-bedroom apartment in the metro area (2019–2026) | Combined Ottawa–Gatineau CMA is lower than the Ontario side alone |
+| Austria | Statistik Austria Mikrozensus `Wohnkosten` ODS (`Tabelle_3`): average net rent per m² excl. operating costs (2019–2025, 2021 series break), **Vienna only** | Includes municipal (*Gemeindewohnung*) and co-op housing, so lower than private new leases. Separate official rents for Graz and Linz are not published |
+| Poland | No openly reachable machine-readable market rent was found: the reader types one | — |
+| Sweden | None: Statistics Sweden publishes rent only per m², and its flat prices give no flat size, so the reader types a rent | Routes kept for later: `BO0406E/BO0406Tab01` (regulated rent per m², CC0) |
 
-The page starts from 75 m² (Germany, Switzerland), 600 sq ft inside the walls (India, our choice), the typical home (US)
-or the typical first home (UK). When the reader types a price, the rent moves in proportion
-(not in the United Kingdom, whose rent is for a stated size).
+The page starts from 75 m² (Germany, Switzerland, Spain, Poland), 600 sq ft inside the walls (India, our choice), the
+typical home (US, Canada), the typical first home (UK) or typical flat (Sweden). When the reader types a price, the
+rent moves in proportion only where the source scales with size (not UK, Spain, Portugal, Canada or Austria, which
+show the stated benchmark rent).
 
 ## Routes tested
 
@@ -176,3 +218,6 @@ or the typical first home (UK). When the reader types a price, the rent moves in
 | German prices | Valuation boards' open data and reports; Berlin report PDF | GREIX (no open licence); Destatis and BBSR (land prices, no flat prices) |
 | German rents | Deutschlandatlas data file | Zensus 2022 (existing leases); private portals |
 | India prices | RESIDEX (switched off by default), the address its "Export Excel" button calls. The export saved by hand on 23 Dec 2026 gives the same figure for all 50 cities | The Oct-Dec 2019 booklet (index only, no rupees); dataful.in (index only) |
+
+For the wave 1b routes tested across Spain, Portugal, Canada, Austria, Poland, Sweden and deferred Japan (27 Dec 2026),
+including exact HTTP codes and rejected alternatives, see [docs/sources.md](../sources.md#home-affordability-wave-1b-routes-tested-27-dec-2026).

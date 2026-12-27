@@ -5,7 +5,7 @@
 monthly ones times 12. Age bands differ by country and are written on every row; they are not the same group."""
 from __future__ import annotations
 
-from ..sources import census_homes, uk_pay, youth_pay
+from ..sources import census_homes, oecd_wages, uk_pay, youth_pay
 from . import Adapter, Break, Table
 
 HOME_PAY = Table("home_pay", ("iso3", "city", "date", "age", "value", "unit", "who", "source_id", "provisional"),
@@ -88,6 +88,18 @@ def usa_metros(cache, done) -> list[dict]:
              "source_id": r["source_id"], "provisional": 0} for r in census_homes.fetch_pay(cache)]
 
 
+OECD_HOME_PAY = ("PRT", "CAN", "AUT", "POL")
+
+
+def oecd_national(cache, done) -> list[dict]:
+    """OECD average annual wage (all ages, FTE gross) for countries without a dedicated youth-pay home_pay series."""
+    wages = oecd_wages.fetch(cache)
+    return [{"iso3": iso, "city": "", "date": str(year), "age": "all", "value": round(val),
+             "unit": f"{cur.lower()}_per_year", "who": "all-ages full-time equivalent average annual wage, gross",
+             "source_id": oecd_wages.SOURCE["id"], "provisional": 0}
+            for (iso, year), (val, cur) in sorted(wages.items()) if iso in OECD_HOME_PAY and year >= 2019]
+
+
 def _national(iso3: str, source: dict, fetch) -> tuple[Adapter, Adapter]:
     name = source["id"]
     return (Adapter(f"{name}:annual", ANNUAL, (iso3,), (source,), fetch, max_age_months=MAX_AGE[iso3],
@@ -104,5 +116,7 @@ ADAPTERS = (
     Adapter("ons_ashe8:home_pay", HOME_PAY, ("GBR",), (uk_pay.SOURCE_CITY,), gbr_cities, max_age_months=24,
             optional=True),
     Adapter("census_acs_homes:home_pay", HOME_PAY, ("USA",), (census_homes.SOURCE,), usa_metros, max_age_months=24,
+            optional=True),
+    Adapter("oecd_wages:home_pay", HOME_PAY, OECD_HOME_PAY, (oecd_wages.SOURCE,), oecd_national, max_age_months=20,
             optional=True),
 )

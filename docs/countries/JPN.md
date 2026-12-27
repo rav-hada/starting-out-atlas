@@ -39,7 +39,7 @@ flowchart LR
   subgraph Views["Published JSON & site views"]
     J1["getting-a-job.json -> Jobs /"]
     J2["getting-paid.json & price-checks.json -> Pay, Inflation, Rent, Buying /getting-paid/"]
-    J3["Can I buy? /getting-paid/#can-i-buy (not included)"]
+    J3["Can I buy? /getting-paid/#can-i-buy (whole country, typed price and rate)"]
     J4["getting-a-real-job.json & getting-a-life.json (data-only)"]
   end
 
@@ -64,7 +64,7 @@ flowchart LR
   C4 --> J4
 ```
 
-*`sources.json` records licence terms and dataset metadata for every source ID above. Japan has no open home-loan rate, city prices, city rents, tax rules, or lending rules, so it is absent from `mortgage_rates.csv`, `home_rates.csv`, and `home-affordability.json`.*
+*`sources.json` records licence terms and dataset metadata for every source ID above. Japan has no open home-loan rate or city prices, so it is absent from `mortgage_rates.csv` and `home_rates.csv`; "Can I buy?" opens it as the whole country in yen (`pipeline/own_currency.py`).*
 
 ## Metric-by-metric methodology & source rationale
 
@@ -110,8 +110,8 @@ flowchart LR
 
 - **House price index (`house_price_index_2019`):** Bank for International Settlements (`bis_rpp`), `WS_SPP Q.N.628` (from Japan's Ministry of Land, Infrastructure, Transport and Tourism, national, all dwellings, quality-adjusted; `estimate=1`). Full year 2025: `127.04`; year to June 2025 (`2025-Q2`, matched to BSWS): `124.97`; latest four quarters to June 2026 (`2026-Q2`): **`129.26`** (about 29% above 2019).
 - **Housing-price-to-pay squeeze (`housing_squeeze_index_2019`):** Year to June 2025 (`2025-Q2`): **`112.14`** (about 12% higher house price relative to 25–34 pay than in the year to June 2019, `estimate=1`, `comparable=1`).
-- **Home-loan rate, payment squeeze, city prices & lending rules:** **Not covered.** Bank of Japan average loan rates do not separate housing loans, and Flat 35 long-term fixed-rate histories carry reproduction restrictions (`docs/sources.md`). No city prices or lending rules have been searched or loaded.
-- **"Can I buy?" inclusion:** **Not included** in `/getting-paid/#can-i-buy` or `home-affordability.json` (no open home-loan rate, city prices, tax table, or lending rules).
+- **Home-loan rate, payment squeeze, city prices & lending rules:** **Not covered.** Bank of Japan average loan rates have no home-loan series (`IR04`: 66 series, none for housing), and the Japan Housing Finance Agency's Flat 35 terms forbid reproduction without permission. City prices were deferred on 27 Dec 2026: the land ministry's Reinfolib API needs a personal key (HTTP 401) and the e-Stat API needs an application ID; the 2023 Housing and Land Survey is five-yearly only.
+- **"Can I buy?" inclusion:** **Whole country only.** The reader types the price and the loan rate; take-home pay comes from OECD Taxing Wages and the lending rules are our labelled assumption (`pipeline/own_currency.py`).
 - **Why chosen over alternatives:** No alternative source comparison is recorded in the repository for BIS house prices or Japanese city house prices.
 
 ### 6. Tax & take-home pay / Data-only steps

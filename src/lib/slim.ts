@@ -7,6 +7,7 @@
  * This file reaches the browser, so it imports no data and no schema.
  */
 import type { Coverage, HomeFile, Metric, PackedMetric, PriceChecks, StepFile } from "./data";
+import { takeHomeRegion } from "./home";
 import { packMetric, readMetric } from "./metric";
 import type { Passport } from "./passport";
 import { OPENINGS, RATES } from "./step1";
@@ -125,6 +126,9 @@ export function slimHome(home: HomeFile): WireHomeFile {
     meta: { sources: home.meta.sources.filter((s) => used.has(s.id)).map((s) => only(s, "id", "name", "url", "kind")) },
     countries: home.countries.map((c) => {
       const cov = slimCoverage(c.coverage);
+      // Only the take-home points a city reads: a state's or the whole country's are left out where every city has its own.
+      const read = new Set(c.cities.map((x) => takeHomeRegion(c, x)));
+      const takeHome = c.take_home.filter((h) => read.has(h.region || ""));
       return {
         ...only(c, "iso3", "name", "currency", "rules_checked"),
         ...(cov ? { coverage: cov } : {}),
@@ -133,7 +137,7 @@ export function slimHome(home: HomeFile): WireHomeFile {
         savings_returns: c.savings_returns.map((r) => only(r, "kind", "rate", "period_label", "source_id")),
         tax_bands: c.tax_bands.map((b) => only(b, "kind", "region", "over", "rate", "cap", "estimate", "period_label", "source_id")),
         // A region's date and source are the same on all its points, so its first point alone carries them.
-        take_home: c.take_home.map((h, i) => (c.take_home.findIndex((x) => x.region === h.region) === i ? only(h, "region", "gross", "net", "period_label", "source_id") : only(h, "region", "gross", "net"))),
+        take_home: takeHome.map((h, i) => (takeHome.findIndex((x) => x.region === h.region) === i ? only(h, "region", "gross", "net", "period_label", "source_id") : only(h, "region", "gross", "net"))),
         rules: c.rules.map((r) => only(r, "rule", "region", "value", "unit", "estimate")),
         cities: c.cities.map((x) => ({
           ...only(x, "name", "region", "unit", "whole_country", "value", "value_2019", "typical_size_sqm", "estimate", "period_label", "source_id", "lat", "lon"),

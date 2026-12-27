@@ -40,7 +40,7 @@ flowchart LR
     J2["public data getting-a-real-job.json data only"]
     J3["public data getting-paid.json and price-checks.json to Pay Inflation Rent Buying /getting-paid/"]
     J4["public data getting-a-life.json data only"]
-    JH["Can I buy /getting-paid/#can-i-buy not included"]
+    JH["Can I buy /getting-paid/#can-i-buy 3 cities"]
   end
 
   ILO --> P1
@@ -128,13 +128,13 @@ flowchart LR
 | New home-loan rate | ECB Data Portal `MIR.M.AT.B.A2C.A.R.A.2250.EUR.N` (annualised agreed rate, new loans, all fixations) | Jan 2019–Oct 2026; monthly | `pipeline/sources/mortgage_rates.py`, `pipeline/adapters/rates.py` (`comparable=1`) | 1.63% (2019 mean) | `2026-Q3`: 3.48%; Oct 2026: 3.71% |
 | Monthly loan payment index | `house_price_index_2019` × 30-year annuity factor at `ecb_mir` | 2019–`2026-Q3`; matched 4-quarter window | `pipeline/harmonise/payment.py`; rebased 2019 = 100 (`comparable=1`, `estimate=1`) | 100.0 | `2026-Q3`: 166.87 (+66.9%) |
 | Loan payment to pay | `payment_index_2019` ÷ `lc_lci_r2_q` nominal pay index | 2019–`2026-Q3`; matched 4-quarter window | `pipeline/harmonise/step3_paid.py` (`pay_index=140.01`, `cost_index=166.87`, `comparable=0`, `estimate=1`, **`provisional=1`**) | 100.0 | `2026-Q3`: 119.19 (+19.2%), provisional |
-| City prices, lending rules & "Can I buy?" | **Not included** in `public/data/home-affordability.json` | None | `pipeline/home.py` excludes `AUT` | — | — |
+| City prices, lending rules & "Can I buy?" | Statistics Austria land-register prices (`statistik_at_prices`, CC BY 4.0); Vienna rent from the Microcensus (`statistik_at_rents`) | 2025, yearly | `pipeline/sources/housing_aut_pol.py` | Vienna €4,217/m², Linz €3,554, Graz €3,000 | 2025: Vienna €5,212/m², Linz €3,749, Graz €3,193; Vienna rent €7.90/m² |
 
-- **Why these sources were chosen over alternatives:** BIS `WS_SPP` provides a unified quarterly index across all 18 economies (bulk zip fallback), and ECB `MIR.M.AT.B.A2C.A.R.A.2250.EUR.N` aligns Austria with the other nine ECB-covered economies (`pipeline/sources/mortgage_rates.py`). Austria is excluded from "Can I buy?" because no city prices, city rents, or lending rules have been collected.
+- **Why these sources were chosen over alternatives:** BIS `WS_SPP` provides a unified quarterly index across all 18 economies (bulk zip fallback), and ECB `MIR.M.AT.B.A2C.A.R.A.2250.EUR.N` aligns Austria with the other nine ECB-covered economies (`pipeline/sources/mortgage_rates.py`). **"Can I buy?"** (included 27 Dec 2026, Vienna, Graz, Linz): rules follow the Financial Market Authority's 2025 benchmarks (payments at most 40% of take-home pay, at most 35 years; we assume a 20% deposit), with 3.5% transfer tax, 1.1% registry fee, 1.2% lien fee on the loan, about 2% notary and 3.6% agent fee. The Vienna rent includes council and co-op flats, so it is below private new lets; Graz and Linz have no official city rent, so the reader types one. Typical pay is the OECD all-ages full-time average (€58,754 a year).
 
 ### 6. Tax & take-home pay and data-only steps
 
-- **Tax & take-home pay:** Not covered. Pay figures are before tax. No alternative Austrian tax source comparison is recorded in the repository.
+- **Tax & take-home pay ("Can I buy?" only, `at_tax_law_2026`):** worked out from the 2026 income tax law (with the 13th and 14th salaries) and employee social insurance, including Vienna's housing contribution. At €58,754 a year take-home pay is €40,438 (€40,363 in Vienna). Social insurance starts above €551.10 a month and the unemployment contribution steps up at €2,225, €2,427 and €2,630 a month, so take-home pay drops by a little at those lines (recorded in `data/manual/reviewed_data_faults.json`). Pay in Steps 1 to 4 stays before tax.
 - **Data-only — Step 2 (`public/data/getting-a-real-job.json`, `data/clean/comparable_step2_real_job.csv`):**
   - *Graduates 25–34 in ISCO 4–9:* Eurostat `lfsa_eoqgan` × `lfsa_egaed` (`comparable=1`; head count `estimate=1`). `2019`: **28.5 per 100** (120,783) → `2025`: **24.1 per 100** (108,787).
   - *Graduates all ages (15+) in ISCO 4–9:* ILOSTAT `EMP_TEMP_SEX_OCU_EDU_NB_A` — **break in 2022 (`ISCED-97`), `comparable=0` from 2022**: `2019`: `29.1` (453,886); `2021`: `28.5`; `2022`: `16.0` (165,789); `2025`: `15.7` (181,345).
@@ -167,7 +167,7 @@ The automated workflow (`.github/workflows/refresh-data.yml`) runs **every Monda
 - **Small sample:** Long-term joblessness fluctuates sharply (`2,837` in 2024 vs `5,409` in 2025); read multi-year moves rather than a single year.
 - **Estimate flags (`estimate=1`):** `house_price_index_2019`, `payment_index_2019`, `housing_squeeze_index_2019`, `payment_squeeze_index_2019`, `rent_squeeze_index_2019`, `grads_in_nongrad_jobs_people`, and `with_parents_people`.
 - **Basket & definitions:** Austria's national VPI counts partial owner-occupier costs (not purchases or imputed rents), whereas EU HICP leaves them out. Rent covers mostly existing leases. Open jobs cover NACE B–T paid posts actively recruited from outside.
-- **Coverage limits:** No city rents, city house prices, lending rules, or tax/take-home model; excluded from "Can I buy?".
+- **Coverage limits:** "Can I buy?" typical pay covers all ages; only Vienna has an official city rent; Austria's high buying costs (about 11% of the price) make buying take longer to pay off than elsewhere.
 - **Licences (`data/manual/source_licences.json`):** Statistics Austria (`cpi_aut`, `statat_vpi`), Eurostat, OECD, ECB MIR, and BIS are open with attribution; ILOSTAT is CC BY 4.0; IMF Article IV is `quoted_with_credit`.
 
 ## How to check it yourself

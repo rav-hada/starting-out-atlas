@@ -1,8 +1,14 @@
 iso3,kind,rate_pct,period,label,source_id
+AUT,savings_account,2.6,2026-10,"new term deposits of households, average",ecb_deposit_rates_aut
+AUT,share_fund,7.6,2024,"European Union retail equity funds, 10-year average yearly return after ongoing costs (2015-2024)",esma_costs_perf_2025
+CAN,savings_account,2.45,2026-12,"one-year guaranteed investment certificate, chartered banks' posted rate",boc_deposit_rates
+CAN,share_fund,6.3,2026,"Canadian equities 10+ year projection assumption, before fees",ifp_fpcanada_pag
 CHE,savings_account,0.52,2026-10,"two-year term deposit, average of banks' published rates",snb_deposit_rates
 CHE,share_fund,5.0,2023,"Federal Tax Administration's estimate for investment fund units, before tax",estv_return_estimate
 DEU,savings_account,2.63,2026-10,"new term deposits of households, average",ecb_deposit_rates
 DEU,share_fund,5.0,2026,"Finance Ministry's example for funds, before costs and tax",bmf_fund_example
+ESP,savings_account,2.35,2026-10,"new term deposits of households, average",ecb_deposit_rates_es
+ESP,share_fund,7.6,2024,"European Union retail equity funds, 10-year average yearly return after ongoing costs (2015-2024)",esma_costs_perf_2025
 FRA,savings_account,2.83,2026-10,"new term deposits of households, average",ecb_deposits_eu_west
 GBR,savings_account,4.47,2026-11,"one-year fixed-rate savings bond, average",boe_deposit_rates
 GBR,share_fund,5.0,2018,"Financial regulator's highest middle assumption for tax-free accounts, before charges",fca_projection_rate
@@ -10,5 +16,11 @@ IND,savings_account,5.82,2026-10,"new term deposits, average",rbi_deposit_rates
 IND,share_fund,8.25,2025-26,"Employees' Provident Fund rate (mostly bonds, not a share fund)",epfo_interest_rate
 IRL,savings_account,1.96,2026-10,"new term deposits of households, average",ecb_deposits_eu_west
 NLD,savings_account,2.77,2026-10,"new term deposits of households, average",ecb_deposits_eu_west
+POL,savings_account,2.98,2026-10,"new term deposits of households (up to 1 year), average",ecb_deposit_rates_pol
+POL,share_fund,7.6,2024,"European Union retail equity funds, 10-year average yearly return after ongoing costs (2015-2024)",esma_costs_perf_2025
+PRT,savings_account,2.0,2026-10,"new term deposits of households, average",ecb_deposit_rates_prt
+PRT,share_fund,7.6,2024,"European Union retail equity funds, 10-year average yearly return after ongoing costs (2015-2024)",esma_costs_perf_2025
+SWE,savings_account,1.96,2026-10,"new household term deposits (up to 1 year), average",ecb_deposit_rates_swe
+SWE,share_fund,6.5,2022,"Pension-forecast standard assumption for global shares, nominal, before fees and tax",svensk_forsakring_prognos
 USA,savings_account,1.84,2026-12,"12-month certificate of deposit, national average",fdic_national_rates
 USA,share_fund,7.0,2026,Forecasters' middle view of US shares over 10 years,philadelphia_fed_spf

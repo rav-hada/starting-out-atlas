@@ -14,7 +14,7 @@ import { yearsMonths } from "./step3";
 export type Country = HomeFile["countries"][number];
 export type City = Country["cities"][number];
 /** The countries with their own profile below; every other country uses the own-currency profile (OWN_PROFILES). */
-export type ProfiledIso = "DEU" | "GBR" | "USA" | "CHE" | "IND";
+export type ProfiledIso = "DEU" | "GBR" | "USA" | "CHE" | "IND" | "ESP" | "PRT" | "CAN" | "AUT" | "POL" | "SWE";
 /** Any of the site's countries: all open in their own currency. */
 export type HomeIso = string;
 
@@ -29,19 +29,25 @@ export interface HomeCountryProfile {
   distanceUnit: "miles" | "km";
   taxMode: "uk_bands" | "india_regime" | "points";
   loanLimitKind: "income_multiple" | "payment_share";
-  buyingCostsMode: "deu_shares" | "usa_closing" | "gbr_stamp" | "ind_stamp" | "che_canton" | "own_share";
+  buyingCostsMode: "deu_shares" | "usa_closing" | "gbr_stamp" | "ind_stamp" | "che_canton" | "esp_shares" | "prt_imt" | "can_ltt" | "aut_shares" | "pol_shares" | "swe_flat" | "own_share";
   loanCapMode: "deposit_share" | "rbi_tiers";
-  amortization: "standard" | "german_tilgung" | "swiss_two_thirds";
-  countedCostMode: "loan_amount" | "swiss_stress_test" | "payment_plus_city_costs";
+  amortization: "standard" | "german_tilgung" | "swiss_two_thirds" | "swedish_linear";
+  countedCostMode: "loan_amount" | "swiss_stress_test" | "can_stress_test" | "payment_plus_city_costs";
   fixedRateForever: boolean;
   hasStudentLoans: boolean;
   loanYearChoices?: readonly number[];
   repayShareChoices?: readonly number[];
   rentScaleMode: "uk_two_bed_average" | "city_average" | "scaled_with_price" | "unscaled";
-  rentBenchmarkKey: "asking_same_size" | "three_bed_bills" | "three_rooms" | "yours" | "renters_pay" | "new_tenancies";
-  priceSourceKind: "owners" | "lenders" | "typical";
+  rentBenchmarkKey: "asking_same_size" | "three_bed_bills" | "three_rooms" | "yours" | "all_leases" | "new_leases" | "two_bed_cma" | "net_stock" | "renters_pay" | "new_tenancies";
+  priceSourceKind: "owners" | "lenders" | "typical" | "appraised";
   salariedPayExample: boolean;
+  /** The country's pay figure counts part-time and part-year work too (Spain's wage structure survey). */
+  payCountsPartTime?: boolean;
   fundKind: "fund" | "provident";
+  /** The share-fund rate is a past average, not an official forecast: the savings account is shown first. */
+  fundIsPastReturn?: boolean;
+  /** The city's price is for the city and the area around it (Sweden's metro regions and Uppsala county). */
+  priceCoversArea?: boolean;
   loanLabelKey: "gbp" | "usd" | "other";
   includesCityTaxAndInsurance: boolean;
   ukAfterCostsWording: boolean;
@@ -230,6 +236,216 @@ export const HOME_PROFILES: Record<ProfiledIso, HomeCountryProfile> = {
     showsStampInCashFigure: true,
     showsBuyerTaxSourceRow: false,
   },
+  ESP: {
+    startCity: "Madrid",
+    rateRange: [1, 8],
+    priceStep: 1_000,
+    tidyStep: 100,
+    hintFallback: { small: 500, large: 25_000 },
+    priceErrorFallback: 250_000,
+    indianGrouping: false,
+    distanceUnit: "km",
+    taxMode: "points",
+    loanLimitKind: "payment_share",
+    buyingCostsMode: "esp_shares",
+    loanCapMode: "deposit_share",
+    amortization: "standard",
+    countedCostMode: "payment_plus_city_costs",
+    fixedRateForever: false,
+    hasStudentLoans: false,
+    loanYearChoices: [15, 20, 25, 30],
+    rentScaleMode: "unscaled",
+    rentBenchmarkKey: "all_leases",
+    priceSourceKind: "appraised",
+    salariedPayExample: false,
+    payCountsPartTime: true,
+    fundKind: "fund",
+    fundIsPastReturn: true,
+    loanLabelKey: "other",
+    includesCityTaxAndInsurance: false,
+    ukAfterCostsWording: false,
+    usaMetroHouseholdWording: false,
+    rateSaidKey: "national",
+    rateFromKey: "other",
+    scoreKind: "other",
+    showsTermInLoanAt: true,
+    showsStampInCashFigure: false,
+    showsBuyerTaxSourceRow: false,
+  },
+  PRT: {
+    startCity: "Lisbon",
+    rateRange: [1, 8],
+    priceStep: 1_000,
+    tidyStep: 100,
+    hintFallback: { small: 500, large: 25_000 },
+    priceErrorFallback: 250_000,
+    indianGrouping: false,
+    distanceUnit: "km",
+    taxMode: "points",
+    loanLimitKind: "payment_share",
+    buyingCostsMode: "prt_imt",
+    loanCapMode: "deposit_share",
+    amortization: "standard",
+    countedCostMode: "payment_plus_city_costs",
+    fixedRateForever: false,
+    hasStudentLoans: false,
+    loanYearChoices: [20, 25, 30, 35, 40],
+    rentScaleMode: "unscaled",
+    rentBenchmarkKey: "new_leases",
+    priceSourceKind: "typical",
+    salariedPayExample: false,
+    fundKind: "fund",
+    fundIsPastReturn: true,
+    loanLabelKey: "other",
+    includesCityTaxAndInsurance: false,
+    ukAfterCostsWording: false,
+    usaMetroHouseholdWording: false,
+    rateSaidKey: "national",
+    rateFromKey: "other",
+    scoreKind: "other",
+    showsTermInLoanAt: true,
+    showsStampInCashFigure: false,
+    showsBuyerTaxSourceRow: false,
+  },
+  CAN: {
+    startCity: "Toronto",
+    rateRange: [2, 10],
+    priceStep: 1_000,
+    tidyStep: 100,
+    hintFallback: { small: 500, large: 25_000 },
+    priceErrorFallback: 500_000,
+    indianGrouping: false,
+    distanceUnit: "km",
+    taxMode: "points",
+    loanLimitKind: "payment_share",
+    buyingCostsMode: "can_ltt",
+    loanCapMode: "deposit_share",
+    amortization: "standard",
+    countedCostMode: "can_stress_test",
+    fixedRateForever: false,
+    hasStudentLoans: false,
+    loanYearChoices: [20, 25, 30],
+    rentScaleMode: "unscaled",
+    rentBenchmarkKey: "two_bed_cma",
+    priceSourceKind: "owners",
+    salariedPayExample: false,
+    fundKind: "fund",
+    loanLabelKey: "other",
+    includesCityTaxAndInsurance: false,
+    ukAfterCostsWording: false,
+    usaMetroHouseholdWording: false,
+    rateSaidKey: "national",
+    rateFromKey: "other",
+    scoreKind: "other",
+    showsTermInLoanAt: true,
+    showsStampInCashFigure: false,
+    showsBuyerTaxSourceRow: false,
+  },
+  AUT: {
+    startCity: "Vienna",
+    rateRange: [1, 8],
+    priceStep: 1_000,
+    tidyStep: 100,
+    hintFallback: { small: 500, large: 25_000 },
+    priceErrorFallback: 350_000,
+    indianGrouping: false,
+    distanceUnit: "km",
+    taxMode: "points",
+    loanLimitKind: "payment_share",
+    buyingCostsMode: "aut_shares",
+    loanCapMode: "deposit_share",
+    amortization: "standard",
+    countedCostMode: "payment_plus_city_costs",
+    fixedRateForever: false,
+    hasStudentLoans: false,
+    loanYearChoices: [20, 25, 30, 35],
+    rentScaleMode: "unscaled",
+    rentBenchmarkKey: "net_stock",
+    priceSourceKind: "typical",
+    salariedPayExample: false,
+    fundKind: "fund",
+    fundIsPastReturn: true,
+    loanLabelKey: "other",
+    includesCityTaxAndInsurance: false,
+    ukAfterCostsWording: false,
+    usaMetroHouseholdWording: false,
+    rateSaidKey: "national",
+    rateFromKey: "other",
+    scoreKind: "other",
+    showsTermInLoanAt: true,
+    showsStampInCashFigure: false,
+    showsBuyerTaxSourceRow: false,
+  },
+  POL: {
+    startCity: "Warsaw",
+    rateRange: [2, 12],
+    priceStep: 5_000,
+    tidyStep: 500,
+    hintFallback: { small: 2_000, large: 100_000 },
+    priceErrorFallback: 900_000,
+    indianGrouping: false,
+    distanceUnit: "km",
+    taxMode: "points",
+    loanLimitKind: "payment_share",
+    buyingCostsMode: "pol_shares",
+    loanCapMode: "deposit_share",
+    amortization: "standard",
+    countedCostMode: "payment_plus_city_costs",
+    fixedRateForever: false,
+    hasStudentLoans: false,
+    // The bank must test the loan over at most 25 years (Polish Financial Supervision Authority, Recommendation S), whatever the contract says.
+    loanYearChoices: [15, 20, 25],
+    rentScaleMode: "unscaled",
+    rentBenchmarkKey: "yours",
+    priceSourceKind: "typical",
+    salariedPayExample: false,
+    fundKind: "fund",
+    fundIsPastReturn: true,
+    loanLabelKey: "other",
+    includesCityTaxAndInsurance: false,
+    ukAfterCostsWording: false,
+    usaMetroHouseholdWording: false,
+    rateSaidKey: "national",
+    rateFromKey: "other",
+    scoreKind: "other",
+    showsTermInLoanAt: true,
+    showsStampInCashFigure: false,
+    showsBuyerTaxSourceRow: false,
+  },
+  SWE: {
+    startCity: "Stockholm",
+    rateRange: [1, 8],
+    priceStep: 10_000,
+    tidyStep: 1_000,
+    hintFallback: { small: 5_000, large: 250_000 },
+    priceErrorFallback: 3_000_000,
+    indianGrouping: false,
+    distanceUnit: "km",
+    taxMode: "points",
+    loanLimitKind: "payment_share",
+    buyingCostsMode: "swe_flat",
+    loanCapMode: "deposit_share",
+    amortization: "swedish_linear",
+    countedCostMode: "payment_plus_city_costs",
+    fixedRateForever: false,
+    hasStudentLoans: false,
+    rentScaleMode: "unscaled",
+    rentBenchmarkKey: "yours",
+    priceSourceKind: "typical",
+    salariedPayExample: false,
+    priceCoversArea: true,
+    fundKind: "fund",
+    loanLabelKey: "other",
+    includesCityTaxAndInsurance: false,
+    ukAfterCostsWording: false,
+    usaMetroHouseholdWording: false,
+    rateSaidKey: "national",
+    rateFromKey: "other",
+    scoreKind: "other",
+    showsTermInLoanAt: false,
+    showsStampInCashFigure: false,
+    showsBuyerTaxSourceRow: false,
+  },
 };
 
 /**
@@ -258,8 +474,6 @@ const OWN_PROFILES: Record<string, Partial<HomeCountryProfile>> = {
   BRA: { rateRange: [5, 20], priceErrorFallback: 500_000 },
   CHN: { rateRange: [1, 8], priceErrorFallback: 2_000_000 },
   JPN: { rateRange: [0.2, 6], priceStep: 100_000, tidyStep: 10_000, hintFallback: { small: 50_000, large: 2_500_000 }, priceErrorFallback: 40_000_000 },
-  POL: { rateRange: [2, 12], priceErrorFallback: 600_000 },
-  SWE: { priceStep: 10_000, tidyStep: 1_000, hintFallback: { small: 5_000, large: 250_000 }, priceErrorFallback: 3_000_000 },
 };
 const ownProfile = (iso: string): HomeCountryProfile => ({ ...OWN_BASE, ...OWN_PROFILES[iso] });
 
@@ -312,7 +526,8 @@ const bandsOf = (c: Country, kind: string, region?: string) =>
 export function takeHomeRegion(c: Country, city?: City): string {
   if (!city) return "";
   const state = city.region.split("-")[0];
-  return [`${state}/${city.name}`, state].find((r) => c.take_home.some((l) => l.region === r)) ?? "";
+  const parent = state.split("/")[0];
+  return [`${state}/${city.name}`, state, parent].find((r) => c.take_home.some((l) => l.region === r)) ?? "";
 }
 
 /** Scotland has its own income tax bands; National Insurance is the same across the United Kingdom. */
@@ -360,9 +575,12 @@ export function takeHome(c: Country, month: number, at: { city?: City; plan?: Pl
 const START_SIZE: Record<keyof Lang["t"]["buy"]["home"], number> = {
   eur_per_sqm: 75,
   chf_per_sqm: 75,
+  pln_per_sqm: 75,
   inr_per_sqft_carpet: 600,
   usd_typical_home: 1,
   gbp_first_home: 1,
+  cad_median_home: 1,
+  sek_typical_home: 1,
   eur_first_home: 1,
   eur_average_home: 1,
   own_typed: 1,
@@ -377,7 +595,7 @@ export const wholeHome = (city: City) => sizeOf(city) === 1;
 export function cityStart(city: City) {
   const size = sizeOf(city);
   const step = city.unit === "inr_per_sqft_carpet" ? 10_000 : 1_000;
-  const rent = city.rent ? city.rent.value * (city.rent.unit === "eur_per_sqm" || city.rent.unit.startsWith("inr_per") ? size : 1) : null;
+  const rent = city.rent ? city.rent.value * (city.rent.unit.endsWith("_per_sqm") || city.rent.unit.endsWith("_per_sqft") ? size : 1) : null;
   return { price: hasPrice(city) ? round((city.value! * size) / step) * step : 0, rent };
 }
 
@@ -488,11 +706,28 @@ export function rateFor(c: Country, loan: number, price: number): number {
   return (c.rate.steps.find((s) => share <= s.loan_share + 1e-9) ?? c.rate.steps.at(-1) ?? c.rate).value;
 }
 
+/** Portugal's property transfer tax on a main home: by slices up to a price, then one rate on the whole price above it. */
+function portugalTransferTax(c: Country, price: number): number {
+  const flat = bandsOf(c, "stamp_duty_flat").filter((b) => b.over < price).at(-1);
+  return flat ? (price * flat.rate) / 100 : banded(bandsOf(c, "stamp_duty"), price);
+}
+
 /** Taxes and fees on top of the price. United Kingdom: as a first-time buyer. */
 export function buyingCosts(c: Country, region: string, price: number): number {
   const pct = (v: number) => (price * v) / 100;
   const { buyingCostsMode } = profileOf(c.iso3);
-  if (buyingCostsMode === "deu_shares") return pct(rule(c, "land_tax_share", region) + rule(c, "notary_registry_share") + rule(c, "agent_share"));
+  if (buyingCostsMode === "deu_shares" || buyingCostsMode === "esp_shares") {
+    return pct(rule(c, "land_tax_share", region) + rule(c, "notary_registry_share") + rule(c, "agent_share"));
+  }
+  if (buyingCostsMode === "prt_imt") return portugalTransferTax(c, price) + pct(rule(c, "stamp_duty_share")) + rule(c, "buying_fees");
+  if (buyingCostsMode === "can_ltt") return banded(bandsOf(c, "stamp_duty", region), price) + rule(c, "buying_fees");
+  if (buyingCostsMode === "aut_shares") {
+    // The lien fee is on the loan, not the price: counted on the largest loan the usual deposit allows, so never understated.
+    const lien = (largestLoan(c, price) * rule(c, "mortgage_lien_share")) / 100;
+    return pct(rule(c, "land_tax_share") + rule(c, "registry_share") + rule(c, "notary_share") + rule(c, "agent_share")) + lien;
+  }
+  if (buyingCostsMode === "pol_shares") return pct(rule(c, "land_tax_share") + rule(c, "notary_registry_share"));
+  if (buyingCostsMode === "swe_flat") return rule(c, "buying_fees");
   if (buyingCostsMode === "usa_closing") return pct(rule(c, "closing_cost_share"));
   if (buyingCostsMode === "own_share") {
     // A share of the price, plus a transfer tax where the country sets one. Dutch starters under 35 pay none up to a limit.
@@ -534,7 +769,7 @@ const swissYearlyRepayment = (c: Country, price: number, loan: number) =>
 export function monthlyPayment(c: Country, price: number, loan: number, percent: number): number {
   const rate = percent / 100;
   const { amortization } = profileOf(c.iso3);
-  if (amortization === "german_tilgung") return (loan * (rate + rule(c, "initial_repayment_share") / 100)) / 12;
+  if (amortization === "german_tilgung" || amortization === "swedish_linear") return (loan * (rate + rule(c, "initial_repayment_share") / 100)) / 12;
   if (amortization === "swiss_two_thirds") return (loan * rate + swissYearlyRepayment(c, price, loan)) / 12;
   const i = rate / 12;
   return (loan * i) / (1 - (1 + i) ** (-12 * rule(c, "loan_years")));
@@ -558,6 +793,7 @@ export const usualRunning = (c: Country, city: City, price: number) => Math.roun
 export function countedCost(c: Country, city: City, price: number, loan: number, percent: number): number {
   const { countedCostMode } = profileOf(c.iso3);
   if (countedCostMode === "loan_amount") return loan;
+  if (countedCostMode === "can_stress_test") return monthlyPayment(c, price, loan, Math.max(rule(c, "test_rate"), percent + rule(c, "test_rate_buffer")));
   if (countedCostMode !== "swiss_stress_test") return monthlyPayment(c, price, loan, percent) + taxAndInsurance(city, price);
   return ((loan * Math.max(rule(c, "test_rate"), percent)) / 100 + swissYearlyRepayment(c, price, loan) + (price * rule(c, "upkeep_share")) / 100) / 12;
 }
@@ -694,6 +930,8 @@ export function afterRise(c: Country, price: number, a: Assessment): { years: nu
   if (owed < 1) return null;
   let payment: number;
   if (profile.amortization === "swiss_two_thirds") payment = (owed * (a.rate + RISE)) / 1200 + (years < rule(c, "repay_down_years") ? swissYearlyRepayment(c, price, a.loan) / 12 : 0);
+  // Sweden: the same share of the first loan is still repaid each year; only the interest on what is owed goes up.
+  else if (profile.amortization === "swedish_linear") payment = (owed * (a.rate + RISE) + a.loan * rule(c, "initial_repayment_share")) / 1200;
   else {
     const i = (a.rate + RISE) / 1200;
     payment = (owed * i) / (1 - (1 + i) ** (years * 12 - own.months!));
@@ -814,10 +1052,14 @@ export function waiting(L: Lang, months: number): string {
 export function ownership(c: Country, price: number, loan: number, percent: number) {
   const pay = monthlyPayment(c, price, loan, percent);
   const i = percent / 1200;
-  const swiss = profileOf(c.iso3).amortization === "swiss_two_thirds";
-  const months = loan === 0 ? 0 : swiss ? null : Math.log(pay / (pay - loan * i)) / Math.log(1 + i);
+  const { amortization } = profileOf(c.iso3);
+  const swiss = amortization === "swiss_two_thirds";
+  // Sweden: a fixed share of the first loan is repaid each year (2% of it takes 50 years), not an equal monthly payment.
+  const linear = amortization === "swedish_linear" ? (loan * rule(c, "initial_repayment_share")) / 100 : 0;
+  const months = loan === 0 ? 0 : swiss ? null : linear ? (loan / linear) * 12 : Math.log(pay / (pay - loan * i)) / Math.log(1 + i);
   const owed = (year: number) => {
     if (swiss) return loan - swissYearlyRepayment(c, price, loan) * Math.min(year, rule(c, "repay_down_years"));
+    if (linear) return Math.max(0, loan - linear * year);
     const n = year * 12;
     return Math.max(0, loan * (1 + i) ** n - (pay * ((1 + i) ** n - 1)) / i);
   };

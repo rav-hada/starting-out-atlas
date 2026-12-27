@@ -510,6 +510,247 @@ Stamp duty and registration fees by state.\
 </details>
 
 <details>
+<summary><strong>Can I buy? in Spain, Portugal, Canada, Austria, Poland and Sweden</strong></summary>
+
+City prices and rents, tax and lending rules, and savings rates for the home calculator in these six countries.
+
+**Spain**
+
+**[Ministry of Housing and Urban Agenda, Spain: appraised home values](<https://cdn.transportes.gob.es/estadistica/BoletinOnline2/35103500.xls>)**\
+City home prices per square metre.\
+[Terms: reuse allowed with credit (Spanish public-sector reuse law)](https://datos.gob.es/es/aviso-legal)
+
+**[Ministry of Housing and Urban Agenda, Spain: rent reference index from tax returns](<https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP001_01.csv>)**\
+City rents.\
+[Terms: reuse allowed with credit (Spanish public-sector reuse law)](https://datos.gob.es/es/aviso-legal)
+
+**[Statistics Spain (INE), Annual Wage Structure Survey](<https://www.ine.es/jaxiT3/Tabla.htm?t=28201>)**\
+Pay of people aged 25 to 34, part-time and part-year work included. Elaboración propia con datos extraídos del sitio web del INE.\
+[Terms: CC BY 4.0](https://www.ine.es/dyngs/AYU/index.htm?cid=125)
+
+**[Statistics Spain (INE), mortgage statistics](<https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736170236&menu=ultiDatos&idp=1254735576757>)**\
+How long new home loans run. Elaboración propia con datos extraídos del sitio web del INE.\
+[Terms: CC BY 4.0](https://www.ine.es/dyngs/AYU/es/index.htm?cid=125)
+
+**[Spanish income tax and social security law, 2026](<https://www.boe.es/boe/dias/2026/03/31/pdfs/BOE-A-2026-7296.pdf>)**\
+Take-home pay.\
+[Terms: official legal text, free to reuse](https://www.boe.es/boe/dias/2026/03/31/pdfs/BOE-A-2026-7296.pdf)
+
+**[European Central Bank, household term deposit rates, Spain](<https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.ES.B.L22.A.R.A.2250.EUR.N>)**\
+What savings earn in a bank account.\
+[Terms: free with the source quoted, figures unchanged](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)
+
+**[Bank of Spain, mortgage guidance for bank customers](<https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/>)**\
+The share of take-home pay a loan payment may take.\
+[Terms: no open licence; a figure quoted with credit and a link](https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/)
+
+**[Royal Decree 716/2009](<https://www.boe.es/buscar/act.php?id=BOE-A-2009-7352>)**\
+The usual 80% loan-to-price limit.\
+[Terms: official legal text, free to reuse](https://www.boe.es/buscar/act.php?id=BOE-A-2009-7352)
+
+**[Law 5/2019 on home-loan contracts](<https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814>)**\
+Who pays which costs of a home loan.\
+[Terms: official legal text, free to reuse](https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814)
+
+**[Royal Decree 1426/1989, notary fees](<https://www.boe.es/buscar/act.php?id=BOE-A-1989-28111>)**\
+Notary fees.\
+[Terms: official legal text, free to reuse](https://www.boe.es/buscar/act.php?id=BOE-A-1989-28111)
+
+**[Royal Decree 1427/1989, land registry fees](<https://www.boe.es/buscar/act.php?id=BOE-A-1989-28112>)**\
+Land registry fees.\
+[Terms: official legal text, free to reuse](https://www.boe.es/buscar/act.php?id=BOE-A-1989-28112)
+
+**[Tax Agency of Catalonia, property transfer tax](<https://atc.gencat.cat/ca/tributs/itpajd/>)**\
+Tax on buying in Barcelona.\
+[Terms: no open licence; a figure quoted with credit and a link](https://atc.gencat.cat/ca/tributs/itpajd/)
+
+**[Valencian Tax Agency, property transfer tax](<https://atv.gva.es/va/>)**\
+Tax on buying in Valencia.\
+[Terms: no open licence; a figure quoted with credit and a link](https://atv.gva.es/va/)
+
+**[Regional Government of Andalusia, property transfer tax](<https://www.juntadeandalucia.es/organismos/economiahaciendayfondoseuropeos/areas/tributos-juego/tributos/paginas/impuestos-cedidos-transmisiones.html>)**\
+Tax on buying in Seville and Málaga.\
+[Terms: no open licence; a figure quoted with credit and a link](https://www.juntadeandalucia.es/organismos/economiahaciendayfondoseuropeos/areas/tributos-juego/tributos/paginas/impuestos-cedidos-transmisiones.html)
+
+**[Provincial Council of Biscay, property transfer tax](<https://www.bizkaia.eus/es/web/bizkaia/impuesto-sobre-transmisiones-patrimoniales-y-actos-juridicos-documentados>)**\
+Tax on buying in Bilbao.\
+[Terms: no open licence; a figure quoted with credit and a link](https://www.bizkaia.eus/es/web/bizkaia/impuesto-sobre-transmisiones-patrimoniales-y-actos-juridicos-documentados)
+
+**Portugal**
+
+**[Statistics Portugal (INE), median sale price per square metre](<https://www.ine.pt/xurl/indx/0012234/EN>)**\
+City home prices, the 12 months up to each quarter. Fonte: Instituto Nacional de Estatística, IP – Portugal.\
+[Terms: CC BY 4.0](https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_cont_inst&INST=3585857&xlang=en)
+
+**[Statistics Portugal (INE), median rent per square metre of new leases](<https://www.ine.pt/xurl/indx/0014696/EN>)**\
+City rents, the 12 months up to each quarter. Fonte: Instituto Nacional de Estatística, IP – Portugal.\
+[Terms: CC BY 4.0](https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_cont_inst&INST=3585857&xlang=en)
+
+**[Portuguese income tax and social security law, 2026](<https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs68.aspx>)**\
+Take-home pay.\
+[Terms: official legal text, free to reuse](https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs68.aspx)
+
+**[European Central Bank, household term deposit rates, Portugal](<https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.PT.B.L22.A.R.A.2250.EUR.N>)**\
+What savings earn in a bank account.\
+[Terms: free with the source quoted, figures unchanged](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)
+
+**[Bank of Portugal, Macroprudential Recommendation 1/2026](<https://www.bportugal.pt/sites/default/files/documents/2026-07/Recomendacao_Macroprudencial_n.1-2026.pdf>)**\
+Loan-to-price, payment-to-pay and loan-length limits.\
+[Terms: reused with attribution, no stated licence](https://www.bportugal.pt/sites/default/files/documents/2026-07/Recomendacao_Macroprudencial_n.1-2026.pdf)
+
+**[Tax and Customs Authority, Portugal: property transfer tax code](<https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimt/Pages/cimt17.aspx>)**\
+Tax on buying, by slices of the price.\
+[Terms: official legal text, free to reuse](https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimt/Pages/cimt17.aspx)
+
+**[Stamp Duty Code, Portugal](<https://dre.pt/web/guest/legislacao-consolidada/-/legislation/58157777>)**\
+Stamp duty on buying.\
+[Terms: official legal text, free to reuse](https://dre.pt/web/guest/legislacao-consolidada/-/legislation/58157777)
+
+**[Decree-Law 48-A/2024, relief for buyers aged 35 or under](<https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-a-2024>)**\
+Named in the notes; not used in the sums.\
+[Terms: official legal text, free to reuse](https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-a-2024)
+
+**[Institute of Registries and Notary, Portugal: one-stop deed service](<https://justica.gov.pt/Servicos/Casa-pronta>)**\
+Deed and registration fee.\
+[Terms: reused with attribution, no stated licence](https://justica.gov.pt/Servicos/Casa-pronta)
+
+**Canada**
+
+**[Statistics Canada, Census 2021: value of owned homes](<https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810025601>)**\
+City home prices: what owners said their home was worth. Source: Statistics Canada, table 98-10-0256-01. Reproduced and distributed on an "as is" basis with the permission of Statistics Canada.\
+[Terms: Statistics Canada Open Licence, commercial use allowed](https://www.statcan.gc.ca/en/reference/licence)
+
+**[Statistics Canada and Canada Mortgage and Housing Corporation, rental market survey](<https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410013301>)**\
+City rents of a two-bedroom flat. Source: Statistics Canada, table 34-10-0133-01. Reproduced and distributed on an "as is" basis with the permission of Statistics Canada.\
+[Terms: Statistics Canada Open Licence, commercial use allowed](https://www.statcan.gc.ca/en/reference/licence)
+
+**[Canada Revenue Agency, Revenu Québec and provincial tax law, 2026](<https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/>)**\
+Take-home pay.\
+[Terms: official legal text, free to reuse](https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/)
+
+**[Bank of Canada, one-year deposit rate](<https://www.bankofcanada.ca/valet/observations/V80691339/csv>)**\
+What savings earn in a bank account.\
+[Terms: reuse with credit](https://www.bankofcanada.ca/terms/)
+
+**[Institute of Financial Planning and FP Canada, projection assumption guidelines](<https://institutpf.org/en/projection-assumption-guidelines>)**\
+What a share fund may earn.\
+[Terms: no open licence; a figure quoted with credit and a link](https://institutpf.org/en/projection-assumption-guidelines)
+
+**[Office of the Superintendent of Financial Institutions, Guideline B-20](<https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/minimum-qualifying-rate-uninsured-mortgages>)**\
+The higher rate banks test a loan at.\
+[Terms: no open licence; a figure quoted with credit and a link](https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/minimum-qualifying-rate-uninsured-mortgages)
+
+**[Canada Mortgage and Housing Corporation, debt service limits](<https://www.cmhc-schl.gc.ca/consumers/home-buying/calculators/affordability-calculator>)**\
+The share of pay a home and other debts may take.\
+[Terms: no open licence; a figure quoted with credit and a link](https://www.cmhc-schl.gc.ca/consumers/home-buying/calculators/affordability-calculator)
+
+**[Department of Finance Canada, insured mortgage rules](<https://www.canada.ca/en/department-finance/news/2024/09/government-announces-boldest-mortgage-reforms-in-decades-to-unlock-homeownership-for-more-canadians.html>)**\
+Deposit rules on insured loans.\
+[Terms: no open licence; a figure quoted with credit and a link](https://www.canada.ca/en/department-finance/news/2024/09/government-announces-boldest-mortgage-reforms-in-decades-to-unlock-homeownership-for-more-canadians.html)
+
+**[Ontario Ministry of Finance, land transfer tax](<https://www.ontario.ca/document/land-transfer-tax>)**\
+Tax on buying in Ottawa and Toronto.\
+[Terms: no open licence; a figure quoted with credit and a link](https://www.ontario.ca/document/land-transfer-tax)
+
+**[City of Toronto, municipal land transfer tax](<https://www.toronto.ca/services-payments/property-taxes-utilities/municipal-land-transfer-tax-mltt/>)**\
+Toronto's own tax on buying.\
+[Terms: no open licence; a figure quoted with credit and a link](https://www.toronto.ca/services-payments/property-taxes-utilities/municipal-land-transfer-tax-mltt/)
+
+**[Government of British Columbia, property transfer tax](<https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax>)**\
+Tax on buying in Vancouver.\
+[Terms: no open licence; a figure quoted with credit and a link](https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax)
+
+**[City of Montreal, property transfer duties](<https://montreal.ca/articles/comment-sont-calcules-les-droits-sur-les-mutations-immobilieres-9279>)**\
+Tax on buying in Montreal.\
+[Terms: no open licence; a figure quoted with credit and a link](https://montreal.ca/articles/comment-sont-calcules-les-droits-sur-les-mutations-immobilieres-9279)
+
+**[Government of Alberta, Land Titles fees](<https://www.alberta.ca/land-titles-overview>)**\
+Registration fees in Calgary.\
+[Terms: no open licence; a figure quoted with credit and a link](https://www.alberta.ca/land-titles-overview)
+
+**Austria**
+
+**[Statistics Austria, average property prices from the land register](<https://www.statistik.at/statistiken/volkswirtschaft-und-oeffentliche-finanzen/preise-und-preisindizes/immobilien-durchschnittspreise>)**\
+City flat prices per square metre. Source: STATISTIK AUSTRIA.\
+[Terms: CC BY 4.0](https://www.statistik.at/ueber-uns/impressum/offene-daten-nutzungsbedingungen)
+
+**[Statistics Austria, Microcensus housing costs](<https://www.statistik.at/statistiken/bevoelkerung-und-soziales/wohnen/wohnkosten>)**\
+Vienna's rent per square metre. Source: STATISTIK AUSTRIA.\
+[Terms: CC BY 4.0](https://www.statistik.at/ueber-uns/impressum/offene-daten-nutzungsbedingungen)
+
+**[Austrian income tax and social insurance law, 2026](<https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570>)**\
+Take-home pay.\
+[Terms: official legal text, free to reuse](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570)
+
+**[European Central Bank, household term deposit rates, Austria](<https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.AT.B.L22.A.R.A.2250.EUR.N>)**\
+What savings earn in a bank account.\
+[Terms: free with the source quoted, figures unchanged](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)
+
+**[Austrian Financial Market Authority, Circular 02/2025](<https://www.fma.gv.at/en/>)**\
+Loan-to-price, payment-to-pay and loan-length guidance.\
+[Terms: reused with attribution, no stated licence](https://www.fma.gv.at/en/)
+
+**[Austrian property transfer tax and court fees laws](<https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004531>)**\
+Tax and registration fees on buying.\
+[Terms: official legal text, free to reuse](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004531)
+
+**Poland**
+
+**[National Bank of Poland, residential property price database](<https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx>)**\
+City flat prices per square metre.\
+[Terms: reused with attribution, no stated licence](https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx)
+
+**[Polish income tax and social insurance law, 2026](<https://www.podatki.gov.pl/pit/>)**\
+Take-home pay.\
+[Terms: official legal text, free to reuse](https://www.podatki.gov.pl/pit/)
+
+**[European Central Bank, household term deposit rates, Poland](<https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.PL.B.L22.F.R.A.2250.PLN.N>)**\
+What savings earn in a bank account.\
+[Terms: free with the source quoted, figures unchanged](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)
+
+**[Polish Financial Supervision Authority, Recommendation S](<https://www.knf.gov.pl/>)**\
+Deposit, payment-to-pay and loan-length rules.\
+[Terms: reused with attribution, no stated licence](https://www.knf.gov.pl/)
+
+**[Ministry of Finance, Poland: civil law transactions tax](<https://www.podatki.gov.pl/pcc-sd/abc-pcc/zwolnienia-pcc/>)**\
+Tax on buying a resale flat.\
+[Terms: official legal text, free to reuse](https://www.podatki.gov.pl/pcc-sd/abc-pcc/zwolnienia-pcc/)
+
+**Sweden**
+
+**[Statistics Sweden, sale prices of tenant-owned flats](<https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BO__BO0501__BO0501C/FastprisBRFRegionAr/>)**\
+City flat prices. Source: Statistics Sweden.\
+[Terms: CC0, free to reuse](https://www.scb.se/en/About-us/about-the-website-and-terms-of-use/open-data-api/)
+
+**[Swedish Income Tax Act, 2026](<https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/>)**\
+Take-home pay.\
+[Terms: official legal text, free to reuse](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/)
+
+**[European Central Bank, household term deposit rates, Sweden](<https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.SE.B.L22.F.R.A.2250.SEK.N>)**\
+What savings earn in a bank account.\
+[Terms: free with the source quoted, figures unchanged](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)
+
+**[Insurance Sweden and the Swedish Pensions Agency, standard for pension forecasts](<https://www.svenskforsakring.se/globalassets/rekommendationer/rekommendationer-om-standardiserade-ord-och-berakningar/rekommendation-om-anvandning-av-standard-for-pensionsprognoser_.pdf/>)**\
+What a share fund may earn.\
+[Terms: no open licence; a figure quoted with credit and a link](https://www.svenskforsakring.se/globalassets/rekommendationer/rekommendationer-om-standardiserade-ord-och-berakningar/rekommendation-om-anvandning-av-standard-for-pensionsprognoser_.pdf/)
+
+**[Act 2026:226 on limiting home loans](<https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2026226-om-begransning-av-bostadskrediter_sfs-2026-226/>)**\
+Loan-to-price and repayment rules.\
+[Terms: official legal text, free to reuse](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2026226-om-begransning-av-bostadskrediter_sfs-2026-226/)
+
+**[Swedish mapping, cadastral and land registration authority (Lantmäteriet), stamp duty](<https://www.lantmateriet.se/sv/fastighet-och-mark/kopa-aga-salja-eller-ge-bort/Stampelskatt-och-avgifter/>)**\
+Named in the notes: tenant-owned flats pay none.\
+[Terms: no open licence; a figure quoted with credit and a link](https://www.lantmateriet.se/sv/fastighet-och-mark/kopa-aga-salja-eller-ge-bort/Stampelskatt-och-avgifter/)
+
+**Across these countries**
+
+**[European Securities and Markets Authority, costs and performance of retail investment products, 2025](<https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf>)**\
+A past 10-year return of equity funds, after costs (Spain, Portugal, Austria, Poland).\
+[Terms: no open licence; a figure quoted with credit and a link](https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf)
+
+</details>
+
+<details>
 <summary><strong>Places</strong></summary>
 
 **[GeoNames](<https://www.geonames.org/>)**\

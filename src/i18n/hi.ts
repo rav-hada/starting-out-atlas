@@ -348,6 +348,12 @@ export const hi: Dictionary = {
     uk_national_insurance: "GOV.UK", uk_stamp_duty: "GOV.UK", wales_ltt: "वेल्स की सरकार", scotland_lbtt: "स्कॉटलैंड की सरकार", ons_pipr: "ब्रिटेन का सांख्यिकी कार्यालय", india_income_tax: "भारत का आयकर विभाग",
     census_acs_homes: "अमेरिका का जनगणना ब्यूरो", mhlw_openings: "जापान का श्रम मंत्रालय", estat_bsws: "जापान का श्रम मंत्रालय", census_hvs: "अमेरिका का जनगणना ब्यूरो", deutschlandatlas_rents: "Deutschlandatlas", nrw_boards: "नॉर्थ राइन-वेस्टफ़ेलिया के संपत्ति मूल्यांकन बोर्ड", hamburg_board: "हैम्बर्ग का संपत्ति मूल्यांकन बोर्ड", brandenburg_board: "ब्रांडेनबर्ग के संपत्ति मूल्यांकन बोर्ड", luebeck_board: "ल्यूबेक का संपत्ति मूल्यांकन बोर्ड", mospi_plfs_cities: "भारत का सांख्यिकी मंत्रालय",
     bls_cps_earnings: "अमेरिका का श्रम सांख्यिकी ब्यूरो", ons_ashe6: "ब्रिटेन का सांख्यिकी कार्यालय", ons_ashe8: "ब्रिटेन का सांख्यिकी कार्यालय", ba_entgelt: "जर्मनी की रोज़गार एजेंसी", bfs_lse: "स्विट्ज़रलैंड का सांख्यिकी कार्यालय", cbs_income: "नीदरलैंड का सांख्यिकी कार्यालय", scb_salary: "स्वीडन का सांख्यिकी कार्यालय", ine_eaes: "स्पेन का सांख्यिकी कार्यालय", fhfa_nmdb: "अमेरिका की आवास वित्त एजेंसी", bcb_sgs: "ब्राज़ील का केंद्रीय बैंक", pboc_mpr: "पीपुल्स बैंक ऑफ़ चाइना", de_tax_law_2026: "जर्मनी का टैक्स कानून", us_tax_2026: "अमेरिका के टैक्स विभाग", estv_tax_calculator: "स्विट्ज़रलैंड का संघीय टैक्स विभाग", scottish_income_tax: "GOV.UK", uk_student_loans: "GOV.UK", ecb_deposit_rates: "यूरोपीय सेंट्रल बैंक", boe_deposit_rates: "बैंक ऑफ़ इंग्लैंड", snb_deposit_rates: "स्विस नेशनल बैंक", rbi_deposit_rates: "भारतीय रिज़र्व बैंक", fdic_national_rates: "अमेरिका की जमा बीमा संस्था", bmf_fund_example: "जर्मनी का वित्त मंत्रालय", fca_projection_rate: "ब्रिटेन की वित्तीय नियामक संस्था", philadelphia_fed_spf: "फ़िलाडेल्फ़िया का फ़ेडरल रिज़र्व बैंक", estv_return_estimate: "स्विट्ज़रलैंड का संघीय टैक्स विभाग", epfo_interest_rate: "भारत सरकार", india_stamp_duty: "भारत के राज्यों के रजिस्ट्री दफ़्तर", statat_vpi: "ऑस्ट्रिया का सांख्यिकी कार्यालय", gus_cpi: "पोलैंड का सांख्यिकी कार्यालय", mospi_plfs: "भारत का सांख्यिकी मंत्रालय",
+    mivau_valor_tasado: "स्पेन का आवास मंत्रालय", mivau_serpavi: "स्पेन का आवास मंत्रालय", es_tax_law_2026: "स्पेन का टैक्स कानून", ecb_deposit_rates_es: "यूरोपीय सेंट्रल बैंक", esma_costs_perf_2025: "यूरोप की शेयर बाज़ार नियामक संस्था",
+    ine_prt_sales: "पुर्तगाल का सांख्यिकी कार्यालय", ine_prt_rents: "पुर्तगाल का सांख्यिकी कार्यालय", pt_tax_law_2026: "पुर्तगाल का टैक्स कानून", pt_cimt_2026: "पुर्तगाल का टैक्स कानून", on_ltt: "ओंटारियो का वित्त मंत्रालय", toronto_mltt: "टोरंटो नगर निगम", bc_ptt: "ब्रिटिश कोलंबिया सरकार", montreal_mutation: "मॉन्ट्रियल नगर निगम", ab_land_titles: "अल्बर्टा सरकार", ecb_deposit_rates_prt: "यूरोपीय सेंट्रल बैंक",
+    statcan_census_homes: "कनाडा का सांख्यिकी कार्यालय", statcan_cmhc_rents: "कनाडा का सांख्यिकी कार्यालय और कनाडा की आवास एजेंसी", ca_tax_law_2026: "कनाडा का टैक्स कानून", boc_deposit_rates: "बैंक ऑफ़ कनाडा", ifp_fpcanada_pag: "कनाडा के वित्तीय योजना संस्थान",
+    statistik_at_prices: "ऑस्ट्रिया का सांख्यिकी कार्यालय", statistik_at_rents: "ऑस्ट्रिया का सांख्यिकी कार्यालय", at_tax_law_2026: "ऑस्ट्रिया का टैक्स कानून", ecb_deposit_rates_aut: "यूरोपीय सेंट्रल बैंक",
+    nbp_barn: "पोलैंड का राष्ट्रीय बैंक", pl_tax_law_2026: "पोलैंड का टैक्स कानून", ecb_deposit_rates_pol: "यूरोपीय सेंट्रल बैंक",
+    scb_brf_prices: "स्वीडन का सांख्यिकी कार्यालय", se_tax_law_2026: "स्वीडन का टैक्स कानून", ecb_deposit_rates_swe: "यूरोपीय सेंट्रल बैंक", svensk_forsakring_prognos: "स्वीडन की बीमा और पेंशन संस्थाएँ",
   },
   countries: {
     USA: { name: "अमेरिका", subject: "अमेरिका", object: "अमेरिका", in: "अमेरिका में" },
@@ -379,6 +385,12 @@ export const hi: Dictionary = {
     "New York": "न्यूयॉर्क", "Los Angeles": "लॉस एंजिलिस", Chicago: "शिकागो", Dallas: "डलास", Houston: "ह्यूस्टन", Washington: "वॉशिंगटन", Philadelphia: "फ़िलाडेल्फ़िया", Miami: "मियामी", Atlanta: "अटलांटा", Boston: "बॉस्टन", Phoenix: "फ़ीनिक्स", "San Francisco": "सैन फ़्रांसिस्को", Riverside: "रिवरसाइड", Detroit: "डेट्रॉइट", Seattle: "सिएटल", Minneapolis: "मिनियापोलिस", "San Diego": "सैन डिएगो", Tampa: "टैम्पा", Denver: "डेनवर", Baltimore: "बाल्टीमोर",
     Basel: "बासेल", Bern: "बर्न", Geneva: "जिनेवा", Lucerne: "लूसर्न", Zurich: "ज़्यूरिख",
     Ahmedabad: "अहमदाबाद", Bengaluru: "बेंगलुरु", Bhiwadi: "भिवाड़ी", Bhopal: "भोपाल", Bhubaneswar: "भुवनेश्वर", "Bidhan Nagar": "बिधाननगर", Chakan: "चाकण", Chandigarh: "चंडीगढ़", Chennai: "चेन्नई", Coimbatore: "कोयंबटूर", Dehradun: "देहरादून", Delhi: "दिल्ली", Faridabad: "फ़रीदाबाद", Gandhinagar: "गांधीनगर", Ghaziabad: "गाज़ियाबाद", "Greater Noida": "ग्रेटर नोएडा", Gurugram: "गुरुग्राम", Guwahati: "गुवाहाटी", Howrah: "हावड़ा", Hyderabad: "हैदराबाद", Indore: "इंदौर", Jaipur: "जयपुर", "Kalyan Dombivali": "कल्याण-डोंबिवली", Kanpur: "कानपुर", Kochi: "कोच्चि", Kolkata: "कोलकाता", Lucknow: "लखनऊ", Ludhiana: "लुधियाना", Meerut: "मेरठ", "Mira Bhayander": "मीरा-भायंदर", Mumbai: "मुंबई", Nagpur: "नागपुर", Nashik: "नासिक", "Navi Mumbai": "नवी मुंबई", "New Town Kolkata": "न्यू टाउन कोलकाता", Noida: "नोएडा", Panvel: "पनवेल", Patna: "पटना", "Pimpri Chinchwad": "पिंपरी-चिंचवड़", Pune: "पुणे", Raipur: "रायपुर", Rajkot: "राजकोट", Ranchi: "रांची", Surat: "सूरत", Thane: "ठाणे", Thiruvananthapuram: "तिरुवनंतपुरम", Vadodara: "वडोदरा", "Vasai Virar": "वसई-विरार", Vijayawada: "विजयवाड़ा", Visakhapatnam: "विशाखापत्तनम",
+    Madrid: "मैड्रिड", Barcelona: "बार्सिलोना", Valencia: "वेलेंसिया", Seville: "सेविल", Málaga: "मालागा", Bilbao: "बिलबाओ",
+    Lisbon: "लिस्बन", Porto: "पोर्टो", Braga: "ब्रागा", Coimbra: "कोयंब्रा", Faro: "फ़ारो",
+    Toronto: "टोरंटो", Vancouver: "वैंकूवर", Montreal: "मॉन्ट्रियल", Calgary: "कैलगरी", Ottawa: "ओटावा",
+    Vienna: "वियना", Graz: "ग्राज़", Linz: "लिंज़",
+    Warsaw: "वारसॉ", Kraków: "क्राको", Wrocław: "व्रोत्सवाव",
+    Stockholm: "स्टॉकहोम", Gothenburg: "गॉथनबर्ग", Malmö: "माल्मो", Uppsala: "उप्साला",
   },
   money: {
     USD: (_, text) => `${text} डॉलर`,
@@ -678,8 +690,10 @@ export const hi: Dictionary = {
 
   buy: {
     heading: "क्या आप यह घर खरीद सकते हैं?",
-    home: { eur_per_sqm: "75 m² का फ़्लैट", chf_per_sqm: "75 m² का फ़्लैट", inr_per_sqft_carpet: "600 वर्ग फ़ुट का फ़्लैट", usd_typical_home: "आम घर", gbp_first_home: "पहली खरीद का आम घर", eur_first_home: "आम पहला घर", eur_average_home: "औसत घर", own_typed: "घर" },
+    home: { eur_per_sqm: "75 m² का फ़्लैट", chf_per_sqm: "75 m² का फ़्लैट", inr_per_sqft_carpet: "600 वर्ग फ़ुट का फ़्लैट", usd_typical_home: "आम घर", gbp_first_home: "पहली खरीद का आम घर", eur_first_home: "आम पहला घर", eur_average_home: "औसत घर", own_typed: "घर", pln_per_sqm: "75 m² का फ़्लैट", cad_median_home: "आम घर", sek_typical_home: "आम फ़्लैट" },
     costsAbout: (home, city, price, period) => `${city} में ${oblique(home)} की कीमत लगभग ${price} है (${period})।`,
+    aroundAbout: (home, city, price, period) => `${city} और आसपास ${oblique(home)} की कीमत लगभग ${price} है (${period})।`,
+    appraisedSay: (home, city, price, period) => `मूल्यांकनकर्ताओं ने ${city} में ${oblique(home)} की कीमत लगभग ${price} आँकी (${period})।`,
     ownersSay: (city, price, period) => `${city} के आसपास के घर के मालिक एक आम घर की कीमत लगभग ${price} मानते हैं (${period})।`,
     lendersSay: (home, city, price, period) => `लोन देने वालों ने ${city} में ${oblique(home)} (दीवारों के अंदर का माप) की कीमत लगभग ${price} आँकी (${period})।`,
     homeOf: (price, city, size) => `${city} में ${price} का घर${size ? `, लगभग ${size}` : ""}।`,
@@ -689,6 +703,8 @@ export const hi: Dictionary = {
     greyPay: (whose) => `हल्के रंग में लिखा वेतन एक उदाहरण है: ${whose}।`,
     whoseCity: (p) => `${p.city} ${p.usa ? "के आसपास" : "में"} पूरे समय की नौकरी का वेतन, सभी उम्र (${p.year})`,
     whoseNation: (p) => `${p.where} पूरे समय की नौकरी का वेतन, ${p.from ? `उम्र ${p.from}–${p.to} साल` : `${p.to} साल तक की उम्र`} (${p.year})`,
+    whoseNationAnyHours: (p) => `${p.where} औसत वेतन, उम्र ${p.from}–${p.to} साल, पार्ट-टाइम और साल के कुछ महीनों का काम भी गिना गया (${p.year})`,
+    whoseNationAll: (p) => `${p.where} पूरे समय की नौकरी का औसत वेतन, सभी उम्र (${p.year})`,
     whoseIndia: (year) => `बड़े शहरों में नौकरीपेशा लोगों का औसत वेतन, सभी उम्र (${year})`,
     whoseAll: (p) => `${p.where} पूरे समय की नौकरी का औसत वेतन, सभी उम्र (${p.year})`,
     payStart: "उदाहरण का वेतन",
@@ -750,6 +766,7 @@ export const hi: Dictionary = {
     noLoan: "लोन नहीं चाहिए",
     savingsCover: "आपकी बचत काफ़ी है",
     swissTest: (counted, limit) => `बैंक ऊँची ब्याज दर पर जाँचता है: ${counted} महीना; सीमा आम तौर पर ${limit} है`,
+    canTest: (counted, limit) => `बैंक ऊँची ब्याज दर पर जाँचता है: ${counted} महीना; सीमा आम तौर पर ${limit} है`,
     stopAt: (limit) => `बैंक आम तौर पर ${limit} पर रुक जाते हैं`,
     cashNeeded: "जेब से कितना चाहिए",
     cashStill: "अभी और कितना चाहिए",
@@ -799,10 +816,15 @@ export const hi: Dictionary = {
         three_rooms: "3 कमरों का किराया",
         renters_pay: "शहर में किराये पर रहने वाले परिवार जो देते हैं, आवास सहायता के बाद बीच का आंकड़ा",
         new_tenancies: "नए किरायानामों का औसत किराया",
+        all_leases: `टैक्स रिटर्न पर पुराने और नए किराये के करारों का बीच का किराया (${p.period})`,
+        new_leases: `नए किराये के करारों का प्रति m² बीच का किराया (${p.period})`,
+        two_bed_cma: `शहरी इलाके में दो बेडरूम वाले अपार्टमेंट का औसत किराया (${p.period})`,
+        net_stock: `सरकारी और सहकारी आवास सहित सभी किराये के घरों का औसत शुद्ध किराया (${p.period})`,
       }[p.against];
       return `${p.city} में महीने का खर्च, ${p.currency} में। एक तरफ़ ${costs}, दूसरी तरफ़ ${against}${p.scaled ? "। किराया आपकी कीमत के हिसाब से घटाया-बढ़ाया गया है" : ""}।`;
     },
     noRent: (city) => `${city} के किराये का कोई सरकारी आँकड़ा हमें नहीं मिला।`,
+    noRentWhy: { SWE: "स्वीडन का सांख्यिकी कार्यालय किराया सिर्फ़ प्रति वर्ग मीटर बताता है, और उसके फ़्लैट के दामों में फ़्लैट का आकार नहीं होता, इसलिए जो किराया आप देंगे, वह लिखें।" },
     buyRow: "खरीद",
     rentRow: "किराया",
     buyKey: (loan) => (loan ? "खरीदने पर: लोन और घर का खर्च" : "खरीदने पर: घर का खर्च"),
@@ -825,6 +847,12 @@ export const hi: Dictionary = {
       USA: { fund: "अमेरिकी शेयरों पर 10 साल के लिए जानकारों का अनुमान", account: "12 महीने की FD का औसत" },
       CHE: { fund: "टैक्स दफ़्तर का फ़ंड यूनिट के लिए अनुमान", account: "दो साल की FD का औसत" },
       IND: { fund: "कर्मचारी प्रोविडेंट फ़ंड (EPF) की दर: पैसा ज़्यादातर बॉन्ड में लगता है, शेयरों में नहीं", account: "नई फ़िक्स्ड डिपॉज़िट (FD) का औसत" },
+      ESP: { fund: "खर्च काटकर यूरोपीय शेयर फ़ंड का 10 साल का औसत", account: "नई फ़िक्स्ड डिपॉज़िट (FD) का औसत" },
+      PRT: { fund: "खर्च काटकर यूरोपीय शेयर फ़ंड का 10 साल का औसत", account: "नई फ़िक्स्ड डिपॉज़िट (FD) का औसत" },
+      CAN: { fund: "कनाडाई वित्तीय योजनाकारों का शेयरों के लिए लंबा अनुमान", account: "एक साल की गारंटीड जमा का औसत" },
+      AUT: { fund: "खर्च काटकर यूरोपीय शेयर फ़ंड का 10 साल का औसत", account: "नई फ़िक्स्ड डिपॉज़िट (FD) का औसत" },
+      POL: { fund: "खर्च काटकर यूरोपीय शेयर फ़ंड का 10 साल का औसत", account: "1 साल तक की नई फ़िक्स्ड डिपॉज़िट (FD) का औसत" },
+      SWE: { fund: "दुनिया भर के शेयरों के लिए स्वीडन का पेंशन अनुमान मानक", account: "1 साल तक की नई फ़िक्स्ड डिपॉज़िट (FD) का औसत" },
     },
     wins: (p) => {
       const start = p.counting ? "खरीद की फ़ीस और बचत से होने वाली कमाई जोड़कर: अगर" : "अगर";
@@ -866,7 +894,7 @@ export const hi: Dictionary = {
       `आपकी कीमत, और वैसा ही घर दूसरी जगह कितने का होगा। यह हर शहर की आम कीमत के हिसाब से निकाला गया है${p.dated ? " (साल साथ में लिखा है)" : ""}, ${p.currency} में। दूरी ${p.city} से सीधी रेखा में है।`,
     nearTypical: (p) => {
       const home = oblique(p.home);
-      const what = p.by === "owners" ? "घर के मालिकों के हिसाब से आम घर की कीमत (शहर और उसके उपनगर)" : p.by === "lenders" ? `लोन देने वालों की आँकी हुई ${home} की कीमत` : `${home} की ${p.whole ? "" : "आम "}कीमत`;
+      const what = p.by === "owners" ? "घर के मालिकों के हिसाब से आम घर की कीमत (शहर और उसके उपनगर)" : p.by === "lenders" ? `लोन देने वालों की आँकी हुई ${home} की कीमत` : p.by === "appraised" ? `${home} का मूल्यांकन किया गया मूल्य` : `${home} की ${p.whole ? "" : "आम "}कीमत`;
       return `${what}, ${p.currency} में${p.dated ? ", साल साथ में लिखा है" : ""}। दूरी ${p.city} से सीधी रेखा में है।`;
     },
     footNote: "बैंक की सीमा, हाथ में आने वाला वेतन और रखरखाव अनुमान हैं, लोन का वादा नहीं",
@@ -880,6 +908,12 @@ export const hi: Dictionary = {
       USA: (city) => `30 साल के लोन की किस्त, साथ में ${city} का प्रॉपर्टी टैक्स और बीमा। बैंक रखरखाव नहीं गिनता।`,
       CHE: (_, rate) => `स्विस बैंक आज की दर से जाँच नहीं करते। वे ${rate} ब्याज (या आपकी दर ज़्यादा हो तो वह), रखरखाव और लोन का कुछ हिस्सा चुकाना जोड़ते हैं।`,
       IND: () => "लोन की किस्त।",
+      ESP: () => "केंद्रीय बैंक की सावधानी वाली सलाह के अनुसार, हाथ में आने वाले वेतन के सामने लोन की किस्त।",
+      PRT: () => "केंद्रीय बैंक की 2026 की सीमा के अनुसार, हाथ में आने वाले वेतन के सामने लोन की किस्त।",
+      CAN: (_, rate, n) => `कनाडाई बैंक आपकी दर से ${n.points} प्रतिशत अंक ऊपर, या कम से कम ${rate} पर किस्त की जाँच करते हैं।`,
+      AUT: () => "नियामक के 2025 के मानक के अनुसार, हाथ में आने वाले वेतन के सामने लोन की किस्त।",
+      POL: (_, __, n) => `नियामक की सलाह के अनुसार, अधिकतम ${n.years} साल पर परखी गई हाथ में आने वाले वेतन के सामने लोन की किस्त।`,
+      SWE: (_, __, n) => `ब्याज और हर साल लोन का ${n.repay} मूलधन वापस चुकाना, बड़े लोन के लिए क़ानूनी न्यूनतम।`,
       IRL: () => "आयरलैंड के बैंक लोन की रकम को टैक्स से पहले की सालाना कमाई से मिलाते हैं: पहली बार खरीदने वाले आम तौर पर उसकी 4 गुना तक रकम उधार ले सकते हैं।",
       own: () => "लोन की किस्त, हर महीने बराबर किस्तों में चुकाई गई।",
     },
@@ -911,7 +945,7 @@ export const hi: Dictionary = {
     liveTitle: "गुज़ारे के लिए क्या बचता है",
     liveBands: (period) => `जो ${period} के टैक्स स्लैब से निकाला गया है`,
     liveOecd: (period) => `जिसका अनुमान ${period} के टैक्स नियमों से लगाया गया है`,
-    liveBut: { IND: ", PF की कटौती से पहले", CHE: ", नौकरी वाली पेंशन की कटौती से पहले", GBR: ", पेंशन की कटौती से पहले। स्कॉटलैंड के शहरों में वहाँ का इनकम टैक्स लगा है", USA: ", स्वास्थ्य बीमा से पहले। शहर वाले राज्य और शहर के इनकम टैक्स शामिल हैं", DEU: "" },
+    liveBut: { IND: ", PF की कटौती से पहले", CHE: ", नौकरी वाली पेंशन की कटौती से पहले", GBR: ", पेंशन की कटौती से पहले। स्कॉटलैंड के शहरों में वहाँ का इनकम टैक्स लगा है", USA: ", स्वास्थ्य बीमा से पहले। शहर वाले राज्य और शहर के इनकम टैक्स शामिल हैं", DEU: "", ESP: "। क्षेत्रीय टैक्स दरें लागू हैं; बिलबाओ में बिज़काया का टैक्स स्लैब लिया गया है", PRT: "। सामान्य वयस्क दर लागू है; युवाओं की छूट और रसीद क्रेडिट बाहर हैं", CAN: "। संघीय व प्रांतीय टैक्स और सामाजिक कटौतियाँ शामिल हैं", AUT: "। वियना का आवास योगदान शामिल है", POL: "। सामान्य वयस्क दर (26 साल से ऊपर); 26 से कम उम्र वालों की टैक्स छूट बाहर है", SWE: "। औसत नगरपालिका और क्षेत्रीय टैक्स दर लागू है" },
     liveOn: (how, but) => `खाना, हीटिंग, आना-जाना और बाकी सब इसी में से। हाथ में आने वाला वेतन बिना बच्चों वाले अकेले व्यक्ति का है, ${how}${but}।`,
     secondTaxed: "दूसरे वेतन पर टैक्स अलग से लगता है।",
     costIs: (usa) => `घर के खर्च में ${usa ? "प्रॉपर्टी टैक्स, बीमा और रखरखाव" : "सिर्फ़ रखरखाव (साल में कीमत का 1%)"} गिना है। आप खुद रकम न लिखें, तो यह अनुमान है।`,
@@ -972,6 +1006,10 @@ export const hi: Dictionary = {
       GBR: "शहर का किराया: दो बेडरूम वाले घर का औसत किराया। आम तौर पर पहला घर इससे बड़ा होता है।",
       USA: "शहर का किराया: तीन बेडरूम वाले घर का बीच का किराया (बिल समेत), जो किरायेदार अभी देते हैं।",
       CHE: "शहर का किराया: हाल में आए किरायेदारों का आम किराया।",
+      ESP: "शहर का किराया: टैक्स रिटर्न पर घोषित पुराने और नए फ़्लैट करारों का बीच का किराया (सिर्फ़ नए करार नहीं, सभी एक साथ)।",
+      PRT: "शहर का किराया: पिछले 12 महीनों के नए किराये के करारों का प्रति m² बीच का किराया।",
+      CAN: "शहर का किराया: शहरी इलाके में दो बेडरूम वाले अपार्टमेंट का औसत किराया (ओटावा में गैटिन्यू शामिल है)।",
+      AUT: "शहर का किराया: वियना के सभी किराये के घरों का प्रति m² औसत शुद्ध किराया, सरकारी और सहकारी आवास सहित (खर्च छोड़कर)। ग्राज़ और लिंज़ के अलग सरकारी किराये उपलब्ध नहीं हैं। आज खुले बाज़ार में किराये पर लेने वाले आमतौर पर ज़्यादा देते हैं।",
     },
     sourcesTitle: "हर आँकड़ा, उसका स्रोत और तारीख",
     row: {
@@ -980,6 +1018,7 @@ export const hi: Dictionary = {
       rate: "लोन की ब्याज दर",
       lendersValue: (city) => `${city} में लोन देने वालों की आँकी कीमत, दीवारों के अंदर के माप पर`,
       ownersValue: (city) => `${city} और आसपास घर की कीमत, मालिकों के अनुमान से`,
+      appraisedValue: (city) => `${city} में घर का मूल्यांकन किया गया मूल्य`,
       pay: (who) => `आम वेतन: ${who}`,
       cityPay: (city) => `${city} में पूरे समय की नौकरी का बीच का वेतन, सभी उम्र`,
       studentLoan: (plan) => `${plan} स्टूडेंट लोन की वापसी`,
@@ -1005,6 +1044,7 @@ export const hi: Dictionary = {
       none: "कुछ नहीं",
       times: (n) => `${n} गुना`,
     },
+    rulesFor: { PRT: { buying_fees: "रजिस्ट्री और ज़मीन के रिकॉर्ड में दर्ज करने की फ़ीस" }, SWE: { buying_fees: "हाउसिंग सोसाइटी की ट्रांसफ़र और गिरवी फ़ीस" }, CAN: { buying_fees: "वकील, टाइटल बीमा और सौदा पूरा करने का खर्च" } },
     rules: {
       buying_cost_share: "खरीदते समय टैक्स और फ़ीस, कीमत का हिस्सा", starter_price_limit: "35 साल से कम उम्र के खरीदार पहले घर पर इस कीमत तक ट्रांसफ़र टैक्स नहीं देते",
       max_payment_share_net: "हाथ में आने वाले वेतन से लोन पर अधिकतम खर्च", max_payment_share_gross: "टैक्स से पहले के वेतन से घर पर अधिकतम खर्च",
@@ -1014,6 +1054,10 @@ export const hi: Dictionary = {
       agent_share: "एजेंट, कीमत का हिस्सा", closing_cost_share: "खरीदते समय की फ़ीस, कीमत का हिस्सा", stamp_duty_registration_share: "स्टांप ड्यूटी और रजिस्ट्रेशन, कीमत का हिस्सा",
       max_loan_share_upto_30l: "₹30 लाख तक का सबसे बड़ा लोन, कीमत का हिस्सा", max_loan_share_30l_75l: "₹30 से 75 लाख का सबसे बड़ा लोन, कीमत का हिस्सा", max_loan_share_over_75l: "₹75 लाख से ऊपर का सबसे बड़ा लोन, कीमत का हिस्सा",
       price_rent_growth: "कीमत और किराये में सालाना बढ़त", savings_return: "बचत पर सालाना कमाई", selling_cost_share: "बेचने का खर्च, कीमत का हिस्सा",
+      stamp_duty_share: "खरीद पर स्टांप ड्यूटी, कीमत का हिस्सा", registry_share: "ज़मीन रजिस्ट्री फ़ीस, कीमत का हिस्सा",
+      mortgage_lien_share: "लोन बंधक दर्ज करने की फ़ीस, लोन का हिस्सा", notary_share: "नोटरी और करार फ़ीस, कीमत का हिस्सा",
+     
+      max_loan_years_upto_35: "लोन की अधिकतम अवधि (35 साल या कम)", max_loan_years_over_35: "लोन की अधिकतम अवधि (35 साल से ज़्यादा)",
     },
     undated: "सरकारी पेज पर तारीख नहीं",
     dateNote: "बैंक के नियम के साथ लिखी तारीख वह है जब हमने उसे आखिरी बार जाँचा था। हर नियम के शब्द और स्रोत इस पेज के नीचे “बैंक के नियम और खरीद के खर्च” में हैं।",
@@ -1107,7 +1151,7 @@ export const hiPages: PagesDictionary = {
     same: { label: "लगभग उतना ही", text: "किराये और घर के चार्ट पर: बदलाव करीब 1% या उससे कम। वहाँ की छोटी पट्टियाँ दिखाती हैं कि बदलाव किस तरफ़ हुआ।" },
     canIBuy: (pending) => ({
       label: "घर खरीद पाएँगे?",
-      text: `डाउन पेमेंट जुड़ जाने के बाद लोन की रकम होती है: घर की कीमत, उस पर टैक्स और फ़ीस, और उसमें से आपकी बचत घटाकर। हम मानते हैं कि जब तक आप बचत करते हैं, तब तक कीमत और लोन की ब्याज दर वही रहती हैं। हाथ में आने वाला वेतन बिना बच्चों वाले अकेले व्यक्ति का है। ब्रिटेन और भारत में इसे टैक्स के स्लैब से निकाला गया है। जर्मनी, अमेरिका और स्विट्ज़रलैंड में इसे हर देश के टैक्स नियमों से कुछ वेतनों के लिए निकाला गया है, और बीच के वेतनों के लिए उन्हीं से अंदाज़ा लगाया गया है। इंग्लैंड और स्कॉटलैंड में खरीद पर लगने वाले टैक्स पहली बार घर खरीदने वालों के हिसाब से हैं। वेल्स में उन्हें कोई छूट नहीं मिलती। स्कॉटलैंड के वेतन पर स्कॉटलैंड के स्लैब से टैक्स लगाया गया है। ब्रिटेन का स्टूडेंट लोन तभी काटा जाता है जब आप उसे चुनें। स्विट्ज़रलैंड में 15 साल के अंदर लोन घटाकर कीमत के दो-तिहाई तक लाना होता है, बाकी बना रह सकता है। अमेरिका में प्रॉपर्टी टैक्स और बीमा की रकम वह है जो हर शहर के इलाके के घर के मालिकों ने 2025 में आम तौर पर चुकाई। अमेरिका में घर की कीमत वह बीच की कीमत है जो मालिक अपने घर की बताते हैं, उपनगरों समेत शहर के लिए (2025)। जर्मनी की कीमतें सरकारी मूल्यांकन बोर्डों से ली गई औसत बिक्री कीमतें हैं। ${pending ? "भारत के शहरों में घर की कीमतों के आँकड़े अभी तैयार किए जा रहे हैं: राष्ट्रीय आवास बैंक (NHB) को पुष्टि करनी है कि हम उसके सरकारी आँकड़े दिखा सकते हैं। तब तक कीमत आप खुद लिखते हैं; राज्य की स्टांप ड्यूटी और रजिस्ट्रेशन फ़ीस जोड़ी जाती है, जिनमें से कुछ अनुमान हैं।" : "भारत के शहरों की कीमतें राष्ट्रीय आवास बैंक (NHB) के ऋणदाताओं के प्रति वर्ग फ़ुट कारपेट एरिया मूल्यांकन हैं; राज्य की स्टांप ड्यूटी और रजिस्ट्रेशन फ़ीस जोड़ी जाती है, जिनमें से कुछ अनुमान हैं।"} नीदरलैंड्स, फ़्रांस और आयरलैंड के शहरों की कीमतें उनके सांख्यिकी दफ़्तरों और फ़्रांस में घरों की बिक्री के खुले रजिस्टर से आती हैं। जहाँ शहर की कोई खुली सरकारी कीमत नहीं है, वहाँ कीमत आप लिखते हैं; वेतन, टैक्स और, जापान को छोड़कर, लोन की दर फिर भी उसी देश के होते हैं, जबकि लोन की सीमाएँ और खरीद का खर्च हमारी अपनी धारणा है, जिसे ऐसा ही बताया गया है।`,
+      text: `डाउन पेमेंट जुड़ जाने के बाद लोन की रकम होती है: घर की कीमत, उस पर टैक्स और फ़ीस, और उसमें से आपकी बचत घटाकर। हम मानते हैं कि जब तक आप बचत करते हैं, तब तक कीमत और लोन की ब्याज दर वही रहती हैं। हाथ में आने वाला वेतन बिना बच्चों वाले अकेले व्यक्ति का है। ब्रिटेन और भारत में इसे टैक्स के स्लैब से निकाला गया है। जर्मनी, अमेरिका, स्विट्ज़रलैंड, स्पेन, पुर्तगाल, कनाडा, ऑस्ट्रिया, पोलैंड और स्वीडन में इसे हर देश के टैक्स नियमों से कुछ वेतनों के लिए निकाला गया है, और बीच के वेतनों के लिए उन्हीं से अंदाज़ा लगाया गया है। इंग्लैंड और स्कॉटलैंड में खरीद पर लगने वाले टैक्स पहली बार घर खरीदने वालों के हिसाब से हैं। वेल्स में उन्हें कोई छूट नहीं मिलती। स्कॉटलैंड के वेतन पर स्कॉटलैंड के स्लैब से टैक्स लगाया गया है। ब्रिटेन का स्टूडेंट लोन तभी काटा जाता है जब आप उसे चुनें। स्विट्ज़रलैंड में 15 साल के अंदर लोन घटाकर कीमत के दो-तिहाई तक लाना होता है, बाकी बना रह सकता है। अमेरिका में प्रॉपर्टी टैक्स और बीमा की रकम वह है जो हर शहर के इलाके के घर के मालिकों ने 2025 में आम तौर पर चुकाई। अमेरिका में घर की कीमत वह बीच की कीमत है जो मालिक अपने घर की बताते हैं, उपनगरों समेत शहर के लिए (2025)। जर्मनी की कीमतें सरकारी मूल्यांकन बोर्डों से ली गई औसत बिक्री कीमतें हैं। ${pending ? "भारत के शहरों में घर की कीमतों के आँकड़े अभी तैयार किए जा रहे हैं: राष्ट्रीय आवास बैंक (NHB) को पुष्टि करनी है कि हम उसके सरकारी आँकड़े दिखा सकते हैं। तब तक कीमत आप खुद लिखते हैं; राज्य की स्टांप ड्यूटी और रजिस्ट्रेशन फ़ीस जोड़ी जाती है, जिनमें से कुछ अनुमान हैं।" : "भारत के शहरों की कीमतें राष्ट्रीय आवास बैंक (NHB) के ऋणदाताओं के प्रति वर्ग फ़ुट कारपेट एरिया मूल्यांकन हैं; राज्य की स्टांप ड्यूटी और रजिस्ट्रेशन फ़ीस जोड़ी जाती है, जिनमें से कुछ अनुमान हैं।"} स्पेन, पुर्तगाल, कनाडा, ऑस्ट्रिया, पोलैंड और स्वीडन के शहरों की कीमतें उनके सांख्यिकी दफ़्तरों, स्पेन के आवास मंत्रालय और पोलैंड के केंद्रीय बैंक से आती हैं। नीदरलैंड्स, फ़्रांस और आयरलैंड के शहरों की कीमतें उनके सांख्यिकी दफ़्तरों और फ़्रांस में घरों की बिक्री के खुले रजिस्टर से आती हैं। जहाँ शहर की कोई खुली सरकारी कीमत नहीं है, वहाँ कीमत आप लिखते हैं; वेतन, टैक्स और, जापान को छोड़कर, लोन की दर फिर भी उसी देश के होते हैं, जबकि लोन की सीमाएँ और खरीद का खर्च हमारी अपनी धारणा है, जिसे ऐसा ही बताया गया है।`,
     }),
     rateUp: { label: "अगर ब्याज दर बढ़े तो", text: "तय दर वाले साल खत्म होने पर जो लोन बाकी रहता है, उसे बचे हुए सालों में दो अंक ऊँची दर पर चुकाने का हिसाब। यह एक परख है, भविष्यवाणी नहीं।" },
     rentOrBuy: { label: "किराया या खरीद", text: "इसमें ये शामिल नहीं हैं: दोनों तरफ़ का इनकम टैक्स, मकान के प्रबंधन की फ़ीस और घर बदलने का खर्च। कीमतों का बढ़ना और बचत पर कमाई अनुमान के तौर पर मानी गई हैं, ये भविष्यवाणी नहीं हैं। इनमें छोटा-सा बदलाव भी जवाब को कई साल आगे-पीछे कर देता है।" },
@@ -1652,6 +1696,247 @@ Fonte: Instituto Nacional de Estatística, IP – Portugal.\\
 **[राज्यों के पंजीकरण विभाग और कानून, स्टांप ड्यूटी और रजिस्ट्रेशन फ़ीस](<https://igr.karnataka.gov.in/>)**\\
 राज्य के हिसाब से स्टांप ड्यूटी और रजिस्ट्रेशन फ़ीस।\\
 [शर्तें: खुला लाइसेंस नहीं; आँकड़े श्रेय के साथ उद्धृत](https://registration.telangana.gov.in/)
+
+</details>
+
+<details>
+<summary><strong>स्पेन, पुर्तगाल, कनाडा, ऑस्ट्रिया, पोलैंड और स्वीडन में “क्या मैं खरीद सकता हूँ?”</strong></summary>
+
+इन छह देशों में घर के कैलकुलेटर के लिए शहरों की कीमतें और किराये, टैक्स और लोन के नियम और बचत की दरें।
+
+**स्पेन**
+
+**[स्पेन का आवास और शहरी एजेंडा मंत्रालय: घरों का आँका गया मूल्य](<https://cdn.transportes.gob.es/estadistica/BoletinOnline2/35103500.xls>)**\\
+शहरों में प्रति वर्ग मीटर घर की कीमत।\\
+[शर्तें: श्रेय देकर इस्तेमाल की अनुमति (स्पेन का सार्वजनिक डेटा कानून)](https://datos.gob.es/es/aviso-legal)
+
+**[स्पेन का आवास और शहरी एजेंडा मंत्रालय: टैक्स रिटर्न से किराया सूचकांक](<https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP001_01.csv>)**\\
+शहरों के किराये।\\
+[शर्तें: श्रेय देकर इस्तेमाल की अनुमति (स्पेन का सार्वजनिक डेटा कानून)](https://datos.gob.es/es/aviso-legal)
+
+**[स्पेन का सांख्यिकी कार्यालय (INE), सालाना वेतन ढाँचा सर्वे](<https://www.ine.es/jaxiT3/Tabla.htm?t=28201>)**\\
+25 से 34 साल के लोगों का वेतन, पार्ट-टाइम और साल के कुछ महीनों का काम भी गिना गया। Elaboración propia con datos extraídos del sitio web del INE.\\
+[शर्तें: CC BY 4.0](https://www.ine.es/dyngs/AYU/index.htm?cid=125)
+
+**[स्पेन का सांख्यिकी कार्यालय (INE), होम लोन आँकड़े](<https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736170236&menu=ultiDatos&idp=1254735576757>)**\\
+नए होम लोन कितने साल चलते हैं। Elaboración propia con datos extraídos del sitio web del INE.\\
+[शर्तें: CC BY 4.0](https://www.ine.es/dyngs/AYU/es/index.htm?cid=125)
+
+**[स्पेन का इनकम टैक्स और सामाजिक सुरक्षा कानून, 2026](<https://www.boe.es/boe/dias/2026/03/31/pdfs/BOE-A-2026-7296.pdf>)**\\
+टैक्स के बाद का वेतन।\\
+[शर्तें: सरकारी कानूनी पाठ, खुलकर दोबारा इस्तेमाल](https://www.boe.es/boe/dias/2026/03/31/pdfs/BOE-A-2026-7296.pdf)
+
+**[यूरोपीय सेंट्रल बैंक, परिवारों की सावधि जमा की दरें, स्पेन](<https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.ES.B.L22.A.R.A.2250.EUR.N>)**\\
+बैंक खाते में बचत पर कितना मिलता है।\\
+[शर्तें: स्रोत बताकर खुलकर, आँकड़े बिना बदले](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)
+
+**[बैंक ऑफ़ स्पेन, ग्राहकों के लिए होम लोन की सलाह](<https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/>)**\\
+टैक्स के बाद के वेतन का कितना हिस्सा किस्त में जा सकता है।\\
+[शर्तें: खुला लाइसेंस नहीं; आँकड़ा श्रेय और लिंक के साथ उद्धृत](https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/)
+
+**[शाही आदेश 716/2009](<https://www.boe.es/buscar/act.php?id=BOE-A-2009-7352>)**\\
+सामान्य सीमा: लोन कीमत का ज़्यादा से ज़्यादा 80%।\\
+[शर्तें: सरकारी कानूनी पाठ, खुलकर दोबारा इस्तेमाल](https://www.boe.es/buscar/act.php?id=BOE-A-2009-7352)
+
+**[कानून 5/2019, होम लोन के अनुबंध](<https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814>)**\\
+होम लोन का कौन-सा खर्च कौन देता है।\\
+[शर्तें: सरकारी कानूनी पाठ, खुलकर दोबारा इस्तेमाल](https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814)
+
+**[शाही आदेश 1426/1989, नोटरी फ़ीस](<https://www.boe.es/buscar/act.php?id=BOE-A-1989-28111>)**\\
+नोटरी फ़ीस।\\
+[शर्तें: सरकारी कानूनी पाठ, खुलकर दोबारा इस्तेमाल](https://www.boe.es/buscar/act.php?id=BOE-A-1989-28111)
+
+**[शाही आदेश 1427/1989, ज़मीन रजिस्ट्री फ़ीस](<https://www.boe.es/buscar/act.php?id=BOE-A-1989-28112>)**\\
+ज़मीन रजिस्ट्री फ़ीस।\\
+[शर्तें: सरकारी कानूनी पाठ, खुलकर दोबारा इस्तेमाल](https://www.boe.es/buscar/act.php?id=BOE-A-1989-28112)
+
+**[कैटेलोनिया की टैक्स एजेंसी, हस्तांतरण टैक्स](<https://atc.gencat.cat/ca/tributs/itpajd/>)**\\
+बार्सिलोना में खरीद पर टैक्स।\\
+[शर्तें: खुला लाइसेंस नहीं; आँकड़ा श्रेय और लिंक के साथ उद्धृत](https://atc.gencat.cat/ca/tributs/itpajd/)
+
+**[वालेंसिया की टैक्स एजेंसी, हस्तांतरण टैक्स](<https://atv.gva.es/va/>)**\\
+वालेंसिया में खरीद पर टैक्स।\\
+[शर्तें: खुला लाइसेंस नहीं; आँकड़ा श्रेय और लिंक के साथ उद्धृत](https://atv.gva.es/va/)
+
+**[अंदालूसिया की क्षेत्रीय सरकार, हस्तांतरण टैक्स](<https://www.juntadeandalucia.es/organismos/economiahaciendayfondoseuropeos/areas/tributos-juego/tributos/paginas/impuestos-cedidos-transmisiones.html>)**\\
+सेविया और मालागा में खरीद पर टैक्स।\\
+[शर्तें: खुला लाइसेंस नहीं; आँकड़ा श्रेय और लिंक के साथ उद्धृत](https://www.juntadeandalucia.es/organismos/economiahaciendayfondoseuropeos/areas/tributos-juego/tributos/paginas/impuestos-cedidos-transmisiones.html)
+
+**[बिस्के की प्रांतीय परिषद, हस्तांतरण टैक्स](<https://www.bizkaia.eus/es/web/bizkaia/impuesto-sobre-transmisiones-patrimoniales-y-actos-juridicos-documentados>)**\\
+बिलबाओ में खरीद पर टैक्स।\\
+[शर्तें: खुला लाइसेंस नहीं; आँकड़ा श्रेय और लिंक के साथ उद्धृत](https://www.bizkaia.eus/es/web/bizkaia/impuesto-sobre-transmisiones-patrimoniales-y-actos-juridicos-documentados)
+
+**पुर्तगाल**
+
+**[पुर्तगाल का सांख्यिकी कार्यालय (INE), प्रति वर्ग मीटर बिक्री की बीच की कीमत](<https://www.ine.pt/xurl/indx/0012234/EN>)**\\
+शहरों में घर की कीमत, हर तिमाही तक के 12 महीने। Fonte: Instituto Nacional de Estatística, IP – Portugal.\\
+[शर्तें: CC BY 4.0](https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_cont_inst&INST=3585857&xlang=en)
+
+**[पुर्तगाल का सांख्यिकी कार्यालय (INE), नए किरायानामों का प्रति वर्ग मीटर बीच का किराया](<https://www.ine.pt/xurl/indx/0014696/EN>)**\\
+शहरों के किराये, हर तिमाही तक के 12 महीने। Fonte: Instituto Nacional de Estatística, IP – Portugal.\\
+[शर्तें: CC BY 4.0](https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_cont_inst&INST=3585857&xlang=en)
+
+**[पुर्तगाल का इनकम टैक्स और सामाजिक सुरक्षा कानून, 2026](<https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs68.aspx>)**\\
+टैक्स के बाद का वेतन।\\
+[शर्तें: सरकारी कानूनी पाठ, खुलकर दोबारा इस्तेमाल](https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs68.aspx)
+
+**[यूरोपीय सेंट्रल बैंक, परिवारों की सावधि जमा की दरें, पुर्तगाल](<https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.PT.B.L22.A.R.A.2250.EUR.N>)**\\
+बैंक खाते में बचत पर कितना मिलता है।\\
+[शर्तें: स्रोत बताकर खुलकर, आँकड़े बिना बदले](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)
+
+**[बैंक ऑफ़ पुर्तगाल, वित्तीय स्थिरता सिफ़ारिश 1/2026](<https://www.bportugal.pt/sites/default/files/documents/2026-07/Recomendacao_Macroprudencial_n.1-2026.pdf>)**\\
+कीमत के मुकाबले लोन, वेतन के मुकाबले किस्त और लोन की अवधि की सीमाएँ।\\
+[शर्तें: श्रेय के साथ दोबारा उपयोग, कोई लाइसेंस घोषित नहीं](https://www.bportugal.pt/sites/default/files/documents/2026-07/Recomendacao_Macroprudencial_n.1-2026.pdf)
+
+**[पुर्तगाल का टैक्स और सीमा शुल्क प्राधिकरण: संपत्ति हस्तांतरण टैक्स कानून](<https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimt/Pages/cimt17.aspx>)**\\
+खरीद पर टैक्स, कीमत की स्लैब के हिसाब से।\\
+[शर्तें: सरकारी कानूनी पाठ, खुलकर दोबारा इस्तेमाल](https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimt/Pages/cimt17.aspx)
+
+**[पुर्तगाल का स्टांप ड्यूटी कानून](<https://dre.pt/web/guest/legislacao-consolidada/-/legislation/58157777>)**\\
+खरीद पर स्टांप ड्यूटी।\\
+[शर्तें: सरकारी कानूनी पाठ, खुलकर दोबारा इस्तेमाल](https://dre.pt/web/guest/legislacao-consolidada/-/legislation/58157777)
+
+**[आदेश-कानून 48-A/2024, 35 साल तक के खरीदारों को राहत](<https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-a-2024>)**\\
+नोट में बताया गया; हिसाब में नहीं लिया गया।\\
+[शर्तें: सरकारी कानूनी पाठ, खुलकर दोबारा इस्तेमाल](https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-a-2024)
+
+**[पुर्तगाल का रजिस्ट्री और नोटरी संस्थान: एक ही जगह रजिस्ट्री](<https://justica.gov.pt/Servicos/Casa-pronta>)**\\
+रजिस्ट्री और दर्ज करने की फ़ीस।\\
+[शर्तें: श्रेय के साथ दोबारा उपयोग, कोई लाइसेंस घोषित नहीं](https://justica.gov.pt/Servicos/Casa-pronta)
+
+**कनाडा**
+
+**[सांख्यिकी कनाडा, जनगणना 2021: अपने घरों का मूल्य](<https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810025601>)**\\
+शहरों में घर की कीमत: मालिकों ने अपने घर का जितना मूल्य बताया। Source: Statistics Canada, table 98-10-0256-01. Reproduced and distributed on an "as is" basis with the permission of Statistics Canada.\\
+[शर्तें: सांख्यिकी कनाडा का खुला लाइसेंस, व्यावसायिक इस्तेमाल की अनुमति](https://www.statcan.gc.ca/en/reference/licence)
+
+**[सांख्यिकी कनाडा और कनाडा मॉर्टगेज एवं हाउसिंग कॉर्पोरेशन, किराया बाज़ार सर्वे](<https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410013301>)**\\
+शहरों में दो बेडरूम के फ़्लैट का किराया। Source: Statistics Canada, table 34-10-0133-01. Reproduced and distributed on an "as is" basis with the permission of Statistics Canada.\\
+[शर्तें: सांख्यिकी कनाडा का खुला लाइसेंस, व्यावसायिक इस्तेमाल की अनुमति](https://www.statcan.gc.ca/en/reference/licence)
+
+**[कनाडा राजस्व एजेंसी, रेवेन्यू क्यूबेक और प्रांतों के टैक्स कानून, 2026](<https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/>)**\\
+टैक्स के बाद का वेतन।\\
+[शर्तें: सरकारी कानूनी पाठ, खुलकर दोबारा इस्तेमाल](https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/)
+
+**[बैंक ऑफ़ कनाडा, एक साल की जमा पर दर](<https://www.bankofcanada.ca/valet/observations/V80691339/csv>)**\\
+बैंक खाते में बचत पर कितना मिलता है।\\
+[शर्तें: श्रेय देकर दोबारा इस्तेमाल](https://www.bankofcanada.ca/terms/)
+
+**[इंस्टीट्यूट ऑफ़ फ़ाइनेंशियल प्लानिंग और एफ़पी कनाडा, अनुमान के दिशानिर्देश](<https://institutpf.org/en/projection-assumption-guidelines>)**\\
+शेयर फ़ंड से कितना मिल सकता है।\\
+[शर्तें: खुला लाइसेंस नहीं; आँकड़ा श्रेय और लिंक के साथ उद्धृत](https://institutpf.org/en/projection-assumption-guidelines)
+
+**[कनाडा का वित्तीय संस्थान अधीक्षक कार्यालय, दिशानिर्देश B-20](<https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/minimum-qualifying-rate-uninsured-mortgages>)**\\
+वह ऊँची दर जिस पर बैंक लोन की जाँच करते हैं।\\
+[शर्तें: खुला लाइसेंस नहीं; आँकड़ा श्रेय और लिंक के साथ उद्धृत](https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/minimum-qualifying-rate-uninsured-mortgages)
+
+**[कनाडा मॉर्टगेज एवं हाउसिंग कॉर्पोरेशन, कर्ज़ की सीमाएँ](<https://www.cmhc-schl.gc.ca/consumers/home-buying/calculators/affordability-calculator>)**\\
+वेतन का कितना हिस्सा घर और दूसरे कर्ज़ में जा सकता है।\\
+[शर्तें: खुला लाइसेंस नहीं; आँकड़ा श्रेय और लिंक के साथ उद्धृत](https://www.cmhc-schl.gc.ca/consumers/home-buying/calculators/affordability-calculator)
+
+**[कनाडा का वित्त विभाग, बीमित होम लोन के नियम](<https://www.canada.ca/en/department-finance/news/2024/09/government-announces-boldest-mortgage-reforms-in-decades-to-unlock-homeownership-for-more-canadians.html>)**\\
+बीमित लोन पर डाउन पेमेंट के नियम।\\
+[शर्तें: खुला लाइसेंस नहीं; आँकड़ा श्रेय और लिंक के साथ उद्धृत](https://www.canada.ca/en/department-finance/news/2024/09/government-announces-boldest-mortgage-reforms-in-decades-to-unlock-homeownership-for-more-canadians.html)
+
+**[ओंटारियो का वित्त मंत्रालय, ज़मीन हस्तांतरण टैक्स](<https://www.ontario.ca/document/land-transfer-tax>)**\\
+ओटावा और टोरंटो में खरीद पर टैक्स।\\
+[शर्तें: खुला लाइसेंस नहीं; आँकड़ा श्रेय और लिंक के साथ उद्धृत](https://www.ontario.ca/document/land-transfer-tax)
+
+**[टोरंटो नगर निगम, नगर ज़मीन हस्तांतरण टैक्स](<https://www.toronto.ca/services-payments/property-taxes-utilities/municipal-land-transfer-tax-mltt/>)**\\
+टोरंटो का अपना खरीद टैक्स।\\
+[शर्तें: खुला लाइसेंस नहीं; आँकड़ा श्रेय और लिंक के साथ उद्धृत](https://www.toronto.ca/services-payments/property-taxes-utilities/municipal-land-transfer-tax-mltt/)
+
+**[ब्रिटिश कोलंबिया सरकार, संपत्ति हस्तांतरण टैक्स](<https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax>)**\\
+वैंकूवर में खरीद पर टैक्स।\\
+[शर्तें: खुला लाइसेंस नहीं; आँकड़ा श्रेय और लिंक के साथ उद्धृत](https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax)
+
+**[मॉन्ट्रियल नगर निगम, संपत्ति हस्तांतरण शुल्क](<https://montreal.ca/articles/comment-sont-calcules-les-droits-sur-les-mutations-immobilieres-9279>)**\\
+मॉन्ट्रियल में खरीद पर टैक्स।\\
+[शर्तें: खुला लाइसेंस नहीं; आँकड़ा श्रेय और लिंक के साथ उद्धृत](https://montreal.ca/articles/comment-sont-calcules-les-droits-sur-les-mutations-immobilieres-9279)
+
+**[अल्बर्टा सरकार, ज़मीन रजिस्ट्री फ़ीस](<https://www.alberta.ca/land-titles-overview>)**\\
+कैलगरी में रजिस्ट्रेशन फ़ीस।\\
+[शर्तें: खुला लाइसेंस नहीं; आँकड़ा श्रेय और लिंक के साथ उद्धृत](https://www.alberta.ca/land-titles-overview)
+
+**ऑस्ट्रिया**
+
+**[स्टैटिस्टिक ऑस्ट्रिया, ज़मीन रजिस्ट्री से फ़्लैटों की औसत कीमतें](<https://www.statistik.at/statistiken/volkswirtschaft-und-oeffentliche-finanzen/preise-und-preisindizes/immobilien-durchschnittspreise>)**\\
+शहरों में प्रति वर्ग मीटर फ़्लैट की कीमत। Source: STATISTIK AUSTRIA.\\
+[शर्तें: CC BY 4.0](https://www.statistik.at/ueber-uns/impressum/offene-daten-nutzungsbedingungen)
+
+**[स्टैटिस्टिक ऑस्ट्रिया, आवास खर्च का माइक्रो-सर्वे](<https://www.statistik.at/statistiken/bevoelkerung-und-soziales/wohnen/wohnkosten>)**\\
+वियना का प्रति वर्ग मीटर किराया। Source: STATISTIK AUSTRIA.\\
+[शर्तें: CC BY 4.0](https://www.statistik.at/ueber-uns/impressum/offene-daten-nutzungsbedingungen)
+
+**[ऑस्ट्रिया का इनकम टैक्स और सामाजिक बीमा कानून, 2026](<https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570>)**\\
+टैक्स के बाद का वेतन।\\
+[शर्तें: सरकारी कानूनी पाठ, खुलकर दोबारा इस्तेमाल](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570)
+
+**[यूरोपीय सेंट्रल बैंक, परिवारों की सावधि जमा की दरें, ऑस्ट्रिया](<https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.AT.B.L22.A.R.A.2250.EUR.N>)**\\
+बैंक खाते में बचत पर कितना मिलता है।\\
+[शर्तें: स्रोत बताकर खुलकर, आँकड़े बिना बदले](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)
+
+**[ऑस्ट्रिया का वित्तीय बाज़ार प्राधिकरण, परिपत्र 02/2025](<https://www.fma.gv.at/en/>)**\\
+कीमत के मुकाबले लोन, वेतन के मुकाबले किस्त और अवधि के मानक।\\
+[शर्तें: श्रेय के साथ दोबारा उपयोग, कोई लाइसेंस घोषित नहीं](https://www.fma.gv.at/en/)
+
+**[ऑस्ट्रिया के हस्तांतरण टैक्स और अदालती फ़ीस कानून](<https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004531>)**\\
+खरीद पर टैक्स और रजिस्ट्रेशन फ़ीस।\\
+[शर्तें: सरकारी कानूनी पाठ, खुलकर दोबारा इस्तेमाल](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004531)
+
+**पोलैंड**
+
+**[पोलैंड का नेशनल बैंक, घरों की कीमतों का डेटाबेस](<https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx>)**\\
+शहरों में प्रति वर्ग मीटर फ़्लैट की कीमत।\\
+[शर्तें: श्रेय के साथ दोबारा उपयोग, कोई लाइसेंस घोषित नहीं](https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx)
+
+**[पोलैंड का इनकम टैक्स और सामाजिक बीमा कानून, 2026](<https://www.podatki.gov.pl/pit/>)**\\
+टैक्स के बाद का वेतन।\\
+[शर्तें: सरकारी कानूनी पाठ, खुलकर दोबारा इस्तेमाल](https://www.podatki.gov.pl/pit/)
+
+**[यूरोपीय सेंट्रल बैंक, परिवारों की सावधि जमा की दरें, पोलैंड](<https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.PL.B.L22.F.R.A.2250.PLN.N>)**\\
+बैंक खाते में बचत पर कितना मिलता है।\\
+[शर्तें: स्रोत बताकर खुलकर, आँकड़े बिना बदले](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)
+
+**[पोलैंड का वित्तीय निगरानी प्राधिकरण, सिफ़ारिश S](<https://www.knf.gov.pl/>)**\\
+डाउन पेमेंट, वेतन के मुकाबले किस्त और अवधि के नियम।\\
+[शर्तें: श्रेय के साथ दोबारा उपयोग, कोई लाइसेंस घोषित नहीं](https://www.knf.gov.pl/)
+
+**[पोलैंड का वित्त मंत्रालय, दीवानी लेनदेन टैक्स](<https://www.podatki.gov.pl/pcc-sd/abc-pcc/zwolnienia-pcc/>)**\\
+पुराने फ़्लैट की खरीद पर टैक्स।\\
+[शर्तें: सरकारी कानूनी पाठ, खुलकर दोबारा इस्तेमाल](https://www.podatki.gov.pl/pcc-sd/abc-pcc/zwolnienia-pcc/)
+
+**स्वीडन**
+
+**[स्वीडन का सांख्यिकी कार्यालय, सहकारी फ़्लैटों की बिक्री की कीमतें](<https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BO__BO0501__BO0501C/FastprisBRFRegionAr/>)**\\
+शहरों में फ़्लैट की कीमत। Source: Statistics Sweden.\\
+[शर्तें: CC0, खुलकर दोबारा इस्तेमाल](https://www.scb.se/en/About-us/about-the-website-and-terms-of-use/open-data-api/)
+
+**[स्वीडन का इनकम टैक्स कानून, 2026](<https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/>)**\\
+टैक्स के बाद का वेतन।\\
+[शर्तें: सरकारी कानूनी पाठ, खुलकर दोबारा इस्तेमाल](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/)
+
+**[यूरोपीय सेंट्रल बैंक, परिवारों की सावधि जमा की दरें, स्वीडन](<https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.SE.B.L22.F.R.A.2250.SEK.N>)**\\
+बैंक खाते में बचत पर कितना मिलता है।\\
+[शर्तें: स्रोत बताकर खुलकर, आँकड़े बिना बदले](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)
+
+**[स्वीडन का बीमा संघ और स्वीडिश पेंशन एजेंसी, पेंशन अनुमान का मानक](<https://www.svenskforsakring.se/globalassets/rekommendationer/rekommendationer-om-standardiserade-ord-och-berakningar/rekommendation-om-anvandning-av-standard-for-pensionsprognoser_.pdf/>)**\\
+शेयर फ़ंड से कितना मिल सकता है।\\
+[शर्तें: खुला लाइसेंस नहीं; आँकड़ा श्रेय और लिंक के साथ उद्धृत](https://www.svenskforsakring.se/globalassets/rekommendationer/rekommendationer-om-standardiserade-ord-och-berakningar/rekommendation-om-anvandning-av-standard-for-pensionsprognoser_.pdf/)
+
+**[कानून 2026:226, होम लोन की सीमा](<https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2026226-om-begransning-av-bostadskrediter_sfs-2026-226/>)**\\
+कीमत के मुकाबले लोन और चुकाने के नियम।\\
+[शर्तें: सरकारी कानूनी पाठ, खुलकर दोबारा इस्तेमाल](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2026226-om-begransning-av-bostadskrediter_sfs-2026-226/)
+
+**[स्वीडन का नक्शा, भू-अभिलेख और रजिस्ट्री प्राधिकरण (लांतमेतेरियत), स्टांप ड्यूटी](<https://www.lantmateriet.se/sv/fastighet-och-mark/kopa-aga-salja-eller-ge-bort/Stampelskatt-och-avgifter/>)**\\
+नोट में बताया गया: सहकारी फ़्लैटों पर यह नहीं लगती।\\
+[शर्तें: खुला लाइसेंस नहीं; आँकड़ा श्रेय और लिंक के साथ उद्धृत](https://www.lantmateriet.se/sv/fastighet-och-mark/kopa-aga-salja-eller-ge-bort/Stampelskatt-och-avgifter/)
+
+**इनमें से कई देशों के लिए**
+
+**[यूरोपीय प्रतिभूति और बाज़ार प्राधिकरण, खुदरा निवेश उत्पादों की लागत और प्रदर्शन, 2025](<https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf>)**\\
+शेयर फ़ंड का पिछले 10 साल का औसत रिटर्न, खर्च के बाद (स्पेन, पुर्तगाल, ऑस्ट्रिया, पोलैंड)।\\
+[शर्तें: खुला लाइसेंस नहीं; आँकड़ा श्रेय और लिंक के साथ उद्धृत](https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf)
 
 </details>
 
@@ -2312,7 +2597,7 @@ Wrangler (MIT या Apache 2.0)।
     "Assumption: savings left in the bank earn one point more than prices rise":
       "हमारा अनुमान: बैंक में रखी बचत महँगाई से एक अंक ज़्यादा कमाती है",
     "Assumption: upkeep costs 1% of the price a year":
-      "हमारा अनुमान: रखरखाव पर हर साल कीमत का 1% खर्च होता है",
+      "अनुमान: रखरखाव पर हर साल कीमत का 1% खर्च होता है",
     "Legal work, about £1,540 for a buyer (UK government, home buying and selling reform consultation). A survey and lender fees are not included":
       "कानूनी काम, खरीदार के लिए करीब £1,540 (ब्रिटेन सरकार का घर खरीद-बिक्री सुधार पर परामर्श)। सर्वे और बैंक की फ़ीस इसमें शामिल नहीं",
     "fixed-rate loan to buy a home, insured by the government (FHA)":
@@ -2359,5 +2644,137 @@ Wrangler (MIT या Apache 2.0)।
       "स्वीडन का सांख्यिकी कार्यालय",
     "Statistics Poland":
       "पोलैंड का सांख्यिकी कार्यालय",
+    "Act on Tax on Civil Law Transactions (art. 7): 2% transfer tax on secondary-market purchases. First-time buyers are exempt under art. 9 pkt 17 since 31 August 2023; primary-market purchases carry VAT instead":
+      "सिविल कानून लेन-देन पर टैक्स का कानून (अनुच्छेद 7): पुराने घरों की खरीद पर 2% हस्तांतरण टैक्स। 31 अगस्त 2023 से पहली बार घर खरीदने वालों को अनुच्छेद 9 pkt 17 के तहत छूट है; नए घरों की खरीद पर इसके बजाय VAT (मूल्यवर्धित टैक्स) लगता है",
+    "Andalusia property transfer tax on resale homes: 7% (reduced 3.5% exists for qualifying under-35 buyers up to price caps)":
+      "अंडालूसिया, पुराने घरों पर संपत्ति हस्तांतरण टैक्स: 7% (पात्र 35 से कम उम्र के खरीदारों के लिए तय कीमत सीमा तक 3.5% की घटी दर है)",
+    "Assumption: prices and rents rise with the Bank of Canada's 2% inflation-control target midpoint":
+      "अनुमान: कीमतें और किराये बैंक ऑफ़ कनाडा के 2% महँगाई नियंत्रण लक्ष्य के मध्य बिंदु के साथ बढ़ते हैं",
+    "Assumption: prices and rents rise with the National Bank of Poland's continuous inflation target (2.5%)":
+      "अनुमान: कीमतें और किराये पोलैंड के राष्ट्रीय बैंक के निरंतर महँगाई लक्ष्य (2.5%) के साथ बढ़ते हैं",
+    "Assumption: prices and rents rise with the Riksbank inflation target of 2% a year":
+      "अनुमान: कीमतें और किराये स्वीडन के केंद्रीय बैंक रिक्सबैंक के 2% सालाना महँगाई लक्ष्य के साथ बढ़ते हैं",
+    "Assumption: prices and rents rise with the euro-area central bank inflation goal (2%)":
+      "अनुमान: कीमतें और किराये यूरो क्षेत्र के केंद्रीय बैंक के 2% महँगाई लक्ष्य के साथ बढ़ते हैं",
+    "Assumption: prices and rents rise with the euro-area inflation goal (2%)":
+      "अनुमान: कीमतें और किराये यूरो क्षेत्र के 2% महँगाई लक्ष्य के साथ बढ़ते हैं",
+    "Assumption: typical Austrian seller estate-agent commission (3% plus 20% VAT)":
+      "अनुमान: ऑस्ट्रिया में विक्रेता का आम प्रॉपर्टी एजेंट कमीशन (3% और 20% VAT)",
+    "Assumption: typical Canadian seller brokerage commission and legal costs, about 5% of the price":
+      "अनुमान: कनाडा में विक्रेता का आम ब्रोकरेज कमीशन और कानूनी खर्च, कीमत का लगभग 5%",
+    "Assumption: typical estate-agent fee paid by the seller in Poland (no statutory rate)":
+      "अनुमान: पोलैंड में विक्रेता द्वारा दी जाने वाली आम प्रॉपर्टी एजेंट फ़ीस (कोई कानूनी दर नहीं)",
+    "Assumption: typical estate-agent fee paid by the seller in Spain (about 3-5% plus VAT; no statutory rate)":
+      "अनुमान: स्पेन में विक्रेता द्वारा दी जाने वाली आम प्रॉपर्टी एजेंट फ़ीस (लगभग 3–5% और VAT; कोई कानूनी दर नहीं)",
+    "Assumption: typical estate-agent fee paid by the seller when selling":
+      "अनुमान: बेचते समय विक्रेता द्वारा दी जाने वाली आम प्रॉपर्टी एजेंट फ़ीस",
+    "Assumption: typical estate-agent fee paid by the seller when selling (no statutory rate)":
+      "अनुमान: बेचते समय विक्रेता द्वारा दी जाने वाली आम प्रॉपर्टी एजेंट फ़ीस (कोई कानूनी दर नहीं)",
+    "Assumption: typical legal, title insurance and closing disbursements (about CAD 1,500)":
+      "अनुमान: आम कानूनी खर्च, मालिकाना बीमा और समापन फ़ीस (लगभग 1,500 CAD)",
+    "Assumption: upkeep allowance of 1% of price a year (tenant-owned flats also pay a monthly association fee)":
+      "अनुमान: रखरखाव के लिए कीमत का सालाना 1% (सहकारी फ़्लैट में मासिक सोसायटी शुल्क भी लगता है)",
+    "Austrian mortgages mix fixed and variable terms; the European Central Bank rate shown covers all fixation periods":
+      "ऑस्ट्रिया के होम लोन में तय और बदलने वाली, दोनों तरह की ब्याज अवधि होती है; दिखाई गई यूरोपीय सेंट्रल बैंक की दर सभी तय-ब्याज अवधियों को समेटती है",
+    "Banco de España prudence guideline: monthly debt payments (mortgage plus other debts) should stay within 30-35% of net monthly income; no statutory cap applies":
+      "स्पेन के केंद्रीय बैंक (Banco de España) की सावधानी वाली सलाह: मासिक कर्ज़ किस्तें (होम लोन और अन्य कर्ज़) मासिक शुद्ध आय के 30–35% के भीतर रहनी चाहिए; कोई कानूनी सीमा लागू नहीं है",
+    "Banco de Portugal macroprudential guideline: average new-loan maturity convergence target of 30 years. Maximum allowed maturity is 40 years for borrowers aged 35 or under and 35 years for borrowers over 35 (Recommendation n. 1/2026)":
+      "पुर्तगाल के केंद्रीय बैंक की वित्तीय स्थिरता वाली सलाह: नए लोनों की औसत अवधि को 30 साल के लक्ष्य तक लाना। अधिकतम अवधि 35 साल या कम उम्र के उधारकर्ताओं के लिए 40 साल और 35 से ऊपर वालों के लिए 35 साल है (सिफ़ारिश सं. 1/2026)",
+    "Banco de Portugal, Macroprudential Recommendation n. 1/2026 (effective 1 August 2026): limit on debt payments lowered from 50% to 45% of net monthly income, with up to 10% of new lending volume per half-year permitted above the limit as documented exceptions":
+      "पुर्तगाल के केंद्रीय बैंक, वित्तीय स्थिरता सिफ़ारिश सं. 1/2026 (1 अगस्त 2026 से लागू): कर्ज़ किस्तों की सीमा मासिक शुद्ध आय के 50% से घटाकर 45% की गई; हर छमाही में नए लोन का 10% तक लिखित अपवाद के रूप में इस सीमा से ऊपर दिया जा सकता है",
+    "Banco de Portugal, Macroprudential Recommendation n. 1/2026: loans of at most 90% of the home's value for a main residence (80% for other purposes), measured on the lower of purchase price and bank valuation":
+      "पुर्तगाल के केंद्रीय बैंक, वित्तीय स्थिरता सिफ़ारिश सं. 1/2026: मुख्य घर के लिए लोन घर के मूल्य का अधिकतम 90% (अन्य कामों के लिए 80%), जो खरीद मूल्य और बैंक मूल्यांकन में से कम पर गिना जाता है",
+    "Banco de Portugal, Macroprudential Recommendation n. 1/2026: maximum maturity of 35 years where the oldest borrower is over 35":
+      "पुर्तगाल के केंद्रीय बैंक, वित्तीय स्थिरता सिफ़ारिश सं. 1/2026: जहाँ सबसे उम्रदराज उधारकर्ता 35 से ऊपर हो, वहाँ अधिकतम अवधि 35 साल",
+    "Banco de Portugal, Macroprudential Recommendation n. 1/2026: maximum maturity of 40 years where the oldest borrower is aged 35 or under":
+      "पुर्तगाल के केंद्रीय बैंक, वित्तीय स्थिरता सिफ़ारिश सं. 1/2026: जहाँ सबसे उम्रदराज उधारकर्ता 35 साल या उससे कम उम्र का हो, वहाँ अधिकतम अवधि 40 साल",
+    "Bank of Canada rate shown is for residential mortgages fixed for 5 years and over":
+      "दिखाई गई बैंक ऑफ़ कनाडा की दर 5 साल या उससे ज़्यादा तय ब्याज वाले आवासीय होम लोन के लिए है",
+    "Bizkaia (Basque Country) property transfer tax on residential homes: 4% (2.5% reduced rate exists for qualifying main homes/families)":
+      "बिज़काया (बास्क देश), रिहायशी घरों पर संपत्ति हस्तांतरण टैक्स: 4% (पात्र मुख्य घरों और परिवारों के लिए 2.5% की घटी दर है)",
+    "Buyer's purchase-deed notary fee (Real Decreto 1426/1989), land registry fee (Real Decreto 1427/1989), paperwork agency and appraisal under Law 5/2019 (the bank pays the loan deed, its registry, paperwork agency and stamp duty); typically about 1.0-1.5% of the price":
+      "खरीदार की खरीद-डीड की नोटरी फ़ीस (Real Decreto 1426/1989), भूमि रजिस्ट्री फ़ीस (Real Decreto 1427/1989), कानून 5/2019 के तहत कागज़ी कार्रवाई एजेंसी और मूल्यांकन (लोन डीड, उसकी रजिस्ट्री, कागज़ी कार्रवाई एजेंसी और स्टांप ड्यूटी बैंक भरता है); आम तौर पर कीमत का लगभग 1.0–1.5%",
+    "Canada Mortgage and Housing Corporation insured-mortgage limit: gross debt service (principal, interest at the qualifying rate, property tax, heating and 50% of condo fees) at most 39% of gross household income. We count only the loan payment at the test rate, so with property tax and heating the real limit is lower":
+      "कनाडा बंधक और आवास निगम की बीमाशुदा होम लोन सीमा: सकल कर्ज़ सेवा (मूलधन, योग्यता जाँच दर पर ब्याज, प्रॉपर्टी टैक्स, हीटिंग और कॉन्डो शुल्क का 50%) परिवार की सकल आय का अधिकतम 39%। हम जाँच दर पर केवल लोन की किस्त गिनते हैं, इसलिए प्रॉपर्टी टैक्स और हीटिंग के साथ असली सीमा इससे कम है",
+    "Canada Mortgage and Housing Corporation insured-mortgage limit: total debt service (housing costs plus all other debts) at most 44% of gross household income":
+      "कनाडा बंधक और आवास निगम की बीमाशुदा होम लोन सीमा: कुल कर्ज़ सेवा (आवास खर्च और बाकी सभी कर्ज़) परिवार की सकल आय का अधिकतम 44%",
+    "Casa Pronta one-stop deed service (Institute of Registries and Notary) statutory fee: EUR 700 for purchase plus mortgage registration (EUR 375 for purchase only), single property; does not include bank appraisal or mortgage arrangement fees":
+      "Casa Pronta की एक ही जगह पर डीड वाली सेवा (रजिस्ट्री और नोटरी संस्थान) की कानूनी फ़ीस: एक संपत्ति की खरीद और लोन रजिस्ट्री पर 700 EUR (सिर्फ़ खरीद पर 375 EUR); इसमें बैंक मूल्यांकन या लोन प्रोसेसिंग फ़ीस शामिल नहीं है",
+    "Catalonia property transfer tax on resale homes, by slices of the price: 10% up to EUR 600,000 (11% EUR 600,000-900,000, 12% EUR 900,000-1,500,000, 13% over EUR 1,500,000; reduced 5% exists for qualifying under-35 buyers)":
+      "कैटेलोनिया, पुराने घरों पर संपत्ति हस्तांतरण टैक्स, कीमत के हिस्सों के हिसाब से: 600,000 EUR तक 10% (600,000–900,000 EUR पर 11%, 900,000–1,500,000 EUR पर 12%, 1,500,000 EUR से ऊपर 13%; पात्र 35 से कम उम्र के खरीदारों के लिए 5% की घटी दर है)",
+    "Comunidad de Madrid property transfer tax on resale homes: 6% (a 10% rebate on tax applies for main homes up to EUR 250,000, not modelled)":
+      "मैड्रिड क्षेत्र, पुराने घरों पर संपत्ति हस्तांतरण टैक्स: 6% (250,000 EUR तक के मुख्य घरों के टैक्स पर 10% छूट मिलती है, जो यहाँ शामिल नहीं है)",
+    "Comunitat Valenciana property transfer tax on resale homes: 9% from 1 June 2026 (Law 5/2025; 11% over EUR 1,000,000; reduced 6% exists for qualifying under-35 buyers)":
+      "वेलेंसिया क्षेत्र, पुराने घरों पर संपत्ति हस्तांतरण टैक्स: 1 जून 2026 से 9% (कानून 5/2025; 1,000,000 EUR से ऊपर 11%; पात्र 35 से कम उम्र के खरीदारों के लिए 6% की घटी दर है)",
+    "Equivalent linear term at the statutory 2% annual amortisation above 70% of the home's value (no statutory final maturity; amortisation drops to 1% between 50% and 70% and to 0% at or below 50%)":
+      "कीमत के 70% से ऊपर लोन पर 2% सालाना अनिवार्य चुकौती से बनने वाली समतुल्य अवधि (कोई कानूनी अंतिम अवधि नहीं; 50–70% पर चुकौती 1% और 50% तक 0% होती है)",
+    "Austrian Financial Market Authority, Circular 02/2025 on home lending: supervisory maximum maturity benchmark of 35 years":
+      "ऑस्ट्रिया का वित्तीय बाज़ार प्राधिकरण, होम लोन पर परिपत्र 02/2025: निगरानी के लिए अधिकतम 35 साल की अवधि का मानक",
+    "Austrian Financial Market Authority, Circular 02/2025 on home lending (26 June 2025, after the binding home-lending regulation expired on 30 June 2025): non-binding supervisory benchmark of 40% debt-service-to-net-income (including 13th/14th salaries); banks may deviate with documented credit assessment":
+      "ऑस्ट्रिया का वित्तीय बाज़ार प्राधिकरण, होम लोन पर परिपत्र 02/2025 (26 जून 2025, बाध्यकारी होम लोन नियम 30 जून 2025 को खत्म होने के बाद): निगरानी का गैर-बाध्यकारी मानक कि कर्ज़ किस्तें शुद्ध आय (13वें/14वें वेतन सहित) के 40% तक हों; बैंक लिखित क्रेडिट जाँच के साथ इससे अलग निर्णय ले सकते हैं",
+    "Federal insured-mortgage purchase price cap (raised from CAD 1.0M to CAD 1.5M effective Dec 15, 2024)":
+      "बीमाशुदा होम लोन की संघीय कीमत सीमा (15 दिसंबर 2024 से 10 लाख CAD से बढ़ाकर 15 लाख CAD की गई)",
+    "Court Fees Act (Gerichtsgebührengesetz), tariff item 9 lit. b Z 1: 1.1% land-register ownership entry fee (temporary main-home exemption expired 30 June 2026); a 1.2% lien fee also applies on any mortgage registered":
+      "न्यायालय शुल्क कानून (Gerichtsgebührengesetz), शुल्क मद 9 lit. b Z 1: भूमि रजिस्टर में मालिकाना हक़ दर्ज करने की 1.1% फ़ीस (मुख्य घर की अस्थायी छूट 30 जून 2026 को समाप्त हुई); किसी भी दर्ज बंधक पर 1.2% गिरवी फ़ीस भी लगती है",
+    "Court Fees Act (Gerichtsgebührengesetz), tariff item 9 lit. b Z 4: 1.2% land-register mortgage lien fee on the registered lien amount (temporary main-home exemption expired 30 June 2026)":
+      "न्यायालय शुल्क कानून (Gerichtsgebührengesetz), शुल्क मद 9 lit. b Z 4: भूमि रजिस्टर में दर्ज गिरवी राशि पर 1.2% बंधक फ़ीस (मुख्य घर की अस्थायी छूट 30 जून 2026 को समाप्त हुई)",
+    "Real Estate Transfer Tax Act 1987 (Grunderwerbsteuergesetz) s.7: standard real estate transfer tax of 3.5% of the purchase price":
+      "संपत्ति हस्तांतरण टैक्स कानून 1987 (Grunderwerbsteuergesetz) धारा 7: खरीद मूल्य का 3.5% सामान्य संपत्ति हस्तांतरण टैक्स",
+    "National Statistics Institute, mortgage statistics (2025-2026): about 63-64% of new residential mortgages are fixed-rate for the full term; the European Central Bank rate shown covers all fixations":
+      "राष्ट्रीय सांख्यिकी संस्थान के होम लोन आँकड़े (2025–2026): लगभग 63–64% नए रिहायशी होम लोन पर पूरी अवधि के लिए ब्याज दर तय होती है; दिखाई गई यूरोपीय सेंट्रल बैंक की दर सभी तय-ब्याज अवधियों को समेटती है",
+    "National Statistics Institute, mortgage statistics (2025-2026): average term of newly originated residential mortgages is about 25 years (up to 30 years standard maximum)":
+      "राष्ट्रीय सांख्यिकी संस्थान के होम लोन आँकड़े (2025–2026): नए रिहायशी होम लोन की औसत अवधि लगभग 25 साल है (सामान्य अधिकतम 30 साल तक)",
+    "Immobilienmaklerverordnung maximum buyer commission above EUR 48,448.52: 3% plus 20% VAT = 3.6% (when an agent is involved)":
+      "Immobilienmaklerverordnung (प्रॉपर्टी एजेंट नियम) के अनुसार 48,448.52 EUR से ऊपर खरीदार का अधिकतम कमीशन: 3% और 20% VAT = 3.6% (एजेंट शामिल होने पर)",
+    "Stamp duty (Imposto do Selo, General Stamp Duty Table item 1.1): 0.8% on acquisition price (or the property's tax value if higher). Exempt up to EUR 330,539 for eligible first-home buyers aged 35 or under under the young buyers' relief (IMT Jovem; Decreto-Lei n. 48-A/2024, Lei n. 73-A/2025). Separate 0.6% stamp duty on mortgage principal (>5 yr) is not included in the acquisition share":
+      "स्टांप ड्यूटी (Imposto do Selo, सामान्य स्टांप ड्यूटी तालिका, मद 1.1): खरीद मूल्य (या ज़्यादा हो तो संपत्ति के टैक्स मूल्य) पर 0.8%। युवा खरीदारों की राहत (IMT Jovem; Decreto-Lei n. 48-A/2024, Lei n. 73-A/2025) के तहत पहली बार घर खरीदने वाले 35 साल या कम उम्र के पात्र खरीदारों को 330,539 EUR तक छूट है। लोन मूलधन (>5 साल) पर अलग 0.6% स्टांप ड्यूटी खरीद वाले हिस्से में शामिल नहीं है",
+    "In Spain the seller normally pays the estate-agent commission on resale homes; no statutory fee is imposed on buyers":
+      "स्पेन में पुराने घरों पर प्रॉपर्टी एजेंट कमीशन आम तौर पर विक्रेता देता है; खरीदारों पर कोई कानूनी फ़ीस नहीं है",
+    "Polish Financial Supervision Authority, Recommendation S (7.2): recommended repayment term and mandatory creditworthiness-test cap of 25 years (contracts may run up to 35 years, but affordability must still pass on a 25-year schedule)":
+      "पोलैंड के वित्तीय निगरानी प्राधिकरण की सिफ़ारिश S (7.2): लोन चुकाने की सलाह दी गई अवधि और क्रेडिट क्षमता जाँच की अनिवार्य सीमा 25 साल (करार 35 साल तक के हो सकते हैं, पर किस्त भरने की क्षमता 25 साल के हिसाब से ही पास होनी चाहिए)",
+    "Polish Financial Supervision Authority, Recommendation S (Resolution 242/2023): loans standardly capped at 80% of the home's value (20% deposit); 90% (10% deposit) allowed only with additional collateral or insurance for the portion above 80%":
+      "पोलैंड के वित्तीय निगरानी प्राधिकरण की सिफ़ारिश S (प्रस्ताव 242/2023): आम तौर पर लोन घर के मूल्य के 80% तक सीमित (20% डाउन पेमेंट); 90% (10% डाउन पेमेंट) की अनुमति केवल तब, जब 80% से ऊपर के हिस्से पर अतिरिक्त गारंटी या बीमा हो",
+    "Polish Financial Supervision Authority, Recommendation S: prudential guideline on debt payments against income, typically 40-50% of net income tested with an interest-rate stress buffer; we use 40% conservatively":
+      "पोलैंड के वित्तीय निगरानी प्राधिकरण की सिफ़ारिश S: आय के मुकाबले कर्ज़ किस्तों पर सावधानी वाली सलाह, आम तौर पर शुद्ध आय का 40–50%, जिसे ब्याज दर बढ़ने की गुंजाइश के साथ जाँचा जाता है; हम सावधानी से 40% लेते हैं",
+    "Lag (2026:226) om begränsning av bostadskrediter § 4 (in force 1 April 2026): loans for buying a home may cover at most 90% of market value (raised from 85%; top-ups capped at 80% under § 5)":
+      "Lag (2026:226) om begränsning av bostadskrediter (होम लोन सीमा कानून) § 4 (1 अप्रैल 2026 से लागू): घर खरीदने का लोन बाज़ार मूल्य का अधिकतम 90% हो सकता है (पहले 85%; अतिरिक्त लोन § 5 के तहत 80% तक सीमित)",
+    "Lag (2026:226) § 7: loans above 70% of market value must be repaid by at least 2% a year (1% between 50% and 70%); the former extra 1% debt-to-income surcharge above 4.5 times gross pay was repealed on 1 April 2026":
+      "Lag (2026:226) § 7: बाज़ार मूल्य के 70% से ऊपर के लोन हर साल कम से कम 2% चुकाने होंगे (50% से 70% के बीच 1%); सकल वेतन के 4.5 गुना से ऊपर के कर्ज़ पर पहले लगने वाली अतिरिक्त 1% चुकौती की शर्त 1 अप्रैल 2026 को हटा दी गई",
+    "Lantmäteriet lagfart stamp duty for freehold houses (småhus) only: 1.5% of price (or tax value if higher) plus 825 SEK fee; does not apply to tenant-owned flats":
+      "Lantmäteriet की lagfart स्टांप ड्यूटी केवल स्वतंत्र मकानों (småhus) पर: कीमत (या ज़्यादा हो तो टैक्स मूल्य) का 1.5% और 825 SEK फ़ीस; सहकारी फ़्लैट पर लागू नहीं",
+    "Lantmäteriet pantbrev stamp duty for new mortgage deeds on freehold houses (småhus) only: 2.0% of new deed amount plus 375 SEK fee; does not apply to tenant-owned flats":
+      "Lantmäteriet की pantbrev स्टांप ड्यूटी केवल स्वतंत्र मकानों (småhus) के नए बंधक दस्तावेज़ों पर: नए दस्तावेज़ की राशि का 2.0% और 375 SEK फ़ीस; सहकारी फ़्लैट पर लागू नहीं",
+    "Maximum notary tariff under Ministry of Justice Regulation of 28 June 2004 (Dz.U. 2024 poz. 1566): PLN 1,010 + 0.4% above PLN 60,000 (up to PLN 1,000,000) plus 23% VAT and court registration fees (~0.5% typical estimate)":
+      "न्याय मंत्रालय के 28 जून 2004 के नियम (Dz.U. 2024 poz. 1566) के तहत अधिकतम नोटरी शुल्क: 1,010 PLN + 60,000 PLN से ऊपर की राशि पर 0.4% (1,000,000 PLN तक), साथ में 23% VAT और कोर्ट रजिस्ट्री फ़ीस (लगभग 0.5% का आम अनुमान)",
+    "Minimum insured down payment on the first CAD 500,000 of the purchase price (Canada Mortgage and Housing Corporation and federal rules)":
+      "खरीद मूल्य के पहले 500,000 CAD पर न्यूनतम बीमाशुदा डाउन पेमेंट (कनाडा बंधक और आवास निगम और संघीय नियम)",
+    "Minimum insured down payment on the portion from CAD 500,000 to CAD 1,500,000 (effective Dec 15, 2024)":
+      "500,000 से 1,500,000 CAD के हिस्से पर न्यूनतम बीमाशुदा डाउन पेमेंट (15 दिसंबर 2024 से लागू)",
+    "Most Swedish home loans carry a 3-month variable rate; the European Central Bank series shown covers all fixation periods":
+      "स्वीडन के ज़्यादातर होम लोन पर 3 महीने की बदलने वाली ब्याज दर होती है; दिखाई गई यूरोपीय सेंट्रल बैंक की श्रृंखला सभी तय-ब्याज अवधियों को समेटती है",
+    "Office of the Superintendent of Financial Institutions, Guideline B-20 minimum qualifying rate (stress test): 2 percentage points added to the contract rate when contract rate + 2% exceeds 5.25%":
+      "वित्तीय संस्थान अधीक्षक कार्यालय की गाइडलाइन B-20 की न्यूनतम योग्यता दर (तनाव जाँच): जब करार दर + 2% 5.25% से ऊपर हो, तो करार दर में 2 प्रतिशत अंक जोड़े जाते हैं",
+    "Office of the Superintendent of Financial Institutions, Guideline B-20 minimum qualifying rate (stress test): the greater of the mortgage contract rate plus 2% or the 5.25% floor":
+      "वित्तीय संस्थान अधीक्षक कार्यालय की गाइडलाइन B-20 की न्यूनतम योग्यता दर (तनाव जाँच): लोन की करार दर जमा 2% या 5.25% की न्यूनतम दर में से जो अधिक हो",
+    "Our assumption: no statutory payment-to-income cap exists in Sweden; banks run a stressed disposable-income test (kvar-att-leva-på). 40% of take-home pay is used as an estimate":
+      "हमारा अनुमान: स्वीडन में आय के मुकाबले किस्त की कोई कानूनी सीमा नहीं है; बैंक तनाव जाँच करके देखते हैं कि खर्च के लिए कितनी आय बचती है (kvar-att-leva-på)। अनुमान के रूप में हाथ में आने वाले वेतन का 40% लिया गया है",
+    "Polish mortgages are variable or periodically fixed (typically 5 years); the European Central Bank rate shown covers all fixation periods":
+      "पोलैंड के होम लोन पर ब्याज दर बदलने वाली या कुछ समय के लिए तय (आम तौर पर 5 साल) होती है; दिखाई गई यूरोपीय सेंट्रल बैंक की दर सभी तय-ब्याज अवधियों को समेटती है",
+    "Portuguese mortgages are predominantly variable or mixed-rate; the European Central Bank rate shown covers all fixation periods":
+      "पुर्तगाल के होम लोन मुख्यतः बदलने वाली या मिश्रित ब्याज दर पर होते हैं; दिखाई गई यूरोपीय सेंट्रल बैंक की दर सभी तय-ब्याज अवधियों को समेटती है",
+    "Real Decreto 716/2009 (implementing Law 2/1981): eligible covered-bond residential mortgages generally lend up to 80% of appraised value, so buyers typically bring a 20% deposit plus buying costs":
+      "Real Decreto 716/2009 (कानून 2/1981 को लागू करने वाला): कवर्ड बॉन्ड के लिए पात्र होम लोन आम तौर पर मूल्यांकन मूल्य के 80% तक मिलते हैं, इसलिए खरीदार आम तौर पर 20% डाउन पेमेंट और खरीद खर्च खुद लाते हैं",
+    "Standard 25-year amortization for uninsured/conventional loans; 30 years is available for first-time buyers and new builds on insured mortgages since Dec 15, 2024":
+      "बिना बीमा वाले/सामान्य होम लोन के लिए 25 साल की मानक अवधि; 15 दिसंबर 2024 से बीमाशुदा लोन पर पहली बार घर खरीदने वालों और नए बने मकानों के लिए 30 साल उपलब्ध हैं",
+    "Standard uninsured conventional mortgage down payment of 20%. With mortgage insurance from the Canada Mortgage and Housing Corporation (homes up to CAD 1.5M since Dec 15, 2024): 5% on the first CAD 500,000 and 10% on CAD 500,000 to 1,500,000":
+      "बिना बीमा वाले सामान्य होम लोन पर मानक 20% डाउन पेमेंट। कनाडा बंधक और आवास निगम के होम लोन बीमा के साथ (15 दिसंबर 2024 से 15 लाख CAD तक के घर): पहले 500,000 CAD पर 5% और 500,000 से 1,500,000 CAD पर 10%",
+    "Typical buyer assumption: 20% own funds plus buying costs. Circular 02/2025 of the Austrian Financial Market Authority sets a benchmark of loans up to 90% of the home's value (10% minimum own funds plus buying costs), and Austrian banks commonly ask for 20%":
+      "खरीदार का आम अनुमान: 20% अपना पैसा और खरीद खर्च। ऑस्ट्रिया के वित्तीय बाज़ार प्राधिकरण के परिपत्र 02/2025 में लोन घर के मूल्य के 90% तक का मानक है (कम से कम 10% अपना पैसा और खरीद खर्च), और ऑस्ट्रियाई बैंक आम तौर पर 20% माँगते हैं",
+    "Typical lawyer/notary contract drafting and escrow fee, about 1.5-2.0% of the price plus 20% VAT; we use 2.0%":
+      "करार लिखने और एस्क्रो की आम वकील/नोटरी फ़ीस, कीमत का लगभग 1.5–2.0% और 20% VAT; हम 2.0% उपयोग करते हैं",
+    "Typical tenant-owned flat (bostadsrätt) association fees in 2026: transfer fee 2.5% of price base amount (1,480 SEK) plus pledge fee 1.0% (592 SEK). No lagfart or pantbrev stamp duty applies to tenant-owned flats":
+      "सहकारी फ़्लैट (bostadsrätt) के 2026 के आम सोसायटी शुल्क: हस्तांतरण फ़ीस कीमत आधार राशि का 2.5% (1,480 SEK) और गिरवी फ़ीस 1.0% (592 SEK)। सहकारी फ़्लैट पर lagfart या pantbrev स्टांप ड्यूटी नहीं लगती",
+    "all-ages full-time equivalent average annual wage, gross":
+      "सभी उम्र का पूर्णकालिक समतुल्य औसत सालाना सकल वेतन",
   },
 };
