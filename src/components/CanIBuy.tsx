@@ -1191,7 +1191,7 @@ function moving(c: Country, here: City, pay: number | null, plan: Plan | undefin
   return { why, rows: [from, pick], cities: [from.city, pick.city], missing: c.cities.filter((x) => !usable(x)), options: ok };
 }
 
-function MoveView({ c, iso, city, pay, plan, two, to, setTo, setFrom }: { c: Country; iso: HomeIso; city: City; pay: number | null; plan: Plan | undefined; two: boolean; to?: string; setTo: (name: string) => void; setFrom: (name: string) => void }) {
+function MoveView({ c, iso, city, pay, plan, two, to, setTo, setFrom, lead, tail }: { c: Country; iso: HomeIso; city: City; pay: number | null; plan: Plan | undefined; two: boolean; to?: string; setTo: (name: string) => void; setFrom: (name: string) => void; lead?: ReactNode; tail?: ReactNode }) {
   const L = useLang();
   const w = L.t.move;
   const money = (n: number) => cash(L, iso, n);
@@ -1214,9 +1214,11 @@ function MoveView({ c, iso, city, pay, plan, two, to, setTo, setFrom }: { c: Cou
         <span data-move-heading>{same ? w.same(cityName(L, a.city.name), cityName(L, b.city.name)) : w.heading(cityName(L, better.city.name), money(Math.abs(gap)))}</span>
       </Heading>
       <Subtitle>{w.line({ pay: money(pay!), rent: `${w.rent[iso] ?? ""}${dated ? "" : ` (${a.city.rent!.period_label})`}`, split: two })}</Subtitle>
-      <div className="mt-g2 grid grid-cols-2 gap-x-g2">
+      <div className={cn("mt-g2 grid grid-cols-2 items-end gap-x-g2 gap-y-g1", (lead || tail) && "lg:grid-cols-4")} data-move-controls>
+        {lead}
         <Select label={w.from} value={a.city.name} pick={setFrom} options={options} data-move-from />
         <Select label={w.to} value={b.city.name} pick={setTo} options={options.filter((o) => o.value !== a.city.name)} data-move-to />
+        {tail}
       </div>
       <div className="card mt-g2">
         <p className="legend pt-g1" data-bar-key><span><span aria-hidden className="key bg-ink" />{w.key}</span></p>
@@ -1430,6 +1432,7 @@ export function MoveCheck({ home, countries, about }: { home: HomeFile; countrie
   const typedPay = mine.pay === undefined ? null : L.f.read(mine.pay, true);
   const pay = mine.pay === undefined ? L.f.read(example.pay, true) : typedPay;
   const m = moving(c, city, pay, undefined, false, mine.to);
+  const countryPick = <Select label={L.t.buy.country} value={iso} pick={setCountry} options={home.countries.map((x) => ({ value: x.iso3, label: nameOf(L, x.iso3) }))} data-move-country />;
   return (
     <ChartSection data-chart="move" head={<>
       {why && (
@@ -1442,12 +1445,11 @@ export function MoveCheck({ home, countries, about }: { home: HomeFile; countrie
           </div>
         </div>
       )}
-      <MoveView c={c} iso={iso} city={city} pay={pay} plan={undefined} two={false} to={mine.to} setTo={(name) => put({ to: name })} setFrom={(name) => put({ city: name })} />
+      <MoveView c={c} iso={iso} city={city} pay={pay} plan={undefined} two={false} to={mine.to} setTo={(name) => put({ to: name })} setFrom={(name) => put({ city: name })}
+        lead={countryPick}
+        tail={!m.why && <Amount iso={iso} id="pay" label={L.t.move.pay} text={mine.pay} start={example.pay} bad={mine.pay !== undefined && typedPay === null} put={(v) => put({ pay: v })} />} />
+      {m.why && <div className="mt-g2 sm:max-w-[330px]">{countryPick}</div>}
     </>}>
-      <div className="mt-g2 grid gap-x-g2 gap-y-g1 sm:grid-cols-2 sm:max-w-[660px]">
-        <Select label={L.t.buy.country} value={iso} pick={setCountry} options={home.countries.map((x) => ({ value: x.iso3, label: nameOf(L, x.iso3) }))} data-move-country />
-        {!m.why && <Amount iso={iso} id="pay" label={L.t.move.pay} text={mine.pay} start={example.pay} bad={mine.pay !== undefined && typedPay === null} put={(v) => put({ pay: v })} />}
-      </div>
       <Footer sources={homePublishers(L, c, m.cities, undefined)} about={about} tab="move" title={L.t.move.view} country={iso} />
     </ChartSection>
   );

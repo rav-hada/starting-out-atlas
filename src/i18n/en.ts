@@ -1283,7 +1283,7 @@ export const en = {
   move: {
     instead: (name: string) => `Here it is for ${name}; tap a country to switch.`,
     view: "Move check",
-    pay: "Monthly pay before tax, the same in both cities",
+    pay: "Monthly pay before tax",
     from: "From",
     to: "To",
     heading: (there: string, more: string) => `In ${there} you keep ${more} more a month`,

@@ -1157,7 +1157,7 @@ export const it: Dictionary = {
   move: {
     instead: (name) => `Ecco il controllo per ${name}; tocca un Paese per cambiare.`,
     view: "Trasferirsi?",
-    pay: "Stipendio mensile lordo, uguale nelle due città",
+    pay: "Stipendio mensile lordo",
     from: "Da",
     to: "A",
     heading: (there, more) => `A ${there} ti restano ${more} in più al mese`,

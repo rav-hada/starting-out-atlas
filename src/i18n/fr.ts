@@ -1161,7 +1161,7 @@ Genoa: "Gênes",     Dresden: "Dresde", Duisburg: "Duisbourg", Frankfurt: "Franc
   move: {
     instead: (name) => `Le voici pour ${name}\u00a0; touche un pays pour changer.`,
     view: "Déménager\u00a0?",
-    pay: "Salaire mensuel brut, le même dans les deux villes",
+    pay: "Salaire mensuel brut",
     from: "De",
     to: "À",
     heading: (there, more) => `À ${there}, il te reste ${more} de plus par mois`,

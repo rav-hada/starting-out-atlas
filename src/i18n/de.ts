@@ -1121,7 +1121,7 @@ export const de: Dictionary = {
   move: {
     instead: (name) => `Hier der Check für ${name}; tippe auf ein Land, um zu wechseln.`,
     view: "Umzugs-Check",
-    pay: "Monatsgehalt brutto, in beiden Städten gleich",
+    pay: "Monatsgehalt brutto",
     from: "Von",
     to: "Nach",
     heading: (there, more) => `In ${there} bleiben dir ${more} mehr im Monat`,
