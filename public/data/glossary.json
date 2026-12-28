@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-27",
+  "built": "2026-12-28",
   "use": "Text, charts and this compiled data: free for learning and other non-commercial use with credit. Commercial use needs prior written approval. Each source keeps its own terms, given in 'licence'.",
   "sources": [
    {
@@ -605,7 +605,7 @@
     "licence": "Open Data Commons Open Database License (ODbL)",
     "licence_url": "http://www.opendefinition.org/licenses/odc-odbl",
     "status": "share_alike",
-    "latest_period": "2026-10",
+    "latest_period": "2026-11",
     "used_in": [
      "getting-paid.json",
      "home-affordability.json"
@@ -9436,7 +9436,7 @@
      "datasets": [
       "SGS 20774"
      ],
-     "latest": "2026-10",
+     "latest": "2026-11",
      "estimate": false,
      "iso3": "BRA",
      "comparable": true,

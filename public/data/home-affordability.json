@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-27",
+  "built": "2026-12-28",
   "sources": [
    {
     "id": "ecb_mir",
@@ -13771,9 +13771,9 @@
     "reason": "no_open_city_prices"
    },
    "rate": {
-    "value": 10.69,
-    "period": "2026-10",
-    "period_label": "October 2026",
+    "value": 10.85,
+    "period": "2026-11",
+    "period_label": "November 2026",
     "product": "new real-estate loans to households, market and regulated rates, without the inflation or reference-rate adjustment added to the balance",
     "value_2019": 7.74,
     "steps": [],
@@ -13781,7 +13781,7 @@
     "clean_table": "data/clean/home_rates.csv",
     "metric": {
      "period_type": "month",
-     "period_label": "October 2026",
+     "period_label": "November 2026",
      "is_estimate": false,
      "is_provisional": false,
      "unit": "percent_a_year",

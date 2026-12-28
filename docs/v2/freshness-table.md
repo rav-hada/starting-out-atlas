@@ -132,7 +132,7 @@ Written by the pipeline (`pipeline/freshness.py`) from `data/clean/`; do not edi
 | home prices (statistik_at_prices) | AUT | 2025 | yearly | newest the publisher has |
 | home prices (uk_hpi_ftb) | GBR | 2026-10 | monthly | newest the publisher has |
 | home prices (zurich_sales) | CHE | 2025 | yearly | newest the publisher has |
-| loan rate (bcb_sgs) | BRA | 2026-10 | monthly | newest the publisher has |
+| loan rate (bcb_sgs) | BRA | 2026-11 | monthly | newest the publisher has |
 | loan rate (boc_rates) | CAN | 2026-10 | monthly | newest the publisher has |
 | loan rate (boe_rates) | GBR | 2026-11 | monthly | newest the publisher has |
 | loan rate (ecb_mir) | DEU FRA ITA IRL AUT NLD ESP PRT SWE POL | 2026-10 | monthly | newest the publisher has |
