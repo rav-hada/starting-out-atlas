@@ -88,25 +88,48 @@ export const PALETTE: Record<Tone, Palette> = {
   },
 };
 
+const grainTiles = new Map<string, HTMLCanvasElement>();
+/** Discrete dither grain. One 240px tile per palette, drawn once with pixels and laid as a pattern: drawing tens of thousands
+ *  of tiny squares one by one took seconds on an iPhone, long enough to look broken. */
 function paintGrain(ctx: CanvasRenderingContext2D, p: Palette) {
-  let seed = 4242;
-  const next = () => {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-  const step = 2;
-  for (let y = TY; y < TY + TH; y += step) {
-    for (let x = TX; x < TX + TW; x += step) {
-      const r = next();
-      if (r > 0.90) {
-        ctx.fillStyle = p.grainLight;
-        ctx.fillRect(x, y, step, step);
-      } else if (r < 0.09) {
-        ctx.fillStyle = p.grainDark;
-        ctx.fillRect(x, y, step, step);
+  const key = p.grainLight + p.grainDark;
+  let tile = grainTiles.get(key);
+  if (!tile) {
+    const size = 240;
+    tile = document.createElement("canvas");
+    tile.width = tile.height = size;
+    const tctx = tile.getContext("2d");
+    if (!tctx) return;
+    const rgba = (c: string) => (c.match(/[\d.]+/g) ?? ["0", "0", "0", "0"]).map(Number);
+    const [lr, lg, lb, la] = rgba(p.grainLight);
+    const [dr, dg, db, da] = rgba(p.grainDark);
+    const img = tctx.createImageData(size, size);
+    let seed = 4242;
+    const next = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let y = 0; y < size; y += 2) {
+      for (let x = 0; x < size; x += 2) {
+        const r = next();
+        const c = r > 0.9 ? [lr, lg, lb, la] : r < 0.09 ? [dr, dg, db, da] : null;
+        if (!c) continue;
+        for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+          const o = ((y + dy) * size + x + dx) * 4;
+          img.data[o] = c[0];
+          img.data[o + 1] = c[1];
+          img.data[o + 2] = c[2];
+          img.data[o + 3] = Math.round(c[3] * 255);
+        }
       }
     }
+    tctx.putImageData(img, 0, 0);
+    grainTiles.set(key, tile);
   }
+  const pattern = ctx.createPattern(tile, "repeat");
+  if (!pattern) return;
+  ctx.fillStyle = pattern;
+  ctx.fillRect(TX, TY, TW, TH);
 }
 
 function ticketPath(ctx: CanvasRenderingContext2D) {
@@ -298,10 +321,15 @@ function finishTicket(
   const names = cells.map((s) => setLines(ctx, s.name.toUpperCase(), room, 700, 20, 2));
   const nameSize = Math.min(...names.map((n) => n.size));
   const nameRows = Math.max(...cells.map((s) => { ctx.font = face(700, nameSize); return breakLines(ctx, s.name.toUpperCase(), room).length; }));
-  const valueSize = fitSize(ctx, cells.map((s) => s.value), 700, 40, room);
+  // One size for the three figures; a long one ("€1,000 just covered the bills") takes two lines rather than shrinking all three.
+  const valueSize = Math.max(30, fitSize(ctx, cells.map((s) => s.value), 700, 40, room));
+  ctx.font = face(700, valueSize);
+  const valueLines = cells.map((s) => breakLines(ctx, s.value, room).slice(0, 2));
+  const valueRows = Math.max(...valueLines.map((l) => l.length));
   const notes = cells.map((s) => setLines(ctx, s.line ?? "", room, 400, 22, noteLines).size);
   const noteSize = Math.min(...notes);
   const valueTop = PERF_Y + 104 + (nameRows - 1) * 24;
+  const valueStep = Math.round(valueSize * 1.15);
   cells.forEach((s, i) => {
     const ox = TX + PAD + i * colW;
     if (i > 0) {
@@ -319,11 +347,11 @@ function finishTicket(
     ctx.font = face(700, valueSize);
     // On one baseline whatever size was needed.
     ctx.textBaseline = "alphabetic";
-    ctx.fillText(s.value, ox, valueTop + 34);
+    valueLines[i].forEach((line, k) => ctx.fillText(line, ox, valueTop + 34 + k * valueStep));
     ctx.textBaseline = "top";
     if (s.line) {
       ctx.fillStyle = p.muted;
-      wrapText(ctx, s.line, ox, valueTop + 62, room, 400, noteSize, 28, noteLines);
+      wrapText(ctx, s.line, ox, valueTop + 62 + (valueRows - 1) * valueStep, room, 400, noteSize, 28, noteLines);
     }
   });
 
@@ -344,7 +372,11 @@ function finishTicket(
   set.lines.forEach((line, i) => ctx.fillText(line, (W - ctx.measureText(line).width) / 2, footTop + 46 + i * 28));
 }
 
-async function deliverTicket(canvas: HTMLCanvasElement, filename: string, title: string, text: string): Promise<"shared" | "saved"> {
+/** What happened to a ticket: sent through the share sheet, the sheet closed by the reader, or saved here (with the words and
+ *  link copied, when the browser let us). */
+export type Delivery = "shared" | "cancelled" | "saved" | "saved-copied";
+
+async function deliverTicket(canvas: HTMLCanvasElement, filename: string, title: string, text: string): Promise<Delivery> {
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
   if (!blob) return "saved";
   const file = new File([blob], filename, { type: "image/png" });
@@ -353,12 +385,16 @@ async function deliverTicket(canvas: HTMLCanvasElement, filename: string, title:
     try {
       await nav.share({ files: [file], title, text });
       return "shared";
-    } catch {
-      // User dismissed or share unavailable: fall through to local save + clipboard.
+    } catch (e) {
+      // The reader closed the sheet: that is an answer, not a failure. No download, no clipboard.
+      if (e instanceof DOMException && e.name === "AbortError") return "cancelled";
+      // Any other failure (no permission, a target that refused the file): save it here instead.
     }
   }
+  let copied = false;
   try {
     await navigator.clipboard?.writeText(text);
+    copied = !!navigator.clipboard;
   } catch {
     // Clipboard unavailable without permission.
   }
@@ -370,8 +406,30 @@ async function deliverTicket(canvas: HTMLCanvasElement, filename: string, title:
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  return "saved";
+  return copied ? "saved-copied" : "saved";
 }
+
+/** Loads the faces a ticket draws with while the page is quiet, so the first tap on Share does not wait for them. */
+export function warmTicket() {
+  if (typeof window === "undefined") return;
+  const go = () => void fontsReady().then(() => document.fonts?.load(`700 40px ${FONT}`)).catch(() => undefined);
+  const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
+  if (idle) idle(go);
+  else setTimeout(go, 1500);
+}
+
+/** The address printed at the top of a ticket and sent with it, so a share target that drops the words still carries it. */
+function drawLink(ctx: CanvasRenderingContext2D, link: string) {
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#FFFFFF";
+  ctx.globalAlpha = 0.92;
+  fitSize(ctx, [link], 700, 30, TW);
+  ctx.fillText(link, (W - ctx.measureText(link).width) / 2, TY / 2);
+  ctx.globalAlpha = 1;
+}
+
+/** "starting-out-atlas-germany-pay.png": the site, the place and the view. */
+export const ticketFile = (site: string, place: string, view: string) => `${[site, place, view].map(slugOf).join("-").replace(/-+/g, "-").replace(/^-|-$/g, "")}.png`;
 
 /** Waits for the faces a drawing needs. `fonts.ready` does not load a face that nothing on the page has used yet. */
 async function fontsReady() {
@@ -533,11 +591,30 @@ export async function renderCountryTicketCanvas(data: CountryTicketPayload): Pro
   return canvas;
 }
 
-export async function shareCountryTicket(data: CountryTicketPayload): Promise<"shared" | "saved"> {
-  const canvas = await renderCountryTicketCanvas(data);
+/** What the card adds to its ticket: one plain sentence, the Now and earlier pair, and the address of this country and view. */
+export interface TicketExtra {
+  badge: string;
+  sentence: string;
+  chip: string;
+  now: { name: string; value: string; line: string };
+  was: { name: string; value: string; line: string } | null;
+  /** Printed on the ticket ("See your country: atlas…/?c=DEU#pay") and sent after the sentence. */
+  link: string;
+  url: string;
+  seeYours: string;
+  file: string;
+}
+
+export async function shareCountryTicket(extra: TicketExtra | undefined, data: CountryTicketPayload): Promise<Delivery> {
+  const ticket: CountryTicketPayload = extra
+    ? { ...data, badge: extra.badge, value: extra.now.value, delta: extra.chip, line: extra.sentence, footer: data.footer.split(" · ")[0], tiles: [extra.now, ...(extra.was ? [extra.was] : []), data.tiles[1]].filter(Boolean).slice(0, 3) }
+    : data;
+  const canvas = await renderCountryTicketCanvas(ticket);
   if (!canvas) return "saved";
-  const slug = slugOf(data.country);
-  return deliverTicket(canvas, `youth-jobs-${slug}.png`, `${data.brand} — ${data.country}`, `${data.country}: ${data.value} ${data.delta}`.trim());
+  if (extra) drawLink(canvas.getContext("2d")!, extra.link);
+  const file = extra?.file ?? `${slugOf(data.brand)}-${slugOf(data.country)}.png`;
+  const text = (extra ? `${extra.sentence} ${extra.seeYours} ${extra.url}` : `${data.country}: ${data.value} ${data.delta}`.trim()).replace(/\u2060/g, "");
+  return deliverTicket(canvas, file, `${data.brand} — ${data.country}`, text);
 }
 
 export interface BuyTicketPayload {
@@ -556,6 +633,10 @@ export interface BuyTicketPayload {
   metrics: { label: string; value: string; note: string }[];
   stub: { name: string; value: string; line?: string }[];
   footer: string;
+  /** "Test your city": printed on the ticket, and the address that opens the same check, sent with it. */
+  link?: string;
+  url?: string;
+  shareText?: string;
 }
 
 export async function renderBuyTicketCanvas(data: BuyTicketPayload): Promise<HTMLCanvasElement | null> {
@@ -569,7 +650,8 @@ export async function renderBuyTicketCanvas(data: BuyTicketPayload): Promise<HTM
   ctx.fillStyle = p.ink;
   fitText(ctx, data.city, TX + PAD, TY + 148, innerW, 700, 66);
   ctx.fillStyle = p.muted;
-  fitText(ctx, `${data.country}  ·  ${data.homeLabel}`.toUpperCase(), TX + PAD, TY + 230, innerW, 600, 26);
+  // Not in capitals: "71 m² flat" keeps its small m.
+  fitText(ctx, `${data.country}  ·  ${data.homeLabel}`, TX + PAD, TY + 230, innerW, 600, 26);
 
   // Zone 3: Status pill + blunt quotable verdict headline
   let y = drawPill(ctx, data.statusLabel.toUpperCase(), TX + PAD, TY + 278, p, 24) + 26;
@@ -623,12 +705,14 @@ export async function renderBuyTicketCanvas(data: BuyTicketPayload): Promise<HTM
   }
 
   finishTicket(ctx, p, data.stub, data.brand, data.footer);
+  // Above the ticket, where the eye starts: the address that lets the next person test their own city.
+  if (data.link) drawLink(ctx, data.link);
   return canvas;
 }
 
-export async function shareBuyTicket(data: BuyTicketPayload): Promise<"shared" | "saved"> {
+export async function shareBuyTicket(data: BuyTicketPayload & { view: string }): Promise<Delivery> {
   const canvas = await renderBuyTicketCanvas(data);
   if (!canvas) return "saved";
-  const slug = slugOf(data.city);
-  return deliverTicket(canvas, `can-i-buy-${slug}.png`, `${data.brand} — ${data.city}`, `${data.city} (${data.price}): ${data.verdict}`);
+  const text = data.url && data.shareText ? `${data.shareText} ${data.url}` : `${data.city} (${data.price}): ${data.verdict}`;
+  return deliverTicket(canvas, ticketFile(data.brand, data.city, data.view), `${data.brand} — ${data.city}`, text);
 }

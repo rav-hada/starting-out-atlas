@@ -27,8 +27,8 @@ NAME = "bis_ws_spp.csv"
 COLUMNS = ("FREQ", "REF_AREA", "VALUE", "UNIT_MEASURE", "TIME_PERIOD", "OBS_VALUE")
 
 
-def from_bulk(data: bytes) -> str:
-    """The bulk file writes 'REF_AREA:Reference area' and 'DE: Germany'; return the API's plain rows from 2018."""
+def from_bulk(data: bytes, since: str = "2018") -> str:
+    """The bulk file writes 'REF_AREA:Reference area' and 'DE: Germany'; return the API's plain rows from `since`."""
     out = io.StringIO()
     w = csv.DictWriter(out, COLUMNS, lineterminator="\n")
     w.writeheader()
@@ -36,7 +36,7 @@ def from_bulk(data: bytes) -> str:
     with zipfile.ZipFile(io.BytesIO(data)) as z, z.open(z.namelist()[0]) as f, io.TextIOWrapper(f, "utf-8-sig") as text:
         for raw in csv.DictReader(text):
             r = {k.split(":")[0]: v.split(":")[0].strip() for k, v in raw.items() if k and v is not None}
-            if (r["FREQ"], r["VALUE"], r["UNIT_MEASURE"]) == ("Q", "N", "628") and r["REF_AREA"] in ISO3 and r["TIME_PERIOD"] >= "2018":
+            if (r["FREQ"], r["VALUE"], r["UNIT_MEASURE"]) == ("Q", "N", "628") and r["REF_AREA"] in ISO3 and r["TIME_PERIOD"] >= since:
                 w.writerow({k: r[k] for k in COLUMNS})
                 n += 1
     if n < 28 * len(ISO2):  # seven years of quarters for every country
@@ -87,3 +87,28 @@ def fetch_quarterly(cache) -> dict[str, dict[str, float]]:
     for (iso, quarter), value in parse(cache.text(URL, NAME)).items():
         out.setdefault(iso, {})[quarter] = value
     return out
+
+
+# The long view (since 1995): the same selected series, read from 1995. A separate saved file, so the 2019 tables above
+# keep their own reply. The bulk file is the second route, as above.
+LONG_FROM = 1995
+LONG_URL = URL.replace("startPeriod=2018", f"startPeriod={LONG_FROM}")
+LONG_NAME = "bis_ws_spp_1995.csv"
+
+
+def fetch_long(cache) -> dict[tuple[str, int], float]:
+    """{(iso3, year): average of the four quarters} from 1995, or from a country's first full year where BIS starts later."""
+    if cache.offline:
+        return annual_means(parse(cache.text(LONG_URL, LONG_NAME)))
+    try:
+        text = cache.text(LONG_URL, LONG_NAME, saved_ok=False)
+    except Exception as api:
+        cache.note("bis_rpp", f"the API did not answer ({api}); reading the long view from the bulk file")
+        try:
+            text = from_bulk(cache.get(BULK_URL, "bis_ws_spp_bulk.zip"), since=str(LONG_FROM))
+            cache.discard("bis_ws_spp_bulk.zip")
+            cache.put(LONG_NAME, text.encode())
+        except Exception as bulk:
+            cache.note("bis_rpp", f"the bulk file failed too ({bulk}); using the saved long-view copy")
+            text = cache.text(LONG_URL, LONG_NAME)
+    return annual_means(parse(text))

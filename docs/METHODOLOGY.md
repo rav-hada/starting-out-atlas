@@ -96,6 +96,12 @@ every source (169 recorded): [`data/manual/source_licences.json`](../data/manual
 - Where an example person appears, their starting amounts are round, made-up numbers in local currency. Only the
   changes applied to them are official.
 
+### Buying since 1995
+On Buying → Home price, a switch shows the long view: a home's price against average pay since 1995, from the Bank for
+International Settlements (home prices) and the OECD (average yearly wage, all ages). Only countries whose two series both
+reach back to 1995 get a figure (14); the others are named with the year their series starts. No pay series for young
+people goes back that far, so the pay is everyone's average. Details: [the long view](comparability/long_view.md).
+
 ### The "Can I buy?" calculator
 Covers all 18 countries, each in its own currency. Germany, the United Kingdom, the United States, Switzerland, Spain,
 Portugal, Canada, Austria, Poland, Sweden, the Netherlands, France and Ireland have city prices; India has its cities once
@@ -125,6 +131,13 @@ can the bank lend it, is the cash there, and what is left each month.
 | Repayment | Up to 30 years | Up to 40 years | 25 years | Up to 35 years | Up to 25 years | 2% of the first loan a year (50 years) |
 | City prices | Bank appraisals, € per m² (housing ministry) | Median sale price, € per m², past 12 months | Census 2021: owners' own estimate | Land-register median, € per m² | Central bank, average resale flat price per m² | Median tenant-owned flat price, metro area or county |
 | City rent | All tax-declared leases (2024) | New leases, € per m² | Two-bedroom average | Vienna only, all rentals | Reader types it | Reader types it |
+
+**Split in two** counts a second person who earns and saves what you do, or the second pay you type; the bank tests both
+pays together, and the card adds what each of you pays a month and puts in. **Move check** sets the same pay before tax
+against two cities of one country: take-home pay from each city's tax rules (an estimate) less the city's official monthly
+rent of a whole home. Countries whose official city rents are per square metre, or are what all renters pay after housing
+benefit (the Netherlands), say so instead. A **Test your city** link carries the country, city, any typed price, solo or
+split and the colour of the verdict, never your pay or savings.
 
 Every figure in the answer is tagged **official**, **market** or **estimate**, with its date. The calculator also shows
 the payment if the rate rises 2 points after the fixed years. Full detail and the source of each rule:

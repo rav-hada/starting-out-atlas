@@ -88,8 +88,8 @@ test("Report an error prefills chart, missing-country request, and cross-page pl
   await expect(drawer(page)).toHaveCount(0);
   await expect(missingButton).toBeFocused();
 
-  await open(page, "/getting-paid/#your-country");
-  await openForm(page, report(page, "your-country"));
+  await open(page, "/getting-paid/#pay");
+  await openForm(page, page.locator("[data-pay-step] [data-report]").filter({ visible: true }).first());
   await expect(page.locator("#feedback-place option:checked")).toHaveText(`${en.t.pages.pay}: ${en.t.paid.tabs.myPay}`);
   await close(page);
 });

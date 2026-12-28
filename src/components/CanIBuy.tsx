@@ -1,8 +1,8 @@
 /**
- * "Can I buy this home?": one row of questions, one verdict, three numbers, and one of three views. Every explanation is in
+ * "Can I afford it?": one row of questions, one verdict, three numbers, and up to three answer rows that open on tap. Every explanation is in
  * the drawer behind the footer's "Details". Where a city has no official price, the reader types one first.
  */
-import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 import { AlertIcon, CELL, ChartSection, Controls, FIELD, Footer, Heading, LINED, LINK, Marks, Piece, Plot, Segmented, Select, Scale, Subtitle, marksTo, fitted } from "@/components/Chart";
 import { FILL, TEXT, WRONG } from "@/lib/tones";
@@ -19,10 +19,11 @@ import {
   exampleSize, grossFor, homeSize, sizeFor, startSize, takeHome, typed as written, typicalRent, usualRunning, verdict, waiting, wholeHome, withTerms, yearsToWin, savingsReturn, hasPrice, savingsOf, earnKinds, takeHomeRegion, taxRegion, wholeCountry, PLANS,
   type Assessment, type City, type Country, type Earn, type HomeInput, type HomeIso, type PayChoice, type Plan,
 } from "@/lib/home";
-import { lessMotion, swap, useFlipList } from "@/lib/motion";
+import { lessMotion, useFlipList } from "@/lib/motion";
 import type { Passport } from "@/lib/passport";
 import { roundEnd, ticks } from "@/lib/scale";
 import { shareBuyTicket } from "@/lib/shareTicket";
+import { useTicketShare } from "@/lib/useTicketShare";
 import { country, nameOf, type About } from "@/lib/story";
 import { asDigits, useKept } from "@/lib/kept";
 import { useScrub } from "@/lib/scrub";
@@ -34,7 +35,10 @@ type Basis = "gross" | "net";
 /** `young`: a US or UK pay box starts from the national young-adult figure, not the city's own. */
 type Mine = Partial<Record<Field | "city", string>> & { rate?: number; years?: number; repay?: number; young?: boolean; plan?: Plan };
 type Kind = HomeFile["meta"]["sources"][number]["kind"];
-type View = "rent" | "time" | "near";
+/** An answer row under the verdict: its one-line answer, shown closed, or what opens under it. */
+type Part = "head" | "body";
+/** Buying alone, or split half and half with a partner or flatmate. */
+type Split = "solo" | "two";
 const AMOUNTS: Field[] = ["price", "pay", "net", "savings", "monthly", "rent", "second", "debts", "running"];
 
 /** A city as this language calls it; the data's name stays its id. */
@@ -445,7 +449,7 @@ function Sources({ c, city, iso, sources, plan }: { c: Country; city: City; iso:
     </div>
   );
 }
-export default function CanIBuy({ home, countries, about, passport, spotlight, onViewHomePrices }: { home: HomeFile; countries: StepFile["countries"]; about: About; passport?: Passport; spotlight?: ReactNode; onViewHomePrices?: () => void }) {
+export default function CanIBuy({ home, countries, about, passport, onViewHomePrices }: { home: HomeFile; countries: StepFile["countries"]; about: About; passport?: Passport; onViewHomePrices?: () => void }) {
   const L = useLang();
   const words = L.t.buy;
   // The country is the site's one choice. Every country of the site has an entry, in its own currency: city prices
@@ -455,11 +459,15 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   const known = home.countries.some((x) => x.iso3 === chosen);
   const iso = (known ? chosen : "DEU") as HomeIso;
   const inputs = useRef<HTMLDivElement>(null);
-  const [view, setView] = useKept<View>("buy-view", "rent");
   // Null until the reader picks: a share fund where an official forecast exists, else the savings account.
   const [picked, setEarn] = useKept<Earn | null>("buy-earn", null);
   const earnKept: Earn = picked ?? (profileOf(iso).fundIsPastReturn ? "account" : "fund");
-  const [shared, setShared] = useState(false);
+  const ticket = useTicketShare();
+  const [split, setSplit] = useKept<Split>("buy-split", "solo");
+  const two = split === "two";
+  // "Test your city": a link carries the country, city, a typed price, solo or split and the verdict's colour. It is read
+  // once and taken out of the address; the reader's own pay and savings are never in it.
+  const [sharedTone, setSharedTone] = useState<"better" | "worse" | null>(null);
   const [rateDraft, setRateDraft] = useState("");
   // A typed rate that cannot be read, or is not between 0 and 30%, is marked like any other wrong figure.
   const rateBad = rateDraft.trim() !== "" && !((L.f.readRate(rateDraft) ?? 0) > 0 && (L.f.readRate(rateDraft) ?? 0) < 30);
@@ -469,7 +477,26 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   const mine = typed[iso] ?? {};
   // Before or after tax: one choice for every country and city, so it stays when either changes.
   const [basis, setBasis] = useKept<Basis>("buy-pay-basis", "gross");
-  const put = (change: Mine) => setTyped({ ...typed, [iso]: { ...mine, ...change } });
+  const put = (change: Mine) => {
+    setSharedTone(null);
+    setTyped({ ...typed, [iso]: { ...mine, ...change } });
+  };
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    const at = q.get("c")?.toUpperCase() as HomeIso | undefined;
+    const there = at && home.countries.find((x) => x.iso3 === at);
+    if (["c", "city", "price", "split", "v"].some((k) => q.has(k))) history.replaceState(history.state, "", location.pathname + location.hash);
+    if (!there) return;
+    const place = there.cities.find((x) => x.name === q.get("city"))?.name;
+    const asked = Number(q.get("price"));
+    setCountry(at);
+    setTyped((all) => ({ ...all, [at]: { ...all[at], ...(place ? { city: place } : {}), price: asked > 0 && asked < 1e13 ? written(L, at, Math.round(asked)) : undefined, rent: undefined, running: undefined } }));
+    if (q.get("split") === "1") setSplit("two");
+    const tone = q.get("v");
+    if (tone === "better" || tone === "worse") setSharedTone(tone);
+    // Once, on arrival.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const profile = profileOf(iso);
   const { prefix: heroPrefix, wide: wideHeroPrefix } = currencyPrefix(iso);
   const c = withTerms(countryOf(home, iso), { loan_years: mine.years, initial_repayment_share: mine.repay });
@@ -567,7 +594,11 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   const savStep = sliderStep(Math.max(firstSaved, typical.price * 0.1));
   const savMax = upTo(Math.max(typical.price * 0.6, firstSaved * 5), savStep);
 
-  const buyer = !rateMissing && pay !== null && savings !== null && second !== null && debts !== null && running !== null ? { city, pay, savings, second, debts, monthly, rate: mine.rate, plan } : null;
+  // Split in two: the second person earns what the reader does, unless their own pay is typed; savings and saving are doubled.
+  const partner = two && pay !== null ? (second ? second : pay) : second;
+  const saved = savings !== null && two ? savings * 2 : savings;
+  const saving = monthly !== null && two ? monthly * 2 : monthly;
+  const buyer = !rateMissing && pay !== null && saved !== null && partner !== null && debts !== null && running !== null ? { city, pay, savings: saved, second: partner, debts, monthly: saving, rate: mine.rate, plan } : null;
   const ownRunning = mine.running === undefined ? undefined : running!;
   const a = price && buyer ? assess(c, { ...buyer, price, running: ownRunning }) : null;
   const unpriced = !priced && mine.price === undefined;
@@ -579,7 +610,8 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
   // While pay and savings are the example's, the verdict says whose they are.
   const untouched = (["pay", "net", "savings", "second", "debts"] as const).every((f) => mine[f] === undefined);
 
-  const v = a && verdict(L, iso, a, untouched);
+  // Split, the verdict speaks of "this pay": two people's, under the line that says so.
+  const v = a && verdict(L, iso, a, untouched && !two);
 
   const whose = whosePay(L, c, city, choice);
   const greyed = !payTyped && mine.savings === undefined ? words.greyBoth(whose)
@@ -609,37 +641,50 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
     const ex = exampleBuyer(L, c, { ...from, typedPay: grossThere ?? from.typedPay, city: x });
     return {
       ...(grossThere !== null ? { pay: grossThere } : !payTyped ? { pay: L.f.read(ex.pay, true)! } : {}),
-      ...(mine.savings === undefined ? { savings: L.f.read(ex.savings, true)! } : {}),
-      ...(mine.monthly === undefined ? { monthly: L.f.read(ex.monthly, true) } : {}),
+      ...(mine.savings === undefined ? { savings: L.f.read(ex.savings, true)! * (two ? 2 : 1) } : {}),
+      ...(mine.monthly === undefined ? { monthly: (L.f.read(ex.monthly, true) ?? 0) * (two ? 2 : 1) || null } : {}),
+      ...(two && grossThere === null && !payTyped ? { second: L.f.read(ex.pay, true)! } : two && grossThere !== null && !second ? { second: grossThere } : {}),
     };
   };
   const near = a && buyer && listed ? nearbyCities(L, c, { ...buyer, price: typedPrice }, 3, there) : null;
   // Rent or buy needs what savings earn; the own-currency countries without that source leave it out.
-  const views = (["rent", "time", "near"] as const).filter((id) => (id !== "near" || listed) && (id !== "rent" || c.savings_returns.length > 0));
-  const shown: View = views.includes(view) ? view : views[0];
+  const views = (["rent", "time", "near"] as const).filter((id) => (id !== "near" || (listed && near)) && (id !== "rent" || c.savings_returns.length > 0));
   const nearCities = (near?.cities ?? []).map((x) => c.cities.find((y) => y.name === x.name)!);
   const nationalTone = passport?.countries.find((x) => x.iso === iso)?.buy?.tone;
   const trendNote = v && nationalTone && nationalTone !== "same" && nationalTone !== v.tone
     ? (nationalTone === "better" ? words.trendSplit.easierNational(place) : words.trendSplit.harderNational(place))
     : null;
+  // Half and half: what each of the two pays a month and puts in.
+  const eachLine = a && price && two
+    ? a.loan === 0 ? L.t.split.eachNoLoan(money(Math.round((price + a.costs) / 2)), money(Math.round(a.running / 2))) : L.t.split.each(money(Math.round((a.payment + a.running) / 2)), money(Math.round(a.need / 2)))
+    : null;
+  /** The address that opens this check for someone else: country, city, a typed price, solo or split, and the verdict's colour. */
+  const linkOf = () => {
+    const q = new URLSearchParams({ c: iso, ...(!whole ? { city: city.name } : {}), ...(mine.price !== undefined && price ? { price: String(Math.round(price)) } : {}), ...(two ? { split: "1" } : {}), ...(v && v.tone !== "same" && payTyped ? { v: v.tone } : {}) });
+    return `${location.origin}${location.pathname}?${q}#can-i-afford`;
+  };
   const onShare = async () => {
-    if (!a || !price || !v) return;
+    if (!a || !price || !v) return "cancelled" as const;
     const altCity = v.tone === "worse" && near && near.cities.length > 0
       ? (near.now ? words.flipsBlue : words.loanFitsCity)(cityName(L, near.cities[0].name), money(near.cities[0].price))
       : undefined;
-    await shareBuyTicket({
+    return shareBuyTicket({
+      view: "can-i-afford",
       brand: L.t.site.name,
       kicker: `03 ${L.t.pages.home}`,
       city: place,
       country: nameOf(L, iso),
       homeLabel: mine.price === undefined ? homeName : words.customHome(place),
       price: money(price),
-      period: city.period_label ?? c.rate?.period_label ?? "",
+      period: L.t.passport.pricesIn(city.period_label ?? c.rate?.period_label ?? ""),
       verdict: v.title,
       statusLabel: words.ticketVerdict[v.tone],
       tone: v.tone,
-      clarifier: trendNote ?? undefined,
+      clarifier: (two ? [L.t.split.kicker, eachLine].filter(Boolean).join(L.code === "hi" ? "। " : ". ") : trendNote) ?? undefined,
       altCity,
+      link: L.t.link.ticket(location.host),
+      url: linkOf(),
+      shareText: L.t.link.text(place, two ? `${L.t.split.kicker}${L.f.colon} ${v.title}` : v.title),
       metrics: [
         {
           label: words.loanLabel[a.loan === 0 ? "none" : profile.loanLabelKey],
@@ -649,7 +694,7 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
         {
           label: a.cashOk ? words.cashNeeded : words.cashStill,
           value: money(a.cashOk ? (a.loan === 0 ? price + a.costs : a.need) : a.short),
-          note: words.youHave({ savings: money(savings!), need: a.cashOk ? null : money(a.need), wait: mine.monthly !== undefined && a.months ? waiting(L, a.months) : null }),
+          note: words.youHave({ savings: money(saved!), need: a.cashOk ? null : money(a.need), wait: mine.monthly !== undefined && a.months ? waiting(L, a.months) : null }),
         },
         {
           label: a.left < 0 ? words.shortMonth : words.leftMonth,
@@ -664,8 +709,6 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
       ],
       footer: `${L.t.common.sources(homePublishers(L, c, [city], plan))}`,
     });
-    setShared(true);
-    setTimeout(() => setShared(false), 2200);
   };
 
   const pricedCountries = home.countries.filter((x) => x.cities.some(hasPrice));
@@ -677,7 +720,7 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
       <span aria-hidden>→</span>
     </button>
   ) : (
-    <a href="#buying" className={inlineLink} data-view-home-prices>
+    <a href="#home-price" className={inlineLink} data-view-home-prices>
       <span>{words.seeHomePrices(totalCount)}</span>
       <span aria-hidden>→</span>
     </a>
@@ -890,6 +933,17 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
             />
           </div>
         )}
+        <div className="border-t border-black/[0.07] px-[14px] py-0.5 @min-[600px]/sheet:flex @min-[600px]/sheet:items-center @min-[600px]/sheet:gap-3 @min-[600px]/sheet:py-0" data-split-choice>
+          <span className="sheet-label shrink-0 @max-[600px]/sheet:hidden">{L.t.split.label}</span>
+          <Segmented
+            label={L.t.split.label}
+            options={[{ id: "solo", label: L.t.split.solo }, { id: "two", label: L.t.split.two }]}
+            value={split}
+            pick={(id) => { setSharedTone(null); setSplit(id); }}
+            className="min-w-0 @min-[600px]/sheet:flex-1 @min-[600px]/sheet:py-0!"
+          />
+        </div>
+        {two && <p className="border-t border-black/[0.07] px-[14px] py-2 text-note text-pretty text-ink-muted" data-split-line>{L.t.split.line}</p>}
       </div>
 
       <details data-more>
@@ -931,11 +985,13 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
 
       {/* Clean unified verdict card: full-width headline, no decorative left border, intentional footer bar for jump chip + Share ticket. */}
       <div ref={tilt.cardRef} className="verdict" data-card-tone={v?.tone ?? "same"} onPointerMove={tilt.onPointerMove} onPointerLeave={tilt.onPointerLeave}>
+      {sharedTone && <p className="text-note text-pretty text-ink" data-shared-note>{L.t.link.shared(sharedTone === "better")}</p>}
       {price && (
         <p className="text-note text-ink-muted" data-verdict-price>
           {mine.price === undefined ? words.targetHome(homeName, place) : words.customHome(place)}{L.f.colon} <b className="font-semibold text-ink"><Roll text={money(price)} /></b>
         </p>
       )}
+      {two && v && <p className="text-note font-semibold text-ink" data-split-kicker>{L.t.split.kicker}</p>}
       <p className={cn("answer", v ? TEXT[v.tone] : "text-ink-muted")} aria-live="polite" data-verdict>
         {v ? v.title : rateMissing ? words.typeRate : unpriced ? words.typePrice : words.checkFigure}
       </p>
@@ -952,7 +1008,7 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
               {a.loan === 0 ? words.savingsCover : profile.countedCostMode === "swiss_stress_test" ? words.swissTest(money(a.counted), money(a.limit)) : profile.countedCostMode === "can_stress_test" ? words.canTest(money(a.counted), money(a.limit)) : (profile.loanLimitKind === "income_multiple" ? words.stopAtLoan : words.stopAt)(money(a.limit))}
             </Figure>
             <Figure id="cash" label={a.cashOk ? words.cashNeeded : words.cashStill} big={money(a.cashOk ? (a.loan === 0 ? price + a.costs : a.need) : a.short)}>
-              {words.youHave({ savings: money(savings!), need: a.cashOk ? null : money(a.need), wait: mine.monthly !== undefined && a.months ? waiting(L, a.months) : null })}
+              {words.youHave({ savings: money(saved!), need: a.cashOk ? null : money(a.need), wait: mine.monthly !== undefined && a.months ? waiting(L, a.months) : null })}
               {profile.showsStampInCashFigure && words.stampIn(money(a.costs), c.tax_bands.some((b) => b.region === city.region && b.estimate))}
             </Figure>
             <Figure id="left" label={a.left < 0 ? words.shortMonth : words.leftMonth} big={money(Math.abs(a.left))}>
@@ -960,6 +1016,7 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
             </Figure>
           </div>
       )}
+      {a && price && eachLine && <p className="text-note text-pretty text-ink" data-split-each>{eachLine}</p>}
       {a && price && v && (
         <div className="verdict-actions">
           {v.tone === "worse" && near && near.cities.length > 0 && (
@@ -969,46 +1026,56 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
               <span aria-hidden>→</span>
             </button>
           )}
-          <button type="button" className="verdict-share" data-share-buy onClick={() => void onShare()}>
+          <button type="button" className="verdict-share" data-share-buy disabled={ticket.busy} aria-busy={ticket.busy || undefined} onClick={() => void ticket.run(onShare)}>
             <svg aria-hidden viewBox="0 0 18 18" className="h-[16px] w-[16px] shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M9 11.5V2.5M5.5 6 9 2.5 12.5 6" />
               <path d="M3.5 10.5v4a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-4" />
             </svg>
-            <span>{shared ? words.shared : words.share}</span>
+            <span aria-live="polite">{ticket.label(words.share)}</span>
           </button>
         </div>
       )}
       </div>
 
-      {a && price && (
-        <>
-          <Segmented label={words.lookAt} options={views.map((id) => ({ id, label: words.views[id] }))} value={shown} pick={(v) => swap("view", () => setView(v))} className="mt-g1 scroll-mt-g2 sm:w-[520px]" />
-
-          <div className="mt-g3" data-view={shown} data-view-body>
-            {shown === "rent" && <RentView c={c} iso={iso} city={city} price={price} a={a} rent={rent} cityRent={cityRent} typed={mine.rent !== undefined} priced={mine.price !== undefined} ownRate={mine.rate !== undefined} earn={earn} setEarn={setEarn} field={amount("rent", words.field.rent, "mt-g2 w-full sm:w-[232px]")} />}
-            {shown === "time" && <TimeView c={c} iso={iso} price={price} a={a} sure={v!.tone === "better"} />}
-            {shown === "near" && near && <NearView iso={iso} city={city} c={c} price={price} priced={typedPrice !== undefined} near={near} already={v!.tone === "better"} loanFits={a.payOk && a.left >= 0} untouched={untouched} goTo={goTo} />}
-          </div>
-        </>
+      {a && price && v && (
+        // Each further question is a row that opens on tap; closed, it already gives its answer in one line.
+        <div className="answer-rows" data-answer-rows>
+          {views.map((id) => {
+            const view = (part: Part) => id === "rent"
+              ? <RentView part={part} c={c} iso={iso} city={city} price={price} a={a} rent={rent} cityRent={cityRent} typed={mine.rent !== undefined} priced={mine.price !== undefined} ownRate={mine.rate !== undefined} earn={earn} setEarn={setEarn} field={amount("rent", words.field.rent, "mt-g2 w-full sm:w-[232px]")} />
+              : id === "time" ? <TimeView part={part} c={c} iso={iso} price={price} a={a} sure={v.tone === "better"} />
+              : <NearView part={part} iso={iso} city={city} c={c} price={price} priced={typedPrice !== undefined} near={near!} already={v.tone === "better"} loanFits={a.payOk && a.left >= 0} untouched={untouched} goTo={goTo} />;
+            return (
+              <details key={id} className="answer-row" data-answer-row={id}>
+                <summary>
+                  <span className="answer-row-text">
+                    <span className="answer-row-q">{words.views[id]}</span>
+                    <span className="answer-row-a" data-answer-line>{view("head")}</span>
+                  </span>
+                </summary>
+                <div className="answer-row-body" data-view={id}>{view("body")}</div>
+              </details>
+            );
+          })}
+        </div>
       )}
 
-      <Footer sources={homePublishers(L, c, shown === "near" ? [city, ...nearCities] : [city], plan)} note={words.footNote} about={about} tab="can-i-buy" title={words.footTitle} country={iso}>
-        <Details home={home} c={c} iso={iso} city={city} price={price} a={a} pay={pay} savings={savings} monthly={monthly} second={second} debts={debts} rent={rent} mine={mine} plan={plan} earn={earn} />
+      <Footer sources={homePublishers(L, c, near ? [city, ...nearCities] : [city], plan)} note={words.footNote} about={about} tab="can-i-buy" title={words.footTitle} country={iso}>
+        <Details home={home} c={c} iso={iso} city={city} price={price} a={a} pay={pay} savings={saved} monthly={saving} second={partner} debts={debts} rent={rent} mine={mine} plan={plan} earn={earn} />
       </Footer>
     </>
   );
 
   return (
-    // The calculator leads its tab; the country card that sums up Buying follows it, so the tool is above the fold.
-    <ChartSection data-chart="can-i-buy" head={headBlock(spotlight ? "h2" : "h1")}>
+    // The calculator is the whole tab: the country card that sums up home prices is one tab back, never repeated here.
+    <ChartSection data-chart="can-i-buy" head={headBlock("h2")}>
       {body}
-      {spotlight && <div className="flip-compare-block" data-buy-spotlight>{spotlight}</div>}
     </ChartSection>
   );
 }
 
-function RentView({ c, iso, city, price, a, rent, cityRent, typed, priced, ownRate, earn, setEarn, field }: {
-  c: Country; iso: HomeIso; city: City; price: number; a: Assessment; rent: number | null; cityRent: number | null; typed: boolean; priced: boolean; ownRate: boolean; earn: Earn; setEarn: (v: Earn) => void; field: ReactNode;
+function RentView({ c, iso, city, price, a, rent, cityRent, typed, priced, ownRate, earn, setEarn, field, part }: {
+  c: Country; iso: HomeIso; city: City; price: number; a: Assessment; rent: number | null; cityRent: number | null; typed: boolean; priced: boolean; ownRate: boolean; earn: Earn; setEarn: (v: Earn) => void; field: ReactNode; part: Part;
 }) {
   const L = useLang();
   const words = L.t.buy;
@@ -1024,12 +1091,10 @@ function RentView({ c, iso, city, price, a, rent, cityRent, typed, priced, ownRa
   const max = roundEnd(Math.max(own, rent ?? 0) * 1.45);
   const source = typed ? "yours" : average && britain ? "average" : profile.rentBenchmarkKey;
   const rateText = ownRate ? words.rateSaid.yours(pct(L, a.rate)) : words.rateSaid[profile.rateSaidKey](pct(L, a.rate), c.rate?.period_label ?? "");
+  if (part === "head") return <>{rent === null ? words.typeRent
+    : <span data-difference>{average ? (britain ? words.averageRent(money(own), money(rent)) : words.cityAverageRent(money(own), money(rent), place, profile.rentBenchmarkKey === "renters_pay")) : own === Math.round(rent) ? words.sameRent : words.rentDiff(money(Math.abs(own - rent)), rent < own)}</span>}</>;
   return (
     <>
-      <Heading as="h2">
-        {rent === null ? words.typeRent
-          : <span data-difference>{average ? (britain ? words.averageRent(money(own), money(rent)) : words.cityAverageRent(money(own), money(rent), place, profile.rentBenchmarkKey === "renters_pay")) : own === Math.round(rent) ? words.sameRent : words.rentDiff(money(Math.abs(own - rent)), rent < own)}</span>}
-      </Heading>
       <Subtitle>
         {rent !== null || cityRent !== null
           ? words.rentLine({ city: place, currency: currencyName(L, c.currency), loan: a.loan > 0, usa: profile.includesCityTaxAndInsurance, against: source, scaled: !typed && !average && priced && profile.rentScaleMode === "scaled_with_price", period: city.rent?.period_label ?? "" })
@@ -1070,29 +1135,22 @@ function RentView({ c, iso, city, price, a, rent, cityRent, typed, priced, ownRa
   );
 }
 
-function TimeView({ c, iso, price, a, sure }: { c: Country; iso: HomeIso; price: number; a: Assessment; sure: boolean }) {
+function TimeView({ c, iso, price, a, sure, part }: { c: Country; iso: HomeIso; price: number; a: Assessment; sure: boolean; part: Part }) {
   const L = useLang();
   const words = L.t.buy;
   const money = (n: number) => cash(L, iso, n);
-  if (a.loan === 0) {
-    return (
-      <>
-        <Heading as="h2">{words.fromDayOne}</Heading>
-        <Subtitle>{words.noLoanLine}</Subtitle>
-      </>
-    );
-  }
+  if (a.loan === 0) return part === "head" ? <>{words.fromDayOne}</> : <Subtitle>{words.noLoanLine}</Subtitle>;
   const own = ownership(c, price, a.loan, a.rate);
   const later = afterRise(c, price, a);
   const risen = pct(L, a.rate + RISE);
+  if (part === "head") {
+    return <>{words.timeHeading({
+      sure, share: own.done === null ? ownPct(L, own.share(own.span)) : null,
+      fromStart: own.share(own.span) - own.share(0) < 0.005, years: own.done ?? 0, yearsText: L.f.num(own.done ?? 0),
+    })}</>;
+  }
   return (
     <>
-      <Heading as="h2">
-        {words.timeHeading({
-          sure, share: own.done === null ? ownPct(L, own.share(own.span)) : null,
-          fromStart: own.share(own.span) - own.share(0) < 0.005, years: own.done ?? 0, yearsText: L.f.num(own.done ?? 0),
-        })}
-      </Heading>
       <Subtitle>{words.timeLine(pct(L, a.rate))}</Subtitle>
       <Share iso={iso} own={own} />
       <p className="mt-g2 text-row text-ink" data-answer="rise">
@@ -1107,8 +1165,80 @@ function TimeView({ c, iso, price, a, sure }: { c: Country; iso: HomeIso; price:
   );
 }
 
-function NearView({ c, iso, city, price, priced, near, already, loanFits, untouched, goTo }: {
-  c: Country; iso: HomeIso; city: City; price: number; priced: boolean; near: ReturnType<typeof nearbyCities>; already: boolean; loanFits: boolean; untouched: boolean; goTo: (name: string, price: number) => void;
+/** Rents a move check may use: a whole home's official monthly rent, never per square metre, never our estimate. */
+const MONTHLY = /_per_month$|^chf_3_rooms$/;
+
+/**
+ * "Where does my pay go furthest?": the same pay before tax in two cities of one country, less each city's tax and official
+ * rent. Where a country has no such rent, `why` says which reason applies; nothing is estimated.
+ */
+function moving(c: Country, here: City, pay: number | null, plan: Plan | undefined, two: boolean, to?: string) {
+  const profile = profileOf(c.iso3 as HomeIso);
+  const usable = (x: City) => !!x.rent && MONTHLY.test(x.rent.unit) && !x.rent.estimate;
+  const ok = c.cities.filter(usable);
+  const why: "perSqm" | "benefit" | "none" | "one" | null = profile.rentBenchmarkKey === "renters_pay" ? "benefit"
+    : ok.length >= 2 ? null : c.cities.some((x) => x.rent && !MONTHLY.test(x.rent.unit)) ? "perSqm" : ok.length === 1 ? "one" : "none";
+  if (why || pay === null) return { why, rows: [], cities: [here], missing: [] as City[] };
+  const row = (x: City) => {
+    const net = Math.round(takeHome(c, pay, { city: x, plan }));
+    const rent = Math.round(x.rent!.value / (two ? 2 : 1));
+    return { city: x, net, rent, left: net - rent };
+  };
+  const all = ok.map(row);
+  const from = all.find((r) => r.city.name === here.name) ?? all[0];
+  // The other city: the reader's pick, else where the same pay leaves the most.
+  const pick = all.find((r) => r.city.name === to && r.city.name !== from.city.name) ?? [...all].filter((r) => r !== from).sort((x, y) => y.left - x.left)[0];
+  return { why, rows: [from, pick], cities: [from.city, pick.city], missing: c.cities.filter((x) => !usable(x)), options: ok };
+}
+
+function MoveView({ c, iso, city, pay, plan, two, to, setTo, setFrom }: { c: Country; iso: HomeIso; city: City; pay: number | null; plan: Plan | undefined; two: boolean; to?: string; setTo: (name: string) => void; setFrom: (name: string) => void }) {
+  const L = useLang();
+  const w = L.t.move;
+  const money = (n: number) => cash(L, iso, n);
+  const m = moving(c, city, pay, plan, two, to);
+  if (m.why) return <><Heading as="h2">{w.none(country(L, iso).in, m.why)}</Heading></>;
+  if (!m.rows.length) return null;
+  const [a, b] = m.rows;
+  const gap = b.left - a.left;
+  const max = roundEnd(Math.max(1, ...m.rows.map((r) => r.left)) * 1.25);
+  const regional = new Set(m.cities.map((x) => takeHomeRegion(c, x))).size > 1 || c.tax_bands.some((t) => t.kind === "income_tax" && !!t.region && m.cities.some((x) => taxRegion(c, x) === t.region));
+  // Within 1% of the larger amount is the same, as everywhere on the site.
+  const same = Math.abs(gap) <= 0.01 * Math.max(Math.abs(a.left), Math.abs(b.left), 1);
+  const better = gap > 0 ? b : a;
+  // One period for both rents is said once, in the line under the heading.
+  const dated = a.city.rent!.period_label !== b.city.rent!.period_label;
+  const options = (m.options ?? []).map((x) => ({ value: x.name, label: cityName(L, x.name) }));
+  return (
+    <div data-move>
+      <Heading as="h2">
+        <span data-move-heading>{same ? w.same(cityName(L, a.city.name), cityName(L, b.city.name)) : w.heading(cityName(L, better.city.name), money(Math.abs(gap)))}</span>
+      </Heading>
+      <Subtitle>{w.line({ pay: money(pay!), rent: `${w.rent[iso] ?? ""}${dated ? "" : ` (${a.city.rent!.period_label})`}`, split: two })}</Subtitle>
+      <div className="mt-g2 grid grid-cols-2 gap-x-g2">
+        <Select label={w.from} value={a.city.name} pick={setFrom} options={options} data-move-from />
+        <Select label={w.to} value={b.city.name} pick={setTo} options={options.filter((o) => o.value !== a.city.name)} data-move-to />
+      </div>
+      <div className="card mt-g2">
+        <p className="legend pt-g1" data-bar-key><span><span aria-hidden className="key bg-ink" />{w.key}</span></p>
+        <Scale max={max} text={scaleText(L, iso, max)} grid={ROWS} place="sm:col-start-2" />
+        {m.rows.map((r) => (
+          <div key={r.city.name} className={cn(ROWS, "items-stretch py-1 text-row text-ink sm:min-h-[64px]")} data-move-row={r.city.name}>
+            <span className="self-center">
+              <span className="block font-semibold">{cityName(L, r.city.name)}</span>
+              <span className="block text-note text-ink-muted">{w.parts(money(r.net), money(r.rent))}{dated && ` · ${r.city.rent!.period_label}`}</span>
+            </span>
+            <Bar name={cityName(L, r.city.name)} value={Math.max(0, r.left)} max={max} fill="fill-ink" text={r.left < 0 ? w.short(money(-r.left)) : w.left(money(r.left))} />
+          </div>
+        ))}
+      </div>
+      <p className="mt-g2 text-note text-ink-muted" data-move-tax>{regional ? w.taxRegion : w.taxSame(country(L, iso).in)}</p>
+      {m.missing.length > 0 && <p className="mt-1 text-note text-ink-muted" data-move-missing>{w.missing(L.f.list(m.missing.map((x) => cityName(L, x.name))))}</p>}
+    </div>
+  );
+}
+
+function NearView({ c, iso, city, price, priced, near, already, loanFits, untouched, goTo, part }: {
+  c: Country; iso: HomeIso; city: City; price: number; priced: boolean; near: ReturnType<typeof nearbyCities>; already: boolean; loanFits: boolean; untouched: boolean; goTo: (name: string, price: number) => void; part: Part;
 }) {
   const L = useLang();
   const words = L.t.buy;
@@ -1130,14 +1260,14 @@ function NearView({ c, iso, city, price, priced, near, already, loanFits, untouc
   const sizes = new Set(c.cities.filter(hasPrice).map(startSize));
   const what = sizes.size > 1 ? words.home.sek_typical_home : homeNameOf(L, c, city);
   const row = "choice items-stretch text-left max-sm:py-1 text-row text-ink sm:min-h-[60px]";
+  if (part === "head") {
+    return <>{!first ? words.noCheaper
+      : near.now ? already ? words.cheaperStill(first) : (untouched ? words.averageCould : words.youCould)(first)
+      : loanFits ? words.payCovers({ example: untouched, here: place, there: first })
+      : words.nearest({ example: untouched, city: first })}</>;
+  }
   return (
     <>
-      <Heading as="h2">
-        {!first ? words.noCheaper
-          : near.now ? already ? words.cheaperStill(first) : (untouched ? words.averageCould : words.youCould)(first)
-          : loanFits ? words.payCovers({ example: untouched, here: place, there: first })
-          : words.nearest({ example: untouched, city: first })}
-      </Heading>
       <Subtitle>
         {!first ? (priced ? words.checkedYours(L.f.num(others), others) : words.checked(what, L.f.num(others), others))
           : priced ? words.nearYours({ currency: currencyName(L, c.currency), dated, city: place })
@@ -1275,5 +1405,50 @@ function Details({ home, c, iso, city, price, a, pay, savings, monthly, second, 
         <p data-note>{rich(words.kinds(profile.ukAfterCostsWording))}</p>
       </Part>
     </>
+  );
+}
+
+/**
+ * Pay & living's Move check: the same pay in two cities of the reader's country, after each city's tax and official rent.
+ * The pay is the city's example until the reader types their own; nothing here is the "Can I afford it?" buyer's.
+ */
+export function MoveCheck({ home, countries, about }: { home: HomeFile; countries: StepFile["countries"]; about: About }) {
+  const L = useLang();
+  const chosen = useCountry(countries);
+  const asked = (home.countries.some((x) => x.iso3 === chosen) ? chosen : "DEU") as HomeIso;
+  // Where the reader's country has no move check, say why in one line and still show a working one: the first country that has it.
+  const able = home.countries.filter((x) => x.cities.length > 0 && !moving(x, x.cities[0], 1, undefined, false).why).map((x) => x.iso3 as HomeIso);
+  const why = able.includes(asked) ? null : moving(countryOf(home, asked), countryOf(home, asked).cities[0], 1, undefined, false).why;
+  const iso = why && able.length ? able[0] : asked;
+  const [typed, setTyped] = useKept<Partial<Record<HomeIso, { city?: string; to?: string; pay?: string }>>>("move-typed", {}, (all) =>
+    Object.fromEntries(Object.entries(all).map(([at, m = {}]) => [at, { ...m, pay: asDigits(L.f.read, m.pay) }])));
+  const mine = typed[iso] ?? {};
+  const put = (change: Partial<{ city: string; to: string; pay: string | undefined }>) => setTyped({ ...typed, [iso]: { ...mine, ...change } });
+  const c = countryOf(home, iso);
+  const city = c.cities.find((x) => x.name === mine.city) ?? c.cities.find((x) => x.name === exampleBuyer(L, c).city)!;
+  const example = exampleBuyer(L, c, { typedPay: null, choice: "city", plan: undefined, city });
+  const typedPay = mine.pay === undefined ? null : L.f.read(mine.pay, true);
+  const pay = mine.pay === undefined ? L.f.read(example.pay, true) : typedPay;
+  const m = moving(c, city, pay, undefined, false, mine.to);
+  return (
+    <ChartSection data-chart="move" head={<>
+      {why && (
+        <div className="mb-g2 grid gap-y-g1" data-move-instead>
+          <p className="text-note text-ink-muted">{L.t.move.none(country(L, asked).in, why)} {L.t.move.instead(country(L, iso).object)}</p>
+          <div className="flex flex-wrap gap-g1">
+            {able.map((x) => (
+              <button key={x} type="button" className={cn("move-chip", x === iso && "is-on")} aria-pressed={x === iso} onClick={() => setCountry(x)} data-move-chip={x}>{nameOf(L, x)}</button>
+            ))}
+          </div>
+        </div>
+      )}
+      <MoveView c={c} iso={iso} city={city} pay={pay} plan={undefined} two={false} to={mine.to} setTo={(name) => put({ to: name })} setFrom={(name) => put({ city: name })} />
+    </>}>
+      <div className="mt-g2 grid gap-x-g2 gap-y-g1 sm:grid-cols-2 sm:max-w-[660px]">
+        <Select label={L.t.buy.country} value={iso} pick={setCountry} options={home.countries.map((x) => ({ value: x.iso3, label: nameOf(L, x.iso3) }))} data-move-country />
+        {!m.why && <Amount iso={iso} id="pay" label={L.t.move.pay} text={mine.pay} start={example.pay} bad={mine.pay !== undefined && typedPay === null} put={(v) => put({ pay: v })} />}
+      </div>
+      <Footer sources={homePublishers(L, c, m.cities, undefined)} about={about} tab="move" title={L.t.move.view} country={iso} />
+    </ChartSection>
   );
 }

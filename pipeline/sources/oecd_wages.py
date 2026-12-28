@@ -33,3 +33,13 @@ def parse(text: str) -> dict[tuple[str, int], tuple[float, str]]:
 
 def fetch(cache):
     return parse(cache.text(URL, "step3_oecd_av_an_wage.csv"))
+
+
+# The long view (since 1995): the same series from 1995, in its own saved file. Coverage checked 28 Dec 2026: every OECD
+# country above has 1995 (Germany from 1991, Poland and Portugal from 1995); China, India and Brazil have none.
+LONG_FROM = 1995
+LONG_URL = URL.replace("startPeriod=2015", f"startPeriod={LONG_FROM}")
+
+
+def fetch_long(cache):
+    return parse(cache.text(LONG_URL, "step3_oecd_av_an_wage_1995.csv"))

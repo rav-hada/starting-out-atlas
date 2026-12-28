@@ -15221,5 +15221,2198 @@
     "state": "live"
    }
   }
+ ],
+ "long_view": [
+  {
+   "country": "USA",
+   "from_year": 1995,
+   "homes_from": 1995,
+   "pay_from": 1995,
+   "to_year": 2025,
+   "homes": [
+    57.5965,
+    233.8095
+   ],
+   "pay": [
+    31058.31,
+    86977.14
+   ],
+   "currency": "USD",
+   "ratio": 1.4496,
+   "source_ids": [
+    "bis_rpp",
+    "oecd_wages"
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "years",
+    "axis_baseline": 0
+   },
+   "years": [
+    {
+     "year": 1995,
+     "ratio": 1.0
+    },
+    {
+     "year": 1996,
+     "ratio": 0.9924
+    },
+    {
+     "year": 1997,
+     "ratio": 0.9855
+    },
+    {
+     "year": 1998,
+     "ratio": 1.0002
+    },
+    {
+     "year": 1999,
+     "ratio": 1.0316
+    },
+    {
+     "year": 2000,
+     "ratio": 1.0656
+    },
+    {
+     "year": 2001,
+     "ratio": 1.1276
+    },
+    {
+     "year": 2002,
+     "ratio": 1.1975
+    },
+    {
+     "year": 2003,
+     "ratio": 1.273
+    },
+    {
+     "year": 2004,
+     "ratio": 1.3925
+    },
+    {
+     "year": 2005,
+     "ratio": 1.5669
+    },
+    {
+     "year": 2006,
+     "ratio": 1.5881
+    },
+    {
+     "year": 2007,
+     "ratio": 1.4319
+    },
+    {
+     "year": 2008,
+     "ratio": 1.194
+    },
+    {
+     "year": 2009,
+     "ratio": 1.0708
+    },
+    {
+     "year": 2010,
+     "ratio": 1.0285
+    },
+    {
+     "year": 2011,
+     "ratio": 0.9741
+    },
+    {
+     "year": 2012,
+     "ratio": 0.9928
+    },
+    {
+     "year": 2013,
+     "ratio": 1.081
+    },
+    {
+     "year": 2014,
+     "ratio": 1.1156
+    },
+    {
+     "year": 2015,
+     "ratio": 1.1432
+    },
+    {
+     "year": 2016,
+     "ratio": 1.1903
+    },
+    {
+     "year": 2017,
+     "ratio": 1.225
+    },
+    {
+     "year": 2018,
+     "ratio": 1.2523
+    },
+    {
+     "year": 2019,
+     "ratio": 1.2607
+    },
+    {
+     "year": 2020,
+     "ratio": 1.2552
+    },
+    {
+     "year": 2021,
+     "ratio": 1.3638
+    },
+    {
+     "year": 2022,
+     "ratio": 1.4833
+    },
+    {
+     "year": 2023,
+     "ratio": 1.491
+    },
+    {
+     "year": 2024,
+     "ratio": 1.4847
+    },
+    {
+     "year": 2025,
+     "ratio": 1.4496
+    }
+   ]
+  },
+  {
+   "country": "CAN",
+   "from_year": 1995,
+   "homes_from": 1995,
+   "pay_from": 1995,
+   "to_year": 2025,
+   "homes": [
+    45.6327,
+    207.1568
+   ],
+   "pay": [
+    36570.72,
+    85587.55
+   ],
+   "currency": "CAD",
+   "ratio": 1.9398,
+   "source_ids": [
+    "bis_rpp",
+    "oecd_wages"
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "years",
+    "axis_baseline": 0
+   },
+   "years": [
+    {
+     "year": 1995,
+     "ratio": 1.0
+    },
+    {
+     "year": 1996,
+     "ratio": 0.9745
+    },
+    {
+     "year": 1997,
+     "ratio": 0.9555
+    },
+    {
+     "year": 1998,
+     "ratio": 0.9155
+    },
+    {
+     "year": 1999,
+     "ratio": 0.9266
+    },
+    {
+     "year": 2000,
+     "ratio": 0.9126
+    },
+    {
+     "year": 2001,
+     "ratio": 0.9392
+    },
+    {
+     "year": 2002,
+     "ratio": 1.0234
+    },
+    {
+     "year": 2003,
+     "ratio": 1.1034
+    },
+    {
+     "year": 2004,
+     "ratio": 1.1622
+    },
+    {
+     "year": 2005,
+     "ratio": 1.2213
+    },
+    {
+     "year": 2006,
+     "ratio": 1.2941
+    },
+    {
+     "year": 2007,
+     "ratio": 1.3801
+    },
+    {
+     "year": 2008,
+     "ratio": 1.3731
+    },
+    {
+     "year": 2009,
+     "ratio": 1.3239
+    },
+    {
+     "year": 2010,
+     "ratio": 1.4139
+    },
+    {
+     "year": 2011,
+     "ratio": 1.4436
+    },
+    {
+     "year": 2012,
+     "ratio": 1.4717
+    },
+    {
+     "year": 2013,
+     "ratio": 1.4675
+    },
+    {
+     "year": 2014,
+     "ratio": 1.4999
+    },
+    {
+     "year": 2015,
+     "ratio": 1.5882
+    },
+    {
+     "year": 2016,
+     "ratio": 1.8467
+    },
+    {
+     "year": 2017,
+     "ratio": 2.083
+    },
+    {
+     "year": 2018,
+     "ratio": 2.0837
+    },
+    {
+     "year": 2019,
+     "ratio": 2.0519
+    },
+    {
+     "year": 2020,
+     "ratio": 2.0982
+    },
+    {
+     "year": 2021,
+     "ratio": 2.2849
+    },
+    {
+     "year": 2022,
+     "ratio": 2.3896
+    },
+    {
+     "year": 2023,
+     "ratio": 2.164
+    },
+    {
+     "year": 2024,
+     "ratio": 2.0435
+    },
+    {
+     "year": 2025,
+     "ratio": 1.9398
+    }
+   ]
+  },
+  {
+   "country": "CHN",
+   "from_year": 1995,
+   "homes_from": 2006
+  },
+  {
+   "country": "DEU",
+   "from_year": 1995,
+   "homes_from": 1995,
+   "pay_from": 1995,
+   "to_year": 2025,
+   "homes": [
+    104.9716,
+    179.051
+   ],
+   "pay": [
+    26404.4,
+    54839.64
+   ],
+   "currency": "EUR",
+   "ratio": 0.8213,
+   "source_ids": [
+    "bis_rpp",
+    "oecd_wages"
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "years",
+    "axis_baseline": 0
+   },
+   "years": [
+    {
+     "year": 1995,
+     "ratio": 1.0
+    },
+    {
+     "year": 1996,
+     "ratio": 0.9687
+    },
+    {
+     "year": 1997,
+     "ratio": 0.945
+    },
+    {
+     "year": 1998,
+     "ratio": 0.9229
+    },
+    {
+     "year": 1999,
+     "ratio": 0.9056
+    },
+    {
+     "year": 2000,
+     "ratio": 0.8966
+    },
+    {
+     "year": 2001,
+     "ratio": 0.8726
+    },
+    {
+     "year": 2002,
+     "ratio": 0.8501
+    },
+    {
+     "year": 2003,
+     "ratio": 0.8208
+    },
+    {
+     "year": 2004,
+     "ratio": 0.8009
+    },
+    {
+     "year": 2005,
+     "ratio": 0.7829
+    },
+    {
+     "year": 2006,
+     "ratio": 0.7719
+    },
+    {
+     "year": 2007,
+     "ratio": 0.7584
+    },
+    {
+     "year": 2008,
+     "ratio": 0.7649
+    },
+    {
+     "year": 2009,
+     "ratio": 0.7585
+    },
+    {
+     "year": 2010,
+     "ratio": 0.7443
+    },
+    {
+     "year": 2011,
+     "ratio": 0.7344
+    },
+    {
+     "year": 2012,
+     "ratio": 0.736
+    },
+    {
+     "year": 2013,
+     "ratio": 0.74
+    },
+    {
+     "year": 2014,
+     "ratio": 0.7421
+    },
+    {
+     "year": 2015,
+     "ratio": 0.7549
+    },
+    {
+     "year": 2016,
+     "ratio": 0.7925
+    },
+    {
+     "year": 2017,
+     "ratio": 0.8188
+    },
+    {
+     "year": 2018,
+     "ratio": 0.8472
+    },
+    {
+     "year": 2019,
+     "ratio": 0.8692
+    },
+    {
+     "year": 2020,
+     "ratio": 0.9384
+    },
+    {
+     "year": 2021,
+     "ratio": 1.0162
+    },
+    {
+     "year": 2022,
+     "ratio": 1.0316
+    },
+    {
+     "year": 2023,
+     "ratio": 0.8873
+    },
+    {
+     "year": 2024,
+     "ratio": 0.8316
+    },
+    {
+     "year": 2025,
+     "ratio": 0.8213
+    }
+   ]
+  },
+  {
+   "country": "JPN",
+   "from_year": 1995,
+   "homes_from": 1995,
+   "pay_from": 1995,
+   "to_year": 2025,
+   "homes": [
+    160.9384,
+    144.6287
+   ],
+   "pay": [
+    4991287.2,
+    5185703.0
+   ],
+   "currency": "JPY",
+   "ratio": 0.865,
+   "source_ids": [
+    "bis_rpp",
+    "oecd_wages"
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "years",
+    "axis_baseline": 0
+   },
+   "years": [
+    {
+     "year": 1995,
+     "ratio": 1.0
+    },
+    {
+     "year": 1996,
+     "ratio": 0.9765
+    },
+    {
+     "year": 1997,
+     "ratio": 0.9485
+    },
+    {
+     "year": 1998,
+     "ratio": 0.9465
+    },
+    {
+     "year": 1999,
+     "ratio": 0.9313
+    },
+    {
+     "year": 2000,
+     "ratio": 0.8957
+    },
+    {
+     "year": 2001,
+     "ratio": 0.8788
+    },
+    {
+     "year": 2002,
+     "ratio": 0.8627
+    },
+    {
+     "year": 2003,
+     "ratio": 0.8154
+    },
+    {
+     "year": 2004,
+     "ratio": 0.7591
+    },
+    {
+     "year": 2005,
+     "ratio": 0.7111
+    },
+    {
+     "year": 2006,
+     "ratio": 0.6905
+    },
+    {
+     "year": 2007,
+     "ratio": 0.6836
+    },
+    {
+     "year": 2008,
+     "ratio": 0.6713
+    },
+    {
+     "year": 2009,
+     "ratio": 0.6707
+    },
+    {
+     "year": 2010,
+     "ratio": 0.6908
+    },
+    {
+     "year": 2011,
+     "ratio": 0.6926
+    },
+    {
+     "year": 2012,
+     "ratio": 0.6893
+    },
+    {
+     "year": 2013,
+     "ratio": 0.6979
+    },
+    {
+     "year": 2014,
+     "ratio": 0.7012
+    },
+    {
+     "year": 2015,
+     "ratio": 0.7208
+    },
+    {
+     "year": 2016,
+     "ratio": 0.7342
+    },
+    {
+     "year": 2017,
+     "ratio": 0.7538
+    },
+    {
+     "year": 2018,
+     "ratio": 0.7517
+    },
+    {
+     "year": 2019,
+     "ratio": 0.7537
+    },
+    {
+     "year": 2020,
+     "ratio": 0.7591
+    },
+    {
+     "year": 2021,
+     "ratio": 0.7882
+    },
+    {
+     "year": 2022,
+     "ratio": 0.8382
+    },
+    {
+     "year": 2023,
+     "ratio": 0.8545
+    },
+    {
+     "year": 2024,
+     "ratio": 0.8491
+    },
+    {
+     "year": 2025,
+     "ratio": 0.865
+    }
+   ]
+  },
+  {
+   "country": "IND",
+   "from_year": 1995,
+   "homes_from": 2009
+  },
+  {
+   "country": "GBR",
+   "from_year": 1995,
+   "homes_from": 1995,
+   "pay_from": 1995,
+   "to_year": 2025,
+   "homes": [
+    33.3988,
+    170.1579
+   ],
+   "pay": [
+    17576.52,
+    46510.77
+   ],
+   "currency": "GBP",
+   "ratio": 1.9253,
+   "source_ids": [
+    "bis_rpp",
+    "oecd_wages"
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "years",
+    "axis_baseline": 0
+   },
+   "years": [
+    {
+     "year": 1995,
+     "ratio": 1.0
+    },
+    {
+     "year": 1996,
+     "ratio": 1.0018
+    },
+    {
+     "year": 1997,
+     "ratio": 1.029
+    },
+    {
+     "year": 1998,
+     "ratio": 1.1145
+    },
+    {
+     "year": 1999,
+     "ratio": 1.1688
+    },
+    {
+     "year": 2000,
+     "ratio": 1.2788
+    },
+    {
+     "year": 2001,
+     "ratio": 1.316
+    },
+    {
+     "year": 2002,
+     "ratio": 1.5006
+    },
+    {
+     "year": 2003,
+     "ratio": 1.6601
+    },
+    {
+     "year": 2004,
+     "ratio": 1.7695
+    },
+    {
+     "year": 2005,
+     "ratio": 1.8113
+    },
+    {
+     "year": 2006,
+     "ratio": 1.8624
+    },
+    {
+     "year": 2007,
+     "ratio": 1.9334
+    },
+    {
+     "year": 2008,
+     "ratio": 1.8226
+    },
+    {
+     "year": 2009,
+     "ratio": 1.6507
+    },
+    {
+     "year": 2010,
+     "ratio": 1.7214
+    },
+    {
+     "year": 2011,
+     "ratio": 1.6662
+    },
+    {
+     "year": 2012,
+     "ratio": 1.6589
+    },
+    {
+     "year": 2013,
+     "ratio": 1.653
+    },
+    {
+     "year": 2014,
+     "ratio": 1.7577
+    },
+    {
+     "year": 2015,
+     "ratio": 1.8443
+    },
+    {
+     "year": 2016,
+     "ratio": 1.9251
+    },
+    {
+     "year": 2017,
+     "ratio": 1.9648
+    },
+    {
+     "year": 2018,
+     "ratio": 1.9828
+    },
+    {
+     "year": 2019,
+     "ratio": 1.9473
+    },
+    {
+     "year": 2020,
+     "ratio": 2.0237
+    },
+    {
+     "year": 2021,
+     "ratio": 2.1005
+    },
+    {
+     "year": 2022,
+     "ratio": 2.1591
+    },
+    {
+     "year": 2023,
+     "ratio": 2.0417
+    },
+    {
+     "year": 2024,
+     "ratio": 1.9566
+    },
+    {
+     "year": 2025,
+     "ratio": 1.9253
+    }
+   ]
+  },
+  {
+   "country": "FRA",
+   "from_year": 1995,
+   "homes_from": 1995,
+   "pay_from": 1995,
+   "to_year": 2025,
+   "homes": [
+    41.6936,
+    127.537
+   ],
+   "pay": [
+    22672.53,
+    44303.99
+   ],
+   "currency": "EUR",
+   "ratio": 1.5654,
+   "source_ids": [
+    "bis_rpp",
+    "oecd_wages"
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "years",
+    "axis_baseline": 0
+   },
+   "years": [
+    {
+     "year": 1995,
+     "ratio": 1.0
+    },
+    {
+     "year": 1996,
+     "ratio": 0.9905
+    },
+    {
+     "year": 1997,
+     "ratio": 0.9703
+    },
+    {
+     "year": 1998,
+     "ratio": 0.9723
+    },
+    {
+     "year": 1999,
+     "ratio": 1.0124
+    },
+    {
+     "year": 2000,
+     "ratio": 1.0778
+    },
+    {
+     "year": 2001,
+     "ratio": 1.1297
+    },
+    {
+     "year": 2002,
+     "ratio": 1.1842
+    },
+    {
+     "year": 2003,
+     "ratio": 1.2868
+    },
+    {
+     "year": 2004,
+     "ratio": 1.4185
+    },
+    {
+     "year": 2005,
+     "ratio": 1.5823
+    },
+    {
+     "year": 2006,
+     "ratio": 1.7105
+    },
+    {
+     "year": 2007,
+     "ratio": 1.7762
+    },
+    {
+     "year": 2008,
+     "ratio": 1.7494
+    },
+    {
+     "year": 2009,
+     "ratio": 1.6155
+    },
+    {
+     "year": 2010,
+     "ratio": 1.6413
+    },
+    {
+     "year": 2011,
+     "ratio": 1.7017
+    },
+    {
+     "year": 2012,
+     "ratio": 1.6598
+    },
+    {
+     "year": 2013,
+     "ratio": 1.6028
+    },
+    {
+     "year": 2014,
+     "ratio": 1.5666
+    },
+    {
+     "year": 2015,
+     "ratio": 1.53
+    },
+    {
+     "year": 2016,
+     "ratio": 1.5261
+    },
+    {
+     "year": 2017,
+     "ratio": 1.5411
+    },
+    {
+     "year": 2018,
+     "ratio": 1.5636
+    },
+    {
+     "year": 2019,
+     "ratio": 1.5866
+    },
+    {
+     "year": 2020,
+     "ratio": 1.7384
+    },
+    {
+     "year": 2021,
+     "ratio": 1.7495
+    },
+    {
+     "year": 2022,
+     "ratio": 1.7666
+    },
+    {
+     "year": 2023,
+     "ratio": 1.6849
+    },
+    {
+     "year": 2024,
+     "ratio": 1.5815
+    },
+    {
+     "year": 2025,
+     "ratio": 1.5654
+    }
+   ]
+  },
+  {
+   "country": "ITA",
+   "from_year": 1995,
+   "homes_from": 1995,
+   "pay_from": 1995,
+   "to_year": 2025,
+   "homes": [
+    54.9434,
+    98.3526
+   ],
+   "pay": [
+    18261.73,
+    34732.9
+   ],
+   "currency": "EUR",
+   "ratio": 0.9412,
+   "source_ids": [
+    "bis_rpp",
+    "oecd_wages"
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "years",
+    "axis_baseline": 0
+   },
+   "years": [
+    {
+     "year": 1995,
+     "ratio": 1.0
+    },
+    {
+     "year": 1996,
+     "ratio": 0.9888
+    },
+    {
+     "year": 1997,
+     "ratio": 0.9759
+    },
+    {
+     "year": 1998,
+     "ratio": 0.9542
+    },
+    {
+     "year": 1999,
+     "ratio": 0.9383
+    },
+    {
+     "year": 2000,
+     "ratio": 0.9455
+    },
+    {
+     "year": 2001,
+     "ratio": 0.9682
+    },
+    {
+     "year": 2002,
+     "ratio": 1.0628
+    },
+    {
+     "year": 2003,
+     "ratio": 1.1004
+    },
+    {
+     "year": 2004,
+     "ratio": 1.1167
+    },
+    {
+     "year": 2005,
+     "ratio": 1.1643
+    },
+    {
+     "year": 2006,
+     "ratio": 1.1924
+    },
+    {
+     "year": 2007,
+     "ratio": 1.2255
+    },
+    {
+     "year": 2008,
+     "ratio": 1.2191
+    },
+    {
+     "year": 2009,
+     "ratio": 1.2116
+    },
+    {
+     "year": 2010,
+     "ratio": 1.1733
+    },
+    {
+     "year": 2011,
+     "ratio": 1.1731
+    },
+    {
+     "year": 2012,
+     "ratio": 1.1497
+    },
+    {
+     "year": 2013,
+     "ratio": 1.0599
+    },
+    {
+     "year": 2014,
+     "ratio": 1.003
+    },
+    {
+     "year": 2015,
+     "ratio": 0.9547
+    },
+    {
+     "year": 2016,
+     "ratio": 0.9485
+    },
+    {
+     "year": 2017,
+     "ratio": 0.9338
+    },
+    {
+     "year": 2018,
+     "ratio": 0.9218
+    },
+    {
+     "year": 2019,
+     "ratio": 0.9106
+    },
+    {
+     "year": 2020,
+     "ratio": 0.9725
+    },
+    {
+     "year": 2021,
+     "ratio": 0.9348
+    },
+    {
+     "year": 2022,
+     "ratio": 0.9364
+    },
+    {
+     "year": 2023,
+     "ratio": 0.9244
+    },
+    {
+     "year": 2024,
+     "ratio": 0.9288
+    },
+    {
+     "year": 2025,
+     "ratio": 0.9412
+    }
+   ]
+  },
+  {
+   "country": "BRA",
+   "from_year": 1995,
+   "homes_from": 2001
+  },
+  {
+   "country": "CHE",
+   "from_year": 1995,
+   "homes_from": 1995,
+   "pay_from": 1995,
+   "to_year": 2025,
+   "homes": [
+    74.05,
+    167.8845
+   ],
+   "pay": [
+    67669.82,
+    98333.79
+   ],
+   "currency": "CHF",
+   "ratio": 1.5602,
+   "source_ids": [
+    "bis_rpp",
+    "oecd_wages"
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "years",
+    "axis_baseline": 0
+   },
+   "years": [
+    {
+     "year": 1995,
+     "ratio": 1.0
+    },
+    {
+     "year": 1996,
+     "ratio": 0.9862
+    },
+    {
+     "year": 1997,
+     "ratio": 0.9402
+    },
+    {
+     "year": 1998,
+     "ratio": 0.9275
+    },
+    {
+     "year": 1999,
+     "ratio": 0.9196
+    },
+    {
+     "year": 2000,
+     "ratio": 0.8925
+    },
+    {
+     "year": 2001,
+     "ratio": 0.8492
+    },
+    {
+     "year": 2002,
+     "ratio": 0.8403
+    },
+    {
+     "year": 2003,
+     "ratio": 0.8496
+    },
+    {
+     "year": 2004,
+     "ratio": 0.8948
+    },
+    {
+     "year": 2005,
+     "ratio": 0.9097
+    },
+    {
+     "year": 2006,
+     "ratio": 0.9505
+    },
+    {
+     "year": 2007,
+     "ratio": 0.989
+    },
+    {
+     "year": 2008,
+     "ratio": 1.0017
+    },
+    {
+     "year": 2009,
+     "ratio": 1.0099
+    },
+    {
+     "year": 2010,
+     "ratio": 1.0597
+    },
+    {
+     "year": 2011,
+     "ratio": 1.1342
+    },
+    {
+     "year": 2012,
+     "ratio": 1.192
+    },
+    {
+     "year": 2013,
+     "ratio": 1.2276
+    },
+    {
+     "year": 2014,
+     "ratio": 1.2642
+    },
+    {
+     "year": 2015,
+     "ratio": 1.3013
+    },
+    {
+     "year": 2016,
+     "ratio": 1.3083
+    },
+    {
+     "year": 2017,
+     "ratio": 1.3178
+    },
+    {
+     "year": 2018,
+     "ratio": 1.3438
+    },
+    {
+     "year": 2019,
+     "ratio": 1.3729
+    },
+    {
+     "year": 2020,
+     "ratio": 1.4462
+    },
+    {
+     "year": 2021,
+     "ratio": 1.4659
+    },
+    {
+     "year": 2022,
+     "ratio": 1.5032
+    },
+    {
+     "year": 2023,
+     "ratio": 1.5129
+    },
+    {
+     "year": 2024,
+     "ratio": 1.5014
+    },
+    {
+     "year": 2025,
+     "ratio": 1.5602
+    }
+   ]
+  },
+  {
+   "country": "IRL",
+   "from_year": 1995,
+   "homes_from": 1995,
+   "pay_from": 1995,
+   "to_year": 2025,
+   "homes": [
+    34.9509,
+    186.103
+   ],
+   "pay": [
+    18889.07,
+    63379.4
+   ],
+   "currency": "EUR",
+   "ratio": 1.5869,
+   "source_ids": [
+    "bis_rpp",
+    "oecd_wages"
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "years",
+    "axis_baseline": 0
+   },
+   "years": [
+    {
+     "year": 1995,
+     "ratio": 1.0
+    },
+    {
+     "year": 1996,
+     "ratio": 1.0468
+    },
+    {
+     "year": 1997,
+     "ratio": 1.1197
+    },
+    {
+     "year": 1998,
+     "ratio": 1.2519
+    },
+    {
+     "year": 1999,
+     "ratio": 1.412
+    },
+    {
+     "year": 2000,
+     "ratio": 1.4987
+    },
+    {
+     "year": 2001,
+     "ratio": 1.4998
+    },
+    {
+     "year": 2002,
+     "ratio": 1.5414
+    },
+    {
+     "year": 2003,
+     "ratio": 1.6359
+    },
+    {
+     "year": 2004,
+     "ratio": 1.7261
+    },
+    {
+     "year": 2005,
+     "ratio": 1.8174
+    },
+    {
+     "year": 2006,
+     "ratio": 2.014
+    },
+    {
+     "year": 2007,
+     "ratio": 2.0397
+    },
+    {
+     "year": 2008,
+     "ratio": 1.8006
+    },
+    {
+     "year": 2009,
+     "ratio": 1.4357
+    },
+    {
+     "year": 2010,
+     "ratio": 1.2528
+    },
+    {
+     "year": 2011,
+     "ratio": 0.9937
+    },
+    {
+     "year": 2012,
+     "ratio": 0.8586
+    },
+    {
+     "year": 2013,
+     "ratio": 0.8791
+    },
+    {
+     "year": 2014,
+     "ratio": 1.0218
+    },
+    {
+     "year": 2015,
+     "ratio": 1.127
+    },
+    {
+     "year": 2016,
+     "ratio": 1.1878
+    },
+    {
+     "year": 2017,
+     "ratio": 1.2854
+    },
+    {
+     "year": 2018,
+     "ratio": 1.3742
+    },
+    {
+     "year": 2019,
+     "ratio": 1.3545
+    },
+    {
+     "year": 2020,
+     "ratio": 1.3394
+    },
+    {
+     "year": 2021,
+     "ratio": 1.4047
+    },
+    {
+     "year": 2022,
+     "ratio": 1.5337
+    },
+    {
+     "year": 2023,
+     "ratio": 1.4649
+    },
+    {
+     "year": 2024,
+     "ratio": 1.5257
+    },
+    {
+     "year": 2025,
+     "ratio": 1.5869
+    }
+   ]
+  },
+  {
+   "country": "AUT",
+   "from_year": 1995,
+   "homes_from": 1995,
+   "pay_from": 1995,
+   "to_year": 2025,
+   "homes": [
+    83.9324,
+    209.6838
+   ],
+   "pay": [
+    25511.67,
+    58753.57
+   ],
+   "currency": "EUR",
+   "ratio": 1.0848,
+   "source_ids": [
+    "bis_rpp",
+    "oecd_wages"
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "years",
+    "axis_baseline": 0
+   },
+   "years": [
+    {
+     "year": 1995,
+     "ratio": 1.0
+    },
+    {
+     "year": 1996,
+     "ratio": 0.9944
+    },
+    {
+     "year": 1997,
+     "ratio": 0.995
+    },
+    {
+     "year": 1998,
+     "ratio": 0.9146
+    },
+    {
+     "year": 1999,
+     "ratio": 0.8714
+    },
+    {
+     "year": 2000,
+     "ratio": 0.8515
+    },
+    {
+     "year": 2001,
+     "ratio": 0.8418
+    },
+    {
+     "year": 2002,
+     "ratio": 0.8255
+    },
+    {
+     "year": 2003,
+     "ratio": 0.8133
+    },
+    {
+     "year": 2004,
+     "ratio": 0.7697
+    },
+    {
+     "year": 2005,
+     "ratio": 0.7851
+    },
+    {
+     "year": 2006,
+     "ratio": 0.7894
+    },
+    {
+     "year": 2007,
+     "ratio": 0.8026
+    },
+    {
+     "year": 2008,
+     "ratio": 0.7813
+    },
+    {
+     "year": 2009,
+     "ratio": 0.796
+    },
+    {
+     "year": 2010,
+     "ratio": 0.8348
+    },
+    {
+     "year": 2011,
+     "ratio": 0.853
+    },
+    {
+     "year": 2012,
+     "ratio": 0.9317
+    },
+    {
+     "year": 2013,
+     "ratio": 0.9547
+    },
+    {
+     "year": 2014,
+     "ratio": 0.9661
+    },
+    {
+     "year": 2015,
+     "ratio": 0.9853
+    },
+    {
+     "year": 2016,
+     "ratio": 1.0323
+    },
+    {
+     "year": 2017,
+     "ratio": 1.0534
+    },
+    {
+     "year": 2018,
+     "ratio": 1.1015
+    },
+    {
+     "year": 2019,
+     "ratio": 1.1155
+    },
+    {
+     "year": 2020,
+     "ratio": 1.1775
+    },
+    {
+     "year": 2021,
+     "ratio": 1.2668
+    },
+    {
+     "year": 2022,
+     "ratio": 1.3308
+    },
+    {
+     "year": 2023,
+     "ratio": 1.2209
+    },
+    {
+     "year": 2024,
+     "ratio": 1.1121
+    },
+    {
+     "year": 2025,
+     "ratio": 1.0848
+    }
+   ]
+  },
+  {
+   "country": "NLD",
+   "from_year": 1995,
+   "homes_from": 1995,
+   "pay_from": 1995,
+   "to_year": 2025,
+   "homes": [
+    38.9192,
+    192.9711
+   ],
+   "pay": [
+    28403.48,
+    61492.13
+   ],
+   "currency": "EUR",
+   "ratio": 2.2902,
+   "source_ids": [
+    "bis_rpp",
+    "oecd_wages"
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "years",
+    "axis_baseline": 0
+   },
+   "years": [
+    {
+     "year": 1995,
+     "ratio": 1.0
+    },
+    {
+     "year": 1996,
+     "ratio": 1.0829
+    },
+    {
+     "year": 1997,
+     "ratio": 1.1766
+    },
+    {
+     "year": 1998,
+     "ratio": 1.3195
+    },
+    {
+     "year": 1999,
+     "ratio": 1.4718
+    },
+    {
+     "year": 2000,
+     "ratio": 1.641
+    },
+    {
+     "year": 2001,
+     "ratio": 1.7415
+    },
+    {
+     "year": 2002,
+     "ratio": 1.7845
+    },
+    {
+     "year": 2003,
+     "ratio": 1.7962
+    },
+    {
+     "year": 2004,
+     "ratio": 1.8177
+    },
+    {
+     "year": 2005,
+     "ratio": 1.8536
+    },
+    {
+     "year": 2006,
+     "ratio": 1.8848
+    },
+    {
+     "year": 2007,
+     "ratio": 1.9087
+    },
+    {
+     "year": 2008,
+     "ratio": 1.8996
+    },
+    {
+     "year": 2009,
+     "ratio": 1.7741
+    },
+    {
+     "year": 2010,
+     "ratio": 1.7127
+    },
+    {
+     "year": 2011,
+     "ratio": 1.6482
+    },
+    {
+     "year": 2012,
+     "ratio": 1.5125
+    },
+    {
+     "year": 2013,
+     "ratio": 1.3884
+    },
+    {
+     "year": 2014,
+     "ratio": 1.3949
+    },
+    {
+     "year": 2015,
+     "ratio": 1.4242
+    },
+    {
+     "year": 2016,
+     "ratio": 1.4819
+    },
+    {
+     "year": 2017,
+     "ratio": 1.595
+    },
+    {
+     "year": 2018,
+     "ratio": 1.7229
+    },
+    {
+     "year": 2019,
+     "ratio": 1.812
+    },
+    {
+     "year": 2020,
+     "ratio": 1.8954
+    },
+    {
+     "year": 2021,
+     "ratio": 2.1148
+    },
+    {
+     "year": 2022,
+     "ratio": 2.3473
+    },
+    {
+     "year": 2023,
+     "ratio": 2.1618
+    },
+    {
+     "year": 2024,
+     "ratio": 2.2021
+    },
+    {
+     "year": 2025,
+     "ratio": 2.2902
+    }
+   ]
+  },
+  {
+   "country": "ESP",
+   "from_year": 1995,
+   "homes_from": 1995,
+   "pay_from": 1995,
+   "to_year": 2025,
+   "homes": [
+    35.1289,
+    134.2237
+   ],
+   "pay": [
+    16262.85,
+    35121.11
+   ],
+   "currency": "EUR",
+   "ratio": 1.7693,
+   "source_ids": [
+    "bis_rpp",
+    "oecd_wages"
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "years",
+    "axis_baseline": 0
+   },
+   "years": [
+    {
+     "year": 1995,
+     "ratio": 1.0
+    },
+    {
+     "year": 1996,
+     "ratio": 0.976
+    },
+    {
+     "year": 1997,
+     "ratio": 0.9653
+    },
+    {
+     "year": 1998,
+     "ratio": 0.9874
+    },
+    {
+     "year": 1999,
+     "ratio": 1.0691
+    },
+    {
+     "year": 2000,
+     "ratio": 1.1405
+    },
+    {
+     "year": 2001,
+     "ratio": 1.2167
+    },
+    {
+     "year": 2002,
+     "ratio": 1.3651
+    },
+    {
+     "year": 2003,
+     "ratio": 1.563
+    },
+    {
+     "year": 2004,
+     "ratio": 1.7962
+    },
+    {
+     "year": 2005,
+     "ratio": 1.9715
+    },
+    {
+     "year": 2006,
+     "ratio": 2.1121
+    },
+    {
+     "year": 2007,
+     "ratio": 2.2193
+    },
+    {
+     "year": 2008,
+     "ratio": 2.0382
+    },
+    {
+     "year": 2009,
+     "ratio": 1.8065
+    },
+    {
+     "year": 2010,
+     "ratio": 1.7535
+    },
+    {
+     "year": 2011,
+     "ratio": 1.6109
+    },
+    {
+     "year": 2012,
+     "ratio": 1.3793
+    },
+    {
+     "year": 2013,
+     "ratio": 1.2442
+    },
+    {
+     "year": 2014,
+     "ratio": 1.2494
+    },
+    {
+     "year": 2015,
+     "ratio": 1.2728
+    },
+    {
+     "year": 2016,
+     "ratio": 1.3367
+    },
+    {
+     "year": 2017,
+     "ratio": 1.4162
+    },
+    {
+     "year": 2018,
+     "ratio": 1.4938
+    },
+    {
+     "year": 2019,
+     "ratio": 1.5316
+    },
+    {
+     "year": 2020,
+     "ratio": 1.5824
+    },
+    {
+     "year": 2021,
+     "ratio": 1.5428
+    },
+    {
+     "year": 2022,
+     "ratio": 1.5799
+    },
+    {
+     "year": 2023,
+     "ratio": 1.5744
+    },
+    {
+     "year": 2024,
+     "ratio": 1.6328
+    },
+    {
+     "year": 2025,
+     "ratio": 1.7693
+    }
+   ]
+  },
+  {
+   "country": "PRT",
+   "from_year": 1995,
+   "homes_from": 1995,
+   "pay_from": 1995,
+   "to_year": 2025,
+   "homes": [
+    73.0504,
+    245.7757
+   ],
+   "pay": [
+    9688.11,
+    25825.88
+   ],
+   "currency": "EUR",
+   "ratio": 1.2621,
+   "source_ids": [
+    "bis_rpp",
+    "oecd_wages"
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "years",
+    "axis_baseline": 0
+   },
+   "years": [
+    {
+     "year": 1995,
+     "ratio": 1.0
+    },
+    {
+     "year": 1996,
+     "ratio": 0.9523
+    },
+    {
+     "year": 1997,
+     "ratio": 0.9338
+    },
+    {
+     "year": 1998,
+     "ratio": 0.9403
+    },
+    {
+     "year": 1999,
+     "ratio": 0.9668
+    },
+    {
+     "year": 2000,
+     "ratio": 0.9908
+    },
+    {
+     "year": 2001,
+     "ratio": 1.0016
+    },
+    {
+     "year": 2002,
+     "ratio": 0.9748
+    },
+    {
+     "year": 2003,
+     "ratio": 0.9534
+    },
+    {
+     "year": 2004,
+     "ratio": 0.9367
+    },
+    {
+     "year": 2005,
+     "ratio": 0.9278
+    },
+    {
+     "year": 2006,
+     "ratio": 0.9349
+    },
+    {
+     "year": 2007,
+     "ratio": 0.9029
+    },
+    {
+     "year": 2008,
+     "ratio": 0.826
+    },
+    {
+     "year": 2009,
+     "ratio": 0.803
+    },
+    {
+     "year": 2010,
+     "ratio": 0.7975
+    },
+    {
+     "year": 2011,
+     "ratio": 0.7631
+    },
+    {
+     "year": 2012,
+     "ratio": 0.7283
+    },
+    {
+     "year": 2013,
+     "ratio": 0.6953
+    },
+    {
+     "year": 2014,
+     "ratio": 0.7354
+    },
+    {
+     "year": 2015,
+     "ratio": 0.7524
+    },
+    {
+     "year": 2016,
+     "ratio": 0.7978
+    },
+    {
+     "year": 2017,
+     "ratio": 0.8544
+    },
+    {
+     "year": 2018,
+     "ratio": 0.9101
+    },
+    {
+     "year": 2019,
+     "ratio": 0.9506
+    },
+    {
+     "year": 2020,
+     "ratio": 1.0159
+    },
+    {
+     "year": 2021,
+     "ratio": 1.0552
+    },
+    {
+     "year": 2022,
+     "ratio": 1.1152
+    },
+    {
+     "year": 2023,
+     "ratio": 1.1
+    },
+    {
+     "year": 2024,
+     "ratio": 1.1204
+    },
+    {
+     "year": 2025,
+     "ratio": 1.2621
+    }
+   ]
+  },
+  {
+   "country": "SWE",
+   "from_year": 1995,
+   "homes_from": 1995,
+   "pay_from": 1995,
+   "to_year": 2025,
+   "homes": [
+    33.6882,
+    180.3708
+   ],
+   "pay": [
+    199303.91,
+    546170.89
+   ],
+   "currency": "SEK",
+   "ratio": 1.9538,
+   "source_ids": [
+    "bis_rpp",
+    "oecd_wages"
+   ],
+   "metric": {
+    "period_type": "year",
+    "period_label": "2025",
+    "is_estimate": true,
+    "is_provisional": false,
+    "unit": "years",
+    "axis_baseline": 0
+   },
+   "years": [
+    {
+     "year": 1995,
+     "ratio": 1.0
+    },
+    {
+     "year": 1996,
+     "ratio": 0.9438
+    },
+    {
+     "year": 1997,
+     "ratio": 0.9545
+    },
+    {
+     "year": 1998,
+     "ratio": 1.007
+    },
+    {
+     "year": 1999,
+     "ratio": 1.0632
+    },
+    {
+     "year": 2000,
+     "ratio": 1.1307
+    },
+    {
+     "year": 2001,
+     "ratio": 1.1811
+    },
+    {
+     "year": 2002,
+     "ratio": 1.2198
+    },
+    {
+     "year": 2003,
+     "ratio": 1.2656
+    },
+    {
+     "year": 2004,
+     "ratio": 1.3333
+    },
+    {
+     "year": 2005,
+     "ratio": 1.4067
+    },
+    {
+     "year": 2006,
+     "ratio": 1.5247
+    },
+    {
+     "year": 2007,
+     "ratio": 1.6372
+    },
+    {
+     "year": 2008,
+     "ratio": 1.5755
+    },
+    {
+     "year": 2009,
+     "ratio": 1.5872
+    },
+    {
+     "year": 2010,
+     "ratio": 1.6705
+    },
+    {
+     "year": 2011,
+     "ratio": 1.6651
+    },
+    {
+     "year": 2012,
+     "ratio": 1.6414
+    },
+    {
+     "year": 2013,
+     "ratio": 1.697
+    },
+    {
+     "year": 2014,
+     "ratio": 1.8189
+    },
+    {
+     "year": 2015,
+     "ratio": 2.008
+    },
+    {
+     "year": 2016,
+     "ratio": 2.1241
+    },
+    {
+     "year": 2017,
+     "ratio": 2.2137
+    },
+    {
+     "year": 2018,
+     "ratio": 2.1301
+    },
+    {
+     "year": 2019,
+     "ratio": 2.1153
+    },
+    {
+     "year": 2020,
+     "ratio": 2.1569
+    },
+    {
+     "year": 2021,
+     "ratio": 2.2719
+    },
+    {
+     "year": 2022,
+     "ratio": 2.2791
+    },
+    {
+     "year": 2023,
+     "ratio": 2.0821
+    },
+    {
+     "year": 2024,
+     "ratio": 2.0029
+    },
+    {
+     "year": 2025,
+     "ratio": 1.9538
+    }
+   ]
+  },
+  {
+   "country": "POL",
+   "from_year": 1995,
+   "homes_from": 2010,
+   "pay_from": 1995
+  }
  ]
 }

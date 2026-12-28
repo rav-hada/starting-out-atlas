@@ -26,9 +26,9 @@ async function offKnob(slider: Locator) {
   return { start, stops: [await thumb(slider, 0.9), await thumb(slider, 0.08), await thumb(slider, 0.5)] };
 }
 
-test("representative Can I buy? slider responds to on-knob drag, off-knob drag, and track tap without shifting max", { tag: ["@touch", "@cdp"] }, async ({ page }) => {
-  await open(page, "/getting-paid/#can-i-buy");
-  const p = panel(page, "can-i-buy");
+test("representative Can I afford it? slider responds to on-knob drag, off-knob drag, and track tap without shifting max", { tag: ["@touch", "@cdp"] }, async ({ page }) => {
+  await open(page, "/own-a-home/#can-i-afford");
+  const p = panel(page, "can-i-afford");
   const slider = p.getByRole("slider", { name: "Adjust home price", exact: true });
   const box = p.locator("#buy-price");
   const screen = async () => (await box.inputValue()) || (await box.getAttribute("placeholder"))!;
@@ -68,10 +68,10 @@ test("representative Can I buy? slider responds to on-knob drag, off-knob drag, 
   expect(Math.abs((await thumb(slider, (value - min) / (limit - min))) - start), "lands where tapped").toBeLessThan(0.05);
 });
 
-test("Can I buy? Over time chart scrubs, syncs with slider, and vertical swipes scroll the page", { tag: "@cdp-only" }, async ({ page }) => {
-  await open(page, "/getting-paid/#can-i-buy");
-  const p = panel(page, "can-i-buy");
-  await hit(p.getByRole("button", { name: "Over time", exact: true }));
+test("Can I afford it? Over time chart scrubs, syncs with slider, and vertical swipes scroll the page", { tag: "@cdp-only" }, async ({ page }) => {
+  await open(page, "/own-a-home/#can-i-afford");
+  const p = panel(page, "can-i-afford");
+  await hit(p.locator('[data-answer-row="time"] > summary'));
   const chart = p.locator("[data-own-chart]");
   const readout = p.locator("[data-own-readout]");
   const year = p.getByRole("slider", { name: "Years after buying" });
@@ -164,12 +164,12 @@ test("early taps before JS hydration replay once for tabs and the Flip button", 
 
   await page.goto("/getting-paid/", { waitUntil: "commit" });
   await expect(page.locator("[data-page-tabs] [role=tab]").first()).toBeVisible();
-  await hit(page.locator("#tab-renting"));
+  await hit(page.locator("#tab-rent"));
   await expect(page.locator("astro-island[ssr]")).toHaveCount(1);
   await expect(page.locator("html[data-ready]")).toHaveCount(1, { timeout: 20_000 });
   await settle(page);
-  await expect(page.locator("#tab-renting")).toHaveAttribute("aria-selected", "true");
-  await expect(panel(page, "renting")).toBeVisible();
+  await expect(page.locator("#tab-rent")).toHaveAttribute("aria-selected", "true");
+  await expect(panel(page, "rent")).toBeVisible();
   expect(await made()).toBe(1);
 
   await page.goto("/", { waitUntil: "commit" });
@@ -185,7 +185,7 @@ test("early taps before JS hydration replay once for tabs and the Flip button", 
 test("tabs follow the keyboard: arrows, Home and End", async ({ page }) => {
   await open(page, "/getting-paid/#pay");
   await page.getByRole("tab", { name: "Pay", exact: true }).focus();
-  for (const [key, name] of [["ArrowRight", "Inflation"], ["End", "Can I buy?"], ["ArrowRight", "Pay"], ["ArrowLeft", "Can I buy?"], ["Home", "Pay"]]) {
+  for (const [key, name] of [["ArrowRight", "Prices"], ["End", "Move check"], ["ArrowRight", "Pay"], ["ArrowLeft", "Move check"], ["Home", "Pay"]]) {
     await page.keyboard.press(key);
     const tab = page.getByRole("tab", { name, exact: true });
     await expect(tab).toBeFocused();

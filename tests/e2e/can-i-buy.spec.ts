@@ -1,4 +1,4 @@
-/** Two interactive journeys for "Can I buy?". Formula sweeps live in Vitest (home.test.ts + canibuy.test.ts). */
+/** Interactive journeys for "Can I afford it?". Formula sweeps live in Vitest (home.test.ts + canibuy.test.ts). */
 import { expect, test, type Page } from "@playwright/test";
 
 import { EN, readAmount } from "../en";
@@ -13,11 +13,16 @@ const SAVINGS = "Savings";
 const MORE = "Change monthly saving, second income, debts or loan";
 
 async function start(page: Page) {
-  await open(page, "/getting-paid/#can-i-buy");
+  await open(page, "/own-a-home/#can-i-afford");
   const box = page.locator('[data-chart="can-i-buy"]');
   const country = box.getByRole("combobox", { name: "Country", exact: true });
   const city = box.getByRole("combobox", { name: "City", exact: true });
-  const view = (name: "Buy or rent?" | "Over time" | "Cheaper cities") => hit(box.getByRole("button", { name, exact: true }));
+  // An answer row under the verdict, opened with a tap; a row already open stays open.
+  const view = async (name: "Buy or rent?" | "Over time" | "Cheaper cities") => {
+    const row = box.locator("[data-answer-row]").filter({ has: page.locator(".answer-row-q", { hasText: name }) });
+    if ((await row.getAttribute("open")) === null) await hit(row.locator("summary"));
+    await expect(row).toHaveAttribute("open", "");
+  };
   const more = () => hit(box.getByText(MORE));
   return { box, country, city, view, more };
 }
@@ -53,16 +58,19 @@ test("typing clears example labels, reset restores them, and invalid input alert
   await expect(sub).toContainText("The grey figures are an example");
 });
 
-test("views switch, cheaper city keeps scaled typed price, and UK/DE extra fields update the verdict", async ({ page }) => {
+test("answer rows open, cheaper city keeps scaled typed price, and UK/DE extra fields update the verdict", async ({ page }) => {
   const { box, country, city, view, more } = await start(page);
   const de = countryOf(home, "DEU");
   await choose(city, "Hamburg");
+  // Closed, every row already gives its answer in one line; a tap opens what is behind it.
+  await expect(box.locator("[data-answer-row]")).toHaveCount(3);
+  for (const line of await box.locator("[data-answer-line]").allInnerTexts()) expect(line.trim().length).toBeGreaterThan(10);
   await view("Over time");
-  await expect(box.locator("[data-view]")).toHaveAttribute("data-view", "time");
+  await expect(box.locator('[data-view="time"]')).toBeVisible();
   await view("Buy or rent?");
-  await expect(box.locator("[data-view]")).toHaveAttribute("data-view", "rent");
+  await expect(box.locator('[data-view="rent"]')).toBeVisible();
   await view("Cheaper cities");
-  await expect(box.locator("[data-view]")).toHaveAttribute("data-view", "near");
+  await expect(box.locator('[data-view="near"]')).toBeVisible();
 
   // Without a typed price, selecting a cheaper city leaves the price box empty.
   await more();
@@ -120,4 +128,19 @@ test("views switch, cheaper city keeps scaled typed price, and UK/DE extra field
   await choose(box.getByLabel(EN.t.buy.repayShare), "5");
   await hit(box.getByRole("button", { name: /^2019/ }));
   expect(await card()).not.toBe(before);
+});
+
+test("a Test your city link opens the same country, city, price and split, says it was shared, then leaves the address", async ({ page }) => {
+  // A link shared before Own a home had its own page still opens the check there.
+  await open(page, "/getting-paid/?c=GBR&city=Leeds&price=250000&split=1&v=worse#can-i-buy");
+  const box = page.locator('[data-chart="can-i-buy"]');
+  await expect(box.getByRole("combobox", { name: "Country", exact: true })).toHaveValue("GBR");
+  await expect(box.getByRole("combobox", { name: "City", exact: true })).toHaveValue("Leeds");
+  await expect(box.getByLabel("Home price", { exact: true })).toHaveValue("250,000");
+  await expect(box.getByRole("button", { name: EN.t.split.two, exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(box.locator("[data-shared-note]")).toHaveText(EN.t.link.shared(false));
+  await expect(page).toHaveURL(/\/own-a-home\/#can-i-afford$/);
+  // The reader's own figures take over: the shared line goes once anything is changed.
+  await typeIn(box.getByLabel(PAY, { exact: true }), "4000");
+  await expect(box.locator("[data-shared-note]")).toHaveCount(0);
 });

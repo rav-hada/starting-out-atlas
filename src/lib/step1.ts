@@ -21,6 +21,10 @@ export const RATES: { id: RateMeasure; age: Age }[] = [
 /** People a rate is out of, and open jobs a count of seekers is set against. */
 const PER = 1000;
 const TEN = 10;
+/** Countries whose official vacancy survey lists few open jobs: said on the card and the row, not only in Details. */
+export const FEW_VACANCIES = new Set(["ESP", "PRT"]);
+/** People per open job, to one decimal, from a count per 100 openings. */
+export const perJob = (per100: number) => Number((per100 / 100).toFixed(1));
 
 /** The youngest age a survey asks about work, where it is above 15 (the United States and the United Kingdom). */
 export const firstAge = (data: StepFile, measure: string, iso: string): 15 | 16 => (seriesFor(data, measure, iso)?.min_age === 16 ? 16 : 15);
@@ -209,18 +213,18 @@ export function openingsChart(L: Lang, data: StepFile) {
   const all = data.comparison.filter((s) => s.measure === OPENINGS);
   const whole = all.filter((s) => !s.survey_changed);
   const counted = whole.filter((s) => s.comparable && usable(s));
-  // The data is per 100 openings; ten openings make a count of people a reader can see.
+  // The data is per 100 openings; read as people per open job, to one decimal (1.0 means one person for each open job).
   const rowAt = (s: Series) => {
     const p = latest(s)!;
-    const [now, was] = [round(p.value / 10), round(valueAt(s, 2019)! / 10)];
+    const [now, was] = [perJob(p.value), perJob(valueAt(s, 2019)!)];
     const tone = countTone(p.value, valueAt(s, 2019)!, true, now === was);
-    return { iso: s.country, name: nameOf(L, s.country), now, was, raw: p.value, change: toned(L, changeText(L, printed(L, now, 0), printed(L, was, 0)), tone), tone, year: p.year, through: periodOf(p), metric: metricOf(L, s), stopped: !!s.survey_changed };
+    return { iso: s.country, name: nameOf(L, s.country), now, was, raw: p.value, change: toned(L, changeText(L, printed(L, now, 1), printed(L, was, 1)), tone), tone, year: p.year, through: periodOf(p), metric: metricOf(L, s), stopped: !!s.survey_changed };
   };
   const rows = counted.map(rowAt).sort((a, b) => b.raw - a.raw);
   const broke = brokeGroups(L, all.filter((s) => s.survey_changed && valueAt(s, 2019) != null), rowAt);
   const brokeRows = broke.flatMap((g) => g.rows);
   const rose = rows.filter((r) => r.tone === "worse").length;
-  const apart = others(L, whole, (a, b) => [printed(L, a / 10, 0), printed(L, b / 10, 0)]);
+  const apart = others(L, whole, (a, b) => [printed(L, perJob(a), 1), printed(L, perJob(b), 1)]);
   const missing = byName(L, data.countries.map((c) => c.iso3).filter((iso) => ![...rows, ...apart, ...brokeRows].some((r) => r.iso === iso))).map((iso) => nameOf(L, iso));
   return {
     rows,
@@ -326,7 +330,7 @@ export function countryChart(L: Lang, data: StepFile, iso: string, asked: number
     };
     if (everyoneNow != null && jobsNow != null && everyoneWas != null && jobsWas != null) {
       openings = {
-        now: round(ratio.value / 10), was: round(was / 10), through: period, year: ratio.year, note: jobsBroke?.note,
+        now: perJob(ratio.value), was: perJob(was), through: period, year: ratio.year, note: jobsBroke?.note,
         metric: of,
         everyone: { ...counted(headCount(everyoneNow), headCount(everyoneWas), true), metric: metric("jobless_people_all_ages", "people") },
         jobs: { ...counted(headCount(jobsNow), headCount(jobsWas), false), metric: metric("job_openings", "jobs") },

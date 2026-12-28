@@ -378,6 +378,27 @@ class GettingARealJob(StepChecks):
     comparison: list[ComparisonSeries[Step2Measure]] = Field(min_length=1)
 
 
+class LongYear(Strict):
+    year: int
+    ratio: float = Field(gt=0, description="Years of pay a home takes this year, as a multiple of from_year")
+
+
+class LongView(Strict):
+    """Buying's long view: a home's price against average pay since 1995 (pipeline/steps.py, long_view)."""
+    country: Iso3
+    from_year: int = Field(description="The year the long view starts from: 1995")
+    homes_from: int | None = Field(default=None, description="First full year of the home price series; none where there is no series")
+    pay_from: int | None = Field(default=None, description="First year of the average pay series; none where there is no series")
+    to_year: int | None = Field(default=None, description="Newest year both series have; only where both reach back to from_year")
+    homes: list[float] | None = Field(default=None, min_length=2, max_length=2, description="Home price index, from_year and to_year")
+    pay: list[float] | None = Field(default=None, min_length=2, max_length=2, description="Average yearly pay, from_year and to_year")
+    currency: str | None = None
+    ratio: float | None = Field(default=None, gt=0, description="Years of pay a home takes in to_year, as a multiple of from_year")
+    source_ids: list[str] | None = None
+    metric: Metric | None = None
+    years: list[LongYear] | None = Field(default=None, description="Every year both series have, from from_year to to_year")
+
+
 class GettingPaid(StepChecks):
     """Step 3: is the pay enough to live on?"""
     meta: Step3Meta
@@ -387,6 +408,7 @@ class GettingPaid(StepChecks):
     measures: list[Measure[Step3Measure]] = Field(min_length=1)
     compared: list[Compared] = Field(min_length=1)
     comparison: list[ComparisonSeries[Step3Measure]] = Field(min_length=1)
+    long_view: list[LongView] | None = None
 
 
 class GettingALife(StepChecks):

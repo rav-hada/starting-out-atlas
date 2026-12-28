@@ -43,16 +43,20 @@ const updated = words.updated("\u0000").split("\u0000");
     <p><span class="font-semibold text-ink">{L.t.site.name}</span> · {L.t.site.tagline} · {words.line} {updated[0]}<time datetime={built}>{L.f.date(built)}</time>{updated[1]}</p>
     <p data-footer-sources>{words.sources}</p>
     <p data-footer-licence>{words.licence}</p>
-    <div class="flex flex-wrap gap-x-g3" data-footer-links>
+    <div data-footer-nav>
+    <div data-footer-links>
       {chapters(L).map((c) => <a href={c.href} class={LINK}>{c.label}</a>)}
       <a href={`${L.prefix}/credits/`} class={LINK}>{words.credits}</a>
       <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" class={LINK}>{words.codeLicence}</a>
       <a href="https://creativecommons.org/licenses/by-nc/4.0/" class={LINK}>{words.contentLicence}</a>
     </div>
-    <p class="flex flex-wrap items-center gap-x-g3" data-follow>
-      <span>{words.follow}</span>
-      <a href="https://x.com/gaurav_hd" rel="noopener" class={LINK}>X (@gaurav_hd)</a>
-      <a href="/rss.xml" rel="noopener" class={LINK}>RSS</a>
+    <p data-follow>
+      <span class="self-center">{words.follow}</span>
+      <span class="flex flex-wrap gap-x-g3">
+        <a href="https://x.com/gaurav_hd" rel="noopener" class={LINK}>X (@gaurav_hd)</a>
+        <a href="/rss.xml" rel="noopener" class={LINK}>RSS</a>
+      </span>
     </p>
+    </div>
   </footer>
 </div>

@@ -9,7 +9,8 @@ import { checkTab, collisions, open, pickCountry } from "./layout";
 
 const PAGES: [string, string[]][] = [
   ["/", ["job-hunting", "open-jobs", "your-country"]],
-  ["/getting-paid/", ["pay", "inflation", "renting", "buying", "can-i-buy", "your-country"]],
+  ["/getting-paid/", ["pay", "prices", "rent", "move"]],
+  ["/own-a-home/", ["home-price", "can-i-afford"]],
 ];
 const SIGN = /^sign .+ off the line of /;
 const HUGE = "99999999999999";
@@ -225,7 +226,7 @@ async function sweepLangAt(page: Page, prefix: string, width: number, { checkHea
       const where = `${prefix}${path}#${tab} @${width}`;
       note(where, await page.evaluate(frame));
       const allFaults = await page.evaluate(faults);
-      note(where, tab === "can-i-buy" && prefix === "" ? allFaults : allFaults.filter((f) => !SIGN.test(f)));
+      note(where, tab === "can-i-afford" && prefix === "" ? allFaults : allFaults.filter((f) => !SIGN.test(f)));
       note(where, await collisions(panel));
       if (width < 640) note(where, await dock(page));
       if (checkHeadline && tab === tabs[0]) note(where, await headlineAboveCard(page));
@@ -285,7 +286,7 @@ test("desktop 1280: one grid of rows, no words into bars, rows of 56px or more a
   await sweepLangAt(page, "", 1280, { checkDesktop: true });
 });
 
-test("extreme amounts stay inside cards at 390 and 1280 on My pay and Can I buy?", async ({ page }) => {
+test("extreme amounts stay inside cards at 390 and 1280 on your own pay and Can I afford it?", async ({ page }) => {
   test.setTimeout(90_000);
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 900 });
@@ -303,7 +304,7 @@ test("extreme amounts stay inside cards at 390 and 1280 on My pay and Can I buy?
       }
     }
 
-    await open(page, "/getting-paid/#can-i-buy");
+    await open(page, "/own-a-home/#can-i-afford");
     const buy = page.locator('[data-chart="can-i-buy"]');
     const country = buy.getByRole("combobox", { name: "Country", exact: true });
     for (const iso of ["DEU", "IND"]) {

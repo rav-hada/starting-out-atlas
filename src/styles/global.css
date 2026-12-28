@@ -408,13 +408,6 @@
     body {
       padding-bottom: calc(116px + env(safe-area-inset-bottom));
     }
-    /* At the very top of a page the bar waits below the screen, so nothing of the first card sits under it (Base.astro). */
-    .chapters {
-      transition: translate var(--dur-move) var(--ease-ui);
-    }
-    :root[data-at-top] .chapters {
-      translate: 0 calc(100% + 12px);
-    }
   }
 
   /* The one switch: a quiet round strip, and a white thumb that slides to the chosen part. All parts are equally wide. */
@@ -1996,10 +1989,9 @@ html:has(dialog[open]) {
 }
 
 /* Running text keeps to a readable line; charts, cards and controls fill the column. */
-[data-panel] p:not([data-bar-key], .answer),
+[data-panel] p:not([data-bar-key], .answer, [data-footer]),
 [data-subtitle],
 .verdict [data-needed],
-[data-footer],
 [data-details] :is(p, li, dd),
 footer p {
   max-width: var(--measure);
@@ -3033,9 +3025,11 @@ html[lang="hi"] .deck-shown {
 }
 
 @media (width < 640px) {
+  /* Each tab as wide as its words first, then the room left shared: "Move check" stays on one line beside "Pay". */
   .flip-top-bar .tabs:not(:has(.tab-act)) {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: auto;
     overflow: hidden;
     border-radius: 22px;
     padding: 3px;
@@ -3401,6 +3395,40 @@ html[lang="hi"] .deck-shown {
   flex-direction: column;
   min-width: 0;
 }
+.flip-compare-switch {
+  margin-bottom: 12px;
+}
+.flip-compare-row {
+  display: grid;
+  gap: 4px;
+}
+.flip-compare-label {
+  font-size: 16px;
+  color: var(--color-ink-muted, #555);
+}
+@media (width >= 1024px) {
+  /* The card spans the content column, edge to edge with the fact check above and the chart below: no empty column beside it. */
+  .flip-compare-switch {
+    width: min(100%, 720px);
+    margin-inline: auto;
+  }
+}
+/* Report an error: a quiet link under the card, not a card of its own. */
+.flip-report-link {
+  align-self: center;
+  min-height: 48px;
+  padding-inline: 8px;
+  font-size: var(--text-note);
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--color-data-base);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.flip-report-link:hover {
+  color: var(--color-ink);
+}
 
 /* ---- 4. Hardware-accelerated 3D Vertical-Axis Flip Card ---- */
 .flip-scene {
@@ -3747,6 +3775,35 @@ html[lang="hi"] .deck-shown {
   font-size: 1rem;
   font-weight: 500;
   color: var(--color-ink-muted);
+}
+
+/* The two labelled figures: "Now · period" over the hero, and "In 2019: value · Harder" under it. */
+.flip-now {
+  margin-bottom: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+.flip-period[data-flip-was] {
+  margin-top: 8px;
+  color: var(--color-ink);
+}
+.flip-period[data-flip-was] .flip-period-was {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.flip-word {
+  font-weight: 700;
+}
+.flip-scope {
+  margin-top: 8px;
+  font-size: var(--text-note);
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--color-ink-muted);
+  text-wrap: pretty;
 }
 
 .flip-secondary {
@@ -5119,39 +5176,42 @@ html[lang="hi"] .flip-hero {
   font-weight: 600;
   margin-bottom: 4px;
 }
-/* The links are a row of their own, not a sentence, so the measure does not hold them. */
-[data-site-footer] [data-footer-links] {
+/* Links and Follow updates are one grid of two columns, at every width, one text size with the words around them:
+   "X (@gaurav_hd)" stands in the second column, and no link is left alone on a row. */
+[data-site-footer] [data-footer-nav] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  column-gap: 32px;
+  row-gap: 0;
   margin-top: 8px;
   padding-top: 4px;
   border-top: 1px solid var(--color-hairline);
 }
-[data-site-footer] [data-footer-links] > a {
+[data-site-footer] :is([data-footer-links], [data-follow]) {
+  display: contents;
+}
+[data-site-footer] [data-footer-nav] a {
+  font-size: inherit;
   font-weight: 500;
 }
 @media (width >= 1024px) {
+  /* Words on the left fill their column; the links and Follow updates stand in one column on the right, left-aligned. */
   [data-site-footer] {
-    grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
-    column-gap: var(--rail-gap);
+    grid-template-columns: minmax(0, 1fr) max-content;
+    column-gap: 64px;
   }
   [data-site-footer] > p {
     grid-column: 1;
+    max-width: none;
   }
-  /* On a wide screen the links stand in their own column beside the words. */
-  [data-site-footer] [data-footer-links] {
+  [data-site-footer] [data-footer-nav] {
     grid-column: 2;
     grid-row: 1 / span 4;
     align-self: start;
-    display: grid;
-    grid-template-columns: repeat(2, max-content);
-    column-gap: 32px;
-    justify-content: end;
+    align-content: start;
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
-  }
-  [data-site-footer] [data-follow] {
-    grid-column: 2;
-    justify-content: end;
   }
 }
 
@@ -5173,4 +5233,74 @@ html[lang="hi"] .flip-hero {
 [data-feedback] [data-privacy] {
   padding-top: 16px;
   border-top: 1px solid var(--color-hairline);
+}
+
+/* "Can I afford it?": the further questions as rows under the verdict. Closed, each gives its answer in one line; a tap opens it. */
+.answer-rows {
+  margin-top: var(--spacing-g2, 24px);
+  border-top: 1px solid var(--color-hairline);
+}
+.answer-row {
+  border-bottom: 1px solid var(--color-hairline);
+}
+.answer-row > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding-block: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.answer-row > summary::-webkit-details-marker {
+  display: none;
+}
+.answer-row-text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+.answer-row-q {
+  font-size: var(--text-note);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+.answer-row-a {
+  font-size: var(--text-row);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-ink);
+  text-wrap: pretty;
+}
+.answer-row-body {
+  padding-bottom: var(--spacing-g2, 24px);
+}
+
+/* The estimate or provisional note is the first line of the foot, not a line floating above it. */
+.compare-footnote + [data-footer] {
+  margin-top: 2px;
+}
+/* A section with a card has its Report an error link under the card; the foot does not repeat it. */
+section:has(.flip-report-link) [data-report-foot] {
+  display: none;
+}
+
+/* Move check: where the reader's country has none, the countries that do, one tap each. */
+.move-chip {
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: var(--text-note);
+  font-weight: 500;
+  color: var(--color-ink);
+  background: var(--color-surface-subtle);
+  box-shadow: inset 0 0 0 1px var(--color-hairline);
+  cursor: pointer;
+}
+.move-chip.is-on {
+  color: var(--color-surface, #fff);
+  background: var(--color-ink);
+  box-shadow: none;
 }

@@ -18,7 +18,7 @@ import { PERSON } from "./example";
 import type { Place } from "./feedback";
 import { metricOf, readMetric, together, type Shown } from "./metric";
 import { stepOf } from "./scale";
-import { shareCountryTicket } from "./shareTicket";
+import { shareCountryTicket, type Delivery, type TicketExtra } from "./shareTicket";
 import {
   OPENINGS,
   RATES,
@@ -28,6 +28,8 @@ import {
   heads,
   newSurvey,
   openingsChart,
+  perJob,
+  FEW_VACANCIES,
   per1000,
   rateChart,
   type RateMeasure,
@@ -123,6 +125,14 @@ export interface FlipCardMetricModel {
   baselineFormatted: string | null;
   /** The 2019 baseline is our example person's (30% of pay, five years' pay), not a measured figure. */
   baselineExample?: boolean;
+  /** Said once, in Details: why every country starts from the same 2019 figure. */
+  exampleNote?: string;
+  /** The year the front's second figure is from: 2019, or 1995 in the long view. */
+  wasYear?: number;
+  /** Always on the card, under its figures: what the figure is and is not (the long view's scope). */
+  scopeLine?: string;
+  /** Where the card has no figure in this view: one tap back to the view that has one. */
+  back?: { label: string; go: () => void };
   spanLabel: string;
   chartUnitCaption: string;
   formatAxisTick: (v: number) => string;
@@ -132,7 +142,7 @@ export interface FlipCardMetricModel {
   points: FlipCardPoint[];
   details: FlipCardDetailsData;
   report: FlipCardReportData;
-  onShare?: () => Promise<"shared" | "saved">;
+  onShare?: (extra?: TicketExtra) => Promise<Delivery>;
 }
 
 /** Parse lightweight **bold** and _italic_ markers into React-safe segments (no HTML injection). */
@@ -276,6 +286,13 @@ export function deltaWithUnit(delta: string | null, unit: string): string | null
   if (!delta) return delta;
   const bare = delta.replace(/\s?(million|millionen|millones|millions|milioni|लाख|करोड़).*$/i, "").trim();
   return /^[↑↓]\u00a0?[\d.,\u202f\s]+$/.test(bare) ? `${delta} ${unit}` : delta;
+}
+
+/** The card's chip: the change alone. Its word (Harder, Easier) stands on the front beside the earlier figure. */
+export function chipOf(L: Lang, pill: string | null, tone: Tone): string | null {
+  if (!pill || tone === "same") return pill;
+  const word = `\u00a0·\u00a0${L.t.passport.verdict[tone]}`;
+  return pill.endsWith(word) ? pill.slice(0, -word.length) : pill;
 }
 
 export function formatDeltaPill(L: Lang, delta: string | null, tone: Tone): string | null {
@@ -427,13 +444,15 @@ export function periodFieldsWithBaseline(
   baselineVal: string | null,
   /** The 2019 figure is our example person's, not a measured one: the line says so. */
   example?: "rent" | "buyLoan" | "buyPrice",
-): { periodLine: string; periodLatest: string; periodWas?: string } {
+): { periodLine: string; periodLatest: string; periodWas?: string; exampleNote?: string } {
   const periodLatest = capitalizeFirst(periodLabel);
-  const periodWas = !baselineVal ? undefined : example ? L.t.flip.exampleWas[example](PERSON.year, baselineVal) : L.t.flip.baselineShort(PERSON.year, baselineVal);
+  // The front says the 2019 figure plainly; that it is our example's starting point is said once, in Details.
+  const periodWas = !baselineVal ? undefined : L.t.flip.baselineShort(PERSON.year, baselineVal);
   return {
     periodLine: periodWas ? `${periodLatest}\u00a0·\u00a0${periodWas}` : periodLatest,
     periodLatest,
     ...(periodWas ? { periodWas } : {}),
+    ...(example && baselineVal ? { exampleNote: L.t.flip.exampleWas[example](PERSON.year, baselineVal) } : {}),
   };
 }
 
@@ -449,14 +468,15 @@ function formatRateValue(L: Lang, v: number, useOneDecimal: boolean): { printed:
 }
 
 /** Build a direction phrase ("up from 47", "down from 76", "unchanged at 35") where the baseline year is already stated. */
-export function dirPhrase(L: Lang, nowPrinted: number, wasPrinted: number, wasText: string, tone: Tone): string {
-  if (tone === "same" || Math.abs(nowPrinted - wasPrinted) < 0.05) return L.t.flip.dirPhrase("same", wasText);
+/** "Unchanged" only where the printed figures are equal: 29% beside 30% is never called unchanged, whatever the verdict word. */
+export function dirPhrase(L: Lang, nowPrinted: number, wasPrinted: number, wasText: string, _tone: Tone): string {
+  if (Math.abs(nowPrinted - wasPrinted) < 0.05) return L.t.flip.dirPhrase("same", wasText);
   return L.t.flip.dirPhrase(nowPrinted > wasPrinted ? "up" : "down", wasText);
 }
 
 /** Build a direction phrase that integrates the baseline year idiomatically for scrubbed sentences. */
-export function dirFromBase(L: Lang, nowPrinted: number, wasPrinted: number, wasText: string, tone: Tone): string {
-  if (tone === "same" || Math.abs(nowPrinted - wasPrinted) < 0.05) return L.t.flip.dirFromBase("same", wasText, PERSON.year);
+export function dirFromBase(L: Lang, nowPrinted: number, wasPrinted: number, wasText: string, _tone: Tone): string {
+  if (Math.abs(nowPrinted - wasPrinted) < 0.05) return L.t.flip.dirFromBase("same", wasText, PERSON.year);
   return L.t.flip.dirFromBase(nowPrinted > wasPrinted ? "up" : "down", wasText, PERSON.year);
 }
 
@@ -595,7 +615,7 @@ export function buildJobRateFlipModel(
   if (newestMetric.is_estimate) caveats.push(L.t.passport.jobEstimate);
   if (apart) caveats.push(apart.why);
   if (from16) caveats.push(L.t.job.fifteen);
-  if (breakYears.size > 0) caveats.push(L.t.job.surveyChanged(name));
+  if (breakYears.size > 0) caveats.push(L.t.job.surveyChangedHere(forms.in));
   if (stopped && s.survey_changed) caveats.push(L.t.paid.group.yourCountryBroke(s.survey_changed, latestPt.year));
   if (restarted) caveats.push(restarted);
   if (newestMetric.is_provisional) caveats.push(L.t.flip.provisionalNote);
@@ -615,7 +635,7 @@ export function buildJobRateFlipModel(
     scaleMode: "zero",
     tone,
     heroValue: heroText,
-    heroUnit: L.t.flip.units.per1000(L.f.num(1000)),
+    heroUnit: L.t.flip.units.inEvery(L.f.num(1000)),
     cardSubtitle: L.t.flip.heroWho[measure](ages),
     deltaPill,
     subtitle,
@@ -650,8 +670,8 @@ export function buildJobRateFlipModel(
       contextLabel: `${rateWords.label} · ${ages}`,
       periodLabel: lastPeriodLabel,
     },
-    onShare: async () =>
-      shareCountryTicket({
+    onShare: async (extra) =>
+      shareCountryTicket(extra, {
         kicker: `01 ${L.t.pages.job}`,
         badge: `${L.f.through(periodOf(latestPt))} ${L.t.common.since2019}`,
         country: name,
@@ -751,7 +771,7 @@ export function buildJobOpeningsFlipModel(
       baselineFormatted: null,
       spanLabel: String(PERSON.year),
       chartUnitCaption: L.t.flip.chartUnits.openings(ten),
-      formatAxisTick: (v) => L.f.num(round(v)),
+      formatAxisTick: (v) => (Number.isInteger(v) ? L.f.num(v) : L.f.fixed(v, 1)),
       points: [],
       details: {
         eyebrow: `${name} · ${L.t.job.tabs.openings}`,
@@ -788,12 +808,12 @@ export function buildJobOpeningsFlipModel(
   const polarity: Polarity = "higher_is_worse";
   const latestPt = latest(s)!;
   const newestMetric = row ? row.metric : apart!.metric;
-  const wasVal = valueAt(s, PERSON.year)! / 10;
-  const nowVal = latestPt.value / 10;
-  const nowRounded = round(nowVal);
-  const wasRounded = round(wasVal);
-  const heroText = row ? L.f.num(row.now) : apart!.now;
-  const wasText = row ? L.f.num(row.was) : apart!.was;
+  const wasVal = valueAt(s, PERSON.year)! / 100;
+  const nowRounded = perJob(latestPt.value);
+  const wasRounded = perJob(valueAt(s, PERSON.year)!);
+  const heroText = row ? L.f.fixed(row.now, 1) : apart!.now;
+  const wasText = row ? L.f.fixed(row.was, 1) : apart!.was;
+  const unitOf = (printed: string) => L.t.flip.units.perJobs(printed);
   const changeRaw = row ? row.change : apart!.change;
   const tone: Tone = row ? row.tone : apart!.tone;
   const breakYears = new Set(breaksSince2019(s, latestPt.year));
@@ -817,8 +837,8 @@ export function buildJobOpeningsFlipModel(
       });
       continue;
     }
-    const val = p.value / 10;
-    const rounded = round(val);
+    const val = p.value / 100;
+    const rounded = perJob(p.value);
     const period = periodOf(p);
     const isBase = y === PERSON.year;
     const ptTone = y === latestPt.year ? tone : polarityTone(p.value, valueAt(s, PERSON.year)!, polarity, rounded === wasRounded);
@@ -828,8 +848,8 @@ export function buildJobOpeningsFlipModel(
       axisLabel: shortAxisPeriod(L, period),
       readoutPeriod: capitalizeFirst(L.f.through(period)),
       value: val,
-      formattedValue: L.f.num(rounded),
-      deltaLabel: formatPointDelta(L, rounded, wasRounded, 0, ptTone, isBase, (d) => `${L.f.num(round(d))} ${L.t.flip.units.perJobs(ten)}`),
+      formattedValue: L.f.fixed(rounded, 1),
+      deltaLabel: formatPointDelta(L, rounded, wasRounded, 1, ptTone, isBase, (d) => `${L.f.fixed(d, 1)} ${unitOf(L.f.fixed(d, 1))}`),
       tone: isBase ? "same" : ptTone,
       isProvisional: !!p.provisional,
       hasBreak: breakYears.has(y),
@@ -841,14 +861,15 @@ export function buildJobOpeningsFlipModel(
   if (newestMetric.is_provisional) badges.push({ key: "provisional", text: L.t.paid.provisional, kind: "provisional" });
   if (stopped) badges.push({ key: "stopped", text: L.t.flip.pills.shownTo(latestPt.year), kind: "caveat" });
   if (apart) badges.push({ key: "other-way", text: L.t.flip.pills.differentRule, kind: "caveat" });
+  if (FEW_VACANCIES.has(iso)) badges.push({ key: "few-vacancies", text: L.t.job.fewVacancies, kind: "caveat" });
 
   const caveats: string[] = [];
   if (apart) caveats.push(apart.why);
   if (newestMetric.is_provisional) caveats.push(L.t.flip.provisionalNote);
-  if (breakYears.size > 0) caveats.push(L.t.job.surveyChanged(name));
+  if (breakYears.size > 0) caveats.push(L.t.job.surveyChangedHere(forms.in));
   if (stopped) caveats.push(L.t.paid.group.yourCountryBroke(s.survey_changed!, latestPt.year));
 
-  const deltaPill = formatDeltaPill(L, deltaWithUnit(changeRaw, L.t.flip.units.perJobs(ten)), tone);
+  const deltaPill = formatDeltaPill(L, deltaWithUnit(changeRaw, unitOf("")), tone);
   const spanLabel = spanText(PERSON.year, latestPt.year);
   const lastPeriodLabel = capitalizeFirst(newestMetric.period_label);
   const statusLabel = newestMetric.is_provisional
@@ -866,18 +887,18 @@ export function buildJobOpeningsFlipModel(
     scaleMode: "zero",
     tone,
     heroValue: heroText,
-    heroUnit: L.t.flip.units.perJobs(ten),
+    heroUnit: unitOf(heroText),
     cardSubtitle: L.t.flip.heroWho.openings,
     deltaPill,
     subtitle,
-    ...periodFieldsWithBaseline(L, newestMetric.period_label, `${wasText} ${L.t.flip.units.perJobs(ten)}`),
+    ...periodFieldsWithBaseline(L, newestMetric.period_label, `${wasText} ${unitOf(wasText)}`),
     badges,
     baselineYear: PERSON.year,
     baselineValue: wasVal,
     baselineFormatted: wasText,
     spanLabel,
     chartUnitCaption: L.t.flip.chartUnits.openings(ten),
-    formatAxisTick: (v) => L.f.num(round(v)),
+    formatAxisTick: (v) => (Number.isInteger(v) ? L.f.num(v) : L.f.fixed(v, 1)),
     points,
     details: {
       eyebrow: `${name} · ${L.t.job.tabs.openings}`,
@@ -886,8 +907,8 @@ export function buildJobOpeningsFlipModel(
       caveats,
       rows: [
         { label: L.t.flip.metaLabels.coverage, value: L.t.flip.allAgesCoverage },
-        { label: L.t.flip.metaLabels.baseline, value: `${wasText} / ${ten}` },
-        { label: lastPeriodLabel, value: `${heroText} / ${ten}` },
+        { label: L.t.flip.metaLabels.baseline, value: `${wasText} ${unitOf(wasText)}` },
+        { label: lastPeriodLabel, value: `${heroText} ${unitOf(heroText)}` },
         { label: L.t.flip.metaLabels.status, value: statusLabel },
         { label: L.t.flip.metaLabels.updated, value: about.built ? L.f.date(about.built) : newestMetric.period_label },
       ],
@@ -900,8 +921,8 @@ export function buildJobOpeningsFlipModel(
       contextLabel: L.t.job.tabs.openings,
       periodLabel: lastPeriodLabel,
     },
-    onShare: async () =>
-      shareCountryTicket({
+    onShare: async (extra) =>
+      shareCountryTicket(extra, {
         kicker: `01 ${L.t.pages.job}`,
         badge: `${L.f.through(periodOf(latestPt))} ${L.t.common.since2019}`,
         country: name,
@@ -922,7 +943,7 @@ export function buildJobOpeningsFlipModel(
         endYear: L.f.through(periodOf(latestPt)),
         years: points.map((p) => p.value),
         level: tone === "same",
-        printValue: (v) => L.f.num(round(v)),
+        printValue: (v) => L.f.fixed(v, 1),
         tiles: [
           { name: L.t.flip.metaLabels.baseline, value: wasText, line: String(PERSON.year) },
           { name: L.t.flip.metaLabels.status, value: statusLabel, line: L.t.flip.allAgesCoverage },
@@ -1186,8 +1207,8 @@ export function buildJobCountryFlipModel(
       contextLabel: `${L.t.job.tabs.yourCountry} · ${ages}`,
       periodLabel: lastPeriodLabel,
     },
-    onShare: async () =>
-      shareCountryTicket({
+    onShare: async (extra) =>
+      shareCountryTicket(extra, {
         kicker: `01 ${L.t.pages.job}`,
         badge: `${L.f.through(lastValid.period)} ${L.t.common.since2019}`,
         country: name,

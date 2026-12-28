@@ -18,12 +18,16 @@ import { HOME, PERSON, RENT } from "../lib/example";
 import { passport } from "../lib/passport";
 import { paidJsonLd } from "../lib/seo";
 import { packPaid } from "../lib/slim";
+import { ACT_PATH, OLD_TABS } from "../lib/acts";
 import { MEASURE, graded, sourceChanges } from "../lib/step3";
 import { country, nameOf, periodOf, pointAt, seriesFor, sourcesFor } from "../lib/story";
 
 interface Props {
   code: LangCode;
+  /** Pay & living or Own a home: two chapters, two pages, one set of figures. */
+  chapter?: "pay" | "home";
 }
+const chapter = Astro.props.chapter ?? "pay";
 const L = pageLang(Astro.props.code);
 // The build stops here, listing them, when the data brings a text this language has no words for.
 requireDataTexts(L);
@@ -142,20 +146,32 @@ const facts = checks.countries.map((c) => ({
     return { before, rest, url: f.url, quote: f.quote, label: foot.inList(d(f.label)) };
   }),
 }));
-const title = L.pages.meta.paid.title;
-const description = L.pages.meta.paid.description(L.f.num(data.countries.length));
-const jsonLd = paidJsonLd({ L, site: Astro.site, title, description, data, home, checks, usedHomeSourceIds: used });
+const meta = chapter === "home" ? L.pages.meta.home : L.pages.meta.paid;
+const title = meta.title;
+const description = meta.description(L.f.num(data.countries.length));
+const jsonLd = paidJsonLd({ L, site: Astro.site, title, description, data, home, checks, usedHomeSourceIds: used, path: ACT_PATH[chapter] });
 ---
-<Base L={L} title={title} prefetch="/" description={description} jsonLd={jsonLd}>
-  <PageFrame L={L} current="pay">
-    {L.code === "en" && <PaidEn client:load packed={packed} />}
-    {L.code === "de" && <PaidDe client:load packed={packed} />}
-    {L.code === "es" && <PaidEs client:load packed={packed} />}
-    {L.code === "fr" && <PaidFr client:load packed={packed} />}
-    {L.code === "it" && <PaidIt client:load packed={packed} />}
-    {L.code === "hi" && <PaidHi client:load packed={packed} />}
+<Base L={L} title={title} prefetch={chapter === "home" ? "/getting-paid/" : "/own-a-home/"} description={description} jsonLd={jsonLd}>
+  <PageFrame L={L} current={chapter}>
+    {/* Before anything is drawn: an address from before the chapters had their own pages opens the right page and tab. */}
+    <script is:inline define:vars={{ here: chapter, prefix: L.prefix, paths: ACT_PATH, old: OLD_TABS, tabs: { pay: ["pay", "prices", "rent", "move"], home: ["home-price", "can-i-afford"] } }}>
+      (() => {
+        const id = location.hash.slice(1);
+        const was = old[id];
+        const act = was ? was.act : tabs.pay.includes(id) ? "pay" : tabs.home.includes(id) ? "home" : here;
+        const tab = was ? was.tab : id;
+        if (act !== here) location.replace(prefix + paths[act] + location.search + "#" + tab);
+        else if (was) history.replaceState(history.state, "", location.pathname + location.search + "#" + tab);
+      })();
+    </script>
+    {L.code === "en" && <PaidEn client:load packed={packed} chapter={chapter} />}
+    {L.code === "de" && <PaidDe client:load packed={packed} chapter={chapter} />}
+    {L.code === "es" && <PaidEs client:load packed={packed} chapter={chapter} />}
+    {L.code === "fr" && <PaidFr client:load packed={packed} chapter={chapter} />}
+    {L.code === "it" && <PaidIt client:load packed={packed} chapter={chapter} />}
+    {L.code === "hi" && <PaidHi client:load packed={packed} chapter={chapter} />}
     <Details L={L} slot="details" about={about}>
-      <details class:list={[FOLD, "[&>div]:border-t [&>div]:border-hairline [&>div]:py-2 [&>div]:text-note [&>div]:text-ink-muted [&>div]:sm:grid [&>div]:sm:gap-x-4 [&>div]:sm:grid-cols-[9.625rem_13rem_minmax(0,1fr)] [&>div>p:first-child]:font-semibold [&>div>p:first-child]:text-ink [&_a]:underline [&_a]:decoration-data-base [&_a]:underline-offset-2 [&_a:hover]:text-ink"]} data-second-count>
+      {chapter === "pay" && <details class:list={[FOLD, "[&>div]:border-t [&>div]:border-hairline [&>div]:py-2 [&>div]:text-note [&>div]:text-ink-muted [&>div]:sm:grid [&>div]:sm:gap-x-4 [&>div]:sm:grid-cols-[9.625rem_13rem_minmax(0,1fr)] [&>div>p:first-child]:font-semibold [&>div>p:first-child]:text-ink [&_a]:underline [&_a]:decoration-data-base [&_a]:underline-offset-2 [&_a:hover]:text-ink"]} data-second-count>
         <summary>{foot.second}</summary>
         <p class="pb-2 text-note text-ink-muted">{foot.secondLine()}</p>
         {second.map((x) => (
@@ -165,8 +181,8 @@ const jsonLd = paidJsonLd({ L, site: Astro.site, title, description, data, home,
             <p>{foot.other(x.theirs, x.years)} <a href={x.url} lang={english ? undefined : "en"}>{x.source}</a></p>
           </div>
         ))}
-      </details>
-      <details class:list={[FOLD, "[&>article]:border-t [&>article]:border-hairline [&>article]:py-g2 [&>article]:text-note [&>article]:text-ink-muted [&>article>p:first-child]:font-semibold [&>article>p:first-child]:text-ink [&_ul]:list-disc [&_ul]:pl-4 [&_li]:[overflow-wrap:anywhere] [&_a]:text-ink [&_a]:underline [&_a]:decoration-data-base [&_a]:underline-offset-2"]} data-inflation-facts>
+      </details>}
+      {chapter === "pay" && <details class:list={[FOLD, "[&>article]:border-t [&>article]:border-hairline [&>article]:py-g2 [&>article]:text-note [&>article]:text-ink-muted [&>article>p:first-child]:font-semibold [&>article>p:first-child]:text-ink [&_ul]:list-disc [&_ul]:pl-4 [&_li]:[overflow-wrap:anywhere] [&_a]:text-ink [&_a]:underline [&_a]:decoration-data-base [&_a]:underline-offset-2"]} data-inflation-facts>
         <summary>{foot.facts}</summary>
         {facts.map((c) => (
           <article data-inflation-fact>
@@ -178,7 +194,7 @@ const jsonLd = paidJsonLd({ L, site: Astro.site, title, description, data, home,
             </ul>
           </article>
         ))}
-      </details>
+      </details>}
       <details class:list={[FOLD, "[&>article]:border-t [&>article]:border-hairline [&>article]:py-g2 [&>article]:text-note [&>article]:text-ink-muted [&>article>p:first-child]:font-semibold [&>article>p:first-child]:text-ink [&_dl>div]:mt-1 [&_dl>div]:sm:grid [&_dl>div]:sm:grid-cols-[10.625rem_minmax(0,1fr)] [&_dt]:text-ink [&_dd]:[overflow-wrap:anywhere]"]} data-methodology>
         <summary>{foot.method}</summary>
         {method.map((m) => (
@@ -195,7 +211,7 @@ const jsonLd = paidJsonLd({ L, site: Astro.site, title, description, data, home,
           </article>
         ))}
       </details>
-      <details class:list={[FOLD, "[&>article]:border-t [&>article]:border-hairline [&>article]:py-g2 [&>article]:text-note [&>article]:text-ink-muted [&>article>p:first-child]:font-semibold [&>article>p:first-child]:text-ink [&_ul]:list-disc [&_ul]:pl-4 [&_li]:[overflow-wrap:anywhere]"]} data-home-rules>
+      {chapter === "home" && <details class:list={[FOLD, "[&>article]:border-t [&>article]:border-hairline [&>article]:py-g2 [&>article]:text-note [&>article]:text-ink-muted [&>article>p:first-child]:font-semibold [&>article>p:first-child]:text-ink [&_ul]:list-disc [&_ul]:pl-4 [&_li]:[overflow-wrap:anywhere]"]} data-home-rules>
         <summary>{foot.rules}</summary>
         {rules.map((c) => (
           <article data-home-rule>
@@ -204,7 +220,7 @@ const jsonLd = paidJsonLd({ L, site: Astro.site, title, description, data, home,
             <ul>{c.rules.map((r) => <li>{r}</li>)}</ul>
           </article>
         ))}
-      </details>
+      </details>}
     </Details>
   </PageFrame>
 </Base>

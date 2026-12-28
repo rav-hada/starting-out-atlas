@@ -9,21 +9,23 @@ import { open, pickCountry } from "./layout";
 const paid = loadStep("getting-paid");
 const home = loadHome();
 
-test("chapter order, aliases, chapter bar, Next handoffs and chart grammar", async ({ page }) => {
+test("chapter order, old addresses, chapter bar, Next handoffs and chart grammar", async ({ page }) => {
   await open(page, "/getting-paid/");
-  expect(await page.locator("[data-page-tabs] [role=tab]").evaluateAll((all) => all.map((e) => e.id.slice(4)))).toEqual([
-    "pay", "inflation", "renting", "your-country", "buying", "can-i-buy",
-  ]);
-  await expect(page.locator("#tab-buying")).toHaveClass(/tab-act/);
-  await expect(page.locator("[data-page-tabs] .tab-act")).toHaveCount(1);
+  const tabIds = () => page.locator("[data-page-tabs] [role=tab]").evaluateAll((all) => all.map((e) => e.id.slice(4)));
+  expect(await tabIds()).toEqual(["pay", "prices", "rent", "move"]);
+  await open(page, "/own-a-home/");
+  expect(await tabIds()).toEqual(["home-price", "can-i-afford"]);
+  await expect(page.locator('nav[data-top] a[data-act="home"]')).toHaveAttribute("aria-current", "page");
 
-  for (const hash of ["your-country", "my-pay"]) {
-    await open(page, `/getting-paid/#${hash}`);
-    await expect(page.locator('[data-panel="your-country"]')).toBeVisible();
-    await expect(page.locator('nav[data-top] a[data-act="pay"]')).toHaveAttribute("aria-current", "page");
+  // Addresses from before each chapter had its own page still open the right page and tab.
+  for (const [old, path, tab] of [["your-country", "/getting-paid/", "pay"], ["my-pay", "/getting-paid/", "pay"], ["inflation", "/getting-paid/", "prices"], ["buying", "/own-a-home/", "home-price"], ["can-i-buy", "/own-a-home/", "can-i-afford"]]) {
+    await open(page, `/getting-paid/#${old}`);
+    await expect(page).toHaveURL(new RegExp(`${path}#${tab}$`));
+    await expect(page.locator(`[data-panel="${tab}"]`)).toBeVisible();
     await expect(page.locator("nav[data-top] a[aria-current]")).toHaveCount(1);
-    await expect(page.locator('[data-panel="your-country"] [data-flip-card] [data-flip-hero]')).toContainText(/\d/);
   }
+  await open(page, "/getting-paid/#my-pay");
+  await expect(page.locator('[data-panel="pay"] [data-pay-step]')).toBeVisible();
 
   await open(page, "/");
   const hunting = page.locator('[data-panel="job-hunting"]');
@@ -38,25 +40,27 @@ test("chapter order, aliases, chapter bar, Next handoffs and chart grammar", asy
   await expect(page).toHaveURL(/\/getting-paid\//);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 
-  await open(page, "/getting-paid/#renting");
-  await hit(page.locator('[data-panel="renting"] [data-next]'));
-  await expect(page.locator('[data-panel="your-country"]')).toBeVisible();
-  const handoff = page.locator('[data-panel="your-country"] [data-next]');
+  await open(page, "/getting-paid/#rent");
+  await hit(page.locator('[data-panel="rent"] [data-next]'));
+  await expect(page.locator('[data-panel="move"]')).toBeVisible();
+  const handoff = page.locator('[data-panel="move"] [data-next]');
   await expect(handoff).toHaveAttribute("data-handoff", "home");
   await hit(handoff);
-  const buying = page.locator('[data-panel="buying"]');
+  await expect(page).toHaveURL(/\/own-a-home\//);
+  const buying = page.locator('[data-panel="home-price"]');
   await expect(buying).toBeVisible();
   await expect(buying.locator("[data-bar-key]").first()).toContainText(EN.t.legend.barIsLatest);
   await hit(buying.locator("[data-next]"));
-  await expect(page.locator('[data-panel="can-i-buy"] [data-next]')).toHaveAttribute("data-handoff", "job");
+  await expect(page.locator('[data-panel="can-i-afford"] [data-next]')).toHaveAttribute("data-handoff", "job");
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
 
 test("the site footer opens each chapter at its top, from the same page too", async ({ page }) => {
   await open(page, "/getting-paid/");
-  for (const [act, tab] of [["pay", "pay"], ["home", "buying"], ["pay", "pay"]]) {
+  for (const [act, path, tab] of [["pay", "/getting-paid/", "pay"], ["home", "/own-a-home/", "home-price"], ["home", "/own-a-home/", "home-price"], ["pay", "/getting-paid/", "pay"]]) {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await hit(page.locator(`footer a[href$="#${tab}"]`));
+    await hit(page.locator(`footer a[href$="${path}"]`));
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
     await expect(page.locator(`[data-panel="${tab}"]`)).toBeVisible();
     await expect(page.locator(`nav[data-top] a[data-act="${act}"]`)).toHaveAttribute("aria-current", "page");
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
@@ -75,7 +79,7 @@ test("your country persists across pages and reload", async ({ page }) => {
   await expect(page.locator('[data-chart="hunting"] [role=listitem][data-row]').first()).toHaveAttribute("data-row", "JPN");
 });
 
-test("My pay typing clears example/provisional, prompts on compare year, India Pay pill is unique, and method folds open", async ({ page }) => {
+test("typing your own pay under Pay clears example/provisional, prompts on compare year, India Pay pill is unique, and method folds open", async ({ page }) => {
   await open(page, "/getting-paid/#your-country");
   const box = page.locator('[data-chart="your-country"]');
   await expect(box).toBeVisible();
@@ -108,6 +112,8 @@ test("My pay typing clears example/provisional, prompts on compare year, India P
   await hit(page.getByText("Full method and all sources"));
   await hit(page.getByText("Full method, country by country"));
   await expect(page.locator("[data-method-row]")).toHaveCount(paid.countries.length);
+  await open(page, "/own-a-home/");
+  await hit(page.getByText("Full method and all sources"));
   await hit(page.getByText("Bank rules and buying costs behind"));
   await expect(page.locator("[data-home-rule]")).toHaveCount(home.countries.length);
 });

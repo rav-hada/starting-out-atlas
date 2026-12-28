@@ -1,16 +1,16 @@
 import { useMemo, useState } from "react";
 
 import { ChapterSpotlight } from "@/components/ChapterSpotlight";
-import { Board, ChartSection, CompareFootnote, CompareHeader, Figures, Footer, GroupTitle, Legend, PageTabs, Row, Scale, ValueBar, sharedPeriodOf } from "@/components/Chart";
+import { Board, ChartSection, CompareFootnote, CompareHeader, Figures, Footer, GroupTitle, Legend, PageTabs, Row, Scale, Segmented, ValueBar, sharedPeriodOf } from "@/components/Chart";
 import { Handoff } from "@/components/CountryCard";
 import { Dot, dotted } from "@/components/Dot";
-import CanIBuy from "@/components/CanIBuy";
+import CanIBuy, { MoveCheck } from "@/components/CanIBuy";
 import Inflation, { type View } from "@/components/Inflation";
 import PaidCountry from "@/components/PaidCountry";
 import Feedback from "@/components/Feedback";
 import { FEEDBACK_ON } from "@/lib/feedbackOn";
 import { setCountry, useCountry } from "@/lib/country";
-import type { HomeFile, PriceChecks, StepFile } from "@/lib/data";
+import type { PriceChecks, StepFile } from "@/lib/data";
 import {
   buildBuyFlipModel,
   buildInflationFlipModel,
@@ -24,8 +24,8 @@ import {
 import type { Lang } from "@/i18n/lang";
 import { useLang } from "@/i18n/react";
 import { PERSON } from "@/lib/example";
+import { longViewCard, longViewChart } from "@/lib/longView";
 import { swap, toTop, useFlipList } from "@/lib/motion";
-import type { Passport } from "@/lib/passport";
 import { unpackPaid } from "@/lib/slim";
 import { MEASURE, changeChart, moneyName, sum, type ChartId } from "@/lib/step3";
 import { nameOf, publishers, type About } from "@/lib/story";
@@ -68,6 +68,8 @@ function Change({
   spot,
   buySlice = "loan",
   setBuySlice,
+  era = 2019,
+  setEra,
 }: {
   data: StepFile;
   id: ChartId;
@@ -77,19 +79,26 @@ function Change({
   spot: SpotlightState;
   buySlice?: BuySlice;
   setBuySlice?: (s: BuySlice) => void;
+  /** Home price only: since 2019, or the long view since 1995. */
+  era?: Era;
+  setEra?: (e: Era) => void;
 }) {
   const mine = useCountry(data.countries);
   const L = useLang();
   const { t } = L;
   const isPrice = id === "buy" && buySlice === "price";
   const tabId = id === "rent" ? "renting" : id === "buy" ? "buying" : "pay";
-  const scrubKey = id === "buy" ? `${mine}|buying|${buySlice}` : `${mine}|${tabId}`;
+  const scrubKey = id === "buy" ? `${mine}|buying|${buySlice}|${era}` : `${mine}|${tabId}`;
   const activeScrub = spot.scrub?.key === scrubKey ? spot.scrub.index : null;
+  // Home price since 1995: the card, its back and the chart all read the long view, so a country has one value on screen.
+  const long = isPrice && era === 1995 && !!data.long_view;
   const { model, factFor } = id === "pay"
     ? buildPayFlipModel(L, data, checks, about, mine, "pay")
     : id === "rent"
       ? buildRentFlipModel(L, data, checks, about, mine)
-      : buildBuyFlipModel(L, data, checks, about, mine, rated, buySlice, "buying");
+      : long
+        ? longViewCard(L, data, mine, about, () => setEra?.(2019))
+        : buildBuyFlipModel(L, data, checks, about, mine, rated, buySlice, "buying");
   const reserveFactTexts = factReserveTexts(factFor, model.points);
   const slices: SliceOption<string>[] = id === "buy" && setBuySlice
     ? [
@@ -120,6 +129,11 @@ function Change({
   const words = id === "pay" ? { better: t.paid.pay.right, worse: t.paid.pay.left, same: t.paid.group.even } : { better: t.legend.better(PERSON.year), worse: t.legend.worse(PERSON.year), same: t.legend.same };
   // Grey can also mean that the two pay counts disagree, and then the key says both.
   if (all.some((r) => r.differ)) words.same = t.legend.sameOrSplit;
+  // Home price only: the long view since 1995, where official series reach back that far.
+  // One switch, in the card's header: it moves the card and the chart together.
+  const eraSwitch = isPrice && setEra && data.long_view ? (
+    <div className="flip-compare-row"><span className="flip-compare-label" aria-hidden="true">{t.longView.switchLabel}</span><Segmented label={t.longView.switchLabel} options={ERAS.map((y) => ({ id: String(y), label: y === 1995 ? t.longView.parents(y) : String(y) }))} value={String(era)} pick={(y) => swap("view", () => setEra(Number(y) as Era))} className="era-switch" /></div>
+  ) : null;
   return (
     <ChartSection data-chart={id} head={
       <ChapterSpotlight
@@ -148,9 +162,11 @@ function Change({
         detailsOpen={spot.detailsOpen}
         onDetailsOpenChange={spot.setDetailsOpen}
         tabSwitchSeq={spot.tabSwitchSeq}
+        compare={eraSwitch}
       />
     }>
       <div className="flip-compare-block">
+        {long ? <LongBoard data={data} about={about} mine={mine} /> : <>
         <CompareHeader
           title={t.flip.compareAll(L.f.num(data.countries.length))}
           scope={scopeLabel}
@@ -215,8 +231,61 @@ function Change({
             <p>{c.whose}</p>
           </Footer>
         </Figures>
+        </>}
       </div>
     </ChartSection>
+  );
+}
+
+type Era = 2019 | 1995;
+const ERAS: Era[] = [2019, 1995];
+
+/** Home price since 1995: the same rows and bars, against the example home of 1995; countries whose series start later are named with that year. */
+function LongBoard({ data, about, mine }: { data: StepFile; about: About; mine: string }) {
+  const L = useLang();
+  const { t } = L;
+  const c = longViewChart(L, data, mine);
+  const list = useFlipList();
+  const shared = sharedPeriodOf(c.metrics);
+  const tones = c.groups.flatMap((g) => g.rows).filter((r) => r.now !== null).map((r) => r.tone);
+  return (
+    <>
+      <CompareHeader title={c.title} scope={t.longView.scope(L.f.num(PERSON.homeYears), c.from)} sharedPeriod={shared} tickYear={c.from} />
+      <Figures of={c.metrics} sharedPeriod={shared}>
+        <Board legend={<Legend tones={tones} line={t.legend.line(c.from)} barLabel={t.legend.barIsLatest} words={{ better: t.legend.better(c.from), worse: t.legend.worse(c.from), same: t.legend.same }} />}>
+          <Scale max={c.max} text={(v) => L.f.num(v)} main={c.line} />
+          <div ref={list} className="relative" data-long-view>
+            {c.groups.map((g) => (
+              <div key={g.id} data-group={g.id} className={cn("group-of", g.id === "mine" && "mine")}>
+                <GroupTitle>{g.title}</GroupTitle>
+                <div role="list">
+                  {g.rows.map((r, i) => (
+                    <Row
+                      key={g.id === "mine" ? i : r.iso}
+                      data-row={r.iso}
+                      data-flip={r.iso}
+                      name={r.name}
+                      metric={r.metric}
+                      baseYear={c.from}
+                      more={r.why ? <span className="block" data-why>{r.why}</span> : undefined}
+                      bar={r.now === null || !r.metric ? undefined : <ValueBar metric={r.metric} now={r.now} was={c.line} max={c.max} tone={r.tone} label={t.paid.bar(r.name, t.paid.short.all, r.result)} />}
+                      value={r.result}
+                      delta={r.change}
+                      tone={r.tone}
+                      hooks={{ "data-result": "" }}
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </Board>
+        <CompareFootnote metrics={c.metrics} />
+        <Footer sources={t.longView.sources} about={about} tab="buying" title={t.paid.buy.footTitle}>
+          <p>{t.longView.whose(c.from)}</p>
+        </Footer>
+      </Figures>
+    </>
   );
 }
 
@@ -283,113 +352,12 @@ function InflationSpot({
   );
 }
 
-function PaidCountrySpot({ data, checks, about, spot }: { data: StepFile; checks: PriceChecks; about: About; spot: SpotlightState }) {
-  const L = useLang();
-  const iso = useCountry(data.countries);
-  const scrubKey = `${iso}|pay-your-country`;
-  const activeScrub = spot.scrub?.key === scrubKey ? spot.scrub.index : null;
-  const { model, factFor } = buildPayFlipModel(L, data, checks, about, iso, "pay-your-country");
-  const reserveFactTexts = factReserveTexts(factFor, model.points);
-  return (
-    <PaidCountry
-      data={data}
-      checks={checks}
-      about={about}
-      spotlight={
-        /* Single slice: LiquidGlassSelector hides itself automatically. */
-        <ChapterSpotlight
-          sectionTitle={L.t.common.yourCountry}
-          factText={factFor(activeScrub)}
-          reserveFactTexts={reserveFactTexts}
-          model={model}
-          countries={data.countries}
-          onCountryChange={(nextIso) => {
-            setCountry(nextIso);
-            spot.setScrub(scrubKey, null);
-          }}
-          slices={[{ id: "my-pay", label: L.t.paid.tabs.myPay }]}
-          activeSlice="my-pay"
-          onSliceChange={() => {}}
-          selectorLabel={L.t.flip.selectorLabel}
-          flipped={spot.flipped}
-          onFlippedChange={spot.setFlipped}
-          scrubbedIndex={activeScrub}
-          onScrubChange={(idx) => spot.setScrub(scrubKey, idx)}
-          detailsOpen={spot.detailsOpen}
-          onDetailsOpenChange={spot.setDetailsOpen}
-          tabSwitchSeq={spot.tabSwitchSeq}
-        />
-      }
-    />
-  );
-}
-
-function CanIBuySpot({
-  home,
-  data,
-  checks,
-  about,
-  passport,
-  rated,
-  spot,
-  onViewHomePrices,
-}: {
-  home: HomeFile;
-  data: StepFile;
-  checks: PriceChecks;
-  about: About;
-  passport: Passport;
-  rated: string[];
-  spot: SpotlightState;
-  onViewHomePrices: () => void;
-}) {
-  const L = useLang();
-  const iso = useCountry(data.countries);
-  const scrubKey = `${iso}|can-i-buy`;
-  const activeScrub = spot.scrub?.key === scrubKey ? spot.scrub.index : null;
-  const { model, factFor } = buildBuyFlipModel(L, data, checks, about, iso, rated, "loan", "can-i-buy");
-  const reserveFactTexts = factReserveTexts(factFor, model.points);
-  return (
-    <CanIBuy
-      home={home}
-      countries={data.countries}
-      about={about}
-      passport={passport}
-      onViewHomePrices={onViewHomePrices}
-      spotlight={
-        /* Single slice: LiquidGlassSelector hides itself automatically. */
-        <ChapterSpotlight
-          sectionTitle={L.t.common.yourCountry}
-          factText={factFor(activeScrub)}
-          reserveFactTexts={reserveFactTexts}
-          model={model}
-          countries={data.countries}
-          onCountryChange={(nextIso) => {
-            setCountry(nextIso);
-            spot.setScrub(scrubKey, null);
-          }}
-          slices={[{ id: "can-i-buy", label: L.t.paid.tabs.canIBuy }]}
-          activeSlice="can-i-buy"
-          onSliceChange={() => {}}
-          selectorLabel={L.t.flip.selectorLabel}
-          flipped={spot.flipped}
-          onFlippedChange={spot.setFlipped}
-          scrubbedIndex={activeScrub}
-          onScrubChange={(idx) => spot.setScrub(scrubKey, idx)}
-          detailsOpen={spot.detailsOpen}
-          onDetailsOpenChange={spot.setDetailsOpen}
-          tabSwitchSeq={spot.tabSwitchSeq}
-        />
-      }
-    />
-  );
-}
-
-export default function PaidStory({ packed }: { packed: string }) {
+export default function PaidStory({ packed, chapter = "pay" }: { packed: string; chapter?: "pay" | "home" }) {
   const { data, home, checks, about, passport } = useMemo(() => unpackPaid(packed), [packed]);
   // Which half of the Inflation tab is showing: its "Next" goes to the other half first.
   const [view, setView] = useKept<View>("inflation-view", "costs");
   const [buySlice, setBuySlice] = useKept<BuySlice>("buy-slice", "loan");
+  const [era, setEra] = useKept<Era>("buy-era", 2019);
   const [flippedByTab, setFlippedByTab] = useState<Record<string, boolean>>({});
   const [detailsByTab, setDetailsByTab] = useState<Record<string, boolean>>({});
   const [scrub, setScrubState] = useState<{ key: string; index: number } | null>(null);
@@ -406,45 +374,54 @@ export default function PaidStory({ packed }: { packed: string }) {
   const L = useLang();
   const { tabs } = L.t.paid;
   const rated = home.countries.map((c) => c.iso3);
+  const pay = [
+    {
+      id: "pay", act: "pay" as const, label: tabs.pay,
+      body: (
+        <>
+          <Change data={data} id="pay" checks={checks} about={about} rated={rated} spot={spotFor("pay")} />
+          {/* The reader's own pay, typed: a step of Pay, not a tab of its own, so the country card is never shown twice. */}
+          <PaidCountry data={data} checks={checks} about={about} step />
+        </>
+      ),
+    },
+    { id: "prices", act: "pay" as const, label: tabs.inflation, body: <InflationSpot data={data} checks={checks} view={view} setView={setView} about={about} spot={spotFor("inflation")} />, next: view === "costs" ? { label: L.t.inflation.next, go: () => swap("view", () => setView("countries")) } : undefined },
+    { id: "rent", act: "pay" as const, label: tabs.renting, body: <Change data={data} id="rent" checks={checks} about={about} rated={rated} spot={spotFor("renting")} /> },
+    { id: "move", act: "pay" as const, label: L.t.move.view, body: <MoveCheck home={home} countries={data.countries} about={about} /> },
+  ];
+  const own = [
+    { id: "home-price", act: "home" as const, label: tabs.buying, body: <Change data={data} id="buy" checks={checks} about={about} rated={rated} spot={spotFor("buying")} buySlice={buySlice} setBuySlice={setBuySlice} era={era} setEra={setEra} /> },
+    {
+      id: "can-i-afford",
+      act: "home" as const,
+      label: tabs.canIBuy,
+      body: (
+        <CanIBuy
+          home={home}
+          countries={data.countries}
+          about={about}
+          passport={passport}
+          onViewHomePrices={() => {
+            setBuySlice("price");
+            window.location.hash = "home-price";
+            toTop();
+          }}
+        />
+      ),
+    },
+  ];
   return (
     <>
       <PageTabs
         variant="spotlight"
-        label={`${L.t.pages.pay}, ${L.t.pages.home}`}
-        header={(act) => <h1 className="flip-page-title">{act === "home" ? L.t.pages.home : L.t.pages.pay}</h1>}
+        label={chapter === "home" ? L.t.pages.home : L.t.pages.pay}
+        header={<h1 className="flip-page-title">{chapter === "home" ? L.t.pages.home : L.t.pages.pay}</h1>}
         onTabChange={() => {
           setScrubState(null);
           setTabSwitchSeq((n) => n + 1);
         }}
         handoff={(from) => <Handoff passport={passport} countries={data.countries} from={from} />}
-        tabs={[
-          { id: "pay", act: "pay", label: tabs.pay, body: <Change data={data} id="pay" checks={checks} about={about} rated={rated} spot={spotFor("pay")} /> },
-          { id: "inflation", act: "pay", label: tabs.inflation, body: <InflationSpot data={data} checks={checks} view={view} setView={setView} about={about} spot={spotFor("inflation")} />, next: view === "costs" ? { label: L.t.inflation.next, go: () => swap("view", () => setView("countries")) } : undefined },
-          { id: "renting", act: "pay", label: tabs.renting, body: <Change data={data} id="rent" checks={checks} about={about} rated={rated} spot={spotFor("renting")} /> },
-          { id: "your-country", act: "pay", label: tabs.myPay, body: <PaidCountrySpot data={data} checks={checks} about={about} spot={spotFor("your-country")} /> },
-          { id: "buying", act: "home", label: tabs.buying, body: <Change data={data} id="buy" checks={checks} about={about} rated={rated} spot={spotFor("buying")} buySlice={buySlice} setBuySlice={setBuySlice} /> },
-          {
-            id: "can-i-buy",
-            act: "home",
-            label: tabs.canIBuy,
-            body: (
-              <CanIBuySpot
-                home={home}
-                data={data}
-                checks={checks}
-                about={about}
-                passport={passport}
-                rated={rated}
-                spot={spotFor("can-i-buy")}
-                onViewHomePrices={() => {
-                  setBuySlice("price");
-                  window.location.hash = "buying";
-                  toTop();
-                }}
-              />
-            ),
-          },
-        ]}
+        tabs={chapter === "home" ? own : pay}
       />
       {FEEDBACK_ON && <Feedback countries={data.countries} own="pay-your-country" />}
     </>

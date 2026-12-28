@@ -201,10 +201,40 @@ def getting_paid(t, built):
                 _source(bls, [bls.SERIES]), _source(statcan, ["46-10-0092-01"])]
     return {
         "meta": _meta(3, "getting-paid", "Getting paid", "Is the pay enough to live on?", built, sources),
+        **({"long_view": long_view(t["home_long_view"])} if t.get("home_long_view") else {}),
         "headline": _headline(share, "Cents of every dollar a median recent US graduate earns before tax that the typical asking rent for a US home would take", "nyfed"),
         "countries": _countries(series),
         "series": series,
     }
+
+
+LONG_FROM = 1995  # the long view on Buying (pipeline/adapters/long_view.py)
+
+
+def long_view(rows: list[dict]) -> list[dict]:
+    """Buying's long view, one entry a country: a home's price against average pay in 1995 and in the newest year both
+    series have. `ratio` is how many times the years of pay a home takes now are those of 1995. A country whose series
+    start later gets their first years and no change, so the page can say so; nothing is spliced or filled in."""
+    by: dict[tuple[str, str], dict[int, dict]] = {}
+    for r in rows:
+        by.setdefault((r["iso3"], r["measure"]), {})[int(r["year"])] = r
+    out = []
+    for iso in COUNTRIES:
+        homes, pay = by.get((iso, "house_price_index"), {}), by.get((iso, "average_wage"), {})
+        entry = {"country": iso, "from_year": LONG_FROM, "homes_from": min(homes, default=None),
+                 "pay_from": min(pay, default=None)}
+        both = sorted(set(homes) & set(pay))
+        if LONG_FROM in homes and LONG_FROM in pay and both[-1] > LONG_FROM:
+            to = both[-1]
+            h0, h1, p0, p1 = (float(x[y]["value"]) for x, y in ((homes, LONG_FROM), (homes, to), (pay, LONG_FROM), (pay, to)))
+            entry |= {"to_year": to, "homes": [h0, h1], "pay": [p0, p1], "currency": pay[to]["unit"].upper(),
+                      "ratio": round((h1 / h0) / (p1 / p0), 4), "source_ids": [homes[to]["source_id"], pay[to]["source_id"]],
+                      # Every year both series have, for the card's line: the same sum, each year against from_year.
+                      "years": [{"year": y, "ratio": round((float(homes[y]["value"]) / h0) / (float(pay[y]["value"]) / p0), 4)}
+                                for y in both if y >= LONG_FROM],
+                      "metric": metric(unit="years", through=str(to), estimate=True, provisional=False)}
+        out.append(entry)
+    return out
 
 
 def getting_a_life(t, built):

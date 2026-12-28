@@ -22,7 +22,10 @@ test("the card turns to its trend and back, says the same figure on both sides, 
     await expect(panelOf(page, tab)).toBeVisible();
     const before = await seen(page, tab);
     expect(before.hero, tab).toMatch(/\d/);
-    expect(before.pill, tab).toMatch(/since 2019 · (Harder|Easier)|same/i);
+    expect(before.pill, "the chip never repeats the In 2019 line").not.toMatch(/since 2019/i);
+    // Two labelled figures on the front: now, with its period, and 2019's, with a word.
+    await expect(front(page, tab).locator("[data-flip-now]")).toContainText(/^Now\s·\s/);
+    await expect(front(page, tab).locator("[data-flip-was]")).toContainText(/^In 2019: .+\s·\s(Harder|Easier|About the same)$/);
     await turnToBack(page, tab);
     const turned = await seen(page, tab);
     expect(turned.value, tab).toBe(before.hero);
@@ -236,7 +239,7 @@ test("a shared ticket downloads a PNG and says estimate for UK and China", async
     const share = front(page).locator("[data-share-ticket]");
     await hit(share);
     expect((await saved).suggestedFilename()).toMatch(/\.png$/);
-    await expect(share).toHaveText(words.passport.shared);
+    await expect(share).toHaveText(new RegExp(`^${words.passport.savedOnly}`));
     const drawn = await page.evaluate(() => (window as unknown as { drawn: string[] }).drawn.join(" "));
     expect(drawn, iso).toContain((await seen(page)).hero);
     expect(drawn, iso).toMatch(/estimate/i);

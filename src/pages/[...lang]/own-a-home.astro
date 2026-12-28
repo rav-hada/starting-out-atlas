@@ -1,0 +1,7 @@
+---
+import { langPaths } from "../../i18n/paths";
+import PaidPage from "../../views/PaidPage.astro";
+
+export const getStaticPaths = langPaths;
+---
+<PaidPage code={Astro.props.code} chapter="home" />

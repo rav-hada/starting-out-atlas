@@ -14,7 +14,10 @@ import { Roll } from "@/components/Roll";
 import { TrendLineGraph } from "@/components/TrendLineGraph";
 import { useLang } from "@/i18n/react";
 import type { StepFile } from "@/lib/data";
-import type { FlipCardMetricModel } from "@/lib/flipCard";
+import { capitalizeFirst, chipOf, type FlipCardMetricModel } from "@/lib/flipCard";
+import { ticketFile, type TicketExtra } from "@/lib/shareTicket";
+import { country } from "@/lib/story";
+import { useTicketShare } from "@/lib/useTicketShare";
 import { lessMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -94,8 +97,14 @@ export function CountryFlipCard({
   onToggleDetails,
   tabSwitchSeq = 0,
 }: CountryFlipCardProps) {
-  const { t } = useLang();
-  const [shared, setShared] = useState(false);
+  const L = useLang();
+  const { t } = L;
+  const ticket = useTicketShare();
+  // Two labelled figures: now, with its period, and the earlier year's, with a word. A chip that only restates that change
+  // ("↑ 11 per 1,000 since 2019") goes; a chip that says something else ("Even after 24% price rise") stays.
+  const word = model.periodWas && model.deltaPill !== t.flip.pills.splitCounts ? t.flip.word[model.tone] : null;
+  const rawChip = chipOf(L, model.deltaPill, model.tone);
+  const chip = word && rawChip && (rawChip === t.common.sameAs2019 || rawChip === t.common.aboutSame || /\b(2019|1995)\b/.test(rawChip)) ? null : rawChip;
   const [flipAnimate, setFlipAnimate] = useState(false);
   const flipBtnRef = useRef<HTMLButtonElement>(null);
   const returnBtnRef = useRef<HTMLButtonElement>(null);
@@ -104,7 +113,6 @@ export function CountryFlipCard({
   // Clear animation flag synchronously on model or tab switch so returning to a tab never replays a flip.
   useLayoutEffect(() => {
     pendingFocusRef.current = null;
-    setShared(false);
     setFlipAnimate(false);
   }, [model.id, tabSwitchSeq]);
 
@@ -176,11 +184,42 @@ export function CountryFlipCard({
     }
   };
 
-  const handleShare = async () => {
-    if (!model.onShare) return;
-    await model.onShare();
-    setShared(true);
-    window.setTimeout(() => setShared(false), 2200);
+  /** The ticket says what the front says, as one sentence, with the address of this country and view. */
+  const ticketExtra = (): TicketExtra => {
+    const where = capitalizeFirst(country(L, model.countryIso).in);
+    const unit = model.heroUnit ? `${model.heroValue}\u00a0${model.heroUnit}` : (model.heroValue ?? "");
+    const wasYear = model.wasYear ?? 2019;
+    const wasValue = model.periodWas?.replace(/^[^:]*:\s*/, "") ?? "";
+    const valid = model.points.filter((p) => p.value !== null);
+    const [first, last] = [valid[0]?.value ?? null, valid.at(-1)?.value ?? null];
+    const dir = model.tone === "same" || first === null || last === null || first === last ? "same" : last > first ? "up" : "down";
+    const stop = L.code === "hi" ? "।" : ".";
+    // A worked example (pay, rent, a loan) already is a sentence with both figures in it.
+    const worked = !model.heroUnit && model.cardSubtitle && model.wasYear !== 1995;
+    const what = model.id.startsWith("job:openings") ? `(${t.flip.heroWho.openings})` : model.heroUnit ? (model.cardSubtitle ?? "") : model.subtitle;
+    const said = worked
+      ? `${where}: ${model.cardSubtitle!.replace(/\s·\s(\S)/g, (_, c: string) => `, ${L.code === "de" ? c : c.toLowerCase()}`).replace(/[.।]?$/, stop)}`
+      : t.passport.sentence({ where, now: unit, what, was: wasValue, year: wasYear, dir });
+    const surveyLead = t.job.surveyChanged("").replace(/[\s:：]+$/, "");
+    const changed = model.details.caveats.includes(t.job.surveyChangedHere(country(L, model.countryIso).in));
+    const view = location.hash.slice(1) || model.report.place;
+    const url = `${location.origin}${location.pathname}?c=${model.countryIso}#${view}`;
+    return {
+      badge: `${t.flip.now}\u00a0·\u00a0${model.periodLatest ?? ""}`,
+      // What the front marks on the figure (an estimate, an early release) goes with it.
+      sentence: [said, changed && `${surveyLead}${stop}`, model.badges.some((b) => b.kind === "estimate") && t.passport.jobEstimate, model.badges.some((b) => b.kind === "provisional") && t.flip.provisionalNote].filter(Boolean).join(" "),
+      chip: chip ?? "",
+      now: { name: t.flip.now, value: unit, line: model.periodLatest ?? "" },
+      was: wasValue ? { name: t.flip.baselineShort(wasYear, "").replace(/[\s:：]+$/, ""), value: wasValue, line: word ?? "" } : null,
+      link: `${t.passport.seeYours} ${url.replace(/^https?:\/\//, "")}`,
+      url,
+      seeYours: t.passport.seeYours,
+      file: ticketFile(t.site.name, model.countryName, `${view}${wasYear === 1995 ? "-1995" : ""}`),
+    };
+  };
+  const handleShare = () => {
+    const share = model.onShare;
+    if (share) void ticket.run(() => share(ticketExtra()));
   };
 
   const heroLen = model.heroValue?.length ?? 0;
@@ -191,9 +230,9 @@ export function CountryFlipCard({
       <i aria-hidden="true" className="flip-notch flip-notch-l" />
       <i aria-hidden="true" className="flip-notch flip-notch-r" />
       {model.onShare ? (
-        <button type="button" onClick={() => void handleShare()} className="flip-action-btn is-start" data-share-ticket>
+        <button type="button" onClick={handleShare} disabled={ticket.busy} aria-busy={ticket.busy || undefined} className="flip-action-btn is-start" data-share-ticket>
           <ShareIcon />
-          <span>{shared ? t.passport.shared : t.passport.share}</span>
+          <span aria-live="polite">{ticket.label(t.passport.share)}</span>
         </button>
       ) : (
         <span />
@@ -273,6 +312,7 @@ export function CountryFlipCard({
             <div className="flip-hero-area">
               {model.heroValue !== null ? (
                 <>
+                  {model.periodLatest && <p className="flip-now" data-flip-now data-period={model.metric?.period}><span>{t.flip.now}{"\u00a0·\u00a0"}</span><span className="flip-period-latest">{model.periodLatest}</span></p>}
                   <div className="flip-hero-stack">
                     <div className="flip-hero-line">
                       <div className={heroClass} data-flip-hero data-hero>
@@ -280,30 +320,27 @@ export function CountryFlipCard({
                       </div>
                       {model.heroUnit && <span className="flip-hero-unit" data-flip-unit>{model.heroUnit}</span>}
                     </div>
-                    {model.deltaPill && (
+                    {chip && (
                       <div className="flip-delta-pill" data-tone={model.tone} data-flip-delta>
-                        {model.deltaPill}
+                        {chip}
                       </div>
                     )}
                   </div>
                   <p className="flip-subtitle" data-flip-subtitle>{model.cardSubtitle ?? model.subtitle}</p>
-                  {(model.periodLatest || model.periodLine) && (
-                    <p className="flip-period" data-flip-period data-period={model.metric?.period}>
-                      {model.periodLatest ? (
+                  {model.periodWas ? (
+                    <p className="flip-period" data-flip-period data-flip-was>
+                      <span className="flip-period-was">{model.periodWas}</span>
+                      {word && (
                         <>
-                          <span className="flip-period-latest">{model.periodLatest}</span>
-                          {model.periodWas && (
-                            <>
-                              <span aria-hidden="true">{"\u00a0·\u00a0"}</span>
-                              <span className="flip-period-was">{model.periodWas}</span>
-                            </>
-                          )}
+                          <span aria-hidden="true">{"\u00a0·\u00a0"}</span>
+                          <b className="flip-word" data-flip-word>{word}</b>
                         </>
-                      ) : (
-                        model.periodLine
                       )}
                     </p>
-                  )}
+                  ) : !model.periodLatest && model.periodLine ? (
+                    <p className="flip-period" data-flip-period>{model.periodLine}</p>
+                  ) : null}
+                  {model.scopeLine && <p className="flip-scope" data-flip-scope>{model.scopeLine}</p>}
                   {model.secondaryLine && <p className="flip-secondary">{model.secondaryLine}</p>}
                   {model.badges.length > 0 && (
                     <div className="flip-badges" data-flip-badges>
@@ -325,7 +362,13 @@ export function CountryFlipCard({
                 <div className="flip-missing">
                   <div className="flip-hero is-missing" aria-hidden="true">—</div>
                   <p className="flip-subtitle" data-no-figure>{model.missingReason}</p>
-                  <p className="flip-period">{model.subtitle}</p>
+                  {model.subtitle && <p className="flip-period">{model.subtitle}</p>}
+                  {model.scopeLine && <p className="flip-scope" data-flip-scope>{model.scopeLine}</p>}
+                  {model.back && (
+                    <button type="button" onClick={model.back.go} className="flip-cta-btn mt-g2" data-flip-back-to>
+                      <span>{model.back.label}</span>
+                    </button>
+                  )}
                 </div>
               )}
             </div>

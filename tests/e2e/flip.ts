@@ -9,7 +9,7 @@ import { choose, hit, settle, still } from "./hands";
 export const data = loadStep("getting-a-job");
 export type JobTab = "job-hunting" | "open-jobs" | "your-country";
 /** Any tab with a Country Flip Card: chapter 1, and since Phase 2 Pay & living and Own a home. */
-export type Tab = JobTab | "pay" | "inflation" | "renting" | "buying" | "can-i-buy";
+export type Tab = JobTab | "pay" | "prices" | "rent" | "move" | "home-price" | "can-i-afford";
 
 export const panelOf = (page: Page, tab: Tab) => page.locator(`[data-panel="${tab}"]`);
 export const flipCard = (page: Page, tab: Tab = "job-hunting") => panelOf(page, tab).locator("[data-flip-card]");

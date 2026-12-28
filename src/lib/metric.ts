@@ -59,7 +59,7 @@ export function together(L: Lang, ...parts: Shown[]): Shown {
 }
 
 /** One letter for each unit the two islands are sent. A unit without one stops the build. */
-const UNIT = { i: "index_2019", k: "per_1000", o: "per_100_openings", n: "people", j: "jobs", r: "percent_a_year" } as const;
+const UNIT = { i: "index_2019", k: "per_1000", o: "per_100_openings", n: "people", j: "jobs", r: "percent_a_year", y: "years" } as const;
 /** For the browser, in a few bytes: "iep" is an index, an estimate and provisional. The period is the point's own. */
 export function packMetric(metric: Metric, what: string): string {
   const m = lock(metric, what);

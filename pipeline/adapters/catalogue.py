@@ -1,11 +1,12 @@
 """Every module that declares sources. The build, the manifest and `--verify` read only these."""
 from __future__ import annotations
 
-from . import home, india, microdata, own_currency, pay, rates, steps, take_home
+from . import home, india, long_view, microdata, own_currency, pay, rates, steps, take_home
 
 MODULES = (
     home,
     india,
+    long_view,
     microdata,
     own_currency,
     pay,

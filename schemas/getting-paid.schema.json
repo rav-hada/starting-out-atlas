@@ -676,6 +676,211 @@
       "title": "Headline",
       "type": "object"
     },
+    "LongView": {
+      "additionalProperties": false,
+      "description": "Buying's long view: a home's price against average pay since 1995 (pipeline/steps.py, long_view).",
+      "properties": {
+        "country": {
+          "enum": [
+            "USA",
+            "CAN",
+            "CHN",
+            "DEU",
+            "JPN",
+            "IND",
+            "GBR",
+            "FRA",
+            "ITA",
+            "BRA",
+            "CHE",
+            "IRL",
+            "AUT",
+            "NLD",
+            "ESP",
+            "PRT",
+            "SWE",
+            "POL"
+          ],
+          "title": "Country",
+          "type": "string"
+        },
+        "from_year": {
+          "description": "The year the long view starts from: 1995",
+          "title": "From Year",
+          "type": "integer"
+        },
+        "homes_from": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "First full year of the home price series; none where there is no series",
+          "title": "Homes From"
+        },
+        "pay_from": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "First year of the average pay series; none where there is no series",
+          "title": "Pay From"
+        },
+        "to_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Newest year both series have; only where both reach back to from_year",
+          "title": "To Year"
+        },
+        "homes": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Home price index, from_year and to_year",
+          "title": "Homes"
+        },
+        "pay": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Average yearly pay, from_year and to_year",
+          "title": "Pay"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "ratio": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Years of pay a home takes in to_year, as a multiple of from_year",
+          "title": "Ratio"
+        },
+        "source_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Ids"
+        },
+        "metric": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Metric"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "years": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/LongYear"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Every year both series have, from from_year to to_year",
+          "title": "Years"
+        }
+      },
+      "required": [
+        "country",
+        "from_year"
+      ],
+      "title": "LongView",
+      "type": "object"
+    },
+    "LongYear": {
+      "additionalProperties": false,
+      "properties": {
+        "year": {
+          "title": "Year",
+          "type": "integer"
+        },
+        "ratio": {
+          "description": "Years of pay a home takes this year, as a multiple of from_year",
+          "exclusiveMinimum": 0,
+          "title": "Ratio",
+          "type": "number"
+        }
+      },
+      "required": [
+        "year",
+        "ratio"
+      ],
+      "title": "LongYear",
+      "type": "object"
+    },
     "Measure_Literal__real_pay_index_2019____housing_squeeze_index_2019____rent_squeeze_index_2019____mortgage_rate____payment_index_2019____payment_squeeze_index_2019____nominal_pay_index_2019____cpi_index_2019____house_price_index_2019____rent_index_2019____youth_pay_cents_per_adult_dollar____youth_fulltime_pay_cents_per_adult_dollar____youth_hourly_pay_ppp____rent_cents_per_young_dollar____young_housing_overburden_per_100____youth_pay_index_2019___": {
       "additionalProperties": false,
       "properties": {
@@ -1298,6 +1503,21 @@
       "minItems": 1,
       "title": "Comparison",
       "type": "array"
+    },
+    "long_view": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/LongView"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Long View"
     }
   },
   "required": [

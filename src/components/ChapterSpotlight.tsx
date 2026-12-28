@@ -3,15 +3,15 @@
  * 1. Top Fact-Check banner (with inline Liquid Glass selector on desktop >=1024px)
  * 2. Section bar + horizontally scrollable Liquid Glass selector on phone/tablet (<1024px)
  *    (selector automatically hides when options.length <= 1)
- * 3. Responsive stage grid: Flip Card + expandable Details (i) panel + dedicated Report an Error card
+ * 3. Responsive stage grid: Flip Card, a quiet Report an error link under it, and the expandable Details (i) panel
  */
-import { useCallback, useEffect, useId, useRef } from "react";
+import { useCallback, useEffect, useId, useRef, type ReactNode } from "react";
 
 import { CardDetailsPanel } from "@/components/CardDetailsPanel";
 import { CountryFlipCard } from "@/components/CountryFlipCard";
 import { FactCheckBanner } from "@/components/FactCheckBanner";
 import { LiquidGlassSelector } from "@/components/LiquidGlassSelector";
-import { ReportErrorCard } from "@/components/ReportErrorCard";
+import { useLang } from "@/i18n/react";
 import type { StepFile } from "@/lib/data";
 import { FEEDBACK_ON } from "@/lib/feedbackOn";
 import type { FlipCardMetricModel, SliceOption } from "@/lib/flipCard";
@@ -35,6 +35,8 @@ export interface ChapterSpotlightProps<T extends string> {
   detailsOpen: boolean;
   onDetailsOpenChange: (open: boolean) => void;
   tabSwitchSeq?: number;
+  /** A switch over the card that changes the card and the chart below it together (Home price: 2019 or 1995). */
+  compare?: ReactNode;
 }
 
 export function ChapterSpotlight<T extends string>({
@@ -55,7 +57,9 @@ export function ChapterSpotlight<T extends string>({
   detailsOpen,
   onDetailsOpenChange,
   tabSwitchSeq = 0,
+  compare,
 }: ChapterSpotlightProps<T>) {
+  const { t } = useLang();
   const detailsId = useId();
   const cardHostRef = useRef<HTMLDivElement>(null);
   const detailsWrapRef = useRef<HTMLDivElement>(null);
@@ -99,8 +103,9 @@ export function ChapterSpotlight<T extends string>({
         {selectorNode && <div className="flip-selector-mobile">{selectorNode}</div>}
       </div>
 
-      <div className="flip-stage-grid" data-details-open={detailsOpen ? "true" : undefined} data-has-report={FEEDBACK_ON ? "true" : undefined}>
+      <div className="flip-stage-grid" data-details-open={detailsOpen ? "true" : undefined}>
         <div ref={cardHostRef} className="flip-card-host">
+          {compare && <div className="flip-compare-switch" data-compare-switch>{compare}</div>}
           <CountryFlipCard
             model={model}
             countries={countries}
@@ -114,19 +119,33 @@ export function ChapterSpotlight<T extends string>({
             onToggleDetails={() => (detailsOpen ? handleCloseDetails() : onDetailsOpenChange(true))}
             tabSwitchSeq={tabSwitchSeq}
           />
+          {/* A quiet link under the card, prefilled with the country and the view: the side column stays free. */}
+          {FEEDBACK_ON && (
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              className="flip-report-link"
+              data-report
+              data-report-card
+              data-category="data_error"
+              data-place={model.report.place}
+              data-country={model.report.countryIso}
+            >
+              {t.flip.reportTitle}
+            </button>
+          )}
         </div>
 
         {detailsOpen && (
           <div ref={detailsWrapRef} className="details-slot">
             <CardDetailsPanel
               id={detailsId}
-              details={model.details}
+              details={model.exampleNote ? { ...model.details, caveats: [model.exampleNote, ...model.details.caveats] } : model.details}
               onClose={handleCloseDetails}
             />
           </div>
         )}
 
-        {FEEDBACK_ON && <ReportErrorCard report={model.report} figure={model.heroValue ? [model.heroValue, model.heroUnit].filter(Boolean).join(" ") : undefined} />}
       </div>
     </div>
   );

@@ -15,14 +15,14 @@ async function switchLang(page: Page, to: LangCode) {
 }
 
 test("language switch round-trip keeps tab, country and typed pay, and menu works by keyboard", async ({ page }) => {
-  await open(page, "/getting-paid/#your-country");
+  await open(page, "/getting-paid/#pay");
   await pickCountry(page, "USA", "en");
   const pay = () => page.locator('[data-chart="your-country"] input[inputmode="decimal"]');
   await typeIn(pay().first(), "2000");
   await typeIn(pay().nth(1), "2500");
 
   await switchLang(page, "de");
-  expect(new URL(page.url()).pathname + new URL(page.url()).hash).toBe(samePage("/getting-paid/", "de") + "#your-country");
+  expect(new URL(page.url()).pathname + new URL(page.url()).hash).toBe(samePage("/getting-paid/", "de") + "#pay");
   await expect(pay().first()).toHaveValue("2000");
   await expect(pay().nth(1)).toHaveValue("2500");
   expect(await page.evaluate(() => [localStorage.getItem("your-country"), localStorage.getItem("site-language")])).toEqual(["USA", "de"]);
@@ -56,8 +56,8 @@ test.describe("arriving with German locale", () => {
   test.use({ locale: "de-DE" });
 
   test("redirects first visit to device language, respects saved choice, and leaves explicit paths alone", async ({ page }) => {
-    await page.goto("/getting-paid/#renting");
-    await expect(page).toHaveURL(/\/de\/getting-paid\/#renting$/);
+    await page.goto("/getting-paid/#rent");
+    await expect(page).toHaveURL(/\/de\/getting-paid\/#rent$/);
 
     await page.addInitScript(() => localStorage.setItem("site-language", "fr"));
     await page.goto("/");
@@ -73,8 +73,8 @@ test.describe("arriving with German locale", () => {
 });
 
 test("skip link, keyboard-only focus ring, Escape drawer focus return, and reduced-motion sanity", async ({ page, browserName }) => {
-  await open(page, "/getting-paid/#renting");
-  const target = page.locator('[data-panel="renting"]');
+  await open(page, "/getting-paid/#rent");
+  const target = page.locator('[data-panel="rent"]');
   const skip = page.getByRole("link", { name: "Skip to content" });
   await expect(skip).not.toBeInViewport();
   await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
@@ -86,7 +86,7 @@ test("skip link, keyboard-only focus ring, Escape drawer focus return, and reduc
   expect(page.url()).toBe(address);
 
   // Focus ring shows for keyboard, not pointer click.
-  await open(page, "/getting-paid/#can-i-buy");
+  await open(page, "/own-a-home/#can-i-afford");
   const box = page.locator('[data-chart="can-i-buy"]');
   const pay = box.getByLabel("Monthly pay before tax", { exact: true });
   const ring = () => pay.evaluate((e) => { const s = getComputedStyle(e); return s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0; });

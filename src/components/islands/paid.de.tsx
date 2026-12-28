@@ -6,10 +6,10 @@ import { LangContext } from "@/i18n/react";
 
 const L = speak("de", de);
 
-export default function Island({ packed }: { packed: string }) {
+export default function Island({ packed, chapter }: { packed: string; chapter?: "pay" | "home" }) {
   return (
     <LangContext.Provider value={L}>
-      <PaidStory packed={packed} />
+      <PaidStory packed={packed} chapter={chapter} />
     </LangContext.Provider>
   );
 }

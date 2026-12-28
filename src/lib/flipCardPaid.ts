@@ -198,6 +198,8 @@ function paidCaveats(
     secondThrough?: string;
     breakYears: ReadonlySet<number>;
     countryName: string;
+    /** "in Spain": a survey change is said of this country, in a sentence. */
+    countryIn: string;
     extra?: readonly string[];
   },
 ): string[] {
@@ -206,7 +208,7 @@ function paidCaveats(
   if (opts.metric.is_estimate) out.push(L.t.passport.jobEstimate);
   if (opts.otherResult) out.push(L.t.passport.otherCount(opts.otherResult));
   if (opts.secondThrough) out.push(L.t.passport.secondPeriod(L.f.named(opts.secondThrough)));
-  if (opts.breakYears.size > 0) out.push(L.t.job.surveyChanged(opts.countryName));
+  if (opts.breakYears.size > 0) out.push(L.t.job.surveyChangedHere(opts.countryIn));
   if (opts.metric.is_provisional) out.push(L.t.paid.provisionalNote);
   if (opts.extra) out.push(...opts.extra);
   return out;
@@ -376,7 +378,7 @@ export function buildPayFlipModel(
   });
 
   const badges = paidBadges(L, { metric, isSplit: deltaPill === L.t.flip.pills.splitCounts ? false : isSplit, isUrban, isStopped, year: first.year, secondThrough, hasOtherCount: !!other });
-  const caveats = paidCaveats(L, { note, metric, otherResult: other?.result, secondThrough, breakYears, countryName: name });
+  const caveats = paidCaveats(L, { note, metric, otherResult: other?.result, secondThrough, breakYears, countryName: name, countryIn: country(L, iso).in });
   const sources = paidSourceLinks(L, data, about, [paySeries, cpiSeries], {
     secondPayIso: hasSecondRow ? iso : undefined,
   });
@@ -384,7 +386,14 @@ export function buildPayFlipModel(
   const spanLabel = spanText(PERSON.year, verdict.year);
   const lastPeriodLabel = capitalizeFirst(metric.period_label);
   const baselineFormatted = leftText(0);
+  // In 2019 the example's pay just covered its bills: said so, never "unchanged from nothing left".
+  const coveredIn2019 = L.t.flip.baselineShort(PERSON.year, L.t.paid.justCovered(sum(L, iso, PERSON.pay)));
+  // Euro-area pay follows the official index of pay per hour worked: the example keeps the same hours.
+  const hourly = !!paySeries?.source_ids.includes("eurostat_lci");
+  if (hourly) caveats.push(L.t.paid.hourlyIndex);
   const shortPeriod = shortAxisPeriod(L, verdict.period);
+  // The card's own line, as a worked example: "Imagine you earned €1,000 a month in 2019. Today that pay leaves €12 more…".
+  const cardSubtitle = same && !isSplit && first.pay !== null && first.cost !== null ? `${L.t.flip.worked.pay(sum(L, iso, PERSON.pay), sum(L, iso, Math.abs(round(first.off))), Math.sign(round(first.off)) as -1 | 0 | 1, hourly).replace(/[.।]$/, "")} · ${firstWho}` : undefined;
 
   const model: FlipCardMetricModel = {
     id: `paid:pay:${iso}:${place}`,
@@ -395,9 +404,10 @@ export function buildPayFlipModel(
     scaleMode: "anchored",
     tone: verdict.tone,
     heroValue,
+    cardSubtitle,
     deltaPill,
     subtitle,
-    ...periodFieldsWithBaseline(L, metric.period_label, baselineFormatted),
+    ...periodFieldsWithBaseline(L, metric.period_label, L.t.paid.justCovered(sum(L, iso, PERSON.pay))),
     secondaryLine,
     badges,
     baselineYear: PERSON.year,
@@ -416,7 +426,7 @@ export function buildPayFlipModel(
       rows: [
         { label: L.t.flip.metaLabels.currency, value: currencyCode },
         { label: L.t.flip.metaLabels.payGroup, value: firstWho },
-        { label: L.t.flip.metaLabels.baseline, value: baselineFormatted },
+        { label: L.t.flip.metaLabels.baseline, value: L.t.paid.justCovered(sum(L, iso, PERSON.pay)) },
         { label: lastPeriodLabel, value: heroValue },
         { label: L.t.flip.metaLabels.status, value: statusLabelFor(L, metric) },
         { label: L.t.flip.metaLabels.updated, value: about.built ? L.f.date(about.built) : lastPeriodLabel },
@@ -424,8 +434,8 @@ export function buildPayFlipModel(
       footerContext: `${name} · ${L.t.paid.tabs.pay}`,
     },
     report: { countryIso: iso, countryName: name, place, contextLabel: L.t.paid.tabs.pay, periodLabel: lastPeriodLabel },
-    onShare: async () =>
-      shareCountryTicket({
+    onShare: async (extra) =>
+      shareCountryTicket(extra, {
         kicker: `02 ${L.t.pages.pay}`,
         badge: `${L.f.through(verdict.period)} ${L.t.common.since2019}`,
         country: name,
@@ -459,7 +469,7 @@ export function buildPayFlipModel(
           value: pt.formattedValue,
           currency: currencyCode,
           inCountry: forms.in,
-          dir: dirFromBase(L, round(pt.value), 0, baselineFormatted, pt.tone),
+          dir: coveredIn2019,
           isBase: pt.year === PERSON.year,
         });
       }
@@ -590,7 +600,7 @@ export function buildRentFlipModel(
     otherResult: other?.result,
     secondThrough,
     breakYears,
-    countryName: name,
+    countryName: name, countryIn: country(L, iso).in,
     extra: [L.t.paid.rentNote],
   });
   const sources = paidSourceLinks(L, data, about, [paySeries, rentSeries], {
@@ -601,6 +611,8 @@ export function buildRentFlipModel(
   const lastPeriodLabel = capitalizeFirst(metric.period_label);
   const latestVal = byYear.get(verdict.year)?.value ?? PERSON.rentShare;
   const currencyCode = code(iso);
+  // The card's own line, in money: "€270 of every €1,000 of pay goes on rent, down from €300 in 2019".
+  const cardSubtitle = same && !isSplit ? `${L.t.flip.worked.rent(sum(L, iso, round(latestVal) * 10), sum(L, iso, 1000), sum(L, iso, PERSON.rentShare * 10), round(latestVal) === PERSON.rentShare ? null : round(latestVal) > PERSON.rentShare)} · ${firstWho}` : undefined;
 
   const model: FlipCardMetricModel = {
     id: `paid:rent:${iso}`,
@@ -611,6 +623,7 @@ export function buildRentFlipModel(
     scaleMode: "zero",
     tone: verdict.tone,
     heroValue,
+    cardSubtitle,
     deltaPill,
     subtitle,
     ...periodFieldsWithBaseline(L, metric.period_label, baseFormatted, "rent"),
@@ -640,8 +653,8 @@ export function buildRentFlipModel(
       footerContext: `${name} · ${L.t.paid.tabs.renting}`,
     },
     report: { countryIso: iso, countryName: name, place: "renting", contextLabel: L.t.paid.tabs.renting, periodLabel: lastPeriodLabel },
-    onShare: async () =>
-      shareCountryTicket({
+    onShare: async (extra) =>
+      shareCountryTicket(extra, {
         kicker: `02 ${L.t.pages.pay}`,
         badge: `${L.f.through(verdict.period)} ${L.t.common.since2019}`,
         country: name,
@@ -744,7 +757,7 @@ export function buildInflationFlipModel(
   if (end.metric.is_provisional) badges.push({ key: "provisional", text: L.t.paid.provisional, kind: "provisional" });
   const caveats: string[] = [];
   if (ask.people.length) caveats.push(L.t.inflation.alsoLeaves(forms.subject, ask.people[0]));
-  if (breakYears.size > 0) caveats.push(L.t.job.surveyChanged(name));
+  if (breakYears.size > 0) caveats.push(L.t.job.surveyChangedHere(country(L, iso).in));
   if (end.metric.is_provisional) caveats.push(L.t.paid.provisionalNote);
 
   const sources = paidSourceLinks(L, data, about, [cpiSeries], {
@@ -793,8 +806,8 @@ export function buildInflationFlipModel(
       footerContext: `${name} · ${L.t.paid.tabs.inflation}`,
     },
     report: { countryIso: iso, countryName: name, place: "inflation", contextLabel: L.t.paid.tabs.inflation, periodLabel: lastPeriodLabel },
-    onShare: async () =>
-      shareCountryTicket({
+    onShare: async (extra) =>
+      shareCountryTicket(extra, {
         kicker: `02 ${L.t.pages.pay}`,
         badge: `${L.f.through(end.through)} ${L.t.common.since2019}`,
         country: name,
@@ -1170,7 +1183,7 @@ export function buildBuyFlipModel(
       otherResult: entry.second?.otherYears ? entry.second.result : undefined,
       secondThrough,
       breakYears,
-      countryName: name,
+      countryName: name, countryIn: country(L, iso).in,
     });
     const sources = paidSourceLinks(L, data, about, [paySeries, houseSeries], {
       secondPayIso: entry.second ? iso : undefined,
@@ -1188,6 +1201,7 @@ export function buildBuyFlipModel(
       scaleMode: "zero",
       tone: entry.tone,
       heroValue,
+      cardSubtitle: L.t.flip.worked.buyPrice(who),
       deltaPill,
       subtitle,
       ...periodFieldsWithBaseline(L, metric.period_label, baseFormatted, "buyPrice"),
@@ -1216,8 +1230,8 @@ export function buildBuyFlipModel(
         footerContext: `${name} · ${L.t.paid.tabs.buying}`,
       },
       report: { countryIso: iso, countryName: name, place, contextLabel: `${L.t.paid.tabs.buying} · ${L.t.flip.sliceLabels.buyPrice}`, periodLabel: lastPeriodLabel },
-      onShare: async () =>
-        shareCountryTicket({
+      onShare: async (extra) =>
+        shareCountryTicket(extra, {
           kicker: `03 ${L.t.pages.home}`,
           badge: `${L.f.through(entry.period)} ${L.t.common.since2019}`,
           country: name,
@@ -1341,7 +1355,7 @@ export function buildBuyFlipModel(
             ? L.t.common.aboutSame
             : formatDeltaPill(L, shortYearsDelta(L, moved), verdict.tone)
         : formatDeltaPill(L, first.changeLong ?? first.change, verdict.tone);
-  const secondaryLine = !priceOnly && priceRange ? `${L.t.paid.buy.price(priceRange)} · ${L.t.flip.homeExample(L.f.num(PERSON.homeYears), PERSON.year)}` : undefined;
+  const secondaryLine = !priceOnly && priceRange ? L.t.paid.buy.price(priceRange) : undefined;
 
   const paySeries = seriesFor(data, MEASURE.pay, iso);
   const houseSeries = seriesFor(data, MEASURE.house, iso);
@@ -1378,7 +1392,7 @@ export function buildBuyFlipModel(
   });
 
   const badges = paidBadges(L, { metric, isSplit: deltaPill === L.t.flip.pills.splitCounts ? false : isSplit, isUrban, isStopped, year: first.year, isPriceOnly: priceOnly, secondThrough, hasOtherCount: !!other });
-  const caveats = paidCaveats(L, { note, metric, otherResult: other?.result, secondThrough, breakYears, countryName: name });
+  const caveats = paidCaveats(L, { note, metric, otherResult: other?.result, secondThrough, breakYears, countryName: name, countryIn: country(L, iso).in });
   const sources = paidSourceLinks(L, data, about, [paySeries, houseSeries, ...(priceOnly ? [] : [paymentSeries, rateSeries])], {
     secondPayIso: hasSecondRow ? iso : undefined,
   });
@@ -1387,6 +1401,8 @@ export function buildBuyFlipModel(
   const lastPeriodLabel = capitalizeFirst(metric.period_label);
   const latestVal = byYear.get(verdict.year)?.value ?? baseVal;
   const chartUnitCaption = priceOnly ? L.t.flip.chartUnits.buyPrice(firstWho) : L.t.flip.chartUnits.buyLoan(firstWho);
+  // The card's own line, in money: "€390 of every €1,000 of pay goes on a new home loan, up from €300 in 2019".
+  const cardSubtitle = priceOnly ? L.t.flip.worked.buyPrice(firstWho) : same && !isSplit ? `${L.t.flip.worked.buyLoan(sum(L, iso, round(latestVal) * 10), sum(L, iso, 1000), sum(L, iso, PERSON.payShare * 10), round(latestVal) === PERSON.payShare ? null : round(latestVal) > PERSON.payShare)} · ${firstWho}` : undefined;
 
   const model: FlipCardMetricModel = {
     id: `paid:buy:loan:${iso}:${place}`,
@@ -1397,6 +1413,7 @@ export function buildBuyFlipModel(
     scaleMode: "zero",
     tone: verdict.tone,
     heroValue,
+    cardSubtitle,
     deltaPill,
     subtitle,
     ...periodFieldsWithBaseline(L, metric.period_label, baseFormatted, priceOnly ? "buyPrice" : "buyLoan"),
@@ -1426,8 +1443,8 @@ export function buildBuyFlipModel(
       footerContext: `${name} · ${L.t.paid.tabs.buying}`,
     },
     report: { countryIso: iso, countryName: name, place, contextLabel: `${L.t.paid.tabs.buying} · ${L.t.flip.sliceLabels.buyLoan}`, periodLabel: lastPeriodLabel },
-    onShare: async () =>
-      shareCountryTicket({
+    onShare: async (extra) =>
+      shareCountryTicket(extra, {
         kicker: `03 ${L.t.pages.home}`,
         badge: `${L.f.through(verdict.period)} ${L.t.common.since2019}`,
         country: name,

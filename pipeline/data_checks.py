@@ -717,13 +717,45 @@ def nothing_is_dated_after_the_build(data: Data) -> list[str]:
     return out
 
 
+def long_view_matches_its_two_series(data: Data) -> list[str]:
+    """Buying's long view shows a change only where both official series reach back to its first year, and its figures
+    are the clean table's: nothing spliced, nothing filled in (pipeline/adapters/long_view.py)."""
+    out = []
+    by: dict[tuple, dict[int, float]] = {}
+    for r in data.tables.get("home_long_view", []):
+        by.setdefault((r["iso3"], r["measure"]), {})[int(r["year"])] = float(r["value"])
+    for e in data.public.get("getting-paid", {}).get("long_view", []):
+        iso, start = e["country"], e["from_year"]
+        homes, pay = by.get((iso, "house_price_index"), {}), by.get((iso, "average_wage"), {})
+        if "ratio" not in e:
+            if start in homes and start in pay:
+                out.append(f"{iso} long view: both series have {start}, but the page shows no change. Rebuild.")
+            continue
+        to = e["to_year"]
+        if start not in homes or start not in pay or to not in homes or to not in pay:
+            out.append(f"{iso} long view {start}-{to}: a series does not reach one of these years; never splice or fill.")
+            continue
+        shown = [*e["homes"], *e["pay"]]
+        if not all(_close(a, b, 0, 0.01) for a, b in zip(shown, (homes[start], homes[to], pay[start], pay[to]))):
+            out.append(f"{iso} long view {start}-{to}: the figures are not those of home_long_view.csv. Rebuild.")
+        elif not _close(e["ratio"], (homes[to] / homes[start]) / (pay[to] / pay[start]), 0.0005, 0):
+            out.append(f"{iso} long view {start}-{to}: the ratio {e['ratio']} does not follow from its four figures.")
+        for y in e.get("years") or []:
+            at = y["year"]
+            if at not in homes or at not in pay:
+                out.append(f"{iso} long view {at}: a series has no figure for this year; never splice or fill.")
+            elif not _close(y["ratio"], (homes[at] / homes[start]) / (pay[at] / pay[start]), 0.0005, 0):
+                out.append(f"{iso} long view {at}: the ratio {y['ratio']} does not follow from the two series.")
+    return out
+
+
 CHECKS = (survey_changed_marks_only_declared_breaks, since_only_after_a_declared_gap, unspliced_breaks, unlinked_breaks_end_job_series, spliced_breaks_are_flagged, ratios_equal_their_parts, ratio_windows_match, payment_index_from_rates_and_prices,
           base_year_is_100, comparable_flags_follow_the_parts, units_and_ages_are_stated, no_silent_year_gaps,
           no_unexplained_jumps, stored_values_match_public, home_tool_matches_tables, cities_are_believable,
           take_home_is_below_gross, rates_are_in_range_and_monthly, index_inputs_are_current, no_row_appears_twice,
           countries_are_not_swapped, sources_are_credited_with_a_licence, no_residex_by_default,
           nothing_is_dated_after_the_build, through_is_stated_and_not_in_the_future, windows_hold_no_unlinked_break,
-          job_ratios_share_their_window)
+          job_ratios_share_their_window, long_view_matches_its_two_series)
 
 
 # ---- Rules over the committed files, read from the repository itself (not from a `Data`).

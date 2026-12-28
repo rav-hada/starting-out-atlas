@@ -147,8 +147,10 @@ export function paidJsonLd(args: {
   home: FullHomeFile;
   checks: FullPriceChecks;
   usedHomeSourceIds: Iterable<string | null | undefined>;
+  /** The chapter's page: Pay & living or Own a home. */
+  path?: string;
 }): Record<string, unknown> {
-  const { L, site, title, description, data, home, checks, usedHomeSourceIds } = args;
+  const { L, site, title, description, data, home, checks, usedHomeSourceIds, path = "/getting-paid/" } = args;
   const usedHome = new Set(usedHomeSourceIds);
   const coverage = temporalCoverage(data);
   const sourceIds = [
@@ -164,7 +166,7 @@ export function paidJsonLd(args: {
         "@type": "Dataset",
         name: title,
         description,
-        url: resolveUrl(`${L.prefix}/getting-paid/`, site),
+        url: resolveUrl(`${L.prefix}${path}`, site),
         inLanguage: L.code,
         dateModified: latestDate([data.meta.built, home.meta.built, checks.meta.built]),
         creator: CREATOR,

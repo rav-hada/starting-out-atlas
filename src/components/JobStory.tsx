@@ -14,7 +14,7 @@ import { useLang } from "@/i18n/react";
 import { useFlipList } from "@/lib/motion";
 import type { Shown } from "@/lib/metric";
 import { unpackJob } from "@/lib/slim";
-import { OPENINGS, RATES, countryChart, footSources, heads, jobCountries, newSurvey, openingsChart, rateChart, signedSize, surveyChanges, type Broke, type Count, type OtherRow, type RateMeasure, type RateRow } from "@/lib/step1";
+import { FEW_VACANCIES, OPENINGS, RATES, countryChart, footSources, heads, jobCountries, newSurvey, openingsChart, rateChart, signedSize, surveyChanges, type Broke, type Count, type OtherRow, type RateMeasure, type RateRow } from "@/lib/step1";
 import { country, nameOf, type About, type Tone } from "@/lib/story";
 import { useKept } from "@/lib/kept";
 import { cn } from "@/lib/utils";
@@ -224,8 +224,8 @@ function Openings({ data, about, spot }: { data: StepFile; about: About; spot: S
   const row = (r: (typeof c.rows)[number], slot = r.iso) => (
     <Row
       key={slot} data-row={r.iso} data-flip={r.iso}
-      name={r.name} metric={r.metric} lead={<Was text={L.f.num(r.was)} unit={L.t.flip.units.perJobs(L.f.num(10))} />} dated={r.stopped ? "year" : undefined} more={r.stopped && <ShownTo year={r.year} />} value={L.f.num(r.now)} unit={L.t.flip.units.perJobs(L.f.num(10))} delta={r.change} tone={r.tone}
-      bar={<ValueBar metric={r.metric} now={r.now} was={r.was} max={c.max} tone={r.tone} label={L.t.job.bar(r.name, L.f.num(r.was), L.f.num(r.now), L.f.when(r.through))} />}
+      name={r.name} metric={r.metric} lead={<Was text={L.f.fixed(r.was, 1)} unit={L.t.flip.units.perJobs(L.f.fixed(r.was, 1))} />} dated={r.stopped ? "year" : undefined} more={r.stopped ? <ShownTo year={r.year} /> : FEW_VACANCIES.has(r.iso) && <span className="text-note text-ink-muted" data-few-vacancies>{L.t.job.fewVacancies}</span>} value={L.f.fixed(r.now, 1)} unit={L.t.flip.units.perJobs(L.f.fixed(r.now, 1))} delta={r.change} tone={r.tone}
+      bar={<ValueBar metric={r.metric} now={r.now} was={r.was} max={c.max} tone={r.tone} label={L.t.job.bar(r.name, L.f.fixed(r.was, 1), L.f.fixed(r.now, 1), L.f.when(r.through))} />}
     />
   );
   return (
@@ -263,7 +263,7 @@ function Openings({ data, about, spot }: { data: StepFile; about: About; spot: S
         <Figures of={allMetrics} sharedPeriod={shared}>
           <Board legend={<Marks tones={all.map((r) => r.tone)} />}>
             <Scale max={c.max} />
-            <Ranked iso={iso} name={nameOf(L, iso)} rows={c.rows} broke={c.broke} others={c.others} row={row} apart={L.t.job.otherWay(c.rows.length)} unit={L.t.flip.units.perJobs(L.f.num(10))} />
+            <Ranked iso={iso} name={nameOf(L, iso)} rows={c.rows} broke={c.broke} others={c.others} row={row} apart={L.t.job.otherWay(c.rows.length)} unit={L.t.flip.units.perJobs("")} />
           </Board>
           <CompareFootnote metrics={allMetrics} />
           <Footer sources={footSources(L, data, [OPENINGS, "jobless_people_all_ages"], shown)} note={c.missing.length ? L.t.common.noFigureList(c.missingLine) : undefined} about={about} tab="open-jobs" title={L.t.job.aboutOpenings} />
@@ -397,7 +397,7 @@ function Country({ data, about, ageSlice, setAgeSlice, spot }: { data: StepFile;
                   scope={L.t.flip.compareScope.jobCountryOpenings(
                     L.t.flip.compareLatest(c.openings.metric.period_label),
                     L.f.num(10),
-                    L.t.flip.baselineShort(2019, L.f.num(c.openings.was)),
+                    L.t.flip.baselineShort(2019, `${L.f.fixed(c.openings.was, 1)} ${L.t.flip.units.perJobs(L.f.fixed(c.openings.was, 1))}`),
                   )}
                   sharedPeriod={null}
                 />

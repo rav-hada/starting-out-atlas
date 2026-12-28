@@ -144,6 +144,25 @@ export interface StepFile {
     /** A level from the survey that replaced it: not comparable with 2019. */
     new_survey?: Point & { metric: PackedMetric; age?: string };
   }[];
+  /** Buying's long view since 1995 (Getting paid only): a home's price against average pay, where both series reach back. */
+  long_view?: LongView[];
+}
+
+/** One country of the long view: first years of its two series, and the change only where both start by `from_year`. */
+export interface LongView {
+  country: string;
+  from_year: number;
+  homes_from?: number;
+  pay_from?: number;
+  to_year?: number;
+  /** Years of pay a home takes in `to_year`, as a multiple of `from_year`. */
+  ratio?: number;
+  source_ids?: string[];
+  metric?: PackedMetric;
+  /** In the files: every year both series have. */
+  years?: { year: number; ratio: number }[];
+  /** On the page: `years` as thousandths, one a year from `from_year` to `to_year`; a gap is null. */
+  trend?: (number | null)[];
 }
 
 export interface FullStepFile extends StepFile {

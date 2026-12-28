@@ -123,10 +123,21 @@ export const en = {
     baselineLegend: (year: number, value: string) => `${year} baseline (${value})`,
     baselineTag: (year: number) => `${year} baseline`,
     baselineShort: (year: number, value: string) => `In ${year}: ${value}`,
+    /** The card's label over its figure, with the period beside it. */
+    now: "Now",
+    /** The word beside the earlier figure on a card front. */
+    word: { better: "Easier", worse: "Harder", same: "About the same" },
+    /** The card's own line, as a worked example a 15-year-old gets at once. `up` is null where nothing changed. */
+    worked: {
+      pay: (base: string, amount: string, sign: -1 | 0 | 1, hours: boolean) => `Imagine you earned ${base} a month in 2019${hours ? " and still work the same hours" : ""}. Today that pay leaves ${sign === 0 ? "the same" : `${amount} ${sign > 0 ? "more" : "less"}`} after the same bills.`,
+      rent: (now: string, of: string, was: string, up: boolean | null) => `${now} of every ${of} of pay goes on rent in our example${up === null ? ", the same as in 2019" : `, ${up ? "up" : "down"} from ${was} in 2019`}`,
+      buyLoan: (now: string, of: string, was: string, up: boolean | null) => `${now} of every ${of} of pay goes on a new home loan in our example${up === null ? ", the same as in 2019" : `, ${up ? "up" : "down"} from ${was} in 2019`}`,
+      buyPrice: (who: string) => `of pay for the same home in our example · ${who}`,
+    },
     exampleWas: {
-      rent: (year: number, value: string) => `In our example, rent took ${value} of pay in ${year}`,
-      buyLoan: (year: number, value: string) => `In our example, the loan took ${value} of pay in ${year}`,
-      buyPrice: (year: number, value: string) => `In our example, a home cost ${value} in ${year}`,
+      rent: (year: number, value: string) => `We start every country at rent taking ${value} of pay in ${year}, so countries compare fairly.`,
+      buyLoan: (year: number, value: string) => `We start every country at a loan taking ${value} of pay in ${year}, so countries compare fairly.`,
+      buyPrice: (year: number, value: string) => `We start every country at a home costing ${value} in ${year}, so countries compare fairly.`,
     },
     exampleLegend: (year: number, value: string) => `Our example, ${year} (${value})`,
     /** Under a row's figure: where it started. */
@@ -138,13 +149,13 @@ export const en = {
     /** A change and its baseline in this language's order: "↑ 11 per 1,000 since 2019", Hindi "2019 से ↑ 11 प्रति 1,000". */
     withSince: (delta: string, since: string) => `${delta} ${since}`,
     /** The unit written right beside a figure, so it never stands bare: "41 per 1,000". */
-    units: { per1000: (n: string) => `per ${n}`, perJobs: (n: string) => `people per ${n} open jobs`, people: "people", jobs: "jobs" },
+    units: { per1000: (n: string) => `per ${n}`, inEvery: (n: string) => `in every ${n}`, perJobs: (n: string) => (/^1([.,]0)?$/.test(n) ? "person per open job" : "people per open job"), people: "people", jobs: "jobs" },
     /** The card's line under a figure that already carries its unit. */
     heroWho: {
-      jobless_per_1000: (ages: string) => `aged ${ages}, looking for work`,
-      jobless_per_1000_25_34: (ages: string) => `aged ${ages}, looking for work`,
-      long_jobless_per_1000: (ages: string) => `aged ${ages}, looking for a year or more`,
-      neet_per_1000: (ages: string) => `aged ${ages}, not in work or study`,
+      jobless_per_1000: (ages: string) => `people aged ${ages} are looking for work`,
+      jobless_per_1000_25_34: (ages: string) => `people aged ${ages} are looking for work`,
+      long_jobless_per_1000: (ages: string) => `people aged ${ages} have looked for work for a year or more`,
+      neet_per_1000: (ages: string) => `people aged ${ages} are not in work or study`,
       openings: "people looking for work, all ages",
       heads: (ages: string) => `aged ${ages}, looking for work`,
     },
@@ -215,7 +226,7 @@ export const en = {
       jobless_per_1000_25_34: (ages: string) => `per 1,000 aged ${ages} looking for work`,
       long_jobless_per_1000: (ages: string) => `per 1,000 aged ${ages} looking for a year or more`,
       neet_per_1000: (ages: string) => `per 1,000 aged ${ages} not in work or study`,
-      openings: (ten: string) => `people looking per ${ten} open jobs (all ages)`,
+      openings: (_ten: string) => "people looking for work per open job (all ages)",
       heads: (ages: string) => `people aged ${ages} looking for work`,
       pay: (base: string, who: string) => `each month from a 2019 pay of ${base}, after the same living costs · ${who}`,
       rent: (who: string) => `of monthly pay goes on rent · ${who}`,
@@ -225,7 +236,7 @@ export const en = {
     },
     chartUnits: {
       per1000: (ages: string) => `Looking for work, per 1,000 · Ages ${ages}`,
-      openings: (ten: string) => `People looking for work per ${ten} open jobs · All ages`,
+      openings: (_ten: string) => "People looking for work per open job · All ages",
       people: (ages: string) => `People · Ages ${ages}`,
       pay: (currency: string, who: string) => `${currency} at 2019 prices · ${who}`,
       rent: (who: string) => `% of pay · ${who}`,
@@ -235,13 +246,13 @@ export const en = {
     },
     compareScope: {
       hunting: (ages: string, students: boolean) => `Per 1,000 aged ${ages}${students ? " · Students included" : ""}`,
-      openings: (ten: string) => `People per ${ten} open jobs · All ages`,
+      openings: (_ten: string) => "People per open job · All ages",
       pay: () => `Our example: starting from 1,000 a month in 2019 · Own currency`,
       rent: () => `Our example: starting from 1,000 a month in 2019, 30% of it on rent · Own currency`,
       buyLoan: () => `Our example: starting from 1,000 a month in 2019, 30% of it on a new loan · Own currency`,
       buyPrice: () => `Home price in years of pay · 5 in 2019`,
       jobCountry: (latest: string) => `${latest} · People looking for work`,
-      jobCountryOpenings: (latest: string, ten: string, baseline: string) => `${latest} · Per ${ten} open jobs · ${baseline}`,
+      jobCountryOpenings: (latest: string, _ten: string, baseline: string) => `${latest} · Per open job · ${baseline}`,
       inflationCosts: (base: string, from: number) => `${base}/month in ${from} · Own currency`,
       inflationCounts: () => `Official consumer price basket`,
     },
@@ -258,13 +269,13 @@ export const en = {
           ? `**${capital(p.when)}**, **${p.value}** _${p.subtitle}_ ${p.inCountry} (_2019 baseline_).`
           : `**${capital(p.when)}**, **${p.value}** _${p.subtitle}_ ${p.inCountry} (_${p.dir}_).`,
       openingsHeadline: (p: { rose: string; total: string; all: boolean; ten: string; inCountry: string; value: string; dir: string; caveat?: string }) =>
-        `In **${p.all ? `all ${p.total}` : `${p.rose} of ${p.total}`} comparable countries**, more people compete for _every ${p.ten} open jobs_ than in **2019** — ${p.inCountry}, **${p.value} per ${p.ten} open jobs** (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
+        `In **${p.all ? `all ${p.total}` : `${p.rose} of ${p.total}`} comparable countries**, more people compete for _each open job_ than in **2019** — ${p.inCountry}, **${p.value} ${/^1(\.0)?$/.test(p.value) ? "person" : "people"} per open job** (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
       openingsMissing: (p: { rose: string; total: string; all: boolean; ten: string; country: string }) =>
-        `In **${p.all ? `all ${p.total}` : `${p.rose} of ${p.total}`} comparable countries**, more people compete for _every ${p.ten} open jobs_ than in **2019** — **${p.country}** has _no comparable figure_.`,
+        `In **${p.all ? `all ${p.total}` : `${p.rose} of ${p.total}`} comparable countries**, more people compete for _each open job_ than in **2019** — **${p.country}** has _no comparable figure_.`,
       openingsScrubbed: (p: { when: string; value: string; ten: string; inCountry: string; dir: string; isBase: boolean }) =>
         p.isBase
-          ? `**${capital(p.when)}**, **${p.value} people** competed for _every ${p.ten} open jobs_ ${p.inCountry} (_2019 baseline_).`
-          : `**${capital(p.when)}**, **${p.value} people** competed for _every ${p.ten} open jobs_ ${p.inCountry} (_${p.dir}_).`,
+          ? `**${capital(p.when)}**, **${p.value} ${/^1(\.0)?$/.test(p.value) ? "person" : "people"}** competed for _each open job_ ${p.inCountry} (_2019 baseline_).`
+          : `**${capital(p.when)}**, **${p.value} ${/^1(\.0)?$/.test(p.value) ? "person" : "people"}** competed for _each open job_ ${p.inCountry} (_${p.dir}_).`,
       countryHeadline: (p: { inCountry: string; value: string; ages: string; when: string; dir: string; isBase: boolean }) =>
         p.isBase
           ? `${capital(p.inCountry)}, **${p.value}** people aged ${p.ages} were _looking for work_ **${p.when}** (_2019 baseline_).`
@@ -283,27 +294,27 @@ export const en = {
           ? `**${capital(p.when)}**, the example pay ${p.inCountry} went entirely on living costs (_2019 baseline_).`
           : `**${capital(p.when)}**, the example pay ${p.inCountry}: **${p.value}** after the same living costs (_${p.dir}_).`,
       rentHeadline: (p: { leadCount: string; total: string; more: boolean; inCountry: string; value: string; dir: string; caveat?: string }) =>
-        `Rent takes **${p.more ? "more" : "less"}** of pay than in **2019** in **${p.leadCount} of ${p.total} comparable countries** — ${p.inCountry}, **${p.value}** of pay (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
+        `Rent takes **${p.more ? "more" : "less"}** of pay than in **2019** in **${p.leadCount} of ${p.total} comparable countries** — ${p.inCountry}, **${p.value}** of pay in our example (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
       rentMissing: (p: { leadCount: string; total: string; more: boolean; country: string }) =>
         `Rent takes **${p.more ? "more" : "less"}** of pay than in **2019** in **${p.leadCount} of ${p.total} comparable countries** — **${p.country}** has _no comparable rent series_.`,
       rentScrubbed: (p: { when: string; value: string; inCountry: string; dir: string; isBase: boolean }) =>
         p.isBase
-          ? `**${capital(p.when)}**, rent took **${p.value}** of pay ${p.inCountry} (_2019 baseline_).`
-          : `**${capital(p.when)}**, rent took **${p.value}** of pay ${p.inCountry} (_${p.dir}_).`,
+          ? `**${capital(p.when)}**, rent took **${p.value}** of pay ${p.inCountry} in our example (_2019 baseline_).`
+          : `**${capital(p.when)}**, rent took **${p.value}** of pay ${p.inCountry} in our example (_${p.dir}_).`,
       buyLoanHeadline: (p: { up: string; total: string; inCountry: string; value: string; dir: string; priceOnly: boolean; caveat?: string }) =>
         p.priceOnly
-          ? `A new home loan takes more of pay than in **2019** in **${p.up} of ${p.total} comparable countries** — ${p.inCountry}, a home costs **${p.value}** of pay (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`
-          : `A new home loan takes more of pay than in **2019** in **${p.up} of ${p.total} comparable countries** — ${p.inCountry}, **${p.value}** of pay (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
+          ? `A new home loan takes more of pay than in **2019** in **${p.up} of ${p.total} comparable countries** — ${p.inCountry}, a home costs **${p.value}** of pay in our example (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`
+          : `A new home loan takes more of pay than in **2019** in **${p.up} of ${p.total} comparable countries** — ${p.inCountry}, **${p.value}** of pay in our example (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
       buyLoanScrubbed: (p: { when: string; value: string; inCountry: string; dir: string; isBase: boolean; priceOnly: boolean }) =>
         p.isBase
-          ? `**${capital(p.when)}**, ${p.priceOnly ? `a home cost **${p.value}** of pay` : `a new home loan took **${p.value}** of pay`} ${p.inCountry} (_2019 baseline_).`
-          : `**${capital(p.when)}**, ${p.priceOnly ? `a home cost **${p.value}** of pay` : `a new home loan took **${p.value}** of pay`} ${p.inCountry} (_${p.dir}_).`,
+          ? `**${capital(p.when)}**, ${p.priceOnly ? `a home cost **${p.value}** of pay` : `a new home loan took **${p.value}** of pay`} ${p.inCountry} in our example (_2019 baseline_).`
+          : `**${capital(p.when)}**, ${p.priceOnly ? `a home cost **${p.value}** of pay` : `a new home loan took **${p.value}** of pay`} ${p.inCountry} in our example (_${p.dir}_).`,
       buyPriceHeadline: (p: { up: string; total: string; inCountry: string; value: string; dir: string; caveat?: string }) =>
-        `Home prices outpaced pay since **2019** in **${p.up} of ${p.total} comparable countries** — ${p.inCountry}, a home costs **${p.value}** of pay (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
+        `Home prices outpaced pay since **2019** in **${p.up} of ${p.total} comparable countries** — ${p.inCountry}, a home costs **${p.value}** of pay in our example (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
       buyPriceScrubbed: (p: { when: string; value: string; inCountry: string; dir: string; isBase: boolean }) =>
         p.isBase
-          ? `**${capital(p.when)}**, a home cost **${p.value}** of pay ${p.inCountry} (_2019 baseline_).`
-          : `**${capital(p.when)}**, a home cost **${p.value}** of pay ${p.inCountry} (_${p.dir}_).`,
+          ? `**${capital(p.when)}**, a home cost **${p.value}** of pay ${p.inCountry} in our example (_2019 baseline_).`
+          : `**${capital(p.when)}**, a home cost **${p.value}** of pay ${p.inCountry} in our example (_${p.dir}_).`,
       inflationCostsHeadline: (p: { inCountry: string; base: string; cost: string; when: string }) =>
         `${capital(p.inCountry)}, living costs that took **${p.base}** a month in **2019** took **${p.cost}** _${p.when}_.`,
       inflationCostsScrubbed: (p: { when: string; cost: string; base: string; inCountry: string; dir: string; isBase: boolean }) =>
@@ -329,6 +340,15 @@ export const en = {
     after: "Next country",
     share: "Share ticket",
     shared: "Saved",
+    making: "Making your ticket…",
+    sharedDone: "Shared",
+    savedCopied: "Saved to Downloads · link copied",
+    savedOnly: "Saved to Downloads",
+    seeYours: "See your country:",
+    pricesIn: (period: string) => `Prices: ${period}`,
+    /** The ticket's one sentence. `where` is "In Germany"; `now` the figure with its unit; `what` who and doing what. */
+    sentence: (p: { where: string; now: string; what: string; was: string; year: number; dir: "up" | "down" | "same" }) =>
+      `${p.where}, ${p.now}${p.what ? ` ${p.what}` : ""}, ${p.dir === "same" ? `about the same as in ${p.year}` : `${p.dir === "up" ? "up" : "down"} from ${p.was} in ${p.year}`}.`,
     /** Short plain verdict inside the Passport delta pill. */
     verdict: { better: "Easier", worse: "Harder", same: "Same" },
     /** Two official pay counts, two answers: "27% or 31%". */
@@ -516,11 +536,14 @@ export const en = {
     },
     whyNote: (name: string, why: string) => `${name}: ${why}`,
     surveyChanged: (names: string) => `Part of the change may come from a new survey method: ${names}`,
+    surveyChangedHere: (inCountry: string) => `${capital(inCountry)}, part of the change may come from a new survey method.`,
     estimate: (total: number) => ({ mine: `Your country: an estimate, not counted in the ${total}`, group: `An estimate, not counted in the ${total}` }),
     otherWay: (total: number) => ({ mine: `Your country: counted another way, not counted in the ${total}`, group: `Counted another way, not counted in the ${total}` }),
     aboutHunting: "About this chart: looking for work",
     openingsHeading: (rose: string, total: string, all: boolean) => `More people compete for each open job than in 2019 in ${all ? "all" : `${rose} of`} ${total} countries we can compare`,
-    openingsLine: (ten: string) => `How many people of any age were looking for work for every ${ten} open jobs (vacancies are not split by age), newest figures against 2019, each dated.`,
+    /** Spain and Portugal: their official vacancy surveys list few open jobs, so many people per job. */
+    fewVacancies: "Official survey lists few vacancies",
+    openingsLine: (_ten: string) => `How many people of any age were looking for work for each open job (vacancies are not split by age), newest figures against 2019, each dated.`,
     aboutOpenings: "About this chart: open jobs",
 
     /** The tab "Jobs in your country". */
@@ -545,7 +568,7 @@ export const en = {
     openElsewhere: (inCountry: string) => `Open jobs ${inCountry} are counted another way: see “Open jobs”`,
     openMissing: (inCountry: string) => `No figure we can compare: open jobs ${inCountry}`,
     aboutYoung: "About this chart: young people looking for work",
-    perOpenings: (now: string, was: string, ten: string) => `${now} people looking for work for every ${ten} open jobs, ${was} in 2019`,
+    perOpenings: (now: string, was: string, _ten: string) => `${now} people looking for work for each open job, ${was} in 2019`,
     openingsCountryLine: (when: string) => `People of any age who were looking for work, and open jobs (not split by age), ${when} against 2019.`,
     everyone: "People looking, any age",
     openJobs: "Open jobs",
@@ -560,7 +583,7 @@ export const en = {
     provisionalNote: "The pay figure is provisional.",
     shownTo: (year: number) => `shown to ${year}`,
     /** Six tabs, in one row that scrolls on a phone. */
-    tabs: { pay: "Pay", inflation: "Inflation", renting: "Renting", buying: "Buying", canIBuy: "Can I buy?", myPay: "My pay" },
+    tabs: { pay: "Pay", inflation: "Prices", renting: "Rent", buying: "Home price & loan", canIBuy: "Can I afford it?", myPay: "Type your own pay" },
     /** Under Pay: "Full-time job" etc. `ours` whose pay our figure counts; `short` beside a country in a row. */
     ours: { china: "State, foreign and shareholder firms", young: "Workers aged 25–34", younger: "Workers aged 22–29", all: "All ages, full-time job" },
     short: { china: "State, foreign and shareholder firms", young: "Ages 25–34", younger: "Ages 22–29", all: "All ages" },
@@ -583,6 +606,8 @@ export const en = {
     shortYears: (text: string, one: boolean) => `${text} ${one ? "yr" : "yrs"}`,
     bar: (name: string, who: string | undefined, result: string) => `Bar for ${name}${who ? `, ${who}` : ""}: ${result}`,
     nothingLeft: "nothing left",
+    justCovered: (pay: string) => `${pay} just covered the bills`,
+    hourlyIndex: "The pay figure is an official index of pay per hour worked, so the example keeps the same hours as in 2019.",
     left: (sum: string) => `${sum} left`,
     short_: (sum: string) => `${sum} short`,
     /** Group titles inside the three charts. */
@@ -1214,6 +1239,86 @@ export const en = {
     kinds: (uk: boolean) =>
       `*Official*: a public office or central bank. *Estimate*: an assumption, or a figure we worked out. Not counted: ${uk ? "council tax, service charges" : "house-management fees"}, moving costs and energy bills.`,
   },
+  /** Buying, Home price: the switch between since 2019 and the long view since 1995 (pipeline/adapters/long_view.py). */
+  longView: {
+    switchLabel: "Compare with",
+    parents: (year: number) => `When your parents started out (${year})`,
+    sinceLower: (year: number) => `since ${year}`,
+    cardLine: "of average pay, all workers, for a home",
+    scopeLine: "Home price against average pay of all workers, not only young people. Loan rates and rent not included.",
+    allWorkers: "Average pay, all workers",
+    noFigureCard: (from: number, year: number, noPay: boolean) => `No ${from} figure: official prices start in ${year}${noPay ? ", and there is no official average-pay series" : ""}`,
+    noFigureNone: (from: number, hasHomes: boolean) => `No ${from} figure: ${hasHomes ? "no official average-pay series" : "no official home price series"}`,
+    backTo: (year: number) => `Back to ${year}`,
+    exampleNote: (n: string, year: number) => `We start every country at a home costing ${n} years of pay in ${year}, so countries compare fairly.`,
+    fact: (title: string, inCountry: string, value: string, was: string, from: number) => `${title} — ${inCountry}, a home takes ${value} of average pay (${was} in ${from}).`,
+    factYear: (inCountry: string, year: number, value: string) => `${inCountry.charAt(0).toUpperCase()}${inCountry.slice(1)} in ${year}, a home took ${value} of average pay.`,
+    since: (year: number) => `Since ${year}`,
+    title: (more: string, total: string, year: number) => `Since ${year}, a home takes more years of pay in ${more} of ${total} countries`,
+    scope: (n: string, from: number) => `Home price in years of average pay, all workers · Example home everywhere: ${n} years’ pay in ${from}`,
+    fromTo: (start: string, now: string) => `${start} → ${now} years`,
+    more: (year: number) => `A home takes more years of pay than in ${year}`,
+    less: (year: number) => `A home takes fewer years of pay than in ${year}`,
+    same: (year: number) => `About the same as in ${year}, within 1%`,
+    later: (year: number) => `No figure since ${year}: an official series starts later`,
+    noFigure: "No figure",
+    homesFrom: (year: number) => `Home prices start in ${year}`,
+    payNone: "no official average-pay series",
+    homesNone: "no home price series",
+    sources: "Bank for International Settlements, Organisation for Economic Co-operation and Development (OECD)",
+    whose: (from: number) =>
+      `Pay here is the average yearly wage of all full-time employees, all ages, from the Organisation for Economic Co-operation and Development (OECD): no official pay series for young people goes back to ${from}. Home prices are the Bank for International Settlements’ residential property prices. Both are in local money at each year’s prices; the years of pay are our own sum of the two.`,
+  },
+  /** "Can I buy?": buying alone or with someone. */
+  split: {
+    label: "Buying alone or with someone",
+    solo: "On my own",
+    two: "Split in two",
+    line: "Split in two: a partner or flatmate earns and saves what you do (or the second person’s pay under “Change monthly saving”). The loan, cash and costs are shared half and half.",
+    kicker: "For the two of you together",
+    each: (payment: string, cash: string) => `Each of you: ${payment} a month for the loan and upkeep, and ${cash} of the cash needed.`,
+    eachNoLoan: (cash: string, upkeep: string) => `Each of you: ${cash} of the cash needed, and ${upkeep} a month for upkeep.`,
+  },
+  /** "Can I buy?", view "Move check": monthly money left after tax and rent in two cities of one country. */
+  move: {
+    instead: (name: string) => `Here it is for ${name}; tap a country to switch.`,
+    view: "Move check",
+    pay: "Monthly pay before tax, the same in both cities",
+    from: "From",
+    to: "To",
+    heading: (there: string, more: string) => `In ${there} you keep ${more} more a month`,
+    same: (a: string, b: string) => `${a} and ${b} leave about the same each month`,
+    line: (p: { pay: string; rent: string; split: boolean }) =>
+      `Money left a month: pay after tax, less ${p.rent}, from the same ${p.pay} a month before tax${p.split ? ", with the rent split in two" : ""}.`,
+    key: "Left after tax and rent",
+    parts: (net: string, rent: string) => `Take-home ${net} · rent ${rent}`,
+    left: (v: string) => `${v} left`,
+    short: (v: string) => `${v} short`,
+    rent: {
+      GBR: "the average rent of a two-bedroom home",
+      USA: "the middle rent, bills included, that tenants pay for a three-bedroom home",
+      CHE: "the average rent of a 3-room flat",
+      ESP: "the middle rent on tax returns for leases",
+      CAN: "the average rent of a two-bedroom apartment",
+      IRL: "the average rent of new tenancies",
+    } as Partial<Record<string, string>>,
+    taxSame: (where: string) => `Tax is the same everywhere ${where}, so only the rent differs.`,
+    taxRegion: "Tax follows each city’s own state, province, canton or region, worked out from tax law: an estimate.",
+    missing: (list: string) => `No official rent for ${list}, so left out.`,
+    none: (where: string, why: "perSqm" | "benefit" | "none" | "one") =>
+      ({
+        perSqm: `No move check ${where}: its cities’ official rents are per square metre, and a flat size would have to be guessed.`,
+        benefit: `No move check ${where}: its official city rent is what all renting households pay after housing benefit, not the rent of a home you could move into.`,
+        none: `No move check ${where}: we found no official monthly rent for a home in its cities.`,
+        one: `No move check ${where}: only one city has an official monthly rent.`,
+      })[why],
+  },
+  /** "Test your city": a link that opens "Can I buy?" on the same country, city and price. */
+  link: {
+    shared: (reach: boolean) => `Someone shared this check with you: this home was ${reach ? "within" : "out of"} their reach. Type your own pay and savings.`,
+    ticket: (host: string) => `Test your city: ${host}`,
+    text: (city: string, verdict: string) => `${city}: ${verdict} Test your city:`,
+  },
 };
 
 /** English shows a data text as it stands. */
@@ -1231,6 +1336,7 @@ export const enPages = {
   meta: {
     job: { title: "Getting a job · Starting Out Atlas", description: (countries: string) => `Is it harder for young people to find a job than in 2019? ${countries} countries, each compared with its own 2019.` },
     paid: { title: "Getting paid · Starting Out Atlas", description: (countries: string) => `Has pay kept up with the cost of living, rent and home prices since 2019? ${countries} countries, each compared with its own 2019, in money.` },
+    home: { title: "Own a home · Starting Out Atlas", description: (countries: string) => `Can a young person still afford a home? Home prices and loans against pay since 2019, and since your parents started out, in ${countries} countries.` },
     credits: { title: "Credits and licence · Starting Out Atlas", description: "Who the figures come from, on what terms, and how you may use this site." },
     notFound: { title: "Page not found · Starting Out Atlas", description: "There is no page at this address." },
     imageAlt: "Starting Out Atlas: is starting adult life harder than in 2019?",

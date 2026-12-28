@@ -107,7 +107,21 @@ function slimStep(data: StepFile, measures: string[]): WireStepFile {
 }
 
 export const slimJob = (data: StepFile) => slimStep(data, JOB_MEASURES);
-export const slimPaid = (data: StepFile) => slimStep(data, PAID_MEASURES);
+/** Pay, renting and buying, with Buying's long view: only what its chart reads. */
+export const slimPaid = (data: StepFile): WireStepFile => ({
+  ...slimStep(data, PAID_MEASURES),
+  ...(data.long_view ? {
+    long_view: data.long_view.map((e) => ({
+      ...only(e, "country", "from_year", "homes_from", "pay_from", "to_year", "ratio"),
+      ...(e.metric ? { metric: packPacked(e.metric, `${e.country} long view`) } : {}),
+      // The card's line: years of pay against from_year, a thousandth at a time, one a year from from_year; a gap is null.
+      ...(e.years && e.to_year ? { trend: Array.from({ length: e.to_year - e.from_year + 1 }, (_, i) => {
+        const y = e.years!.find((x) => x.year === e.from_year + i);
+        return y ? Math.round(y.ratio * 1000) : null;
+      }) } : {}),
+    })),
+  } : {}),
+});
 
 /** The named fields of a record, and no others: the files carry more than the types name, all of it for the pipeline. */
 function only<T extends object, K extends keyof T>(from: T, ...keys: K[]): Pick<T, K> {

@@ -23,7 +23,7 @@ import { cn } from "@/lib/utils";
 type Id = "then" | "now";
 /** The next round amount: 1, 2 or 5 and noughts. */
 const toRound = (v: number) => { const size = 10 ** Math.floor(Math.log10(v)); return [1, 2, 5, 10].map((m) => m * size).find((x) => x >= v)!; };
-export default function PaidCountry({ data, checks, about, spotlight }: { data: StepFile; checks: PriceChecks; about: About; spotlight?: ReactNode }) {
+export default function PaidCountry({ data, checks, about, spotlight, step: asStep }: { data: StepFile; checks: PriceChecks; about: About; spotlight?: ReactNode; step?: boolean }) {
   const L = useLang();
   const { t, f } = L;
   const words = t.myPay;
@@ -262,6 +262,14 @@ export default function PaidCountry({ data, checks, about, spotlight }: { data: 
       />
     </>
   );
+  // Under Pay: the reader types their own pay, under a heading of its own.
+  if (asStep) {
+    return (
+      <ChartSection data-chart="your-country" data-pay-step="" head={<><p className="flip-section-title mt-g3" data-step-label>{t.paid.tabs.myPay}</p>{headBlock("h2")}</>}>
+        {body}
+      </ChartSection>
+    );
+  }
   return (
     <ChartSection data-chart="your-country" head={spotlight ?? headBlock("h1")}>
       {spotlight ? (

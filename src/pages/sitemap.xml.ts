@@ -5,7 +5,7 @@ import { LANGUAGES } from "../i18n/languages";
 import { loadHome, loadPriceChecks, loadStep } from "../lib/data";
 import { latestDate } from "../lib/seo";
 
-const PAGES = ["/", "/getting-paid/", "/credits/"] as const;
+const PAGES = ["/", "/getting-paid/", "/own-a-home/", "/credits/"] as const;
 
 const xmlEscape = (text: string): string =>
   text
@@ -25,6 +25,7 @@ export function sitemap(site: URL | undefined): string {
   const lastmodByPage: Record<(typeof PAGES)[number], string> = {
     "/": job.meta.built,
     "/getting-paid/": latestDate([paid.meta.built, home.meta.built, checks.meta.built]),
+    "/own-a-home/": latestDate([paid.meta.built, home.meta.built]),
     "/credits/": latestDate([job.meta.built, paid.meta.built, home.meta.built, checks.meta.built]),
   };
 

@@ -294,7 +294,13 @@ export function verify(input: Input): { errors: string[]; table: string[][]; dra
       stage.mine = iso;
       stage.kept = {};
       const jobs = draw(h(JobStory, { packed: jobSent }));
-      const money = draw(h(PaidStory, { packed: paidSent }));
+      // Pay & living and Own a home: two pages, one island. The reader's own pay is a step at the foot of Pay.
+      const payPage = draw(h(PaidStory, { packed: paidSent, chapter: "pay" }));
+      const [beforeStep, fromStep = ""] = payPage.split("data-pay-step");
+      const stepEnd = fromStep.indexOf('<div role="tabpanel" ');
+      const ownPay = stepEnd < 0 ? fromStep : fromStep.slice(0, stepEnd);
+      const money = beforeStep + (stepEnd < 0 ? "" : fromStep.slice(stepEnd)) + draw(h(PaidStory, { packed: paidSent, chapter: "home" }));
+      const TAB: Record<string, string> = { renting: "rent", buying: "home-price", inflation: "prices" };
       // Looking for work, open jobs.
       for (const [id, measure] of [["job-hunting", "jobless_per_1000"], ["open-jobs", "seekers_per_100_openings"]] as const) {
         const { from, newest } = onlyMeasure(measure);
@@ -326,18 +332,18 @@ export function verify(input: Input): { errors: string[]; table: string[][]; dra
       same(`jobs in your country, ${iso}`, blocks.join());
       // Pay, renting, buying.
       for (const [id, { from, newest }] of Object.entries(spec)) {
-        const got = chart(`${id} (${iso})`, panel(money, id), from, newest);
+        const got = chart(`${id} (${iso})`, panel(money, TAB[id] ?? id), from, newest);
         same(`${id} (${iso})`, got.signature);
         const age = of(iso, "nominal_pay_index_2019")?.age;
-        const row = rowsOf(panel(money, id)).find((r) => attr(r, "data-row") === iso && attr(r, "data-second") === "false");
+        const row = rowsOf(panel(money, TAB[id] ?? id)).find((r) => attr(r, "data-row") === iso && attr(r, "data-second") === "false");
         if (row && age && /^\d/.test(age) && !plainText(row).includes(age.replace("-", "–"))) fail(`${code} ${id}, ${iso}: does not say its pay is of ages ${age}`);
         if (row && age && !/^\d/.test(age) && /\d\d–\d\d/.test(plainText(/data-who="[^"]*">(.*?)<\/span>/.exec(row)?.[1] ?? ""))) fail(`${code} ${id}, ${iso}: names an age, its pay is of ${age}`);
       }
       // Living costs, year by year.
-      const costs = panel(money, "inflation");
+      const costs = panel(money, "prices");
       same(`inflation, ${iso}`, rowsOf(costs).map((row) => readRow(`${code} inflation, ${iso} ${attr(row, "data-row")}`, iso, row, ["cpi_index_2019"], false, { year: attr(row, "data-row") })).join());
       // My pay.
-      const own = panel(money, "your-country");
+      const own = ownPay;
       const RISE: Record<string, string[]> = { own: ["nominal_pay_index_2019"], costs: ["cpi_index_2019"], rent: ["rent_index_2019"], homes: [of(iso, "payment_squeeze_index_2019") ? "payment_index_2019" : "house_price_index_2019"] };
       const rises = rowsOf(own).filter((r) => r.includes("data-axis")).map((row) => {
         const id = attr(row, "data-increase")!;

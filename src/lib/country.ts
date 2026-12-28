@@ -9,6 +9,19 @@ const listeners = new Set<() => void>();
 /** Used when the browser refuses storage (private windows): the choice then lasts for this page. */
 let held: string | null = null;
 
+// A shared link ("?c=DEU") opens that country, and keeps it as the reader's choice from then on.
+if (typeof location !== "undefined") {
+  const asked = new URLSearchParams(location.search).get("c");
+  if (asked && /^[A-Z]{3}$/.test(asked)) {
+    held = asked;
+    try {
+      localStorage.setItem(KEY, asked);
+    } catch {
+      // `held` keeps it for this page.
+    }
+  }
+}
+
 function read(): string {
   try {
     return localStorage.getItem(KEY) ?? held ?? START;

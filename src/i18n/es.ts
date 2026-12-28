@@ -92,22 +92,30 @@ export const es: Dictionary = {
     baselineLegend: (y, v) => `Base ${y} (${v})`,
     baselineTag: (y) => `Base ${y}`,
     baselineShort: (y, v) => `En ${y}: ${v}`,
+    now: "Ahora",
+    word: { better: "Más fácil", worse: "Más difícil", same: "Más o menos igual" },
+    worked: {
+      pay: (base, amount, sign, hours) => `Imagina que ganabas ${base} al mes en 2019${hours ? " y sigues trabajando las mismas horas" : ""}. Hoy ese sueldo deja ${sign === 0 ? "lo mismo" : `${amount} ${sign > 0 ? "más" : "menos"}`} tras los mismos gastos.`,
+      rent: (now, of, was, up) => `${now} de cada ${of} de sueldo se van en alquiler en nuestro ejemplo${up === null ? ", igual que en 2019" : `, frente a ${was} en 2019`}`,
+      buyLoan: (now, of, was, up) => `${now} de cada ${of} de sueldo se van en una hipoteca nueva en nuestro ejemplo${up === null ? ", igual que en 2019" : `, frente a ${was} en 2019`}`,
+      buyPrice: (who) => `de sueldo por la misma vivienda en nuestro ejemplo · ${who}`,
+    },
     exampleWas: {
-      rent: (y, v) => `En nuestro ejemplo, el alquiler se llevaba el ${v} del sueldo en ${y}`,
-      buyLoan: (y, v) => `En nuestro ejemplo, la cuota se llevaba el ${v} del sueldo en ${y}`,
-      buyPrice: (y, v) => `En nuestro ejemplo, una vivienda costaba ${v} en ${y}`,
+      rent: (y, v) => `Empezamos cada país con un alquiler del ${v} del sueldo en ${y}, para comparar los países con justicia.`,
+      buyLoan: (y, v) => `Empezamos cada país con una cuota del ${v} del sueldo en ${y}, para comparar los países con justicia.`,
+      buyPrice: (y, v) => `Empezamos cada país con una vivienda de ${v} en ${y}, para comparar los países con justicia.`,
     },
     exampleLegend: (y, v) => `Nuestro ejemplo, ${y} (${v})`,
     fromShort: (y, v) => `Desde ${v} en ${y}`,
     allAgesUnlessNoted: "Todas las edades salvo indicación",
     homeExample: (n, y) => `Vivienda de ejemplo en todos: ${n} años de sueldo en ${y}`,
     withSince: (delta, since) => `${delta} ${since}`,
-    units: { per1000: (n) => `por cada ${n}`, perJobs: (n) => `personas por cada ${n} vacantes`, people: "personas", jobs: "empleos" },
+    units: { per1000: (n) => `por cada ${n}`, inEvery: (n) => `de cada ${n}`, perJobs: (n) => (/^1([.,]0)?$/.test(n) ? "persona por vacante" : "personas por vacante"), people: "personas", jobs: "empleos" },
     heroWho: {
-      jobless_per_1000: (a) => `de ${a} años buscando trabajo`,
-      jobless_per_1000_25_34: (a) => `de ${a} años buscando trabajo`,
-      long_jobless_per_1000: (a) => `de ${a} años buscando desde hace un año o más`,
-      neet_per_1000: (a) => `de ${a} años sin trabajo ni estudios`,
+      jobless_per_1000: (a) => `personas de ${a} años buscan trabajo`,
+      jobless_per_1000_25_34: (a) => `personas de ${a} años buscan trabajo`,
+      long_jobless_per_1000: (a) => `personas de ${a} años buscan trabajo desde hace un año o más`,
+      neet_per_1000: (a) => `personas de ${a} años no trabajan ni estudian`,
       openings: "personas buscando trabajo, todas las edades",
       heads: (a) => `de ${a} años buscando trabajo`,
     },
@@ -178,7 +186,7 @@ export const es: Dictionary = {
       jobless_per_1000_25_34: (a) => `por cada 1.000 de ${a} años buscando empleo`,
       long_jobless_per_1000: (a) => `por cada 1.000 de ${a} años buscando un año o más`,
       neet_per_1000: (a) => `por cada 1.000 de ${a} años sin empleo ni estudios`,
-      openings: (t) => `personas buscando por cada ${t} vacantes`,
+      openings: (_t) => "personas buscando trabajo por vacante",
       heads: (a) => `personas de ${a} años buscando empleo`,
       pay: (base, who) => `al mes de un sueldo de ${base} en 2019, tras los mismos gastos de vida · ${who}`,
       rent: (who) => `del sueldo mensual se va en alquiler · ${who}`,
@@ -188,7 +196,7 @@ export const es: Dictionary = {
     },
     chartUnits: {
       per1000: (a) => `Buscan trabajo, por cada 1.000 · ${a} años`,
-      openings: (t) => `Personas que buscan trabajo por cada ${t} vacantes · Todas las edades`,
+      openings: (_t) => "Personas que buscan trabajo por vacante · Todas las edades",
       people: (a) => `Personas · ${a} años`,
       pay: (currency, who) => `${currency} a precios de 2019 · ${who}`,
       rent: (who) => `% del sueldo · ${who}`,
@@ -198,13 +206,13 @@ export const es: Dictionary = {
     },
     compareScope: {
       hunting: (ages, students) => `Por 1.000 de ${ages} años${students ? " · Estudiantes incluidos" : ""}`,
-      openings: (ten) => `Personas por ${ten} vacantes · Todas las edades`,
+      openings: (_ten) => "Personas por vacante · Todas las edades",
       pay: () => `Nuestro ejemplo: desde 1.000 al mes en 2019 · Moneda propia`,
       rent: () => `Nuestro ejemplo: desde 1.000 al mes en 2019, el 30 % en alquiler · Moneda propia`,
       buyLoan: () => `Nuestro ejemplo: desde 1.000 al mes en 2019, el 30 % en un préstamo nuevo · Moneda propia`,
       buyPrice: () => `Precio en años de sueldo · 5 en 2019`,
       jobCountry: (latest) => `${latest} · Personas buscando trabajo`,
-      jobCountryOpenings: (latest, ten, baseline) => `${latest} · Por ${ten} vacantes · ${baseline}`,
+      jobCountryOpenings: (latest, _ten, baseline) => `${latest} · Por vacante · ${baseline}`,
       inflationCosts: (base, from) => `${base}/mes en ${from} · Moneda propia`,
       inflationCounts: () => `Cesta oficial de precios al consumo`,
     },
@@ -220,13 +228,13 @@ export const es: Dictionary = {
           ? `**${capital(p.when)}**, ${p.inCountry}: **${p.value}** _${p.subtitle}_ (_base 2019_).`
           : `**${capital(p.when)}**, ${p.inCountry}: **${p.value}** _${p.subtitle}_ (_${p.dir}_).`,
       openingsHeadline: (p) =>
-        `En **${p.all ? `los ${p.total}` : `${p.rose} de ${p.total}`} países comparables**, compite más gente por _cada ${p.ten} vacantes_ que en **2019** — ${p.inCountry}, **${p.value} por ${p.ten} vacantes** (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
+        `En **${p.all ? `los ${p.total}` : `${p.rose} de ${p.total}`} países comparables**, compite más gente por _cada vacante_ que en **2019** — ${p.inCountry}, **${p.value} por vacante** (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
       openingsMissing: (p) =>
-        `En **${p.all ? `los ${p.total}` : `${p.rose} de ${p.total}`} países comparables**, compite más gente por _cada ${p.ten} vacantes_ que en **2019** — **${p.country}** _${/^los /i.test(p.country) ? "no tienen" : "no tiene"} cifra comparable_.`,
+        `En **${p.all ? `los ${p.total}` : `${p.rose} de ${p.total}`} países comparables**, compite más gente por _cada vacante_ que en **2019** — **${p.country}** _${/^los /i.test(p.country) ? "no tienen" : "no tiene"} cifra comparable_.`,
       openingsScrubbed: (p) =>
         p.isBase
-          ? `**${capital(p.when)}**, **${p.value} personas** competían por _cada ${p.ten} vacantes_ ${p.inCountry} (_base 2019_).`
-          : `**${capital(p.when)}**, **${p.value} personas** competían por _cada ${p.ten} vacantes_ ${p.inCountry} (_${p.dir}_).`,
+          ? `**${capital(p.when)}**, **${p.value} personas** competían por _cada vacante_ ${p.inCountry} (_base 2019_).`
+          : `**${capital(p.when)}**, **${p.value} personas** competían por _cada vacante_ ${p.inCountry} (_${p.dir}_).`,
       countryHeadline: (p) =>
         p.isBase
           ? `${capital(p.inCountry)}, **${p.value}** personas de ${p.ages} años _buscaban empleo_ **${p.when}** (_base 2019_).`
@@ -245,27 +253,27 @@ export const es: Dictionary = {
           ? `**${capital(p.when)}**, el sueldo de ejemplo ${p.inCountry} se iba entero en gastos de vida (_base 2019_).`
           : `**${capital(p.when)}**, el sueldo de ejemplo ${p.inCountry}: **${p.value}** tras los mismos gastos de vida (_${p.dir}_).`,
       rentHeadline: (p) =>
-        `El alquiler se lleva **${p.more ? "más" : "menos"}** sueldo que en **2019** en **${p.leadCount} de ${p.total} países comparables** — ${p.inCountry}, **${p.value}** del sueldo (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
+        `El alquiler se lleva **${p.more ? "más" : "menos"}** sueldo que en **2019** en **${p.leadCount} de ${p.total} países comparables** — ${p.inCountry}, **${p.value}** del sueldo en nuestro ejemplo (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
       rentMissing: (p) =>
         `El alquiler se lleva **${p.more ? "más" : "menos"}** sueldo que en **2019** en **${p.leadCount} de ${p.total} países comparables** — **${p.country}** _${/^los /i.test(p.country) ? "no tienen" : "no tiene"} serie comparable de alquiler_.`,
       rentScrubbed: (p) =>
         p.isBase
-          ? `**${capital(p.when)}**, el alquiler se llevaba **${p.value}** del sueldo ${p.inCountry} (_base 2019_).`
-          : `**${capital(p.when)}**, el alquiler se llevaba **${p.value}** del sueldo ${p.inCountry} (_${p.dir}_).`,
+          ? `**${capital(p.when)}**, el alquiler se llevaba **${p.value}** del sueldo ${p.inCountry} en nuestro ejemplo (_base 2019_).`
+          : `**${capital(p.when)}**, el alquiler se llevaba **${p.value}** del sueldo ${p.inCountry} en nuestro ejemplo (_${p.dir}_).`,
       buyLoanHeadline: (p) =>
         p.priceOnly
-          ? `Una hipoteca nueva se lleva más sueldo que en **2019** en **${p.up} de ${p.total} países comparables** — ${p.inCountry}, una casa cuesta **${p.value}** de sueldo (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`
-          : `Una hipoteca nueva se lleva más sueldo que en **2019** en **${p.up} de ${p.total} países comparables** — ${p.inCountry}, **${p.value}** del sueldo (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
+          ? `Una hipoteca nueva se lleva más sueldo que en **2019** en **${p.up} de ${p.total} países comparables** — ${p.inCountry}, una casa cuesta **${p.value}** de sueldo en nuestro ejemplo (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`
+          : `Una hipoteca nueva se lleva más sueldo que en **2019** en **${p.up} de ${p.total} países comparables** — ${p.inCountry}, **${p.value}** del sueldo en nuestro ejemplo (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
       buyLoanScrubbed: (p) =>
         p.isBase
-          ? `**${capital(p.when)}**, ${p.priceOnly ? `una casa costaba **${p.value}** de sueldo` : `una hipoteca nueva se llevaba **${p.value}** del sueldo`} ${p.inCountry} (_base 2019_).`
-          : `**${capital(p.when)}**, ${p.priceOnly ? `una casa costaba **${p.value}** de sueldo` : `una hipoteca nueva se llevaba **${p.value}** del sueldo`} ${p.inCountry} (_${p.dir}_).`,
+          ? `**${capital(p.when)}**, ${p.priceOnly ? `una casa costaba **${p.value}** de sueldo` : `una hipoteca nueva se llevaba **${p.value}** del sueldo`} ${p.inCountry} en nuestro ejemplo (_base 2019_).`
+          : `**${capital(p.when)}**, ${p.priceOnly ? `una casa costaba **${p.value}** de sueldo` : `una hipoteca nueva se llevaba **${p.value}** del sueldo`} ${p.inCountry} en nuestro ejemplo (_${p.dir}_).`,
       buyPriceHeadline: (p) =>
-        `El precio de la casa subió más que el sueldo desde **2019** en **${p.up} de ${p.total} países comparables** — ${p.inCountry}, una casa cuesta **${p.value}** de sueldo (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
+        `El precio de la casa subió más que el sueldo desde **2019** en **${p.up} de ${p.total} países comparables** — ${p.inCountry}, una casa cuesta **${p.value}** de sueldo en nuestro ejemplo (_${p.dir}_${p.caveat ? `; ${p.caveat}` : ""}).`,
       buyPriceScrubbed: (p) =>
         p.isBase
-          ? `**${capital(p.when)}**, una casa costaba **${p.value}** de sueldo ${p.inCountry} (_base 2019_).`
-          : `**${capital(p.when)}**, una casa costaba **${p.value}** de sueldo ${p.inCountry} (_${p.dir}_).`,
+          ? `**${capital(p.when)}**, una casa costaba **${p.value}** de sueldo ${p.inCountry} en nuestro ejemplo (_base 2019_).`
+          : `**${capital(p.when)}**, una casa costaba **${p.value}** de sueldo ${p.inCountry} en nuestro ejemplo (_${p.dir}_).`,
       inflationCostsHeadline: (p) =>
         `${capital(p.inCountry)}, el coste de la vida que en **2019** era de **${p.base}** al mes fue de **${p.cost}** _${p.when}_.`,
       inflationCostsScrubbed: (p) =>
@@ -290,6 +298,13 @@ export const es: Dictionary = {
     after: "País siguiente",
     share: "Compartir ficha",
     shared: "Guardada",
+    making: "Creando tu ticket…",
+    sharedDone: "Compartido",
+    savedCopied: "Guardado en Descargas · enlace copiado",
+    savedOnly: "Guardado en Descargas",
+    seeYours: "Mira tu país:",
+    pricesIn: (period) => `Precios: ${period}`,
+    sentence: (p) => `${p.where}, ${p.now}${p.what ? ` ${p.what}` : ""}${p.dir === "same" ? `, casi igual que en ${p.year}` : `, frente a ${p.was} en ${p.year}`}.`,
     verdict: { better: "Más fácil", worse: "Más difícil", same: "Igual" },
     either: (a, b) => `${a} ${/^(8|11(?!\d))/.test(b) ? "u" : "o"} ${b}`,
     was: {
@@ -450,11 +465,14 @@ export const es: Dictionary = {
     },
     whyNote: (name, why) => `${name}: ${why}`,
     surveyChanged: (names) => `Parte del cambio puede venir de un nuevo método de encuesta: ${names}`,
+    surveyChangedHere: (inCountry) => `${capital(inCountry)}, parte del cambio puede deberse a un nuevo método de encuesta.`,
     estimate: (total) => ({ mine: `Tu país: una estimación, no cuenta entre los ${total}`, group: `Estimación, no cuenta entre los ${total}` }),
     otherWay: (total) => ({ mine: `Tu país: contado de otra forma, no cuenta entre los ${total}`, group: `Con otro método, fuera de los ${total}` }),
     aboutHunting: "Sobre este gráfico: buscar trabajo",
     openingsHeading: (rose, total, all) => `En ${all ? `los ${total}` : `${rose} de los ${total}`} países que podemos comparar, más gente compite por cada vacante que en 2019`,
-    openingsLine: (ten) => `Cuántas personas de cualquier edad buscaban trabajo por cada ${ten} vacantes (las vacantes no se dividen por edad), últimas cifras con fecha frente a 2019.`,
+    /** Spain and Portugal: their official vacancy surveys list few open jobs, so many people per job. */
+    fewVacancies: "La encuesta oficial registra pocas vacantes",
+    openingsLine: (_ten) => `Cuántas personas de cualquier edad buscaban trabajo por cada vacante (las vacantes no se dividen por edad), últimas cifras con fecha frente a 2019.`,
     aboutOpenings: "Sobre este gráfico: vacantes",
 
     newSurvey: (p) => `${p.country}, encuesta nueva: ${p.value} de cada ${p.per}, de ${p.ages} años, ${p.when}. No comparable con 2019.`,
@@ -479,7 +497,7 @@ export const es: Dictionary = {
     openElsewhere: (inCountry) => `Las vacantes ${inCountry} se cuentan de otra forma: mira «Vacantes»`,
     openMissing: (inCountry) => `No hay cifra comparable: vacantes ${inCountry}`,
     aboutYoung: "Sobre este gráfico: jóvenes que buscan trabajo",
-    perOpenings: (now, was, ten) => `${now} personas buscando trabajo por cada ${ten} vacantes; ${was} en 2019`,
+    perOpenings: (now, was, _ten) => `${now} personas buscando trabajo por cada vacante; ${was} en 2019`,
     openingsCountryLine: (when) => `Personas de cualquier edad que buscaban trabajo, y vacantes (sin desglose por edad), ${when} frente a 2019.`,
     everyone: "Buscan trabajo, cualquier edad",
     openJobs: "Vacantes",
@@ -491,7 +509,7 @@ export const es: Dictionary = {
     provisional: "dato provisional",
     provisionalNote: "La cifra de sueldo es provisional.",
     shownTo: (year) => `datos hasta ${year}`,
-    tabs: { pay: "Sueldo", inflation: "Inflación", renting: "Alquiler", buying: "Comprar", canIBuy: "¿Me llega?", myPay: "Mi sueldo" },
+    tabs: { pay: "Sueldo", inflation: "Precios", renting: "Alquiler", buying: "Precio e hipoteca", canIBuy: "¿Me lo puedo permitir?", myPay: "Escribe tu sueldo" },
     ours: { china: "Empresas estatales, extranjeras y por acciones", young: "Trabajadores de 25–34 años", younger: "Trabajadores de 22–29 años", all: "Todas las edades, jornada completa" },
     short: { china: "Empresas estatales, extranjeras y por acciones", young: "25–34 años", younger: "22–29 años", all: "Todas las edades" },
     afterColon: (who) => lowerFirst(who),
@@ -508,6 +526,8 @@ export const es: Dictionary = {
     shortYears: (text, one) => `${text}\u00a0${one ? "año" : "años"}`,
     bar: (name, who, result) => `Barra de ${name}${who ? `, ${who}` : ""}: ${result}`,
     nothingLeft: "no queda nada",
+    justCovered: (pay) => `${pay} cubrían justo los gastos`,
+    hourlyIndex: "La cifra de sueldo es un índice oficial del sueldo por hora trabajada, así que el ejemplo mantiene las mismas horas que en 2019.",
     left: (sum) => `${sum === "1" ? "sobra" : "sobran"} ${sum}`,
     short_: (sum) => `${sum === "1" ? "falta" : "faltan"} ${sum}`,
     group: {
@@ -1066,12 +1086,88 @@ export const es: Dictionary = {
     kinds: (uk) =>
       `*Oficial*: un organismo público o un banco central. *Estimación*: un supuesto o una cifra calculada por nosotros. No se cuentan: ${uk ? "el impuesto municipal, los gastos de comunidad" : "los gastos de comunidad"}, la mudanza ni la energía.`,
   },
+  longView: {
+    switchLabel: "Comparar con",
+    parents: (year) => `Cuando empezaron tus padres (${year})`,
+    sinceLower: (year) => `desde ${year}`,
+    cardLine: "de sueldo medio de todos los asalariados por una vivienda",
+    scopeLine: "Precio de la vivienda frente al sueldo medio de todos los asalariados, no solo de los jóvenes. No incluye tipos de interés ni alquiler.",
+    allWorkers: "Sueldo medio, todos los asalariados",
+    noFigureCard: (from, year, noPay) => `Sin dato de ${from}: los precios oficiales empiezan en ${year}${noPay ? ", y no hay serie oficial de sueldo medio" : ""}`,
+    noFigureNone: (from, hasHomes) => `Sin dato de ${from}: ${hasHomes ? "no hay serie oficial de sueldo medio" : "no hay serie oficial de precios de vivienda"}`,
+    backTo: (year) => `Volver a ${year}`,
+    exampleNote: (n, year) => `Empezamos cada país con una vivienda de ${n} años de sueldo en ${year}, para comparar los países con justicia.`,
+    fact: (title, inCountry, value, was, from) => `${title}: ${inCountry}, una vivienda cuesta ${value} de sueldo medio (${was} en ${from}).`,
+    factYear: (inCountry, year, value) => `En ${year}, ${inCountry}, una vivienda costaba ${value} de sueldo medio.`,
+    since: (year) => `Desde ${year}`,
+    title: (more, total, year) => `Desde ${year}, una vivienda cuesta más años de sueldo en ${more} de ${total} países`,
+    scope: (n, from) => `Precio de la vivienda en años de sueldo medio, todos los asalariados · Vivienda de ejemplo en todas partes: ${n} años de sueldo en ${from}`,
+    fromTo: (start, now) => `${start} → ${now} años`,
+    more: (year) => `Una vivienda cuesta más años de sueldo que en ${year}`,
+    less: (year) => `Una vivienda cuesta menos años de sueldo que en ${year}`,
+    same: (year) => `Más o menos igual que en ${year}, dentro del 1 %`,
+    later: (year) => `Sin cifra desde ${year}: una serie oficial empieza más tarde`,
+    noFigure: "Sin cifra",
+    homesFrom: (year) => `Los precios de vivienda empiezan en ${year}`,
+    payNone: "sin serie oficial de sueldo medio",
+    homesNone: "sin serie de precios de vivienda",
+    sources: "Banco de Pagos Internacionales, Organización para la Cooperación y el Desarrollo Económicos (OCDE)",
+    whose: (from) =>
+      `Aquí el sueldo es el salario anual medio de todos los asalariados a tiempo completo, de todas las edades, de la Organización para la Cooperación y el Desarrollo Económicos (OCDE): ninguna serie oficial de sueldos de jóvenes llega hasta ${from}. Los precios son los de la vivienda residencial del Banco de Pagos Internacionales. Ambos en moneda local a precios de cada año; los años de sueldo los calculamos nosotros con los dos.`,
+  },
+  split: {
+    label: "Comprar solo o con alguien",
+    solo: "Solo",
+    two: "A medias",
+    line: "A medias: tu pareja o compañero de piso gana y ahorra lo mismo que tú (o el sueldo de la segunda persona en «Cambiar ahorro mensual»). El préstamo, la entrada y los gastos se reparten a partes iguales.",
+    kicker: "Para los dos juntos",
+    each: (payment, cash) => `Cada uno: ${payment} al mes de préstamo y mantenimiento, y ${cash} del efectivo necesario.`,
+    eachNoLoan: (cash, upkeep) => `Cada uno: ${cash} del efectivo necesario y ${upkeep} al mes de mantenimiento.`,
+  },
+  move: {
+    instead: (name) => `Aquí lo tienes para ${name}; toca un país para cambiar.`,
+    view: "¿Mudarte?",
+    pay: "Sueldo mensual bruto, el mismo en las dos ciudades",
+    from: "Desde",
+    to: "A",
+    heading: (there, more) => `En ${there} te quedan ${more} más al mes`,
+    same: (a, b) => `En ${a} y en ${b} te queda más o menos lo mismo al mes`,
+    line: (p) => `Lo que queda al mes: sueldo neto menos ${p.rent}, con el mismo sueldo de ${p.pay} brutos al mes${p.split ? ", con el alquiler a medias" : ""}.`,
+    key: "Queda tras impuestos y alquiler",
+    parts: (net, rent) => `Neto ${net} · alquiler ${rent}`,
+    left: (v) => `quedan ${v}`,
+    short: (v) => `faltan ${v}`,
+    rent: {
+      GBR: "el alquiler medio de una vivienda de dos dormitorios",
+      USA: "el alquiler mediano, con suministros, que pagan los inquilinos por tres dormitorios",
+      CHE: "el alquiler medio de un piso de 3 habitaciones",
+      ESP: "el alquiler mediano declarado a Hacienda",
+      CAN: "el alquiler medio de un piso de dos dormitorios",
+      IRL: "el alquiler medio de los contratos nuevos",
+    },
+    taxSame: (where) => `Los impuestos no cambian de una ciudad a otra ${where}; solo cambia el alquiler.`,
+    taxRegion: "Los impuestos siguen al estado, la provincia, el cantón o la comunidad de cada ciudad, calculados según la ley: una estimación.",
+    missing: (list) => `Sin alquiler oficial para ${list}, así que no se incluyen.`,
+    none: (where, why) =>
+      ({
+        perSqm: `Sin comparación ${where}: los alquileres oficiales de sus ciudades son por metro cuadrado y habría que suponer un tamaño de piso.`,
+        benefit: `Sin comparación ${where}: su alquiler oficial por ciudad es lo que pagan todos los hogares inquilinos tras las ayudas, no el alquiler de un piso al que puedas mudarte.`,
+        none: `Sin comparación ${where}: no encontramos un alquiler mensual oficial para sus ciudades.`,
+        one: `Sin comparación ${where}: solo una ciudad tiene alquiler mensual oficial.`,
+      })[why],
+  },
+  link: {
+    shared: (reach) => `Alguien ha compartido este cálculo contigo: esta vivienda ${reach ? "estaba" : "no estaba"} a su alcance. Escribe tu sueldo y tus ahorros.`,
+    ticket: (host) => `Prueba tu ciudad: ${host}`,
+    text: (city, verdict) => `${city}: ${verdict} Prueba tu ciudad:`,
+  },
 };
 
 export const esPages: PagesDictionary = {
   meta: {
     job: { title: "Encontrar empleo · Starting Out Atlas", description: (countries) => `¿Cuesta más que en 2019 que la gente joven encuentre trabajo? ${countries} países, cada uno comparado con su propio 2019.` },
     paid: { title: "Tu sueldo · Starting Out Atlas", description: (countries) => `¿Han aguantado los sueldos el coste de la vida, el alquiler y el precio de las casas desde 2019? ${countries} países, cada uno comparado con su propio 2019, en dinero.` },
+    home: { title: "Tener casa · Starting Out Atlas", description: (countries) => `¿Puede una persona joven permitirse aún una vivienda? Precios y préstamos frente al sueldo desde 2019, y desde que empezaron tus padres, en ${countries} países.` },
     credits: { title: "Créditos y licencia · Starting Out Atlas", description: "De quién son las cifras, con qué condiciones y cómo puedes usar esta web." },
     notFound: { title: "Página no encontrada · Starting Out Atlas", description: "No hay ninguna página en esta dirección." },
     imageAlt: "Starting Out Atlas: ¿es más difícil empezar la vida adulta que en 2019?",

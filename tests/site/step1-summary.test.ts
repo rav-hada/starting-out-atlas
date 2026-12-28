@@ -4,8 +4,8 @@ import { describe, expect, it } from "vitest";
 
 import { loadPriceChecks, loadStep } from "../../src/lib/data";
 import { ownMarks, passport } from "../../src/lib/passport";
-import { OPENINGS, RATES, countryChart, headCount, jobCountries, openingsChart, rateChart } from "../../src/lib/step1";
-import { latest, periodOf, round, seriesFor, valueAt } from "../../src/lib/story";
+import { OPENINGS, RATES, countryChart, headCount, jobCountries, openingsChart, perJob, rateChart } from "../../src/lib/step1";
+import { latest, periodOf, seriesFor, valueAt } from "../../src/lib/story";
 
 const data = loadStep("getting-a-job");
 
@@ -32,13 +32,13 @@ describe("Getting a job", () => {
     });
   }
 
-  it("open jobs: people per ten jobs, only comparable surveys", () => {
+  it("open jobs: people per open job, to one decimal, only comparable surveys", () => {
     const c = openingsChart(EN, data);
     for (const r of c.rows) {
       const s = seriesFor(data, OPENINGS, r.iso);
       expect(s?.comparable).toBe(true);
-      expect([r.now, r.through]).toEqual([round(latest(s)!.value / 10), periodOf(latest(s)!)]);
-      expect(r.was).toBe(round(valueAt(s, 2019)! / 10));
+      expect([r.now, r.through]).toEqual([perJob(latest(s)!.value), periodOf(latest(s)!)]);
+      expect(r.was).toBe(perJob(valueAt(s, 2019)!));
     }
     expect(c.rose).toBe(c.rows.filter((r) => r.now > r.was).length);
     expect(c.rows.length + c.broke.flatMap((g) => g.rows).length + c.others.length + c.missing.length).toBe(data.countries.length);
@@ -65,8 +65,8 @@ describe("Getting a job", () => {
         // Rounded people over rounded jobs still give the ratio that is printed.
         // Head counts are printed to the nearest thousand (ten thousand from a million), so with few open jobs the sum can be off by more than a rounding.
         const off = (n: number) => (n >= 1_000_000 ? 5_000 : 500) / n;
-        const room = 0.5 + c.openings.now * (off(c.openings.everyone.now) + off(c.openings.jobs.now));
-        expect(Math.abs((10 * c.openings.everyone.now) / c.openings.jobs.now - c.openings.now), `${iso3} ${year}`).toBeLessThanOrEqual(room);
+        const room = 0.05 + c.openings.now * (off(c.openings.everyone.now) + off(c.openings.jobs.now));
+        expect(Math.abs(c.openings.everyone.now / c.openings.jobs.now - c.openings.now), `${iso3} ${year}`).toBeLessThanOrEqual(room);
         const open = openingsChart(EN, data);
         const row = [...open.rows, ...open.broke.flatMap((g) => g.rows)].find((r) => r.iso === iso3)!;
         if (c.openings.through === row.through) expect(c.openings.now).toBe(row.now);

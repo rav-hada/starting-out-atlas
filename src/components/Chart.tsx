@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import type { Lang } from "@/i18n/lang";
 import { useLang } from "@/i18n/react";
-import { ACTS, actHref, markAct, type Act } from "@/lib/acts";
+import { ACT_PATH, ACTS, OLD_TABS, actHref, markAct, type Act } from "@/lib/acts";
 import { lessMotion, swap, toTop } from "@/lib/motion";
 import type { Shown } from "@/lib/metric";
 import { FEEDBACK_ON } from "@/lib/feedbackOn";
@@ -152,7 +152,16 @@ export function PageTabs({ label, tabs, aside, handoff, variant = "rail", header
   // The open tab lives in the address, so a link or the back button lands on the same chart.
   useEffect(() => {
     const read = () => {
-      const id = window.location.hash.slice(1).replace(/^my-pay$/, "your-country");
+      const raw = window.location.hash.slice(1);
+      // A tab's old address, from before each chapter had its own page: on the other page it goes there.
+      // An old address only where this page has no tab of that name: "your-country" is still a tab of Get a job.
+      const was = tabs.some((t) => t.id === raw) ? undefined : OLD_TABS[raw];
+      if (was && !tabs.some((t) => t.id === was.tab)) {
+        location.replace(`${L.prefix}${ACT_PATH[was.act]}${location.search}#${was.tab}`);
+        return;
+      }
+      const id = was?.tab ?? raw;
+      if (was) history.replaceState(history.state, "", `${location.pathname}${location.search}#${id}`);
       asked.current = tabs.some((t) => t.id === id) ? id : tabs[0].id;
       setTab(asked.current);
     };
@@ -433,7 +442,8 @@ export function Drawer({ title, close, children }: { title: string; close: () =>
 
 /** Part 4: one small grey line. Who published it, the scope a reader must know, one way into everything else, and one to tell us it is wrong (Feedback.tsx). */
 export function Footer({ sources, note, about, tab, title, country, children }: { sources: string; note?: string; about: About; tab: string; title: string; country?: string; children?: ReactNode }) {
-  const { t } = useLang();
+  const L = useLang();
+  const { t } = L;
   const estimates = useContext(EveryEstimate);
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
@@ -445,15 +455,17 @@ export function Footer({ sources, note, about, tab, title, country, children }: 
     button.current?.focus({ preventScroll: true });
   };
   return (
+    // One visible line: the sources and Details. Longer caveats (country lists, survey changes) open in Details, one per line.
     <p className="dot-line mt-g2 text-foot text-ink-muted" data-footer>
-      {dotted(t.common.sources(sources))}{estimates && <Dot><span data-all-estimates>{t.common.allEstimates}</span></Dot>}{note && <Dot>{dotted(note)}</Dot>}
+      {dotted(t.common.sources(sources))}{estimates && <Dot><span data-all-estimates>{t.common.allEstimates}</span></Dot>}
       <Dot><span className="whitespace-nowrap"><button ref={button} type="button" aria-haspopup="dialog" aria-label={t.common.detailsAbout(title)} onClick={(e) => { if (!e.defaultPrevented) setOpen(true); }} className={FOOT_BUTTON}>
         {t.common.details}
         <svg aria-hidden viewBox="0 0 18 18" className="h-[18px] w-[18px] shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="9" cy="9" r="8" /><path d="M9 8v4.5M9 5.5v.01" strokeLinecap="round" /></svg>
       </button>
-      {FEEDBACK_ON && <Dot><button type="button" aria-haspopup="dialog" aria-label={`${t.common.report}: ${title}`} data-report data-category="data_error" data-place={tab} data-country={country} className={FOOT_BUTTON}>{t.common.report}</button></Dot>}</span></Dot>
+      {FEEDBACK_ON && <span data-report-foot><Dot><button type="button" aria-haspopup="dialog" aria-label={`${t.common.report}: ${title}`} data-report data-category="data_error" data-place={tab} data-country={country} className={FOOT_BUTTON}>{t.common.report}</button></Dot></span>}</span></Dot>
       {open && createPortal(
         <Drawer title={title} close={close}>
+          {note && <ul className="space-y-g1" data-foot-notes>{note.split(" · ").map((n) => <li key={n}>{n}</li>)}</ul>}
           {children}
           {notes.length > 0 && (
             <dl className="space-y-g2">
@@ -467,7 +479,7 @@ export function Footer({ sources, note, about, tab, title, country, children }: 
                 <dd><ul>{c.sources.map((x) => <li key={x.name + x.url}>{x.before}<a className="underline decoration-data-base underline-offset-2 hover:text-accent" href={x.url} lang={x.lang} data-inline-cite>{x.name}</a></li>)}</ul></dd>
               </div>
             ))}
-            <div><dt className="font-semibold text-ink">{t.common.updated}</dt><dd>{about.built}</dd></div>
+            <div><dt className="font-semibold text-ink">{t.common.updated}</dt><dd>{L.f.date(about.built)}</dd></div>
           </dl>
         </Drawer>,
         document.body,
