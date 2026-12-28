@@ -19,7 +19,7 @@ import {
   exampleSize, grossFor, homeSize, sizeFor, startSize, takeHome, typed as written, typicalRent, usualRunning, verdict, waiting, wholeHome, withTerms, yearsToWin, savingsReturn, hasPrice, savingsOf, earnKinds, takeHomeRegion, taxRegion, wholeCountry, PLANS,
   type Assessment, type City, type Country, type Earn, type HomeInput, type HomeIso, type PayChoice, type Plan,
 } from "@/lib/home";
-import { lessMotion, swap, toTop, useFlipList } from "@/lib/motion";
+import { lessMotion, swap, useFlipList } from "@/lib/motion";
 import type { Passport } from "@/lib/passport";
 import { roundEnd, ticks } from "@/lib/scale";
 import { shareBuyTicket } from "@/lib/shareTicket";
@@ -677,7 +677,7 @@ export default function CanIBuy({ home, countries, about, passport, spotlight, o
       <span aria-hidden>→</span>
     </button>
   ) : (
-    <a href="#buying" onClick={toTop} className={inlineLink} data-view-home-prices>
+    <a href="#buying" className={inlineLink} data-view-home-prices>
       <span>{words.seeHomePrices(totalCount)}</span>
       <span aria-hidden>→</span>
     </a>

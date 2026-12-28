@@ -11,7 +11,7 @@ import type { StepFile } from "@/lib/data";
 import { buildJobCountryFlipModel, buildJobOpeningsFlipModel, buildJobRateFlipModel, factReserveTexts, type CountryAgeSlice, type SliceOption } from "@/lib/flipCard";
 import type { Lang } from "@/i18n/lang";
 import { useLang } from "@/i18n/react";
-import { toTop, useFlipList } from "@/lib/motion";
+import { useFlipList } from "@/lib/motion";
 import type { Shown } from "@/lib/metric";
 import { unpackJob } from "@/lib/slim";
 import { OPENINGS, RATES, countryChart, footSources, heads, jobCountries, newSurvey, openingsChart, rateChart, signedSize, surveyChanges, type Broke, type Count, type OtherRow, type RateMeasure, type RateRow } from "@/lib/step1";
@@ -356,7 +356,7 @@ function Country({ data, about, ageSlice, setAgeSlice, spot }: { data: StepFile;
             <Heading as="h2">{words.noCountHeading(country(L, iso).object)}</Heading>
             <Subtitle>{estimateOnly ? words.noCountEstimate(nameOf(L, iso)) : words.noCountOther}</Subtitle>
             <div className="mt-g3" data-verdict>
-              <a href="#job-hunting" onClick={toTop} className={LINK}>{words.goHunting} <span aria-hidden>→</span></a>
+              <a href="#job-hunting" className={LINK}>{words.goHunting} <span aria-hidden>→</span></a>
             </div>
             <Footer sources={footSources(L, data, ["jobless_per_1000"], [iso])} about={about} tab="your-country" title={words.aboutCountry} />
           </>

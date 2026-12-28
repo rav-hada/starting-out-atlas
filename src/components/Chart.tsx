@@ -157,15 +157,31 @@ export function PageTabs({ label, tabs, aside, handoff, variant = "rail", header
       setTab(asked.current);
     };
     read();
+    // Any link to a tab (the chapter bar, the site footer, a Next or See all link, Back and Forward) opens it at the top,
+    // as a page would: the reader may have been at the foot of the last one.
     const change = () => {
       go();
       swap("panel", () => {
         read();
         onTabChange?.(asked.current);
       });
+      toTop();
+    };
+    // A link to the very place the reader is on changes nothing in the address, and a browser may then keep the scroll:
+    // it goes back to the top of that tab instead.
+    const here = (e: globalThis.MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !a || a.target || a.origin !== location.origin) return;
+      if (a.pathname !== location.pathname || a.search !== location.search || a.hash !== location.hash) return;
+      e.preventDefault();
+      toTop();
     };
     window.addEventListener("hashchange", change);
-    return () => window.removeEventListener("hashchange", change);
+    document.addEventListener("click", here);
+    return () => {
+      window.removeEventListener("hashchange", change);
+      document.removeEventListener("click", here);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const pick = (id: string) => {
@@ -214,7 +230,7 @@ export function PageTabs({ label, tabs, aside, handoff, variant = "rail", header
       {t.next ? (
         <button type="button" onClick={(e) => { if (e.defaultPrevented) return; t.next!.go(); toTop(); }} className="go press" data-next>{L.t.common.next(t.next.label)} <span aria-hidden>→</span></button>
       ) : tabs[i + 1]?.act === t.act ? (
-        <a href={`#${tabs[i + 1].id}`} onClick={toTop} className="go press" data-next>{L.t.common.next(tabs[i + 1].label)} <span aria-hidden>→</span></a>
+        <a href={`#${tabs[i + 1].id}`} className="go press" data-next>{L.t.common.next(tabs[i + 1].label)} <span aria-hidden>→</span></a>
       ) : handoff(t.act)}
     </div>
   ));

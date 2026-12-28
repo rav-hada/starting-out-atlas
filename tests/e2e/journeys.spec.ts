@@ -52,6 +52,17 @@ test("chapter order, aliases, chapter bar, Next handoffs and chart grammar", asy
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
 
+test("the site footer opens each chapter at its top, from the same page too", async ({ page }) => {
+  await open(page, "/getting-paid/");
+  for (const [act, tab] of [["pay", "pay"], ["home", "buying"], ["pay", "pay"]]) {
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await hit(page.locator(`footer a[href$="#${tab}"]`));
+    await expect(page.locator(`[data-panel="${tab}"]`)).toBeVisible();
+    await expect(page.locator(`nav[data-top] a[data-act="${act}"]`)).toHaveAttribute("aria-current", "page");
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  }
+});
+
 test("your country persists across pages and reload", async ({ page }) => {
   await open(page, "/");
   await pickCountry(page, "JPN");
